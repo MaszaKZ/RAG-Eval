@@ -20,6 +20,8 @@ python -m rag_eval ask "What was Data Center revenue in Q2 fiscal 2025?"
 python -m rag_eval bench --n 60 --n-neg 15
 python -m rag_eval eval-retrieval
 python -m rag_eval eval-generation --retriever hybrid -k 5
+python -m rag_eval variants              # 每题改写四种说法
+python -m rag_eval eval-semantic         # 按说法、按词重叠度、一致性
 python -m pytest tests                 # 离线测试，不需要 key
 ```
 
@@ -95,6 +97,53 @@ python -m pytest tests                 # 离线测试，不需要 key
 
 合成 benchmark 的已知偏差：题目是看着某一个块写的，用词往往和原文接近，所以检索分数会比真实用户提问偏高。真实用户会用缩写、口语、跨段落的问题。补救办法有三个：从真实使用日志里收集问题；手写一小批跨段落、换说法的难题；让 LLM 把已有问题改写成更口语或换同义词的版本，看分数掉多少。分数掉得越多，检索对措辞越敏感。
 
+## 五、语义测试：检索是靠词还是靠意思
+
+合成 benchmark 有一个结构性问题：LLM 是看着原文出题的，问题会大量沿用原文的词。这时 BM25 光靠关键词就能找到，分数虚高，也测不出 embedding 是否真的理解了意思。`semantic.py` 从三个方向处理这个问题。
+
+### 词重叠度
+
+`lexical_overlap` 计算问题里的实词（去掉停用词、简单去词尾）有多少比例出现在证据原文里。1.0 表示问题的实词全部抄自原文，接近 0 表示两者只在意思上相关。每道题生成时都会记录这个值，出题 prompt 也要求用自己的话提问、不连续沿用原文三个词以上（名称和数字除外）。
+
+评测时按重叠度分三档（低于 0.3、0.3 到 0.6、0.6 以上）报告 hit@k。理想的语义检索在低重叠档也能保持命中率；如果命中率随重叠度下降而骤降，说明检索主要靠字面匹配。
+
+### 改写变体
+
+`python -m rag_eval variants` 把每道可回答的题改写成四种说法：
+
+- paraphrase：完整的英文问题，尽量避开问题和证据共有的词，换同义词或描述。
+- casual：非专业用户的随手输入，短、口语化，带 Q2 FY25、rev、YoY 这类缩写。
+- chinese：中文问题。文档是英文，所以这一组完全没有字面重叠，测的是跨语言语义检索。BM25 在这一组应该接近 0，这是预期结果，正好作为对照。
+- keywords：2 到 5 个词的搜索框查询。
+
+每个变体都由裁判确认"和原题问的是同一件事、同一段证据能回答"，通过的才参与评测，并直接继承原题的证据标注。这样不需要新的人工标注，题量一下变成原来的五倍。被裁判判为不等价的变体会保留在 `benchmark/variants.jsonl` 里，标记 `equivalent: false`，可以抽查裁判有没有判错。
+
+### 一致性（metamorphic testing）
+
+同一个问题换一种说法，检索结果应该基本不变。这个性质本身不需要任何标注，所以可以对任意数量的问题跑。`eval-semantic` 对每个变体报告：
+
+- 相对原题的 hit@k 变化，用同一批题做配对比较，并给出"变体不比原题差"的概率。
+- top-k 结果和原题结果的 Jaccard 重合度。重合度低，说明换个说法就搜到别的东西。
+- `results/brittle_*.md`：原题能搜到、换说法就搜不到的题，附上原题、变体、证据和实际搜到的块。这份清单是改进检索最直接的材料。
+
+### 怎么读结果
+
+```powershell
+python -m rag_eval variants
+python -m rag_eval eval-semantic -k 5
+```
+
+输出两张表。第一张按说法分组，看 dense 和 hybrid 在 paraphrase、casual、chinese 上掉了多少，BM25 掉了多少。dense 掉得比 BM25 少，说明 embedding 在起作用；hybrid 在所有说法上都不低于两者中较好的一个，说明融合是值得的。第二张按重叠度分组，看低重叠档的命中率。
+
+常见的改进方向和它们分别对应的测试：
+
+- casual 组掉得多：问题里的缩写和文档的正式说法对不上。可以在检索前让 LLM 把问题改写成正式说法（query rewriting），或者用 HyDE（先让 LLM 写一段假设的答案，用它去检索），然后看 casual 组是否回升。
+- chinese 组 dense 也很低：embedding 模型的跨语言能力不够，或者需要先把问题翻译成英文。
+- keywords 组掉得多：短查询的 embedding 信息太少，hybrid 里 BM25 的权重应该更大。
+- 一致性低但命中率还行：top-1 不稳定，加 reranker 往往能改善。
+
+注意：所有变体都由同一类 LLM 生成，覆盖不到真实用户的全部说法。真实查询日志仍然是最好的补充。
+
 ## 文件
 
 - `rag_eval/ingest.py`：解析、切块、embedding、写 Chroma
@@ -103,5 +152,6 @@ python -m pytest tests                 # 离线测试，不需要 key
 - `rag_eval/bench.py`：benchmark 生成、过滤、人工审核
 - `rag_eval/metrics.py`：hit@k、recall@k、MRR、nDCG、bootstrap、阈值扫描
 - `rag_eval/evaluate.py`：检索评测、生成评测、裁判校准
+- `rag_eval/semantic.py`：词重叠度、改写变体、语义鲁棒性和一致性评测
 - `benchmark/`：`benchmark.jsonl` 和 `review.csv`
 - `results/`：每次评测的汇总、逐题结果、失败案例

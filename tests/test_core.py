@@ -103,3 +103,13 @@ def test_bm25_finds_a_known_fact(real):
     hits = ret.search("Data Center revenue for the second quarter", 5)
     texts = " ".join(next(c.text for c in chunks if c.id == cid) for cid, _ in hits)
     assert "Data Center" in texts
+
+
+def test_lexical_overlap():
+    from rag_eval.semantic import lexical_overlap, overlap_bucket
+    ev = "Data Center revenue for the second quarter was $26.3 billion"
+    assert lexical_overlap("What was Data Center revenue in the second quarter?", ev) == 1.0
+    assert lexical_overlap("How much did the server chip business bring in?", ev) == 0.0
+    assert lexical_overlap("数据中心收入是多少？", ev) == 0.0
+    assert 0 < lexical_overlap("How much revenue did servers make?", ev) < 0.6
+    assert overlap_bucket(0.1).startswith("low") and overlap_bucket(0.9).startswith("high")

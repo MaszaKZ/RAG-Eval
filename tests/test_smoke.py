@@ -43,6 +43,13 @@ def fake_chat(system, user, model=None, temperature=0.0):
     if "answer questions about a company filing" in system:
         ids = re.findall(r"\[(c\d{4})\]", user)
         return {"found": True, "answer": "Revenue was 30,040 million.", "citations": ids[:1]}
+    if "Rewrite a search question" in system:
+        q = user.split("\n")[0].removeprefix("Question: ")
+        ev = user.split("Evidence: ", 1)[1].split()
+        return {"paraphrase": "Could you tell me " + q, "casual": "q2 fy25 ??",
+                "chinese": "第二季度的数据是多少？", "keywords": " ".join(ev[:4])}
+    if "Two search queries are compared" in system:
+        return {"same": "q2 fy25" not in user, "reason": ""}
     if "Grade a system answer" in system:
         return {"score": 4, "reason": ""}
     if "atomic factual claims" in system:
@@ -89,6 +96,18 @@ def test_full_pipeline(tmp_path, monkeypatch):
     lines = [lines[0]] + [ln + "1" for ln in lines[1:]]
     review.write_text("\n".join(lines), encoding="utf-8-sig")
     calibrate("hybrid_k5_300_500")
+
+    from rag_eval.semantic import build_variants, eval_semantic
+    variants = build_variants()
+    assert {v["variant"] for v in variants} == {"paraphrase", "casual", "chinese", "keywords"}
+    assert not any(v["equivalent"] for v in variants if v["variant"] == "casual")
+    sem = eval_semantic(k=5)
+    bv = sem["bm25"]["by_variant"]
+    assert "casual" not in bv  # dropped by the equivalence judge
+    assert bv["chinese"]["mean_overlap"] == 0.0
+    # Keyword search cannot match Chinese text against an English document.
+    assert bv["chinese"]["hit@5"][0] < bv["original"]["hit@5"][0]
+    assert (config.RESULTS_DIR / "brittle_bm25_300_500.md").exists()
 
     # Mark one question bad and confirm it drops out.
     csv_path = config.BENCH_DIR / "review.csv"

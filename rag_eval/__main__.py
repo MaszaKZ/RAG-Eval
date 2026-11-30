@@ -43,6 +43,15 @@ def main():
     sp.add_argument("--threshold", type=float, default=config.DEFAULT_THRESHOLD)
     sp.add_argument("--verified-only", action="store_true")
 
+    sp = sub.add_parser("variants", help="reword each question four ways and verify")
+    sp.add_argument("--verified-only", action="store_true")
+
+    sp = sub.add_parser("eval-semantic", help="retrieval by wording, overlap, consistency")
+    chunk_opts(sp)
+    sp.add_argument("--retrievers", default="bm25,dense,hybrid")
+    sp.add_argument("-k", type=int, default=config.DEFAULT_K)
+    sp.add_argument("--verified-only", action="store_true")
+
     sp = sub.add_parser("calibrate", help="judge vs human agreement")
     sp.add_argument("--tag", required=True, help="e.g. hybrid_k5_300_500")
 
@@ -72,6 +81,13 @@ def main():
         from .evaluate import eval_generation
         eval_generation(a.retriever, a.k, a.threshold, a.min_tokens, a.max_tokens,
                         a.verified_only)
+    elif a.cmd == "variants":
+        from .semantic import build_variants
+        build_variants(a.verified_only)
+    elif a.cmd == "eval-semantic":
+        from .semantic import eval_semantic
+        eval_semantic(tuple(a.retrievers.split(",")), a.k, a.min_tokens, a.max_tokens,
+                      a.verified_only)
     elif a.cmd == "calibrate":
         from .evaluate import calibrate
         calibrate(a.tag)

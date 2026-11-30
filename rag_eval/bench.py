@@ -21,14 +21,17 @@ import numpy as np
 
 from . import config, llm
 from .ingest import find_span, load_chunks, load_document
+from .semantic import lexical_overlap
 
 GEN_SYSTEM = (
     "You write evaluation questions for a retrieval system over NVIDIA's Form 10-Q "
     "for the quarter ended July 28, 2024. Given one passage, write a question that "
     "a financial analyst might ask and that this passage answers. Rules: the question "
     "must make sense on its own (name the metric and the period; never say 'the passage' "
-    "or 'the text'); the evidence must be copied verbatim from the passage, at most 50 "
-    "words; prefer specific facts and figures. Reply as JSON: "
+    "or 'the text'); write the question in your own words, the way someone who has not "
+    "read the passage would ask, and reuse no phrase of more than two words from it "
+    "apart from names and figures; the evidence must be copied verbatim from the "
+    "passage, at most 50 words; prefer specific facts and figures. Reply as JSON: "
     '{"question": "...", "answer": "...", "evidence": "...", '
     '"type": "number|fact|explanation"}'
 )
@@ -155,6 +158,7 @@ def run(n_answerable=60, n_unanswerable=15, seed=0):
         rows.append({"id": f"q{i:03d}", "question": c["question"], "reference_answer": c["answer"],
                      "evidence": [{"quote": c["evidence"], "span": c["evidence_span"]}],
                      "type": c.get("type", "fact"), "answerable": True,
+                     "overlap": lexical_overlap(c["question"], c["evidence"]),
                      "source_chunk": c["source_chunk"], "critic": c["critic"], "verified": None})
     for j, c in enumerate(neg):
         rows.append({"id": f"n{j:03d}", "question": c["question"], "reference_answer": "",
