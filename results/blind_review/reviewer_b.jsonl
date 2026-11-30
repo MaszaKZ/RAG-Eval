@@ -1,0 +1,91 @@
+{"pair": "q000/c0002", "verdict": "answers", "mismatched_slots": [], "evidence": "outstanding as of August 23, 2024, was 24.53 billion", "confidence": "high", "note": "States the share count for the exact date asked."}
+{"pair": "q000/c0004", "verdict": "related_mismatch", "mismatched_slots": ["metric", "period"], "evidence": "Basic 24,578", "confidence": "medium", "note": "Gives weighted average shares for the quarter, not shares outstanding on August 23, 2024."}
+{"pair": "q000/c0006", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Balance sheet equity section lists a common stock dollar amount but no share count for the date asked."}
+{"pair": "q000/c0007", "verdict": "related_mismatch", "mismatched_slots": ["period"], "evidence": "Balances, Apr 28, 2024", "confidence": "medium", "note": "Gives shares outstanding at April 28, 2024 (24,598) from the equity statement, not August 23, 2024."}
+{"pair": "q000/c0008", "verdict": "related_mismatch", "mismatched_slots": ["period"], "evidence": "Balances, Jul 30, 2023 24,692", "confidence": "medium", "note": "Equity statement share balances for other dates (an unlabeled 24,562 and Jul 30, 2023), not August 23, 2024."}
+{"pair": "q000/c0012", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Describes the ten-for-one stock split but gives no outstanding share count."}
+{"pair": "q000/c0018", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Income tax note; no shares outstanding figure."}
+{"pair": "q000/c0020", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Marketable securities table; unrelated to shares outstanding."}
+{"pair": "q000/c0026", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Intangible amortization and balance sheet components."}
+{"pair": "q000/c0030", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Foreign currency contracts and debt note."}
+{"pair": "q000/c0037", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Gives shares repurchased, a related share count but not shares outstanding."}
+{"pair": "q000/c0038", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Gives repurchases through August 26, 2024 and dividends, not shares outstanding."}
+{"pair": "q000/c0064", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Capital return discussion with repurchase counts, no shares outstanding figure."}
+{"pair": "q000/c0065", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Repurchase count and debt discussion, no shares outstanding figure."}
+{"pair": "q000/c0089", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Issuer repurchases; no shares outstanding figure."}
+{"pair": "q000/c0090", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "low", "note": "Repurchase table and RSU withholding; no shares outstanding figure."}
+{"pair": "q000/c0095", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Equity plan text about prior plans."}
+{"pair": "q000/c0097", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Equity plan administration text."}
+{"pair": "q000/c0152", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Plan definitions and ESPP adoption history."}
+{"pair": "q000/c0158", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "ESPP share reserve, not shares outstanding."}
+{"pair": "q000/c0180", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Officer certifications."}
+{"pair": "q001/c0002", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Cover and table of contents; no net income."}
+{"pair": "q001/c0004", "verdict": "answers", "mismatched_slots": [], "evidence": "19,214 2,615 16,599", "confidence": "medium", "note": "Income statement three months ended Jul 28, 2024 column ends with net income 16,599; flattened but the row order is clear."}
+{"pair": "q001/c0005", "verdict": "answers", "mismatched_slots": [], "evidence": "16,599 $ 6,188 $", "confidence": "high", "note": "Comprehensive income statement gives net income of 16,599 for the three months ended Jul 28, 2024."}
+{"pair": "q001/c0006", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Balance sheet; no net income for the quarter."}
+{"pair": "q001/c0007", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Equity statement header lists a net income row but the visible values for it are dashes in the share and APIC columns."}
+{"pair": "q001/c0008", "verdict": "unclear", "mismatched_slots": [], "evidence": "36,598 16,599", "confidence": "medium", "note": "16,599 appears in the retained earnings and total equity columns but the row and period labels are not in this passage."}
+{"pair": "q001/c0017", "verdict": "answers", "mismatched_slots": [], "evidence": "16,599 $ 6,188 $ 31,480 $", "confidence": "high", "note": "EPS note gives net income of 16,599 for three months ended Jul 28, 2024."}
+{"pair": "q001/c0018", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "EPS definition and income tax note; no net income figure."}
+{"pair": "q001/c0026", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Amortization and balance sheet components."}
+{"pair": "q001/c0033", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Warranty liabilities."}
+{"pair": "q001/c0038", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchases, dividends and segment description."}
+{"pair": "q001/c0040", "verdict": "related_mismatch", "mismatched_slots": ["metric"], "evidence": "30,040 18,642", "confidence": "low", "note": "Segment table gives revenue and operating income for the quarter, not net income."}
+{"pair": "q001/c0042", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Customer concentration and revenue by market."}
+{"pair": "q001/c0050", "verdict": "answers", "mismatched_slots": [], "evidence": "3,932 18,642 16,599 0.67", "confidence": "high", "note": "MD&A summary gives net income of 16,599 for the quarter ended Jul 28, 2024."}
+{"pair": "q001/c0053", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Segment revenue commentary; no net income."}
+{"pair": "q001/c0059", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Inventory provisions and operating expenses."}
+{"pair": "q001/c0060", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Operating expenses and other income; no net income."}
+{"pair": "q002/c0002", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Cover and table of contents."}
+{"pair": "q002/c0004", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Income statement; no dividend per share."}
+{"pair": "q002/c0005", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "EPS and comprehensive income; no dividends."}
+{"pair": "q002/c0006", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Balance sheet; no dividends."}
+{"pair": "q002/c0007", "verdict": "answers", "mismatched_slots": [], "evidence": "Cash dividends declared and paid ($0.01 per common share)", "confidence": "high", "note": "Three-month equity statement starting Apr 28, 2024 states dividends of $0.01 per common share."}
+{"pair": "q002/c0008", "verdict": "related_mismatch", "mismatched_slots": ["period"], "evidence": "Cash dividends declared and paid ($0.014 per common share)", "confidence": "high", "note": "Gives the six-month per-share dividend; the quarter is shown only as a dollar total (246)."}
+{"pair": "q002/c0012", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Basis of presentation and stock split; no dividend per share."}
+{"pair": "q002/c0016", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Stock-based compensation note."}
+{"pair": "q002/c0017", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "EPS note; no dividends."}
+{"pair": "q002/c0018", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "EPS definition and income taxes."}
+{"pair": "q002/c0033", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Warranty liabilities."}
+{"pair": "q002/c0038", "verdict": "answers", "mismatched_slots": [], "evidence": "increased our quarterly cash dividend to $0.01 per share on a post-Stock Split basis", "confidence": "medium", "note": "States the $0.01 quarterly dividend paid June 28, 2024, inside the quarter, though not labeled as a three-month figure."}
+{"pair": "q002/c0042", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Customer concentration and revenue by market."}
+{"pair": "q002/c0053", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Segment revenue commentary."}
+{"pair": "q002/c0064", "verdict": "answers", "mismatched_slots": [], "evidence": "increased our quarterly cash dividend to $0.01 per share on a post-Stock Split basis", "confidence": "medium", "note": "States the $0.01 quarterly dividend paid June 28, 2024, inside the quarter."}
+{"pair": "q002/c0089", "verdict": "related_mismatch", "mismatched_slots": ["metric"], "evidence": "we paid $246 million and $344 million, respectively, in cash dividends", "confidence": "high", "note": "Gives total dividends in dollars, not per share."}
+{"pair": "q004/c0002", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Cover and table of contents."}
+{"pair": "q004/c0004", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Income statement."}
+{"pair": "q004/c0007", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Balance sheet and equity statement."}
+{"pair": "q004/c0012", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Note 1 basis of presentation; does not say whether policies changed."}
+{"pair": "q004/c0013", "verdict": "answers", "mismatched_slots": [], "evidence": "There have been no material changes to our significant accounting policies", "confidence": "high", "note": "States directly that significant accounting policies did not change from the 10-K."}
+{"pair": "q004/c0014", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Discusses pronouncements not yet adopted, not whether current policies changed."}
+{"pair": "q004/c0015", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Lease note."}
+{"pair": "q004/c0038", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchases and dividends."}
+{"pair": "q004/c0044", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "MD&A overview."}
+{"pair": "q004/c0053", "verdict": "related_mismatch", "mismatched_slots": ["scope"], "evidence": "There have been no material changes to our Critical Accounting Policies and Estimates", "confidence": "low", "note": "Says no changes to critical accounting policies and estimates, a related but narrower disclosure than significant accounting policies."}
+{"pair": "q004/c0066", "verdict": "topical", "mismatched_slots": [], "evidence": "There has been no adoption of any new and recently issued accounting pronouncements", "confidence": "low", "note": "Says no new pronouncements were adopted, which bears on but does not state the policy question."}
+{"pair": "q004/c0067", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Market risk and internal control changes, not accounting policies."}
+{"pair": "q004/c0068", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Control limitations and risk factor changes."}
+{"pair": "q004/c0069", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Risk factors."}
+{"pair": "q004/c0089", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchases and dividends."}
+{"pair": "q004/c0177", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Certification text."}
+{"pair": "q004/c0179", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Certification text."}
+{"pair": "q005/c0002", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Cover and table of contents."}
+{"pair": "q005/c0005", "verdict": "related_mismatch", "mismatched_slots": ["scope"], "evidence": "Net change in unrealized gain (loss) 150", "confidence": "medium", "note": "Gives the OCI unrealized gain on available-for-sale securities, not gains on publicly-held equity securities."}
+{"pair": "q005/c0007", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Balance sheet and equity statement."}
+{"pair": "q005/c0008", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Equity statement."}
+{"pair": "q005/c0010", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Cash flow statement names a gains line for publicly-held equity securities but shows no value for it."}
+{"pair": "q005/c0013", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Accounting policies text."}
+{"pair": "q005/c0018", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "EPS and income taxes."}
+{"pair": "q005/c0020", "verdict": "answers", "mismatched_slots": [], "evidence": "net unrealized gains on investments in publicly-held equity securities were $132 million", "confidence": "high", "note": "States $132 million for the second quarter of fiscal 2025."}
+{"pair": "q005/c0023", "verdict": "related_mismatch", "mismatched_slots": ["metric", "period"], "evidence": "5,252 419 14,083", "confidence": "medium", "note": "Gives fair value of publicly-held equity securities (419) at Jul 28, 2024, not unrealized gains for the quarter."}
+{"pair": "q005/c0024", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Notes the reclassification of publicly-held equity securities but gives no gain figure."}
+{"pair": "q005/c0026", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Amortization and balance sheet components."}
+{"pair": "q005/c0038", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchases and dividends."}
+{"pair": "q005/c0053", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Segment commentary and critical policies."}
+{"pair": "q005/c0056", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Segment revenue explanations."}
+{"pair": "q005/c0058", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Customers and gross margin."}
+{"pair": "q005/c0060", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Operating expenses and the header of the other income table; no gain on publicly-held equity securities."}
+{"pair": "q005/c0061", "verdict": "topical", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Explains that Other, net includes gains on publicly-held equity securities but gives no separate figure."}
+{"pair": "q005/c0063", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "medium", "note": "Liquidity; mentions publicly-held equity securities only as part of marketable securities."}
+{"pair": "q005/c0089", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchases and dividends."}
+{"pair": "q005/c0090", "verdict": "irrelevant", "mismatched_slots": [], "evidence": "", "confidence": "high", "note": "Repurchase table and RSU withholding."}
