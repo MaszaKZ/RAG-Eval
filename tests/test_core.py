@@ -117,3 +117,25 @@ def test_lexical_overlap():
     assert lexical_overlap("数据中心收入是多少？", ev) == 0.0
     assert 0 < lexical_overlap("How much revenue did servers make?", ev) < 0.6
     assert overlap_bucket(0.1).startswith("low") and overlap_bucket(0.9).startswith("high")
+
+
+def test_slot_verdicts_and_figure_check():
+    from rag_eval.slots import figure_check, passage_verdict
+    match = {"company": "match", "metric": "match", "scope": "n/a", "period": "match"}
+    assert passage_verdict({"same_topic": True, "gives_value": True, "slots": match,
+                            "parts_given": 1}) == ("answers", [])
+    assert passage_verdict({"same_topic": True, "gives_value": True, "slots": match,
+                            "parts_given": 1}, parts=2) == ("partial", [])
+    other_period = dict(match, period="differs")
+    assert passage_verdict({"same_topic": True, "gives_value": True,
+                            "slots": other_period}) == ("related_mismatch", ["period"])
+    assert passage_verdict({"same_topic": True, "gives_value": False})[0] == "topical"
+    assert passage_verdict({"same_topic": False})[0] == "irrelevant"
+    # The judge says answers but the figure is not there: downgrade.
+    v = figure_check({"verdict": "answers"}, "$16,599 million", "Balances 65,728")
+    assert v["verdict"] == "unverified"
+    # The judge rejects a passage that holds the figure: flag for review.
+    v = figure_check({"verdict": "related_mismatch"}, "58,157", "Total Shareholders' Equity 58,157")
+    assert v["review"] and v["verdict"] == "related_mismatch"
+    # Questions without figures pass through unchanged.
+    assert figure_check({"verdict": "answers"}, "No material changes", "x") == {"verdict": "answers"}

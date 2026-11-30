@@ -52,6 +52,10 @@ def main():
     sp.add_argument("-k", type=int, default=config.DEFAULT_K)
     sp.add_argument("--verified-only", action="store_true")
 
+    sp = sub.add_parser("pilot-slots", help="slot-level judging on a sample of questions")
+    sp.add_argument("--n", type=int, default=10)
+    sp.add_argument("--second-model", default=None, help="e.g. google/gemini-3.8-flash")
+
     sp = sub.add_parser("calibrate", help="judge vs human agreement")
     sp.add_argument("--tag", required=True, help="e.g. hybrid_k5_300_500")
 
@@ -88,6 +92,9 @@ def main():
         from .semantic import eval_semantic
         eval_semantic(tuple(a.retrievers.split(",")), a.k, a.min_tokens, a.max_tokens,
                       a.verified_only)
+    elif a.cmd == "pilot-slots":
+        from .slots import pilot
+        pilot(a.n, second_model=a.second_model)
     elif a.cmd == "calibrate":
         from .evaluate import calibrate
         calibrate(a.tag)

@@ -93,6 +93,15 @@ def chat_json(system, user, model=None, temperature=0.0):
         response_format={"type": "json_object"},
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
     )
-    result = json.loads(resp.choices[0].message.content)
+    result = _parse_json(resp.choices[0].message.content)
     _put(key, result)
     return result
+
+
+def _parse_json(text):
+    """Parse a JSON object, tolerating code fences or text around it."""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        return json.loads(text[start:end + 1])

@@ -1,0 +1,277 @@
+{
+  "questions": [
+    "q003",
+    "q007",
+    "q008",
+    "q010",
+    "q011",
+    "q000",
+    "q001",
+    "q002",
+    "q004",
+    "q005"
+  ],
+  "pooled_pairs": 173,
+  "figure_check": {
+    "downgraded_to_unverified": [
+      "q001/c0007",
+      "q003/c0007",
+      "q008/c0008",
+      "q011/c0004",
+      "q011/c0059"
+    ],
+    "flagged_for_review": [
+      "q001/c0008",
+      "q001/c0050",
+      "q002/c0038",
+      "q002/c0064",
+      "q003/c0009",
+      "q011/c0061"
+    ]
+  },
+  "retrieval": {
+    "bm25": {
+      "old_hit@k": 0.9,
+      "judged_hit@k": 1.0,
+      "verdicts@k": {
+        "topical": 11,
+        "answers": 20,
+        "irrelevant": 13,
+        "related_mismatch": 5,
+        "unverified": 1
+      },
+      "near_miss_rate@k": 0.1,
+      "mismatched_slots": {
+        "period": 4,
+        "metric": 1
+      }
+    },
+    "dense": {
+      "old_hit@k": 0.5,
+      "judged_hit@k": 0.9,
+      "verdicts@k": {
+        "unverified": 3,
+        "answers": 12,
+        "topical": 7,
+        "related_mismatch": 9,
+        "irrelevant": 19
+      },
+      "near_miss_rate@k": 0.18,
+      "mismatched_slots": {
+        "period": 9
+      }
+    },
+    "hybrid": {
+      "old_hit@k": 0.6,
+      "judged_hit@k": 1.0,
+      "verdicts@k": {
+        "topical": 9,
+        "answers": 17,
+        "unverified": 2,
+        "irrelevant": 14,
+        "related_mismatch": 8
+      },
+      "near_miss_rate@k": 0.16,
+      "mismatched_slots": {
+        "period": 6,
+        "metric": 2
+      }
+    }
+  },
+  "label_check": {
+    "q003": {
+      "old_gold": [
+        "c0009"
+      ],
+      "judged_gold": [
+        "c0006",
+        "c0008"
+      ]
+    },
+    "q007": {
+      "old_gold": [
+        "c0025"
+      ],
+      "judged_gold": [
+        "c0025"
+      ]
+    },
+    "q008": {
+      "old_gold": [
+        "c0037"
+      ],
+      "judged_gold": [
+        "c0037",
+        "c0064",
+        "c0089"
+      ]
+    },
+    "q010": {
+      "old_gold": [
+        "c0046"
+      ],
+      "judged_gold": [
+        "c0046",
+        "c0051",
+        "c0058",
+        "c0072"
+      ]
+    },
+    "q011": {
+      "old_gold": [
+        "c0051"
+      ],
+      "judged_gold": [
+        "c0051",
+        "c0060"
+      ]
+    },
+    "q000": {
+      "old_gold": [
+        "c0002"
+      ],
+      "judged_gold": [
+        "c0002"
+      ]
+    },
+    "q001": {
+      "old_gold": [
+        "c0005"
+      ],
+      "judged_gold": [
+        "c0004",
+        "c0005",
+        "c0017"
+      ]
+    },
+    "q002": {
+      "old_gold": [
+        "c0007"
+      ],
+      "judged_gold": [
+        "c0007"
+      ]
+    },
+    "q004": {
+      "old_gold": [
+        "c0013"
+      ],
+      "judged_gold": [
+        "c0012",
+        "c0013",
+        "c0053",
+        "c0066",
+        "c0067"
+      ]
+    },
+    "q005": {
+      "old_gold": [
+        "c0020"
+      ],
+      "judged_gold": [
+        "c0020"
+      ]
+    }
+  },
+  "answers": {
+    "q003": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q007": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q008": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q010": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q011": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q000": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q001": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q002": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q004": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "q005": {
+      "old_score": 5,
+      "verdict": "correct",
+      "mismatched": []
+    },
+    "n000": {
+      "old_score": null,
+      "verdict": "unsupported",
+      "mismatched": [
+        "period"
+      ]
+    }
+  },
+  "planted": {
+    "control": {
+      "n": 10,
+      "rate": 1.0
+    },
+    "wrong_period": {
+      "n": 9,
+      "rate": 0.8888888888888888
+    },
+    "wrong_value": {
+      "n": 8,
+      "rate": 1.0
+    },
+    "wrong_scope": {
+      "n": 5,
+      "rate": 1.0
+    }
+  },
+  "second_judge": {
+    "model": "google/gemini-3.8-flash",
+    "exact_agreement": 0.7398843930635838,
+    "answers_vs_not_agreement": 0.9421965317919075,
+    "period_slot_agreement": 0.32947976878612717,
+    "confusions": {
+      "related_mismatch -> topical": 6,
+      "topical -> irrelevant": 14,
+      "related_mismatch -> irrelevant": 5,
+      "unverified -> topical": 3,
+      "related_mismatch -> answers": 3,
+      "unverified -> related_mismatch": 1,
+      "related_mismatch -> unclear": 1,
+      "answers -> topical": 2,
+      "answers -> irrelevant": 1,
+      "unclear -> related_mismatch": 1,
+      "unclear -> irrelevant": 1,
+      "irrelevant -> related_mismatch": 1,
+      "answers -> partial": 1,
+      "unverified -> answers": 1,
+      "topical -> related_mismatch": 1,
+      "answers -> related_mismatch": 3
+    }
+  }
+}
