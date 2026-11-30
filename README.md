@@ -14,7 +14,7 @@
 ```powershell
 cd "C:\Users\IHAVE\Python Projects\RAG-Eval"
 .venv\Scripts\Activate.ps1
-$env:OPENAI_API_KEY = "<你的 key>"
+$env:OPENAI_API_KEY = "<你的 key>"   # 或者只设 OPENROUTER_API_KEY，会自动走 OpenRouter
 python -m rag_eval ingest              # 切块、embedding、写入 Chroma
 python -m rag_eval ask "What was Data Center revenue in Q2 fiscal 2025?"
 python -m rag_eval bench --n 60 --n-neg 15

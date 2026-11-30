@@ -21,7 +21,7 @@ import numpy as np
 
 from . import config, llm
 from .ingest import find_span, load_chunks, load_document
-from .semantic import lexical_overlap
+from . import semantic  # semantic imports bench too; resolve the name at call time
 
 GEN_SYSTEM = (
     "You write evaluation questions for a retrieval system over NVIDIA's Form 10-Q "
@@ -158,7 +158,7 @@ def run(n_answerable=60, n_unanswerable=15, seed=0):
         rows.append({"id": f"q{i:03d}", "question": c["question"], "reference_answer": c["answer"],
                      "evidence": [{"quote": c["evidence"], "span": c["evidence_span"]}],
                      "type": c.get("type", "fact"), "answerable": True,
-                     "overlap": lexical_overlap(c["question"], c["evidence"]),
+                     "overlap": semantic.lexical_overlap(c["question"], c["evidence"]),
                      "source_chunk": c["source_chunk"], "critic": c["critic"], "verified": None})
     for j, c in enumerate(neg):
         rows.append({"id": f"n{j:03d}", "question": c["question"], "reference_answer": "",

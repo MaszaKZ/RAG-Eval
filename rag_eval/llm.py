@@ -1,5 +1,9 @@
-"""OpenAI calls behind a SQLite cache, so reruns of an evaluation cost nothing."""
+"""OpenAI calls behind a SQLite cache, so reruns of an evaluation cost nothing.
+
+Uses OPENAI_API_KEY when set; otherwise OPENROUTER_API_KEY through OpenRouter's
+OpenAI-compatible endpoint, with model names prefixed "openai/"."""
 import hashlib
+import os
 import json
 import sqlite3
 import threading
@@ -36,12 +40,25 @@ def _key(*parts):
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
 
 
+def _openrouter():
+    return not os.environ.get("OPENAI_API_KEY") and bool(os.environ.get("OPENROUTER_API_KEY"))
+
+
 def client():
     global _client
     if _client is None:
-        from openai import OpenAI  # reads OPENAI_API_KEY from the environment
-        _client = OpenAI()
+        from openai import OpenAI
+        if _openrouter():
+            _client = OpenAI(base_url="https://openrouter.ai/api/v1",
+                             api_key=os.environ["OPENROUTER_API_KEY"], max_retries=5)
+        else:
+            _client = OpenAI(max_retries=5)  # reads OPENAI_API_KEY
     return _client
+
+
+def _remote(model):
+    """Model name as the provider expects it. The cache keys stay unprefixed."""
+    return f"openai/{model}" if _openrouter() and "/" not in model else model
 
 
 def embed(texts, model=None, batch_size=128):
@@ -56,7 +73,7 @@ def embed(texts, model=None, batch_size=128):
             out[i] = hit
     for s in range(0, len(missing), batch_size):
         idx = missing[s:s + batch_size]
-        resp = client().embeddings.create(model=model, input=[texts[i] for i in idx])
+        resp = client().embeddings.create(model=_remote(model), input=[texts[i] for i in idx])
         for i, d in zip(idx, resp.data):
             out[i] = d.embedding
             _put(_key("embed", model, texts[i]), d.embedding)
@@ -71,7 +88,7 @@ def chat_json(system, user, model=None, temperature=0.0):
     if hit is not None:
         return hit
     resp = client().chat.completions.create(
-        model=model,
+        model=_remote(model),
         temperature=temperature,
         response_format={"type": "json_object"},
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],

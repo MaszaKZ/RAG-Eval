@@ -6,6 +6,7 @@ size changes.
 """
 import json
 import os
+import re
 from dataclasses import asdict, dataclass
 
 import tiktoken
@@ -111,14 +112,29 @@ def chunk_paragraphs(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS,
     return chunks
 
 
-def find_span(doc, quote):
-    """Locate a quote in the document, ignoring whitespace differences and case."""
-    flat = doc.replace("\n", " ")
-    q = _norm(quote)
-    i = flat.find(q)
-    if i < 0:
-        i = flat.lower().find(q.lower())
-    return (i, i + len(q)) if i >= 0 else None
+def find_span(doc, quote, max_len=1200):
+    """Locate a quote in the document, ignoring whitespace differences and case.
+
+    A quote elided with "..." (common for table rows) matches when its pieces
+    appear in order within max_len characters; the span runs from the first
+    piece to the end of the last."""
+    flat = doc.replace("\n", " ").lower()
+    pieces = [_norm(p).strip(" \"'").lower() for p in re.split(r"\.\.\.|…", quote)]
+    pieces = [p for p in pieces if p]
+    if not pieces:
+        return None
+    start = flat.find(pieces[0])
+    while start >= 0:
+        end = start + len(pieces[0])
+        for piece in pieces[1:]:
+            j = flat.find(piece, end)
+            if j < 0 or j + len(piece) - start > max_len:
+                break
+            end = j + len(piece)
+        else:
+            return (start, end)
+        start = flat.find(pieces[0], start + 1)
+    return None
 
 
 def relevant_chunk_ids(chunks, span, min_overlap=0.5):

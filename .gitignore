@@ -6,3 +6,4 @@ data/llm_cache.sqlite
 data/document.txt
 data/chunks_*.jsonl
 .env
+data/llm_cache.sqlite-journal

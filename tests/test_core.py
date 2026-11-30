@@ -53,6 +53,10 @@ def test_find_span_ignores_whitespace_and_case():
     # A quote across the paragraph break still matches.
     assert find_span(doc, "$26.3 billion. Gaming") is not None
     assert find_span(doc, "not in the document") is None
+    # Elided table quotes match when the pieces appear in order nearby.
+    assert find_span(doc, "Data Center revenue ... $26.3 billion") == (0, 37)
+    assert find_span(doc, "\"Gaming ... $2.9\"") is not None
+    assert find_span(doc, "$2.9 billion ... Data Center") is None
 
 
 def test_evidence_survives_rechunking(real):

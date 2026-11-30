@@ -1,0 +1,51 @@
+{
+  "n_answerable": 50,
+  "n_unanswerable": 15,
+  "answer_correct (judge>=4)": [
+    0.82,
+    0.7,
+    0.92
+  ],
+  "mean_judge_score": [
+    4.38,
+    4.06,
+    4.66
+  ],
+  "number_match": [
+    0.8717948717948718,
+    0.7307692307692307,
+    0.9871794871794872
+  ],
+  "faithfulness": [
+    0.92,
+    0.8533333333333333,
+    0.9733333333333333
+  ],
+  "gold_in_context": [
+    0.68,
+    0.54,
+    0.8
+  ],
+  "citation_hit": [
+    0.68,
+    0.54,
+    0.8
+  ],
+  "false_refusal": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "unanswerable_refused": [
+    0.6,
+    0.3333333333333333,
+    0.8
+  ],
+  "failure_matrix": {
+    "context has answer / correct": 38,
+    "context lacks answer / wrong/refused": 7,
+    "context has answer / wrong/refused": 2,
+    "context lacks answer / correct": 3
+  },
+  "config": "hybrid_k5_300_500"
+}
