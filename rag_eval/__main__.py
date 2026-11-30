@@ -1,0 +1,81 @@
+"""Command line: python -m rag_eval <command> [options]"""
+import argparse
+import json
+
+from . import config
+
+
+def main():
+    p = argparse.ArgumentParser(prog="rag_eval")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def chunk_opts(sp):
+        sp.add_argument("--min-tokens", type=int, default=config.CHUNK_MIN_TOKENS)
+        sp.add_argument("--max-tokens", type=int, default=config.CHUNK_MAX_TOKENS)
+
+    sp = sub.add_parser("ingest", help="PDF -> chunks -> embeddings -> Chroma")
+    chunk_opts(sp)
+    sp.add_argument("--no-embed", action="store_true", help="chunk only, no API calls")
+
+    sp = sub.add_parser("ask", help="answer one question")
+    chunk_opts(sp)
+    sp.add_argument("question")
+    sp.add_argument("--retriever", default="hybrid", choices=["dense", "bm25", "hybrid"])
+    sp.add_argument("-k", type=int, default=config.DEFAULT_K)
+    sp.add_argument("--threshold", type=float, default=config.DEFAULT_THRESHOLD)
+
+    sp = sub.add_parser("bench", help="generate the benchmark")
+    sp.add_argument("--n", type=int, default=60, help="answerable questions to attempt")
+    sp.add_argument("--n-neg", type=int, default=15, help="unanswerable questions")
+    sp.add_argument("--seed", type=int, default=0)
+
+    sub.add_parser("import-review", help="copy human marks from benchmark/review.csv")
+
+    sp = sub.add_parser("eval-retrieval")
+    chunk_opts(sp)
+    sp.add_argument("--retrievers", default="bm25,dense,hybrid")
+    sp.add_argument("--verified-only", action="store_true")
+
+    sp = sub.add_parser("eval-generation")
+    chunk_opts(sp)
+    sp.add_argument("--retriever", default="hybrid", choices=["dense", "bm25", "hybrid"])
+    sp.add_argument("-k", type=int, default=config.DEFAULT_K)
+    sp.add_argument("--threshold", type=float, default=config.DEFAULT_THRESHOLD)
+    sp.add_argument("--verified-only", action="store_true")
+
+    sp = sub.add_parser("calibrate", help="judge vs human agreement")
+    sp.add_argument("--tag", required=True, help="e.g. hybrid_k5_300_500")
+
+    a = p.parse_args()
+    if a.cmd == "ingest":
+        from . import ingest
+        ingest.run(a.min_tokens, a.max_tokens, embed=not a.no_embed)
+    elif a.cmd == "ask":
+        from .answer import answer
+        from .ingest import load_chunks
+        from .retrieve import build
+        by_id = {c.id: c for c in load_chunks(a.min_tokens, a.max_tokens)}
+        ret = build(a.retriever, a.min_tokens, a.max_tokens)
+        print(json.dumps(answer(a.question, ret, by_id, a.k, a.threshold), indent=2,
+                         ensure_ascii=False))
+    elif a.cmd == "bench":
+        from . import bench
+        bench.run(a.n, a.n_neg, a.seed)
+    elif a.cmd == "import-review":
+        from . import bench
+        bench.import_review()
+    elif a.cmd == "eval-retrieval":
+        from .evaluate import eval_retrieval
+        eval_retrieval(tuple(a.retrievers.split(",")), min_tokens=a.min_tokens,
+                       max_tokens=a.max_tokens, verified_only=a.verified_only)
+    elif a.cmd == "eval-generation":
+        from .evaluate import eval_generation
+        eval_generation(a.retriever, a.k, a.threshold, a.min_tokens, a.max_tokens,
+                        a.verified_only)
+    elif a.cmd == "calibrate":
+        from .evaluate import calibrate
+        calibrate(a.tag)
+
+
+if __name__ == "__main__":
+    main()

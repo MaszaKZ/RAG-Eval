@@ -1,0 +1,105 @@
+"""Offline tests: chunking, evidence mapping, metrics, BM25 on the real PDF."""
+import sys
+from pathlib import Path
+
+import pytest
+import tiktoken
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rag_eval import config, metrics  # noqa: E402
+from rag_eval.evaluate import number_match  # noqa: E402
+from rag_eval.ingest import (Paragraph, build_document, chunk_paragraphs, find_span,  # noqa: E402
+                             load_paragraphs, relevant_chunk_ids)
+
+ENC = tiktoken.get_encoding(config.TOKENIZER)
+
+
+@pytest.fixture(scope="module")
+def real():
+    paras = load_paragraphs()
+    doc = build_document(paras)
+    return paras, doc, chunk_paragraphs(paras, doc, ENC)
+
+
+def test_chunk_sizes_and_spans(real):
+    _, doc, chunks = real
+    assert len(chunks) > 20
+    for c in chunks:
+        assert c.text == doc[c.start:c.end]
+        assert c.n_tokens <= config.CHUNK_MAX_TOKENS + 5  # joins can add a token
+    # All but the last chunk reach the minimum unless the next piece would overflow.
+    small = [c for c in chunks[:-1] if c.n_tokens < config.CHUNK_MIN_TOKENS]
+    assert len(small) / len(chunks) < 0.5
+    # Chunks cover the document in order without overlap.
+    for a, b in zip(chunks, chunks[1:]):
+        assert a.end <= b.start
+
+
+def test_long_paragraph_is_split():
+    text = " ".join(["revenue"] * 2000)
+    paras = [Paragraph(text, 1)]
+    doc = build_document(paras)
+    chunks = chunk_paragraphs(paras, doc, ENC, 300, 500)
+    assert len(chunks) >= 4
+    assert chunks[-1].end == len(doc)
+
+
+def test_find_span_ignores_whitespace_and_case():
+    paras = [Paragraph("Data Center revenue was $26.3 billion.", 1),
+             Paragraph("Gaming revenue was $2.9 billion.", 2)]
+    doc = build_document(paras)
+    assert find_span(doc, "data  center\nrevenue was $26.3") == (0, 29)
+    # A quote across the paragraph break still matches.
+    assert find_span(doc, "$26.3 billion. Gaming") is not None
+    assert find_span(doc, "not in the document") is None
+
+
+def test_evidence_survives_rechunking(real):
+    paras, doc, _ = real
+    quote = doc[5000:5200]
+    span = find_span(doc, quote)
+    for lo, hi in [(100, 200), (300, 500), (600, 900)]:
+        chunks = chunk_paragraphs(paras, doc, ENC, lo, hi)
+        assert relevant_chunk_ids(chunks, span), (lo, hi)
+
+
+def test_retrieval_metrics():
+    retrieved = ["a", "b", "c", "d"]
+    assert metrics.hit_at_k(retrieved, {"c"}, 2) == 0.0
+    assert metrics.hit_at_k(retrieved, {"c"}, 3) == 1.0
+    assert metrics.mrr(retrieved, {"c"}) == pytest.approx(1 / 3)
+    assert metrics.recall_at_k(retrieved, [{"a"}, {"z"}], 4) == 0.5
+    assert metrics.ndcg_at_k(retrieved, {"a"}, 4) == 1.0
+    assert metrics.ndcg_at_k(retrieved, {"b"}, 4) == pytest.approx(1 / 1.585, rel=1e-3)
+
+
+def test_bootstrap_and_paired():
+    mean, lo, hi = metrics.bootstrap_ci([1.0] * 30 + [0.0] * 10)
+    assert mean == 0.75 and lo < 0.75 < hi
+    a = [0.0] * 40
+    b = [1.0] * 40
+    assert metrics.paired_bootstrap(a, b) == 0.0
+    assert metrics.paired_bootstrap(b, a) == 1.0
+
+
+def test_threshold_sweep():
+    rows = metrics.threshold_sweep([0.8, 0.7, None], [0.4, 0.6], [0.5, 0.65])
+    assert rows[0]["keep_rate"] == pytest.approx(2 / 3)
+    assert rows[0]["reject_rate"] == 0.5
+    assert rows[1]["reject_rate"] == 1.0
+
+
+def test_number_match():
+    assert number_match("Revenue was $30,040 million, up 122%", "It was 30,040 million (122%)") == 1.0
+    assert number_match("Revenue was $30,040 million, up 122%", "About $30 billion") == 0.0
+    assert number_match("Fiscal 2025 guidance", "anything") is None
+
+
+def test_bm25_finds_a_known_fact(real):
+    from rag_eval.retrieve import BM25
+    _, doc, chunks = real
+    ret = BM25(chunks)
+    hits = ret.search("Data Center revenue for the second quarter", 5)
+    texts = " ".join(next(c.text for c in chunks if c.id == cid) for cid, _ in hits)
+    assert "Data Center" in texts
