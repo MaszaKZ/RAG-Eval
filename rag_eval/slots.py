@@ -45,12 +45,24 @@ FRAME_SYSTEM = (
 PASSAGE_SYSTEM = (
     "Check a passage from a company filing against a question's information need, "
     "given as slots. Judge meaning, not shared words.\n"
+    "Every passage comes from {doc}. The company and that filing period are implied: "
+    "do not mark company or period unclear or differs just because the passage does not "
+    "restate them. Period matters when the passage gives figures for several periods or "
+    "dates, or refers explicitly to another one; for standing facts (plan terms, "
+    "segments, policies, risks) a passage from this filing matches the filing period.\n"
     "same_topic: does the passage deal with the question's metric or topic at all?\n"
-    "gives_value: does the passage state a value or answer for that metric or topic, "
-    "for any period or scope?\n"
+    "gives_value: does the passage state a value or answer for the metric asked about, "
+    "or for a closely related form of it (a total in dollars when a per-share amount is "
+    "asked, a change during a period when a balance is asked), for any period or scope? "
+    "Numbers for other line items or other metrics do not count: a table of marketable "
+    "securities gives no value for a question about shareholders' equity. A value that "
+    "must be computed from other numbers does not count either.\n"
     "For each slot, compare what the passage's value refers to with the question: "
     "match, differs, unclear (the passage does not let you tell), or n/a (the question "
-    "leaves the slot open, or the passage gives no value).\n"
+    "leaves the slot open, or the passage gives no value). metric differs for a related "
+    "form of the metric; scope differs for another segment, security type, product or "
+    "line item of the same kind (e.g. available-for-sale debt securities when "
+    "non-marketable equity securities are asked).\n"
     "parts_given: how many of the parts asked for the passage answers with matching slots.\n"
     "Tables may be flattened: headers can sit far from their numbers, and columns for "
     "several periods can run together. Work out which period and line item each number "
@@ -129,7 +141,8 @@ def frame(question):
 
 def judge_passage(question, fr, text, model=None):
     user = f"Question: {question}\nSlots:\n{_frame_text(fr)}\n\nPassage:\n{text}"
-    j = llm.chat_json(PASSAGE_SYSTEM, user, model=model or config.JUDGE_MODEL)
+    system = PASSAGE_SYSTEM.replace("{doc}", config.DOC_DESCRIPTION)
+    j = llm.chat_json(system, user, model=model or config.JUDGE_MODEL)
     verdict, mismatched = passage_verdict(j, fr.get("parts"))
     return dict(j, verdict=verdict, mismatched_slots=mismatched)
 
@@ -164,16 +177,45 @@ def figure_check(v, reference, passage):
     """Check a passage verdict against the reference figures. Years are ignored.
     answers/partial without any reference figure in the passage -> unverified.
     A rejected passage that holds every reference figure -> flagged for review."""
-    ref = {n for n in _numbers(reference) if not re.fullmatch(r"20[12]\d", n)}
+    ref = figures(reference)
     if not ref:
         return v
-    present = ref & _numbers(passage)
+    have = figures(passage)
+    present = [r for r in ref if any(same_figure(r, p) for p in have)]
     v = dict(v, judge_verdict=v["verdict"], review=False)
     if v["verdict"] in ("answers", "partial") and not present:
         v["verdict"] = "unverified"
-    elif v["verdict"] not in ("answers", "partial") and present == ref:
+    elif v["verdict"] not in ("answers", "partial") and len(present) == len(ref):
         v["review"] = True
     return v
+
+
+_FIG = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|%)?", re.I)
+_SCALE = {"billion": 1000.0, "million": 1.0, "thousand": 0.001}
+
+
+def figures(text):
+    """Figures as (value, half_precision, is_percent), in millions where a scale
+    word is given and as written otherwise (filing tables are in millions).
+    Years and one-digit numbers are skipped: they match too much by chance."""
+    out = []
+    for num, unit in _FIG.findall(text):
+        digits = num.replace(",", "").rstrip(".")
+        if re.fullmatch(r"20[12]\d", digits) or (len(digits) < 2 and "." not in digits):
+            continue
+        decimals = len(digits.split(".")[1]) if "." in digits else 0
+        scale = _SCALE.get(unit.lower(), 1.0)
+        out.append((float(digits) * scale, 0.5 * 10 ** -decimals * scale, unit == "%"))
+    return out
+
+
+def same_figure(a, b):
+    """Equal within the coarser of the two roundings: $15.1 billion matches
+    15,063 (million) and 162.1 million matches 162. A percentage matches a
+    percentage or a bare number (table cells lose the % sign)."""
+    if a[2] and b[2] is False and b[1] < 0.5:
+        return False
+    return abs(a[0] - b[0]) <= max(a[1], b[1]) + 1e-9
 
 
 def _numbers(text):

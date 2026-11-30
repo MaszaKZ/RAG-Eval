@@ -3,7 +3,8 @@ __pycache__/
 .pytest_cache/
 data/chroma/
 data/llm_cache.sqlite
-data/document.txt
+data/document*.txt
 data/chunks_*.jsonl
 .env
 data/llm_cache.sqlite-journal
+results/_*.txt

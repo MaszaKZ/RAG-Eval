@@ -58,6 +58,63 @@ def load_paragraphs(pdf_path=config.PDF_PATH):
     return paras
 
 
+def load_paragraphs_tables(pdf_path=config.PDF_PATH):
+    """Table-aware parse with PyMuPDF. Text blocks outside tables become
+    paragraphs as usual; each table row becomes one paragraph that keeps its
+    row label with its numbers ("Shares repurchased | (162) | (15,063)").
+    Column headers usually sit just above the table as ordinary text, so they
+    stay next to the rows in reading order."""
+    import pymupdf
+    paras = []
+    with pymupdf.open(pdf_path) as doc:
+        for page in doc:
+            tables = page.find_tables().tables
+            boxes = [pymupdf.Rect(t.bbox) for t in tables]
+            items = []
+            for x0, y0, x1, y1, text, *_ in page.get_text("blocks"):
+                centre = pymupdf.Point((x0 + x1) / 2, (y0 + y1) / 2)
+                if any(centre in b for b in boxes):
+                    continue
+                text = _norm(text)
+                if text:
+                    items.append((y0, x0, text))
+            words = page.get_text("words")
+            for t, box in zip(tables, boxes):
+                header = _table_header(words, box)
+                n = 0
+                for i, row in enumerate(t.extract()):
+                    cells = [_norm(c) for c in row if c and _norm(c) not in ("", "$", "%")]
+                    if not cells:
+                        continue
+                    # Repeat the column header every 10 rows so a chunk that holds
+                    # any rows of the table also says which period each column is.
+                    if header and n % 10 == 0:
+                        items.append((box.y0 + i * 1e-3 - 1e-4, box.x0, header))
+                    items.append((box.y0 + i * 1e-3, box.x0, " | ".join(cells)))
+                    n += 1
+            for _, _, text in sorted(items):
+                paras.append(Paragraph(text, page.number + 1))
+    return paras
+
+
+_PERIOD_WORDS = re.compile(r"Months|Ended|Weeks|Year|Quarter|Change|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|"
+                           r"Aug|Sep|Oct|Nov|Dec)\b|\b20\d\d\b|In millions|In billions|thousands")
+
+
+def _table_header(words, box, above=45):
+    """Column header lines that sit just above a table (periods, dates, units)."""
+    lines = {}
+    for x0, y0, x1, y1, w, *_ in words:
+        if box.y0 - above <= y0 < box.y0 + 1 and x1 >= box.x0 - 5 and x0 <= box.x1 + 5:
+            lines.setdefault(round(y0), []).append((x0, w))
+    out = []
+    for y in sorted(lines):
+        text = " ".join(w for _, w in sorted(lines[y]))
+        if _PERIOD_WORDS.search(text):
+            out.append(text)
+    return f"[Columns: {' / '.join(out)}]" if out else ""
+
+
 def build_document(paras):
     """Join paragraphs with single newlines and record each one's span.
 
@@ -144,20 +201,26 @@ def relevant_chunk_ids(chunks, span, min_overlap=0.5):
     return [c.id for c in chunks if (min(e, c.end) - max(s, c.start)) / length >= min_overlap]
 
 
+def _sfx():
+    """File and collection suffix for the parser; the default parser keeps the
+    original names so earlier results stay valid."""
+    return "" if config.PARSER == "unstructured" else f"_{config.PARSER}"
+
+
 def collection_name(min_tokens, max_tokens):
-    return f"chunks_{min_tokens}_{max_tokens}"
+    return f"chunks{_sfx()}_{min_tokens}_{max_tokens}"
 
 
 def chunks_path(min_tokens, max_tokens):
-    return config.DATA / f"chunks_{min_tokens}_{max_tokens}.jsonl"
+    return config.DATA / f"chunks{_sfx()}_{min_tokens}_{max_tokens}.jsonl"
 
 
 def save_document(doc):
-    (config.DATA / "document.txt").write_text(doc, encoding="utf-8")
+    (config.DATA / f"document{_sfx()}.txt").write_text(doc, encoding="utf-8")
 
 
 def load_document():
-    return (config.DATA / "document.txt").read_text(encoding="utf-8")
+    return (config.DATA / f"document{_sfx()}.txt").read_text(encoding="utf-8")
 
 
 def load_chunks(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
@@ -176,7 +239,7 @@ def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_M
 def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, embed=True):
     from . import llm
     enc = tiktoken.get_encoding(config.TOKENIZER)
-    paras = load_paragraphs()
+    paras = load_paragraphs_tables() if config.PARSER == "tables" else load_paragraphs()
     doc = build_document(paras)
     save_document(doc)
     chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
@@ -189,6 +252,11 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
     if not embed:
         return chunks
     vectors = llm.embed([c.text for c in chunks])
+    import chromadb
+    db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    name = collection_name(min_tokens, max_tokens)
+    if name in [c.name if hasattr(c, "name") else c for c in db.list_collections()]:
+        db.delete_collection(name)  # a re-parse must not leave stale chunk ids behind
     col = get_collection(min_tokens, max_tokens)
     col.upsert(
         ids=[c.id for c in chunks],

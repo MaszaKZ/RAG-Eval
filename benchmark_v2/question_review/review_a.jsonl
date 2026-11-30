@@ -1,0 +1,29 @@
+{"id": "q000", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "58,157 million matches the Jul 28, 2024 total equity column."}
+{"id": "q001", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "16,599 is the three months ended Jul 28, 2024 column (in millions; the answer omits units)."}
+{"id": "q002", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "31,480 million is the six-month Jul 28, 2024 figure in the cash flow statement."}
+{"id": "q003", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "27,070 million is the Jul 28, 2024 balance sheet column."}
+{"id": "q004", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "65,728 to 85,227 million, an increase of 19,499 million, is arithmetically and column-wise right."}
+{"id": "q005", "reference": "correct", "unique": true, "natural": 3, "realistic": 4, "standalone": true, "note": "14,898 vs 3,067 million and the 11,831 million increase are right; phrasing copies the line item label."}
+{"id": "q006", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "29,833 vs 9,259 million and the 20,574 million increase are right."}
+{"id": "q007", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "standalone": true, "note": "5,622 vs 1,042 million are the correct three-month columns."}
+{"id": "q008", "reference": "correct", "unique": true, "natural": 3, "realistic": 3, "standalone": true, "note": "Core answer (recorded in net income) is right; added classification and $132M/$181M gain details match the footnote."}
+{"id": "q009", "reference": "correct", "unique": true, "natural": 3, "realistic": 3, "standalone": true, "note": "Footnote definition is quoted accurately; it is the note on deferred revenue within other long-term liabilities."}
+{"id": "q010", "reference": "correct", "unique": true, "natural": 3, "realistic": 2, "standalone": true, "note": "146 vs 135 million for the six-month periods are right."}
+{"id": "q011", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "$27.8 billion as of July 28, 2024 matches Note 12."}
+{"id": "q012", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "62.8M shares for $7.0B vs 75.5M shares for $3.3B matches Note 13."}
+{"id": "q013", "reference": "correct", "unique": true, "natural": 4, "realistic": 3, "standalone": true, "note": "$12.8 billion as of July 28, 2024 is right; question omits the company name but the context is clear in a single-filing corpus."}
+{"id": "q014", "reference": "correct", "unique": true, "natural": 5, "realistic": 4, "standalone": true, "note": "$246 million is the Q2 FY25 figure ($344 million is first half)."}
+{"id": "q015", "reference": "correct", "unique": true, "natural": 4, "realistic": 3, "standalone": true, "note": "1,554 million present value of net future minimum lease payments is right."}
+{"id": "q016", "reference": "correct", "unique": true, "natural": 3, "realistic": 3, "standalone": true, "note": "1,250 million to zero is right; the notes were repaid in Q2 FY25."}
+{"id": "q017", "reference": "correct", "unique": true, "natural": 2, "realistic": 2, "standalone": true, "note": "25,724 to 33,966 million estimated fair value, change 8,242 million, uses the right columns."}
+{"id": "q018", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "$2.6 billion (2,615 million) is the Q2 FY25 figure."}
+{"id": "q019", "reference": "correct", "unique": true, "natural": 5, "realistic": 3, "standalone": true, "note": "Matches the filing's description (treasury stock method, anti-dilutive awards excluded, net income over diluted weighted shares)."}
+{"id": "q020", "reference": "correct", "unique": true, "natural": 5, "realistic": 4, "standalone": true, "note": "6,675 million is the Jul 28, 2024 total inventories."}
+{"id": "q021", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "75.1% vs 70.1% are the second-quarter figures."}
+{"id": "q022", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "Ramp begins Q4 FY25 into FY26 and several billion dollars of Q4 Blackwell revenue match the passage."}
+{"id": "q023", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "Mid-70% range for fiscal 2025 matches the outlook sentence."}
+{"id": "q024", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "$16,044 million (154%) is the three-month Compute & Networking change."}
+{"id": "q025", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "$34.8 billion as of July 28, 2024 matches the liquidity section."}
+{"id": "q026", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "standalone": true, "note": "$346 million matches the Q2 FY25 automotive figure."}
+{"id": "q027", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "standalone": true, "note": "Answer reflects the passage, though the filing places the new China products next to the sequential growth rather than stating them as its explicit cause."}
+{"id": "q028", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "standalone": true, "note": "Higher stock-based compensation from employee growth and compensation increases matches the MD&A explanation."}

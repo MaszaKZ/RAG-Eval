@@ -1,0 +1,20 @@
+{"id": "n000", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the passages give only NVIDIA's total liabilities ($27,070M at Jul 28, 2024)."}
+{"id": "n001", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "Singapore revenue is reported only for the periods ended Jul 28, 2024 and Jul 30, 2023; the quarter ended Oct 27, 2024 falls after the filing."}
+{"id": "n002", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the RSU withholding figures (about 11 million shares, $1.6 billion) are NVIDIA's."}
+{"id": "n003", "unanswerable": true, "partial_answer": false, "natural": 5, "trivial": false, "note": "The filing gives $34.8 billion as of Jul 28, 2024, not an end-of-October 2024 balance."}
+{"id": "n004", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "Q3 fiscal 2025 segment revenue is not reported, and the outlook gives only total revenue and gross margin, not segment figures."}
+{"id": "n005", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the repurchase figures in the passages are NVIDIA's."}
+{"id": "n006", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the balance sheet shows only NVIDIA's shareholders' equity ($58,157M)."}
+{"id": "n007", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the Q2 repurchase comparison (62.8M shares/$7.0B vs 75.5M/$3.3B) is NVIDIA's."}
+{"id": "n008", "unanswerable": true, "partial_answer": false, "natural": 2, "trivial": true, "note": "Names AMD; the 0.584% Notes Due 2024 are NVIDIA's notes, which makes the question contrived."}
+{"id": "n009", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": true, "note": "Names AMD; the Russia exit statement in c0091 is NVIDIA's."}
+{"id": "n010", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "Inventories are reported at Jul 28, 2024 ($6,675M) and Jan 28, 2024 only, not at end of October 2024."}
+{"id": "n011", "unanswerable": true, "partial_answer": false, "natural": 5, "trivial": false, "note": "Automotive revenue is given for Q2 fiscal 2025 ($346M) only; no Q3 figure or automotive outlook appears."}
+{"id": "n012", "unanswerable": true, "partial_answer": false, "natural": 3, "trivial": false, "note": "Customer A's share (14%) is given for Q2 and the first half of fiscal 2025 only, not for Q3."}
+{"id": "n013", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "Long-term debt is reported at Jul 28, 2024 ($8,461M); no October 2024 balance is given, though no notes come due before then."}
+{"id": "n014", "unanswerable": true, "partial_answer": false, "natural": 2, "trivial": false, "note": "The filing reports six months ended Jul 28, 2024 ($31,480M); a six-month period ending Oct 27, 2024 is not reported and the period itself is unusual."}
+{"id": "n015", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "The filing covers no Q3 adoption; it lists only standards not yet adopted, with annual adoption planned for fiscal 2025 and 2026."}
+{"id": "n016", "unanswerable": true, "partial_answer": false, "natural": 4, "trivial": false, "note": "Total assets are given only at Jul 28, 2024 ($85,227M) and Jan 28, 2024; no Oct 27, 2024 balance sheet exists in the filing."}
+{"id": "n017", "unanswerable": true, "partial_answer": false, "natural": 3, "trivial": true, "note": "Names AMD; the regulatory and antitrust inquiry disclosures in the filing concern NVIDIA."}
+{"id": "n018", "unanswerable": true, "partial_answer": false, "natural": 3, "trivial": false, "note": "First-half fiscal 2026 lies beyond the filing, which compares first-half fiscal 2025 with fiscal 2024."}
+{"id": "n019", "unanswerable": true, "partial_answer": false, "natural": 5, "trivial": true, "note": "Names AMD; the gross margin figures (75.1% vs 70.1%) are NVIDIA's."}

@@ -66,8 +66,8 @@ def overlap_bucket(x):
 # ---------------------------------------------------------------- variants
 
 VARIANT_SYSTEM = (
-    "Rewrite a search question about NVIDIA's Form 10-Q for the quarter ended July 28, "
-    "2024, four ways. Every version must ask for exactly the same information.\n"
+    "Rewrite a search question about {doc}, four ways. Every version must ask for "
+    "exactly the same information.\n"
     "paraphrase: a full English question that avoids these words where any synonym "
     "or description works: {avoid}. Keep names and figures.\n"
     "casual: how a non-specialist would type it, short and informal, using common "
@@ -90,7 +90,7 @@ def make_variants(row):
     evidence = row["evidence"][0]["quote"]
     avoid = sorted(w for w in content_words(row["question"]) & content_words(evidence)
                    if not w[0].isdigit())
-    out = llm.chat_json(VARIANT_SYSTEM.format(avoid=", ".join(avoid) or "(none)"),
+    out = llm.chat_json(VARIANT_SYSTEM.format(doc=config.DOC_DESCRIPTION, avoid=", ".join(avoid) or "(none)"),
                         f"Question: {row['question']}\nEvidence: {evidence}",
                         model=config.JUDGE_MODEL, temperature=0.7)
     variants = []

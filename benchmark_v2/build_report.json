@@ -1,0 +1,43 @@
+{
+  "answerable": {
+    "generated": 95,
+    "quote_not_found": 7,
+    "skipped_by_generator": 7,
+    "critic_rejected": 5,
+    "dropped: ambiguous: whether the question asks for the cash flow statement metric 'Change in cash, cash equivalents, and restricted cash' during each six-month period, or the change in the total ending balance of cash, cash equivalents, and restricted cash between the two period ends": 1,
+    "dropped: evidence passage does not answer it": 9,
+    "reference_replaced": 17,
+    "dropped: ambiguous: whether current (short-term) or long-term deferred revenue is meant": 1,
+    "dropped: reference conflicts with independent answer": 1,
+    "dropped: ambiguous: whether \"long-term notes payable\" refers to the total net carrying amount shown under Long-Term Debt (which included a short-term portion on January 28, 2024) or the net carrying amount excluding the short-term portion (long-term debt)": 1,
+    "duplicates": 5,
+    "kept": 58
+  },
+  "unanswerable": {
+    "drafted": 32,
+    "confirmed": 32,
+    "kept": 20,
+    "by_change": {
+      "company": 9,
+      "period": 11
+    }
+  },
+  "by_section": {
+    "statements": 7,
+    "notes": 14,
+    "mdna": 16,
+    "risk_legal": 10,
+    "controls": 2,
+    "other": 2,
+    "exhibits": 7
+  },
+  "by_type": {
+    "number": 16,
+    "change": 10,
+    "policy": 11,
+    "explanation": 8,
+    "fact": 6,
+    "risk": 7
+  },
+  "known_without_context": 10
+}

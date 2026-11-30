@@ -1,0 +1,123 @@
+{
+  "pairs": 173,
+  "reviewer_counts": {
+    "answers": 22,
+    "related_mismatch": 19,
+    "topical": 28,
+    "irrelevant": 100,
+    "unclear": 4
+  },
+  "reviewer_low_confidence": 16,
+  "layers": {
+    "judge (raw)": {
+      "exact_agreement": 0.8439306358381503,
+      "kappa": 0.7405432427928679,
+      "answers_vs_not_agreement": 0.9595375722543352,
+      "answers": {
+        "precision": 0.8571428571428571,
+        "recall": 0.8181818181818182,
+        "tp": 18,
+        "fp": 3,
+        "fn": 4
+      },
+      "near_miss": {
+        "precision": 0.7222222222222222,
+        "recall": 0.6842105263157895,
+        "tp": 13,
+        "fp": 5,
+        "fn": 6
+      }
+    },
+    "judge + figure check": {
+      "exact_agreement": 0.8439306358381503,
+      "kappa": 0.7408599167822469,
+      "answers_vs_not_agreement": 0.9653179190751445,
+      "answers": {
+        "precision": 0.9,
+        "recall": 0.8181818181818182,
+        "tp": 18,
+        "fp": 2,
+        "fn": 4
+      },
+      "near_miss": {
+        "precision": 0.7222222222222222,
+        "recall": 0.6842105263157895,
+        "tp": 13,
+        "fp": 5,
+        "fn": 6
+      }
+    },
+    "judge + figure check + human on flags": {
+      "exact_agreement": 0.861271676300578,
+      "kappa": 0.770822983937738,
+      "answers_vs_not_agreement": 0.9653179190751445,
+      "answers": {
+        "precision": 0.9,
+        "recall": 0.8181818181818182,
+        "tp": 18,
+        "fp": 2,
+        "fn": 4
+      },
+      "near_miss": {
+        "precision": 0.7777777777777778,
+        "recall": 0.7368421052631579,
+        "tp": 14,
+        "fp": 4,
+        "fn": 5
+      }
+    },
+    "second judge (openai/gpt-4.1)": {
+      "exact_agreement": 0.7341040462427746,
+      "kappa": 0.5758447926660271,
+      "answers_vs_not_agreement": 0.9364161849710982,
+      "answers": {
+        "precision": 0.7037037037037037,
+        "recall": 0.8636363636363636,
+        "tp": 19,
+        "fp": 8,
+        "fn": 3
+      },
+      "near_miss": {
+        "precision": 0.6153846153846154,
+        "recall": 0.42105263157894735,
+        "tp": 8,
+        "fp": 5,
+        "fn": 11
+      }
+    }
+  },
+  "flagged_pairs": 4,
+  "retrieval": {
+    "bm25": {
+      "hit@5": {
+        "reviewer": 1.0,
+        "judge+check": 0.8
+      },
+      "near_miss_rate@5": {
+        "reviewer": 0.1,
+        "judge+check": 0.12
+      }
+    },
+    "dense": {
+      "hit@5": {
+        "reviewer": 0.9,
+        "judge+check": 0.8
+      },
+      "near_miss_rate@5": {
+        "reviewer": 0.2,
+        "judge+check": 0.16
+      }
+    },
+    "hybrid": {
+      "hit@5": {
+        "reviewer": 1.0,
+        "judge+check": 0.8
+      },
+      "near_miss_rate@5": {
+        "reviewer": 0.18,
+        "judge+check": 0.16
+      }
+    }
+  },
+  "disagreement_count": 15
+}

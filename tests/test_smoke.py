@@ -56,6 +56,14 @@ def fake_chat(system, user, model=None, temperature=0.0):
         return {"claims": [{"claim": "x", "supported": True}, {"claim": "y", "supported": False}]}
     if "Does the context contain" in system:
         return {"sufficient": True, "reason": ""}
+    if "Break a question" in system:
+        return {"company": "NVIDIA", "metric": "x", "scope": None,
+                "period": "three months ended Jul 28, 2024", "unit": None, "parts": 1}
+    if "Check a passage" in system:
+        on_topic = "revenue" in user.split("Passage:", 1)[1].lower()
+        return {"same_topic": on_topic, "gives_value": on_topic, "parts_given": 1,
+                "slots": {"company": "match", "metric": "match", "scope": "n/a", "period": "match"},
+                "evidence": "", "reason": ""}
     raise AssertionError(system[:60])
 
 
@@ -108,6 +116,15 @@ def test_full_pipeline(tmp_path, monkeypatch):
     # Keyword search cannot match Chinese text against an English document.
     assert bv["chinese"]["hit@5"][0] < bv["original"]["hit@5"][0]
     assert (config.RESULTS_DIR / "brittle_bm25_300_500.md").exists()
+
+    from rag_eval.judged import evaluate
+    jr, labels, _, _ = evaluate("unstructured", primary=None, second=None)
+    assert jr["judged_pairs"] == len(labels) > 0
+    for name in ("bm25", "dense", "hybrid"):
+        e = jr["retrievers"][name]["original"]
+        lo, hi = e["hit@5_range"]
+        assert lo <= e["hit@5"][0] <= hi
+    assert (config.RESULTS_DIR / "judged_unstructured_300_500.json").exists()
 
     # Mark one question bad and confirm it drops out.
     csv_path = config.BENCH_DIR / "review.csv"

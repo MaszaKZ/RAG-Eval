@@ -7,8 +7,8 @@ DATA = ROOT / "data"
 PDF_PATH = DATA / "source.pdf"
 CHROMA_DIR = DATA / "chroma"
 CACHE_PATH = DATA / "llm_cache.sqlite"
-BENCH_DIR = ROOT / "benchmark"
-RESULTS_DIR = ROOT / "results"
+BENCH_DIR = ROOT / os.environ.get("RAG_BENCH_DIR", "benchmark")
+RESULTS_DIR = ROOT / os.environ.get("RAG_RESULTS_DIR", "results")
 
 EMBED_MODEL = os.environ.get("RAG_EMBED_MODEL", "text-embedding-3-small")
 # Generator and judge are separate so the judge does not grade its own output.
@@ -18,6 +18,13 @@ JUDGE_MODEL = os.environ.get("RAG_JUDGE_MODEL", "gpt-4.1")
 CHUNK_MIN_TOKENS = 300
 CHUNK_MAX_TOKENS = 500
 TOKENIZER = "cl100k_base"
+# "unstructured" (the assignment's parser) or "tables" (PyMuPDF with table rows kept whole)
+PARSER = os.environ.get("RAG_PARSER", "unstructured")
+# What the corpus is; judges use it to know which company and period are implied.
+# Model for question checks and the main passage judge (chosen on the dev blind set).
+CHECK_MODEL = os.environ.get("RAG_CHECK_MODEL", "google/gemini-3.8-flash")
+DOC_DESCRIPTION = os.environ.get(
+    "RAG_DOC_DESCRIPTION", "NVIDIA's Form 10-Q for the fiscal quarter ended July 28, 2024")
 
 DEFAULT_K = 5
 DEFAULT_THRESHOLD = 0.5

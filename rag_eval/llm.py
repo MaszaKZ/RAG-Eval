@@ -19,7 +19,7 @@ def _db():
     global _conn
     if _conn is None:
         config.DATA.mkdir(parents=True, exist_ok=True)
-        _conn = sqlite3.connect(config.CACHE_PATH, check_same_thread=False)
+        _conn = sqlite3.connect(config.CACHE_PATH, check_same_thread=False, timeout=30)
         _conn.execute("CREATE TABLE IF NOT EXISTS cache (k TEXT PRIMARY KEY, v TEXT)")
     return _conn
 
@@ -87,13 +87,20 @@ def chat_json(system, user, model=None, temperature=0.0):
     hit = _get(key)
     if hit is not None:
         return hit
-    resp = client().chat.completions.create(
-        model=_remote(model),
-        temperature=temperature,
-        response_format={"type": "json_object"},
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-    )
-    result = _parse_json(resp.choices[0].message.content)
+    for attempt in range(3):
+        resp = client().chat.completions.create(
+            model=_remote(model),
+            temperature=temperature,
+            response_format={"type": "json_object"},
+            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+        )
+        try:
+            result = _parse_json(resp.choices[0].message.content or "")
+            break
+        except (json.JSONDecodeError, ValueError):
+            # Empty or truncated replies happen occasionally through the router.
+            if attempt == 2:
+                raise
     _put(key, result)
     return result
 
