@@ -1,0 +1,31 @@
+{"id": "q000", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "R&D 5,810 vs 3,916, +1,894, +48% match the six-month columns; the parenthetical dates make it wordy but clear."}
+{"id": "q001", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "18,848 vs 6,728, +12,120, +180% are right; the passage's column header is garbled but the values match the segment table."}
+{"id": "q002", "reference": "wrong", "unique": true, "natural": 4, "realistic": 5, "note": "Repurchase payments rose from $3,067M to $14,898M (+$11,831M, +386%); the reference calls the larger spending a decrease and uses negative signs, which reverses the answer to the question as asked."}
+{"id": "q003", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "85,227 vs 65,728, +19,499, +29.7% rounds to 30%."}
+{"id": "q004", "reference": "correct", "unique": true, "natural": 3, "realistic": 5, "note": "Graphics six-month operating income 2,609 vs 2,258, +351, +15.5% rounds to 16%; question is long and repetitive."}
+{"id": "q005", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "29,833 vs 9,259, +20,574, +222% are right."}
+{"id": "q006", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "6,675 vs 5,282, +1,393, +26.4% rounds to 26%."}
+{"id": "q007", "reference": "correct", "unique": true, "natural": 5, "realistic": 4, "note": "26,237 vs 18,704, +7,533, +40.3% rounds to 40%."}
+{"id": "q008", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "Basic EPS 0.68 vs 0.25, +0.43, +172% are right."}
+{"id": "q009", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "454 vs 379, +75, +19.8% rounds to 20%; wording calls Professional Visualization a segment, but it is a market platform."}
+{"id": "q010", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "24.9% is the three-month Jul 28, 2024 column."}
+{"id": "q011", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$18,848M matches both the segment note and the MD&A table."}
+{"id": "q012", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "$85,227M is the Jul 28, 2024 balance."}
+{"id": "q013", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$26,446M is the Compute & Networking column for the quarter; passage header is garbled but column order is standard."}
+{"id": "q014", "reference": "correct", "unique": true, "natural": 3, "realistic": 5, "note": "$2,609M is the six-month Graphics figure; 'operating income or loss' reads oddly for a positive figure."}
+{"id": "q015", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$29,833M matches the cash flow statement."}
+{"id": "q016", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "$6,675M total inventories at Jul 28, 2024."}
+{"id": "q017", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "$26,237M at Jul 28, 2024; 'how much marketable securities' is slightly ungrammatical."}
+{"id": "q018", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$0.68 basic for the quarter."}
+{"id": "q019", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$454M is right; wording calls Professional Visualization a segment, but it is a market platform."}
+{"id": "q020", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$5,527M is the six-month Gaming market platform figure."}
+{"id": "q021", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "63.3% is the six-month Jul 28, 2024 column."}
+{"id": "q022", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "$346M is right; wording calls Automotive a segment, but it is a market platform."}
+{"id": "q023", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "$34,800M at Jul 28, 2024, confirmed by the $34.8 billion liquidity text."}
+{"id": "q024", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "76.6% six-month gross margin, confirmed in the MD&A text."}
+{"id": "q025", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "3,932 vs 2,662, +1,270, +48%, and the compensation-and-benefits reason all match the filing."}
+{"id": "q026", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "30,040 vs 13,507, +16,533, +122% are right; reasons cover the dominant Data Center/C&N drivers but omit the smaller Graphics contribution (GeForce RTX 40 Series)."}
+{"id": "q027", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "70.1% to 75.1%, +5.0 pts, due to Data Center growth of 154%, as stated in the filing."}
+{"id": "q028", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "6,800 to 18,642, +11,842 and segment/All Other reasons match; the reference loosely folds the All Other loss into operating expenses but stays accurate."}
+{"id": "q029", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "13.6% vs 11.4% and the FDII reason match Note 5."}
+{"id": "n073", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "The filing gives cash only at Jan 28 and Jul 28, 2024 with six-month cash flows, so no single-quarter cash change exists; the six-month data makes it a tempting near miss and 'last quarter' is relative wording."}

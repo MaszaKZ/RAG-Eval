@@ -1,0 +1,22 @@
+{
+  "need_first_drafts": 45,
+  "fact_jobs": {
+    "confusable": 20,
+    "comparison": 12
+  },
+  "kept_by_tier": {
+    "comparison": 10,
+    "confusable": 15,
+    "multi_passage": 5,
+    "need_first": 43,
+    "unanswerable_near": 1,
+    "unanswerable_period": 11
+  },
+  "dropped_by_reason": {
+    "second search found an answer": 1,
+    "another value also fits": 2,
+    "ambiguous": 2,
+    "passages do not answer it together": 6
+  },
+  "known_without_context": 0
+}

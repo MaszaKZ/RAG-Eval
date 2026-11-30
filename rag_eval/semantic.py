@@ -87,7 +87,9 @@ EQUIV_SYSTEM = (
 
 
 def make_variants(row):
-    evidence = row["evidence"][0]["quote"]
+    # v3 questions can span several passages and have no single quote; the
+    # reference answer then stands in for the evidence wording.
+    evidence = (row["evidence"][0].get("quote") if row.get("evidence") else "") or row["reference_answer"]
     avoid = sorted(w for w in content_words(row["question"]) & content_words(evidence)
                    if not w[0].isdigit())
     out = llm.chat_json(VARIANT_SYSTEM.format(doc=config.DOC_DESCRIPTION, avoid=", ".join(avoid) or "(none)"),

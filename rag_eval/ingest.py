@@ -80,18 +80,25 @@ def load_paragraphs_tables(pdf_path=config.PDF_PATH):
                     items.append((y0, x0, text))
             words = page.get_text("words")
             for t, box in zip(tables, boxes):
-                header = _table_header(words, box)
-                n = 0
-                for i, row in enumerate(t.extract()):
-                    cells = [_norm(c) for c in row if c and _norm(c) not in ("", "$", "%")]
-                    if not cells:
-                        continue
+                header_lines = [h for h in [_table_header(words, box)] if h]
+                rows = [[_norm(c) for c in row if c and _norm(c) not in ("", "$", "%")]
+                        for row in t.extract()]
+                rows = [r for r in rows if r]
+                # Leading rows that only carry period words or dates are column
+                # headers the table finder took for data; fold them into the header.
+                while rows and _header_like(rows[0]):
+                    header_lines.append(" ".join(rows.pop(0)))
+                header = ""
+                if header_lines:
+                    parts = [h[len("[Columns: "):-1] if h.startswith("[Columns: ") else h
+                             for h in header_lines]
+                    header = f"[Columns: {' / '.join(parts)}]"
+                for n, cells in enumerate(rows):
                     # Repeat the column header every 10 rows so a chunk that holds
                     # any rows of the table also says which period each column is.
                     if header and n % 10 == 0:
-                        items.append((box.y0 + i * 1e-3 - 1e-4, box.x0, header))
-                    items.append((box.y0 + i * 1e-3, box.x0, " | ".join(cells)))
-                    n += 1
+                        items.append((box.y0 + n * 1e-3 - 1e-4, box.x0, header))
+                    items.append((box.y0 + n * 1e-3, box.x0, " | ".join(cells)))
             for _, _, text in sorted(items):
                 paras.append(Paragraph(text, page.number + 1))
     return paras
@@ -99,6 +106,13 @@ def load_paragraphs_tables(pdf_path=config.PDF_PATH):
 
 _PERIOD_WORDS = re.compile(r"Months|Ended|Weeks|Year|Quarter|Change|\b(Jan|Feb|Mar|Apr|May|Jun|Jul|"
                            r"Aug|Sep|Oct|Nov|Dec)\b|\b20\d\d\b|In millions|In billions|thousands")
+
+
+def _header_like(cells):
+    """A table row that names columns: period words or dates, and no amounts."""
+    text = " ".join(cells)
+    amounts = re.findall(r"\d[\d,]*(?:\.\d+)?", re.sub(r"\b(19|20)\d\d\b|\b\d{1,2},", "", text))
+    return bool(_PERIOD_WORDS.search(text)) and not amounts
 
 
 def _table_header(words, box, above=45):
@@ -146,25 +160,43 @@ def chunk_paragraphs(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS,
 
     chunks, group = [], []
 
-    def flush():
+    def kind(piece):
+        text = doc[piece[0]:piece[1]]
+        return "header" if text.startswith("[Columns:") else "row" if " | " in text else "text"
+
+    def keep_back(g):
+        """How many trailing pieces to carry into the next chunk: a table
+        header (and its unit line) must stay with the rows it labels."""
+        kinds = [kind(x) for x in g]
+        if "header" not in kinds:
+            return 0
+        h = len(kinds) - 1 - kinds[::-1].index("header")
+        if h == 0 or "row" in kinds[h + 1:]:
+            return 0
+        return len(g) - h
+
+    def flush(carry=0):
         if not group:
-            return
-        start, end = group[0][0], group[-1][1]
+            return []
+        body = group[:len(group) - carry]
+        rest = group[len(group) - carry:]
+        start, end = body[0][0], body[-1][1]
         text = doc[start:end]
         chunks.append(Chunk(f"c{len(chunks):04d}", text, len(enc.encode(text)),
-                            start, end, group[0][2], group[-1][2]))
-        group.clear()
+                            start, end, body[0][2], body[-1][2]))
+        group[:] = rest
+        return rest
 
     total = 0
     for piece in pieces:
         if group and total + piece[3] > max_tokens:
-            flush()
-            total = 0
+            rest = flush(keep_back(group))
+            total = sum(x[3] for x in rest)
         group.append(piece)
         total += piece[3]
         if total >= min_tokens:
-            flush()
-            total = 0
+            rest = flush(keep_back(group))
+            total = sum(x[3] for x in rest)
     flush()
     return chunks
 

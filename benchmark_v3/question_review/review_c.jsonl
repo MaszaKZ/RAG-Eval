@@ -1,0 +1,33 @@
+{"id": "q016", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "24.9% vs 29.9% for the three-month columns, a 5.0-point decrease, matches the table."}
+{"id": "q017", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "Six-month R&D of 5,810 vs 3,916 with +1,894 and +48% matches the table."}
+{"id": "q018", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "18,848 vs 6,728, +12,120, +180% matches the segment table."}
+{"id": "q019", "reference": "correct", "unique": false, "natural": 4, "realistic": 5, "note": "Cash paid for repurchases is 14,898 vs 3,067 (+386%), but 'spend on buying back' could also be read as the repurchase value the filing states elsewhere, which differs from the cash payment."}
+{"id": "q020", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "85,227 vs 65,728, +19,499, +29.7% rounds to 30%."}
+{"id": "q021", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "Six-month Graphics operating income 2,609 vs 2,258, +351, +15.5% rounds to 16%."}
+{"id": "q022", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "29,833 vs 9,259, +20,574, +222% is correct."}
+{"id": "q023", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "6,675 vs 5,282, +1,393, +26% is correct."}
+{"id": "q024", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "26,237 vs 18,704, +7,533, +40% is correct."}
+{"id": "q025", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "Basic EPS 0.68 vs 0.25, +0.43, +172% is correct."}
+{"id": "q026", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "454 vs 379, +75, +19.8% rounds to 20%."}
+{"id": "q027", "reference": "correct", "unique": true, "natural": 3, "realistic": 4, "note": "Correct at 24.9%; 'spend on cost of revenue' is awkward phrasing."}
+{"id": "q028", "reference": "correct", "unique": true, "natural": 3, "realistic": 4, "note": "Correct at 18,848; 'operating income or loss' is template phrasing a person would not use for a profitable segment."}
+{"id": "q029", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "85,227 matches the balance sheet."}
+{"id": "q030", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "26,446 is the Compute & Networking three-month revenue."}
+{"id": "q031", "reference": "correct", "unique": true, "natural": 3, "realistic": 4, "note": "Correct at 2,609; 'operating income or loss' is template phrasing."}
+{"id": "q032", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "29,833 matches the cash flow statement."}
+{"id": "q033", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "6,675 matches the balance sheet and inventory note."}
+{"id": "q034", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "26,237 matches the balance sheet."}
+{"id": "q035", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "Basic EPS 0.68 is correct."}
+{"id": "q036", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "454 matches the table and MD&A text."}
+{"id": "q037", "reference": "correct", "unique": false, "natural": 2, "realistic": 2, "note": "The 7,028 total-equity impact is right but should be stated as $7,028 million repurchased rather than negative, and 'how much stock' could mean the 63 million shares; 'as part of total shareholders' equity' is garbled wording."}
+{"id": "q038", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "Six-month Gaming revenue 5,527 is correct."}
+{"id": "q039", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "63.3% for the six-month column is correct."}
+{"id": "q040", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "346 matches the table and MD&A text."}
+{"id": "q041", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "34,800 matches the liquidity table and the $34.8 billion text."}
+{"id": "q042", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "76.6% for the six-month column is correct."}
+{"id": "q043", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "3,932 vs 2,662, +1,270, +48%, with the compensation and benefits reason stated in the summary, is correct."}
+{"id": "q044", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "30,040 vs 13,507, +16,533, +122% is correct, and the Data Center, GPU computing and networking reasons come from the filing."}
+{"id": "q045", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "70.1% to 75.1%, +5.0 points, due to Data Center revenue growth of 154%, is correct."}
+{"id": "q046", "reference": "correct", "unique": true, "natural": 4, "realistic": 5, "note": "6,800 to 18,642, +11,842, with the segment and All Other reasons, is correct; the reference's 'According to the provided passages' phrasing should be dropped."}
+{"id": "q047", "reference": "correct", "unique": true, "natural": 5, "realistic": 5, "note": "11.4% to 13.6% with the foreign-derived intangible income deduction reason is correct."}
+{"id": "n065", "reference": "correct", "unique": true, "natural": 4, "realistic": 4, "note": "The filing gives cash balances only at Jul 28 and Jan 28, 2024 and six-month cash flows, with no Apr 28 cash balance, so the quarterly change cannot be answered; 'last quarter' is vague and invites a six-month answer."}

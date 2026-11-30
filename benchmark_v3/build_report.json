@@ -1,0 +1,25 @@
+{
+  "need_first_drafts": 39,
+  "fact_jobs": {
+    "confusable": 20,
+    "comparison": 12
+  },
+  "kept_by_tier": {
+    "broad": 16,
+    "comparison": 11,
+    "confusable": 16,
+    "multi_passage": 5,
+    "need_first": 17,
+    "unanswerable_near": 1,
+    "unanswerable_period": 11
+  },
+  "dropped_by_reason": {
+    "reference not reproducible from its evidence (reference_more_complete)": 3,
+    "second search found an answer": 1,
+    "reference not reproducible from its evidence (conflict)": 1,
+    "another value also fits": 2,
+    "ambiguous": 1,
+    "passages do not answer it together": 6
+  },
+  "known_without_context": 0
+}
