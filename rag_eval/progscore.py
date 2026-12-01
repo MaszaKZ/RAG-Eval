@@ -72,10 +72,11 @@ def point(nugget, pool):
         return None
     m = CHANGE_FULL.match(nugget)
     if m:
+        # Both end values must be there. The change or percentage alone is not
+        # enough: an answer with a wrong current value can still copy the right
+        # change column, and "+20%" matches any 20% in the answer.
         ends = answer_figures(m.group(1)) + answer_figures(m.group(2))
-        deltas = answer_figures(m.group(3))
-        ok = all(_has(f, pool) for f in ends) or any(_has(f, pool) for f in deltas)
-        return "covered" if ok else "missing"
+        return "covered" if ends and all(_has(f, pool) for f in ends) else "missing"
     if CHANGE_LINE.match(nugget) or EITHER_FORM.search(nugget):
         return "covered" if any(_has(f, pool) for f in figs) else "missing"
     return "covered" if all(_has(f, pool) for f in figs) else "missing"

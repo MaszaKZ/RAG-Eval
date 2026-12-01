@@ -300,6 +300,13 @@ def load(name="items.jsonl"):
 
 # ---------------------------------------------------------------- scoring
 
+def rules_version():
+    """Short hash of the program grader's source, saved with every row it may
+    have graded, so a score can be traced to the rules that produced it."""
+    import hashlib
+    return hashlib.sha256((Path(__file__).parent / "progscore.py").read_bytes()).hexdigest()[:10]
+
+
 def context_recall(cn, ctx, grader="model"):
     """Share of key points stated in the retrieved passages, and who decided.
     With the cascade grader, key points that are all figures are checked by the
@@ -388,6 +395,7 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "points": pts,  # per key point, for rescoring on required points only
                     "behaviour_ok": sc["behaviour_ok"], "invented": sc["invented"],
                     "reason": sc["reason"], "graded_by": sc["graded_by"], "recall_by": recall_by,
+                    "grader_rules": rules_version() if grader == "cascade" else None,
                     "route": getattr(ret, "routes", {}).get(it["question"]),
                     "cite": check_citations(res, by_id, res.get("retrieved", [])) if cite else None}
 

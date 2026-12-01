@@ -65,3 +65,12 @@ def test_cascade_uses_program_only_for_safe_verdicts(monkeypatch):
     # Context recall: figures are checked in the passage text without a model.
     assert cap.context_recall(num["nuggets"], "[c1] Inventories | 6,675 | 5,282", "cascade") == (1.0, "program")
     assert cap.context_recall(["Growth was driven by demand"], "[c1] text", "cascade")[1] == "model"
+
+
+def test_change_needs_both_end_values():
+    # A wrong current value with the right change copied from the table is not covered.
+    nugget = "increased from $6,728 million to $18,848 million (+12,120, +180%)"
+    wrong = answer_figures("Operating income rose from $6,728 million to $22,052 million, up 12,120 or 180%.")
+    right = answer_figures("It rose from $6.7 billion to $18.8 billion.")
+    assert point(nugget, wrong) == "missing"
+    assert point(nugget, right) == "covered"
