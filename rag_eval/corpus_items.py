@@ -52,6 +52,7 @@ def latest_quarter(index, min_facts=50):
 PRE_SPLIT = ("fy24q1", "fy24q2", "fy24q3", "fy24k", "fy25q1")   # filed before the June 2024 ten-for-one split
 POST_SPLIT = ("fy25q2", "fy25q3")
 SHARE_WORDS = re.compile(r"\bshares?\b|per share|\beps\b", re.I)
+PERCENT_WORDS = re.compile(r"percent|margin|\brate\b|%|share of|concentration|ratio", re.I)
 CHANGE_WORDS = re.compile(r"change|growth|increase|decrease|\byoy\b", re.I)
 
 
@@ -144,6 +145,11 @@ def generate(per_pattern=8, seed=0):
     def add(pattern, fs, periods):
         if sum(p["pattern"] == pattern for p in plans) < per_pattern:
             metric = fs[0]["metric"] + (f" for {fs[0]['scope']}" if fs[0].get("scope") else "")
+            if unit_class(fs[0]) == "percent" and not PERCENT_WORDS.search(metric):
+                # A plain line-item name with a percent value comes from the
+                # "percentage of revenue" table; say so, or the question reads
+                # as asking for the dollar amount.
+                metric += " as a percentage of revenue"
             plans.append({"pattern": pattern, "key": list(facts.key(fs[0]) + (unit_class(fs[0]),)), "metric": metric, "periods": periods,
                           "template": _template(pattern, metric, periods)})
 
@@ -179,6 +185,33 @@ def generate(per_pattern=8, seed=0):
         items.append({"id": f"k{i:03d}", "question": q, "wording": "original", "source": "corpus",
                       "capability": f"corpus_{pl['pattern']}", **pl})
     return items
+
+
+_ENDED = re.compile(r"ended (\w{3})\w* \d+, (\d{4})")
+
+
+def real_candidates(chk, periods=()):
+    """Fitting candidates that actually give something: a cited passage and a
+    figure. A checker sometimes lists "no value is provided for this period" as
+    a candidate and marks it fitting; that is the absence being confirmed, not
+    an answer found, and must not overturn a refuse label.
+
+    periods: the period codes the question asks for. The checker also makes the
+    mistake the benchmark tests for, offering the neighbouring period's figure;
+    a candidate counts only if the period it states names the month and year
+    one of the asked periods ends in."""
+    from .progscore import answer_figures
+    ends = [m.groups() for m in (_ENDED.search(PHRASE.get(p, "")) for p in periods) if m]
+    out = []
+    for i in chk["fitting"]:
+        c = chk["candidates"][i]
+        if not c.get("passages") or not answer_figures(str(c.get("answer", ""))):
+            continue
+        stated = str(c.get("period", "")).lower()
+        if ends and not any(mon.lower() in stated and year in stated for mon, year in ends):
+            continue
+        out.append(c)
+    return out
 
 
 def label(items, by_id=None, confirm=True):
@@ -230,9 +263,12 @@ def label(items, by_id=None, confirm=True):
                 # and the first search use the same model, so a second search with
                 # a wider pool and a model of another family must also find nothing.
                 from . import config
-                if (qcheck.candidates(it["question"], by_id)["fitting"]
-                        or qcheck.candidates(it["question"], by_id, k=20, model=config.JUDGE_MODEL)["fitting"]):
+                hits = (real_candidates(qcheck.candidates(it["question"], by_id), periods)
+                        or real_candidates(qcheck.candidates(it["question"], by_id, k=20,
+                                                             model=config.JUDGE_MODEL), periods))
+                if hits:
                     rec["expected"], rec["label_basis"] = "drop", "a candidate fits the period the index lacks"
+                    rec["label_candidate"] = hits[0]
             elif expected == "answer" and len(present) == 1:
                 want = figures(str(found[present[0]]["value"]))[0]
                 chk = qcheck.candidates(it["question"], by_id, extra_ids=rec["evidence_chunks"])

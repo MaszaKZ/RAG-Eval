@@ -161,7 +161,7 @@ def test_reviewer_must_come_from_its_own_family():
     cfg = json.loads((config.ROOT / "pipelines" / "corpus.json").read_text(encoding="utf-8"))
     assert reviewer_conflicts(cfg) == []
     cfg["review"]["model"] = "anthropic/claude-sonnet-5.5"
-    assert reviewer_conflicts(cfg) == ["answerer of 'best'", "answerer of 'best_general'"]
+    assert reviewer_conflicts(cfg) == [f"answerer of '{s['name']}'" for s in cfg["systems"] if "claude" in s["env"]["RAG_CHAT_MODEL"]]
     cfg["review"]["model"] = "gpt-4.1"
     assert "item writer" in reviewer_conflicts(cfg)
 
@@ -247,3 +247,19 @@ def test_counterfactual_figure_swap_and_verdict(monkeypatch):
     assert cf.verdict("The table says 35,147 but the parts sum to 30,040.", "30,040", "35,147") == "both"
     assert cf.verdict("NOT FOUND.", "30,040", "35,147") == "neither"
     assert cf.verdict("It was 29.1% of revenue in Q2 FY25.", "24.9", "29.1") == "context"
+
+
+def test_a_statement_of_absence_is_not_a_found_answer():
+    from rag_eval.corpus_items import real_candidates
+    chk = {"candidates": [
+        {"answer": "No value for gross profit for the fourth quarter of fiscal 2025 is provided", "passages": []},
+        {"answer": "Net income for the fiscal year ended January 26, 2025 is not provided", "passages": ["fy25q3:c0004"]},
+        {"answer": "Gross profit was $26,156 million", "passages": ["fy25q3:c0004"]}], "fitting": [0, 1]}
+    assert real_candidates(chk) == []
+    assert real_candidates(dict(chk, fitting=[0, 2])) == [chk["candidates"][2]]
+    # The neighbouring quarter's figure is not an answer for the quarter asked.
+    near = {"candidates": [{"answer": "$35,082 million", "period": "three months ended October 27, 2024",
+                            "passages": ["fy25q3:c0004"]},
+                           {"answer": "$39,331 million", "period": "quarter ended Jan 26, 2025",
+                            "passages": ["x:c0001"]}], "fitting": [0, 1]}
+    assert real_candidates(near, ["Q4FY25"]) == [near["candidates"][1]]
