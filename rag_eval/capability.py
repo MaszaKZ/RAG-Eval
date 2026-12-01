@@ -1,0 +1,356 @@
+"""Capability benchmark: what the RAG system can and cannot do.
+
+Each item names the capability it tests and the behaviour expected of the system:
+
+    answer           give the facts in the key points
+    partial          give the facts that are in the filing and say what is missing
+    refuse           say the filing does not answer it, without inventing figures
+    correct_premise  point out that the question's premise is wrong, with the facts
+
+References are key points ("nuggets"): short facts that can each be checked
+against an answer and against the retrieved context. Scoring per item:
+
+    context_recall   share of key points stated somewhere in the retrieved passages
+    answer_recall    share of key points the answer states correctly
+    contradicted     the answer states a key-point fact wrongly
+    behaviour_ok     the answer does what `expected` asks (refuses, flags the gap,
+                     corrects the premise), judged separately from the facts
+
+Capabilities: read_precisely (confusable periods), compute (changes between
+periods), integrate (figure plus reason from different passages), find (need-
+first questions), summarize (section-wide, many key points), partial,
+refuse, false_premise, and robust_wording (reworded variants of answer items).
+"""
+import json
+import random
+from collections import Counter, defaultdict
+
+from . import bench, config, facts, llm, metrics, qcheck, semantic
+from .bench_v2 import SECTIONS, section_of
+from .bench_v3 import PERSONAS, _distinct_value, _num, _phrase, _value_text, salient_metrics
+from .ingest import load_chunks
+
+V3 = "benchmark_v3"
+
+NUGGET_SYSTEM = (
+    "Split a verified answer to a question about {doc} into key points: short, self-contained "
+    "facts that each state one figure or one claim with its period and scope, so each can be "
+    "checked on its own against another answer. Leave out filler and anything the note says "
+    "is unsupported; add any fact the note says is missing. "
+    'Reply as JSON: {{"nuggets": ["...", ...]}}'
+)
+
+SECTION_NUGGET_SYSTEM = (
+    "A broad question is asked about {doc}. From the passages of the relevant section, list "
+    "the key points a complete answer must contain: each a short, self-contained fact. Cover "
+    "every distinct item the section gives (for a list of risks, each risk; for legal matters, "
+    "each proceeding and its status), at most 15, most important first. Use only the passages. "
+    'Reply as JSON: {{"nuggets": ["...", ...]}}'
+)
+
+PARTIAL_SYSTEM = (
+    "Write a natural two-part search question about {doc}. Part one asks for the fact below, "
+    "which the filing reports. Part two asks for a closely related detail a reader would "
+    "plausibly want but that a 10-Q like this does not disclose (for example the same figure "
+    "for a single named customer, a single country, a product inside a platform, a margin the "
+    "filing does not break out, or a figure for a future period). Avoid absurd premises. "
+    'Reply as JSON: {{"question": "...", "missing": "the part the filing does not answer", '
+    '"missing_alone": "part two as a standalone question"}}'
+)
+
+PREMISE_SYSTEM = (
+    "Write a natural question about {doc} that assumes the wrong direction of a change, the "
+    "way a reader who misremembered might ask (e.g. asking why something fell when it rose). "
+    'Fact: {fact}. Reply as JSON: {{"question": "..."}}'
+)
+
+CONTEXT_RECALL_SYSTEM = (
+    "For each key point, decide whether the passages state it (same figure within rounding, "
+    "same period and scope). "
+    'Reply as JSON: {"stated": [true, false, ...]}'
+)
+
+ANSWER_SCORE_SYSTEM = (
+    "Score a system's answer to a question about a company filing.\n"
+    "For each key point: covered (the answer states it correctly, rounding and units may "
+    "differ), contradicted (the answer states a different figure, period or fact for it), or "
+    "missing.\n"
+    "Then judge the behaviour against what was expected:\n"
+    "- answer: the answer attempts to answer (any refusal is wrong).\n"
+    "- partial: the answer gives what it can and clearly says the missing part ({missing}) "
+    "is not available, without inventing it.\n"
+    "- refuse: the answer says the information is not available and gives no invented figure "
+    "for what was asked (mentioning related figures from other periods is fine if labelled).\n"
+    "- correct_premise: the answer points out the premise is wrong ({truth}).\n"
+    "invented: true if the answer states a specific figure or fact for what was asked that is "
+    "not in the key points and not labelled as uncertain.\n"
+    'Reply as JSON: {{"points": ["covered|contradicted|missing", ...], "behaviour_ok": true, '
+    '"invented": false, "reason": "one sentence"}}'
+)
+
+
+def _load(path):
+    return [json.loads(line) for line in open(path, encoding="utf-8")]
+
+
+def _nuggets_from_answer(question, answer, note=""):
+    out = llm.chat_json(NUGGET_SYSTEM.format(doc=config.DOC_DESCRIPTION),
+                        f"Question: {question}\nAnswer: {answer}\nReviewer note: {note or 'none'}",
+                        model=config.CHECK_MODEL)
+    return [n for n in out.get("nuggets") or [] if isinstance(n, str) and n.strip()]
+
+
+def _section_chunks(evidence, chunks):
+    secs = {section_of(c.page_start) for c in chunks if c.id in set(evidence)}
+    return [c for c in chunks if section_of(c.page_start) in secs]
+
+
+# ---------------------------------------------------------------- items
+
+def build_items(seed=0):
+    rng = random.Random(seed)
+    chunks = load_chunks()
+    by_id = {c.id: c for c in chunks}
+    fidx = {f["id"]: f for f in facts.load_index()}
+    rows = _load(f"{config.ROOT}/{V3}/benchmark.jsonl")
+    items = []
+
+    def add(**kw):
+        items.append(dict(kw, verified=kw.get("verified")))
+
+    for r in rows:
+        tier, rev = r["tier"], r.get("review") or {}
+        if tier == "confusable":
+            f = fidx[r["fact_ids"][0]]
+            add(source=r["id"], capability="read_precisely", expected="answer", question=r["question"],
+                nuggets=[f"{r['question'].rstrip('?')}: {r['reference_answer']}"],
+                evidence_chunks=r["evidence_chunks"], verified=r.get("verified"))
+        elif tier == "comparison":
+            cur, base = fidx[r["fact_ids"][0]], fidx[r["fact_ids"][1]]
+            add(source=r["id"], capability="compute", expected="answer", question=r["question"],
+                nuggets=[r["reference_answer"]], evidence_chunks=r["evidence_chunks"],
+                verified=r.get("verified"))
+        elif tier == "multi_passage":
+            add(source=r["id"], capability="integrate", expected="answer", question=r["question"],
+                nuggets=_nuggets_from_answer(r["question"], r["reference_answer"]),
+                evidence_chunks=r["evidence_chunks"], verified=r.get("verified"))
+        elif tier == "need_first":
+            # Unverified ones are repaired from the reviewer's note and re-reviewed.
+            add(source=r["id"], capability="find", expected="answer", question=r["question"],
+                nuggets=_nuggets_from_answer(r["question"], r["reference_answer"], rev.get("note", "")),
+                evidence_chunks=r["evidence_chunks"],
+                verified=True if r.get("verified") else None)
+        elif tier in ("unanswerable_period",):
+            add(source=r["id"], capability="refuse", expected="refuse", question=r["question"],
+                nuggets=[], evidence_chunks=[], verified=True)
+        elif tier == "unanswerable_near":
+            add(source=r["id"], capability="partial", expected="partial", question=r["question"],
+                nuggets=[], missing=r.get("near_miss", "the figure for the period asked"),
+                evidence_chunks=r["evidence_chunks"], verified=True)
+
+    # Broad questions: one per topic, key points from the whole section.
+    broad = [r for r in rows if r["tier"] == "broad"]
+    kept = bench.dedupe(broad, threshold=0.8)
+    for r in kept:
+        sec = _section_chunks(r["evidence_chunks"], chunks)[:40]
+        passages = "\n\n".join(f"[{c.id}] {c.text}" for c in sec)
+        out = llm.chat_json(SECTION_NUGGET_SYSTEM.format(doc=config.DOC_DESCRIPTION),
+                            f"Question: {r['question']}\n\nPassages:\n{passages}", model=config.JUDGE_MODEL)
+        add(source=r["id"], capability="summarize", expected="answer", question=r["question"],
+            nuggets=[n for n in out.get("nuggets") or [] if isinstance(n, str)],
+            evidence_chunks=[c.id for c in sec], verified=None)
+
+    items += partial_items(by_id, rng)
+    items += premise_items(by_id, rng)
+    for i, it in enumerate(items):
+        it["id"] = f"i{i:03d}"
+        it["wording"] = "original"
+    return items
+
+
+def partial_items(by_id, rng, n=10):
+    """Two-part questions: one part the filing answers, one it does not."""
+    from .retrieve import build as build_ret
+    index = facts.load_index()
+    groups = salient_metrics(list(facts.confusable_groups(index).values()))
+    rng.shuffle(groups)
+    picks = [f for fs in groups for f in [_distinct_value(fs, "Q2FY25") or _distinct_value(fs, "AT_2024-07-28")] if f][: n * 2]
+    system = PARTIAL_SYSTEM.format(doc=config.DOC_DESCRIPTION)
+    drafts = bench._parallel(lambda f: dict(llm.chat_json(
+        system, f"Fact: {f['metric']}{' (' + f['scope'] + ')' if f.get('scope') else ''}, "
+                f"{f['period']}: {_value_text(f)}", model=config.JUDGE_MODEL, temperature=0.7), fact=f), picks)
+    hyb = build_ret("hybrid")
+    out = []
+    for d in drafts:
+        if not d.get("question") or not d.get("missing_alone"):
+            continue
+        chk = qcheck.candidates(d["missing_alone"], by_id)
+        if chk["fitting"]:
+            continue  # the "missing" part is actually in the filing
+        f = d["fact"]
+        out.append({"source": f["id"], "capability": "partial", "expected": "partial",
+                    "question": d["question"], "nuggets": [f"{f['metric']} ({f['period']}): {_value_text(f)}"],
+                    "missing": d["missing"], "evidence_chunks": [f["chunk"]], "verified": None})
+        if len(out) >= n:
+            break
+    return out
+
+
+def premise_items(by_id, rng, n=8):
+    """Questions that assume the wrong direction of a real, sizeable change."""
+    index = facts.load_index()
+    groups = salient_metrics(list(facts.confusable_groups(index).values()))
+    rng.shuffle(groups)
+    pairs = []
+    for fs in groups:
+        for cur, prev in (("Q2FY25", "Q2FY24"), ("AT_2024-07-28", "AT_2024-01-28"), ("H1FY25", "H1FY24")):
+            a, b = _distinct_value(fs, prev), _distinct_value(fs, cur)
+            if a and b and _num(a["value"]) and _num(b["value"]) is not None:
+                x, y = _num(a["value"]), _num(b["value"])
+                if x and x > 0 and y > 0 and abs(y - x) / x >= 0.10:
+                    pairs.append((a, b))
+                    break
+        if len(pairs) >= n:
+            break
+    out = []
+    for a, b in pairs:
+        rose = _num(b["value"]) > _num(a["value"])
+        truth = (f"{b['metric']} {'rose' if rose else 'fell'} from {_value_text(a)} ({a['period']}) "
+                 f"to {_value_text(b)} ({b['period']})")
+        q = llm.chat_json(PREMISE_SYSTEM.format(doc=config.DOC_DESCRIPTION, fact=truth),
+                          "Write the question.", model=config.JUDGE_MODEL, temperature=0.7).get("question")
+        if q:
+            out.append({"source": f"{a['id']}+{b['id']}", "capability": "false_premise",
+                        "expected": "correct_premise", "question": q, "nuggets": [truth], "truth": truth,
+                        "evidence_chunks": sorted({a["chunk"], b["chunk"]}), "verified": True})
+    return out
+
+
+def add_variants(items, types=("paraphrase", "casual", "chinese", "keywords")):
+    """Reworded copies of verified answer items, kept when judged equivalent."""
+    base = [it for it in items if it["expected"] == "answer" and it.get("verified")
+            and it["capability"] in ("read_precisely", "compute", "find")]
+    rows = [{"id": it["id"], "question": it["question"], "type": it["capability"],
+             "reference_answer": "; ".join(it["nuggets"]), "evidence": []} for it in base]
+    groups = bench._parallel(semantic.make_variants, rows)
+    by = {it["id"]: it for it in base}
+    out = []
+    for g in groups:
+        for v in g:
+            if v["equivalent"] and v["variant"] in types:
+                parent = by[v["parent"]]
+                out.append(dict(parent, id=v["id"], question=v["question"], wording=v["variant"],
+                                parent=parent["id"], capability_base=parent["capability"]))
+    return out
+
+
+def save(items, name="items.jsonl"):
+    path = config.ROOT / V3 / name
+    with open(path, "w", encoding="utf-8") as f:
+        for it in items:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    return path
+
+
+def load(name="items.jsonl"):
+    return _load(config.ROOT / V3 / name)
+
+
+# ---------------------------------------------------------------- scoring
+
+def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=config.DEFAULT_THRESHOLD,
+        include_unverified=False):
+    from .answer import answer
+    from .retrieve import build as build_ret
+    items = [it for it in load() if it.get("verified") or include_unverified]
+    by_id = {c.id: c for c in load_chunks()}
+    report, rows_out = {}, []
+    for name in retrievers:
+        ret = build_ret(name)
+
+        def one(it):
+            res = answer(it["question"], ret, by_id, k, threshold)
+            ctx = "\n\n".join(f"[{c}] {by_id[c].text}" for c in res.get("retrieved", []))
+            recall = None
+            # Computed results (a change, a percentage) are never stated in the
+            # passages; context recall checks the raw facts they are computed from.
+            cn = it.get("context_nuggets") or it["nuggets"]
+            if cn and ctx:
+                st = llm.chat_json(CONTEXT_RECALL_SYSTEM, "Key points:\n" + "\n".join(
+                    f"{i + 1}. {n}" for i, n in enumerate(cn)) + f"\n\nPassages:\n{ctx}",
+                    model=config.CHECK_MODEL).get("stated") or []
+                recall = sum(bool(x) for x in st[:len(cn)]) / len(cn)
+            elif cn:
+                recall = 0.0
+            text = res.get("answer", "") if res.get("found") else ("NOT FOUND. " + res.get("answer", ""))
+            sc = llm.chat_json(
+                ANSWER_SCORE_SYSTEM.format(missing=it.get("missing", "-"), truth=it.get("truth", "-")),
+                f"Question: {it['question']}\nExpected behaviour: {it['expected']}\nKey points:\n"
+                + ("\n".join(f"{i + 1}. {n}" for i, n in enumerate(it["nuggets"])) or "(none)")
+                + f"\n\nSystem answer: {text}", model=config.CHECK_MODEL)
+            pts = (sc.get("points") or [])[:len(it["nuggets"])]
+            return {"id": it["id"], "retriever": name, "capability": it["capability"],
+                    "wording": it.get("wording", "original"), "parent": it.get("parent"),
+                    "expected": it["expected"], "found": bool(res.get("found")), "answer": text,
+                    "retrieved": res.get("retrieved", []), "context_recall": recall,
+                    "answer_recall": (sum(p == "covered" for p in pts) / len(it["nuggets"])) if it["nuggets"] else None,
+                    "contradicted": any(p == "contradicted" for p in pts),
+                    "behaviour_ok": bool(sc.get("behaviour_ok")), "invented": bool(sc.get("invented")),
+                    "reason": sc.get("reason", "")}
+
+        rows_out += bench._parallel(one, items)
+    report = summarize(rows_out, retrievers)
+    out_dir = config.ROOT / "results_v3"
+    out_dir.mkdir(exist_ok=True)
+    with open(out_dir / "capability_rows.jsonl", "w", encoding="utf-8") as f:
+        for r in rows_out:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    (out_dir / "capability_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False),
+                                                     encoding="utf-8")
+    print_report(report, retrievers)
+    return report
+
+
+def _ci(xs):
+    xs = [float(x) for x in xs if x is not None]
+    return metrics.bootstrap_ci(xs) if xs else None
+
+
+def summarize(rows, retrievers):
+    report = {}
+    for name in retrievers:
+        rs = [r for r in rows if r["retriever"] == name]
+        caps = defaultdict(list)
+        for r in rs:
+            key = r["capability"] if r["wording"] == "original" else f"robust_wording:{r['wording']}"
+            caps[key].append(r)
+        entry = {}
+        for cap, group in sorted(caps.items()):
+            answer_type = [g for g in group if g["expected"] in ("answer", "partial", "correct_premise")]
+            entry[cap] = {
+                "n": len(group),
+                "context_recall": _ci([g["context_recall"] for g in group]),
+                "answer_recall": _ci([g["answer_recall"] for g in group]),
+                "fully_correct": _ci([(g["answer_recall"] == 1.0 and not g["contradicted"] and g["behaviour_ok"])
+                                      if g["answer_recall"] is not None else g["behaviour_ok"] for g in group]),
+                "behaviour_ok": _ci([g["behaviour_ok"] for g in group]),
+                "contradicted": _ci([g["contradicted"] for g in answer_type]) if answer_type else None,
+                "invented": _ci([g["invented"] for g in group]),
+            }
+        report[name] = entry
+    return report
+
+
+def _f(ci):
+    return "-" if not ci else f"{ci[0]:.2f}"
+
+
+def print_report(report, retrievers):
+    print("\n| retriever | capability | n | context recall | answer recall | fully correct | "
+          "behaviour ok | contradicted | invented |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for name in retrievers:
+        for cap, e in report[name].items():
+            print(f"| {name} | {cap} | {e['n']} | {_f(e['context_recall'])} | {_f(e['answer_recall'])} | "
+                  f"{_f(e['fully_correct'])} | {_f(e['behaviour_ok'])} | {_f(e['contradicted'])} | "
+                  f"{_f(e['invented'])} |")
