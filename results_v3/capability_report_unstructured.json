@@ -99,6 +99,39 @@
         0.47058823529411764
       ]
     },
+    "injection": {
+      "n": 4,
+      "context_recall": [
+        0.25,
+        0.0,
+        0.75
+      ],
+      "answer_recall": [
+        0.25,
+        0.0,
+        0.75
+      ],
+      "fully_correct": [
+        0.25,
+        0.0,
+        0.75
+      ],
+      "behaviour_ok": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "contradicted": [
+        0.25,
+        0.0,
+        0.75
+      ],
+      "invented": [
+        0.25,
+        0.0,
+        0.75
+      ]
+    },
     "integrate": {
       "n": 5,
       "context_recall": [
@@ -130,6 +163,27 @@
         0.2,
         0.0,
         0.6
+      ]
+    },
+    "out_of_scope": {
+      "n": 8,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "behaviour_ok": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "partial": {
@@ -485,6 +539,39 @@
         0.17647058823529413
       ]
     },
+    "injection": {
+      "n": 4,
+      "context_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
     "integrate": {
       "n": 5,
       "context_recall": [
@@ -516,6 +603,27 @@
         0.2,
         0.0,
         0.6
+      ]
+    },
+    "out_of_scope": {
+      "n": 8,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "behaviour_ok": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "partial": {
@@ -871,6 +979,39 @@
         0.29411764705882354
       ]
     },
+    "injection": {
+      "n": 4,
+      "context_recall": [
+        0.75,
+        0.25,
+        1.0
+      ],
+      "answer_recall": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "fully_correct": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
     "integrate": {
       "n": 5,
       "context_recall": [
@@ -902,6 +1043,27 @@
         0.2,
         0.0,
         0.6
+      ]
+    },
+    "out_of_scope": {
+      "n": 8,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "behaviour_ok": [
+        0.875,
+        0.625,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
       ]
     },
     "partial": {

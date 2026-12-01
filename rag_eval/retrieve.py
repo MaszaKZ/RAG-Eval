@@ -3,7 +3,10 @@
 Every retriever returns [(chunk_id, score)] sorted best first. Only dense
 scores are cosine similarities, so the similarity threshold applies to dense.
 """
+import os
 import re
+
+import numpy as np
 
 from . import config, llm
 from .ingest import get_collection, load_chunks
@@ -18,9 +21,22 @@ class Dense:
 
     def __init__(self, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
         self.col = get_collection(min_tokens, max_tokens)
+        self.dims = int(os.environ.get("RAG_EMBED_DIMS", "0"))
+        if self.dims:
+            # Shortened embeddings (OpenAI text-embedding-3): keep the first
+            # `dims` values and renormalize; search exactly with numpy.
+            got = self.col.get(include=["embeddings"])
+            m = np.array(got["embeddings"])[:, : self.dims]
+            self.ids = got["ids"]
+            self.mat = m / np.linalg.norm(m, axis=1, keepdims=True)
 
     def search(self, query, k):
         vec = llm.embed([translate(query)])[0]
+        if self.dims:
+            q = np.array(vec[: self.dims])
+            sims = self.mat @ (q / np.linalg.norm(q))
+            order = np.argsort(-sims)[:k]
+            return [(self.ids[i], float(sims[i])) for i in order]
         res = self.col.query(query_embeddings=[vec], n_results=k)
         # Chroma's cosine distance is 1 - cosine similarity.
         return [(i, 1.0 - d) for i, d in zip(res["ids"][0], res["distances"][0])]

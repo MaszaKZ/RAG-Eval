@@ -340,14 +340,74 @@ def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_M
                                        metadata={"hnsw:space": "cosine"})
 
 
+def chunks_by_title(enc, max_characters=2000, new_after=1600, combine_under=600):
+    """unstructured's own section-aware chunking (RAG_PARSER=title): 'fast'
+    partition, then chunk_by_title, which never lets a chunk cross a title.
+    About 2,000 characters is close to the assignment's 300-500 tokens."""
+    os.environ.setdefault("UNSTRUCTURED_DISABLE_NOTICE", "1")
+    from unstructured.chunking.title import chunk_by_title
+    from unstructured.partition.pdf import partition_pdf
+    els = partition_pdf(filename=str(config.PDF_PATH), strategy="fast", languages=["eng"])
+    parts = chunk_by_title(els, max_characters=max_characters, new_after_n_chars=new_after,
+                           combine_text_under_n_chars=combine_under)
+    texts, pages = [], []
+    for p in parts:
+        t = _norm(str(p))
+        if t:
+            texts.append(t)
+            pages.append(getattr(p.metadata, "page_number", None) or 0)
+    doc, chunks, pos = "", [], 0
+    for i, (t, pg) in enumerate(zip(texts, pages)):
+        start = len(doc)
+        doc += t + "\n"
+        chunks.append(Chunk(f"c{i:04d}", t, len(enc.encode(t)), start, start + len(t), pg, pg))
+    return doc, chunks
+
+
+CORPUS = {  # file in data/corpus -> (id prefix, source line)
+    "nvda-10q-fy24-q1.pdf": ("fy24q1", "NVIDIA Form 10-Q, quarter ended Apr 30, 2023 (Q1 fiscal 2024)"),
+    "nvda-10q-fy24-q2.pdf": ("fy24q2", "NVIDIA Form 10-Q, quarter ended Jul 30, 2023 (Q2 fiscal 2024)"),
+    "nvda-10q-fy24-q3.pdf": ("fy24q3", "NVIDIA Form 10-Q, quarter ended Oct 29, 2023 (Q3 fiscal 2024)"),
+    "nvda-10k-fy24.pdf": ("fy24k", "NVIDIA Form 10-K, fiscal year ended Jan 28, 2024 (fiscal 2024)"),
+    "nvda-10q-fy25-q1.pdf": ("fy25q1", "NVIDIA Form 10-Q, quarter ended Apr 28, 2024 (Q1 fiscal 2025)"),
+    "nvda-10q-fy25-q2.pdf": ("fy25q2", "NVIDIA Form 10-Q, quarter ended Jul 28, 2024 (Q2 fiscal 2025)"),
+    "nvda-10q-fy25-q3.pdf": ("fy25q3", "NVIDIA Form 10-Q, quarter ended Oct 27, 2024 (Q3 fiscal 2025)"),
+}
+
+
+def corpus_chunks(enc, min_tokens, max_tokens):
+    """Several filings (RAG_PARSER=corpus): each is parsed with the table
+    parser and chunked on its own; chunk ids carry the filing prefix and every
+    chunk starts with a source line naming the filing, since quarters of the
+    same company read almost the same."""
+    doc_all, chunks = "", []
+    for fname, (prefix, label) in CORPUS.items():
+        paras = load_paragraphs_tables(config.DATA / "corpus" / fname)
+        doc = build_document(paras)
+        for c in chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens):
+            text = f"[Source: {label}]\n{c.text}"
+            start = len(doc_all)
+            doc_all += text + "\n"
+            chunks.append(Chunk(f"{prefix}:{c.id}", text, len(enc.encode(text)), start,
+                                start + len(text), c.page_start, c.page_end))
+    return doc_all, chunks
+
+
 def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, embed=True):
     from . import llm
     enc = tiktoken.get_encoding(config.TOKENIZER)
-    paras = (load_paragraphs_tables() if config.PARSER == "tables" else
-             load_paragraphs_hires() if config.PARSER == "hires" else load_paragraphs())
-    doc = build_document(paras)
+    if config.PARSER == "corpus":
+        doc, chunks = corpus_chunks(enc, min_tokens, max_tokens)
+        paras = []
+    elif config.PARSER == "title":
+        doc, chunks = chunks_by_title(enc)
+        paras = []  # unstructured made the chunks directly
+    else:
+        paras = (load_paragraphs_tables() if config.PARSER == "tables" else
+                 load_paragraphs_hires() if config.PARSER == "hires" else load_paragraphs())
+        doc = build_document(paras)
+        chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     save_document(doc)
-    chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     with open(chunks_path(min_tokens, max_tokens), "w", encoding="utf-8") as f:
         for c in chunks:
             f.write(json.dumps(asdict(c), ensure_ascii=False) + "\n")

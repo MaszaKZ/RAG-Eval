@@ -28,3 +28,8 @@ RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/
 
 # No retrieval: the whole filing in the context (haiku, period-check prompt)
 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('fulldoc',), system='slotcheck', tag='_fulldoc_haiku'" fulldoc
+
+# Claim-level citations with exact quotes, for three versions
+run "retrievers=('dense',), system='slotcheck', tag='_cite_C', cite=True" cite_C
+RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('routed',), k=8, system='slotcheck', tag='_cite_final', cite=True" cite_final
+RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('fulldoc',), system='slotcheck', tag='_cite_fulldoc', cite=True" cite_fulldoc

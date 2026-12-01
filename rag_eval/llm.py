@@ -25,6 +25,8 @@ def _db():
 
 
 def _get(key):
+    if os.environ.get("RAG_NO_CACHE") == "1":
+        return None  # force real calls, e.g. to measure latency
     with _lock:
         row = _db().execute("SELECT v FROM cache WHERE k=?", (key,)).fetchone()
     return json.loads(row[0]) if row else None

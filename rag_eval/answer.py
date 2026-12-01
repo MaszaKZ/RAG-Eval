@@ -53,7 +53,7 @@ def build_prompt(question, chunks, sub_questions=None):
 
 
 def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
-           threshold=config.DEFAULT_THRESHOLD, system=None):
+           threshold=config.DEFAULT_THRESHOLD, system=None, cite=False):
     """system: None for the baseline prompt, or "slotcheck" to check the asked
     metric, scope and period against the context before answering."""
     hits = retriever.search(question, k)
@@ -67,7 +67,21 @@ def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
         # Whole sections were retrieved for an overview question: ask for a
         # complete, itemized answer rather than a short precise one.
         prompt = SYSTEM_SECTION.format(doc=config.DOC_DESCRIPTION)
+    if cite:
+        # Replace the reply format with claim-level citations and exact quotes.
+        prompt = prompt.split("Reply as JSON")[0] + CITE_FORMAT
     out = llm.chat_json(prompt, build_prompt(question, context,
                                              getattr(retriever, "parts", {}).get(question)))
     out["retrieved"] = [cid for cid, _ in hits]
     return out
+
+
+CITE_FORMAT = (
+    "Cite the source of every fact. Split the answer into claims; for each claim list the "
+    "chunk ids that state it and, for each id, a short quote copied exactly from that chunk "
+    "(at most 30 words, keep table rows as they appear) that states the fact. Every figure in "
+    "the answer must belong to a cited claim. A statement that something is not available "
+    "needs no citation. Reply as JSON: "
+    '{"found": true|false, "answer": "the full answer as prose", '
+    '"claims": [{"text": "...", "citations": [{"id": "c0001", "quote": "..."}]}]}'
+)

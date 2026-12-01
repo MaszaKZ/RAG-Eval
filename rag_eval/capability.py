@@ -22,6 +22,7 @@ first questions), summarize (section-wide, many key points), partial,
 refuse, false_premise, and robust_wording (reworded variants of answer items).
 """
 import json
+import re
 import random
 from collections import Counter, defaultdict
 
@@ -259,19 +260,22 @@ def load(name="items.jsonl"):
 # ---------------------------------------------------------------- scoring
 
 def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=config.DEFAULT_THRESHOLD,
-        include_unverified=False, system=None, tag=""):
+        include_unverified=False, system=None, tag="", cite=False, ids=None):
     """system: answer prompt variant passed to answer.answer; tag: suffix for
     the result files, so variants of the RAG system can be compared."""
     from .answer import answer
     from .retrieve import build as build_ret
     items = [it for it in load() if it.get("verified") or include_unverified]
+    if ids is not None:
+        keep = set(ids)
+        items = [it for it in items if it["id"] in keep]
     by_id = {c.id: c for c in load_chunks()}
     report, rows_out = {}, []
     for name in retrievers:
         ret = build_ret(name)
 
         def one(it):
-            res = answer(it["question"], ret, by_id, k, threshold, system=system)
+            res = answer(it["question"], ret, by_id, k, threshold, system=system, cite=cite)
             ctx = "\n\n".join(f"[{c}] {by_id[c].text}" for c in res.get("retrieved", []))
             recall = None
             # Computed results (a change, a percentage) are never stated in the
@@ -302,7 +306,8 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "points": pts,  # per key point, for rescoring on required points only
                     "behaviour_ok": bool(sc.get("behaviour_ok")), "invented": bool(sc.get("invented")),
                     "reason": sc.get("reason", ""),
-                    "route": getattr(ret, "routes", {}).get(it["question"])}
+                    "route": getattr(ret, "routes", {}).get(it["question"]),
+                    "cite": check_citations(res, by_id, res.get("retrieved", [])) if cite else None}
 
         rows_out += bench._parallel(one, items)
     report = summarize(rows_out, retrievers)
@@ -441,3 +446,79 @@ def rescore(tags, retrievers=None):
             for c in (cap, "ALL"):
                 table[(tag, r["retriever"])].setdefault(c, []).append(r | {"_full": strict_full(r, it)})
     return table
+
+
+# ---------------------------------------------------------------- citations
+
+CITE_JUDGE_SYSTEM = (
+    "Check the citations in an answer about a company filing. For each claim, decide whether "
+    "its cited passages state it: supported (the passages state the claim with the same "
+    "figures, period and scope), partial (only part of the claim is stated), or unsupported "
+    "(the passages do not state it, or state a different figure, period or scope). Judge each "
+    "claim only against its own cited passages. "
+    'Reply as JSON: {"verdicts": ["supported|partial|unsupported", ...]}'
+)
+
+
+def _qnorm(s):
+    return " ".join(re.sub(r"[|$\u2019'\"]", " ", (s or "").lower()).split())
+
+
+def quote_in(quote, text):
+    """A quote counts as exact if every piece (split at ellipses) appears in the
+    passage, ignoring case, spacing, table bars and quote marks."""
+    t = _qnorm(text)
+    pieces = [p for p in (_qnorm(x) for x in re.split(r"\.\.\.|\u2026", quote or "")) if p]
+    return bool(pieces) and all(p in t for p in pieces)
+
+
+def check_citations(out, by_id, context_ids):
+    claims = [c for c in (out.get("claims") or []) if isinstance(c, dict) and c.get("text")]
+    ctx = set(context_ids)
+    n_cit = q_ok = in_ctx = 0
+    blocks = []
+    for i, c in enumerate(claims):
+        cites = [x for x in (c.get("citations") or []) if isinstance(x, dict)]
+        ids = []
+        for x in cites:
+            n_cit += 1
+            cid = x.get("id")
+            if cid in ctx:
+                in_ctx += 1
+            if cid in by_id and quote_in(x.get("quote"), by_id[cid].text):
+                q_ok += 1
+            if cid in by_id and cid not in ids:
+                ids.append(cid)
+        c["_ids"] = ids
+        if ids:
+            passages = "\n".join(f"[{cid}] {by_id[cid].text[:2500]}" for cid in ids)
+            blocks.append(f"Claim {len(blocks) + 1}: {c['text']}\nCited passages:\n{passages}")
+    verdicts = []
+    if blocks:
+        verdicts = llm.chat_json(CITE_JUDGE_SYSTEM, "\n\n".join(blocks),
+                                 model=config.CHECK_MODEL).get("verdicts") or []
+    cited = [c for c in claims if c["_ids"]]
+    v = (verdicts + ["unsupported"] * len(cited))[:len(cited)]
+    detail = [{"text": c["text"], "ids": c["_ids"], "verdict": vv,
+               "quotes": [x.get("quote") for x in (c.get("citations") or []) if isinstance(x, dict)]}
+              for c, vv in zip(cited, v)]
+    return {"detail": detail, "claims": len(claims), "cited_claims": len(cited), "citations": n_cit,
+            "quotes_exact": q_ok, "ids_in_context": in_ctx,
+            "supported": sum(x == "supported" for x in v), "partial": sum(x == "partial" for x in v),
+            "unsupported": sum(x == "unsupported" for x in v)}
+
+
+def citation_summary(tag, ret):
+    items = {it["id"]: it for it in load()}
+    rows = [r for r in _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl")
+            if r["retriever"] == ret and items.get(r["id"], {}).get("verified") and r.get("cite")]
+    tot = Counter()
+    for r in rows:
+        tot.update({k: v for k, v in r["cite"].items() if k != "detail"})
+    answered = [r for r in rows if r["cite"]["claims"]]
+    return {"answers_with_claims": len(answered), **dict(tot),
+            "quote_exact_rate": tot["quotes_exact"] / max(tot["citations"], 1),
+            "cited_in_context_rate": tot["ids_in_context"] / max(tot["citations"], 1),
+            "claims_cited_rate": tot["cited_claims"] / max(tot["claims"], 1),
+            "supported_rate": tot["supported"] / max(tot["cited_claims"], 1),
+            "supported_or_partial_rate": (tot["supported"] + tot["partial"]) / max(tot["cited_claims"], 1)}

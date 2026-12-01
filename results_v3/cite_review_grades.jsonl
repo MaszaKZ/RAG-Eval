@@ -1,0 +1,40 @@
+{"rid": "s04", "verdict": "partial", "note": "The retrospective adjustment and the absence of material policy changes are stated, but calling it a presentation matter is the system's own characterization."}
+{"rid": "s23", "verdict": "partial", "note": "Operating income of 18,642 vs 6,800 (+174%) and revenue of $30.0 billion (+122%) are stated, but the passage does not say revenue growth drove the operating income increase."}
+{"rid": "s36", "verdict": "supported", "note": "The three cash flow rows match the six-month columns for Jul 28, 2024 and Jul 30, 2023 exactly."}
+{"rid": "s33", "verdict": "supported", "note": "The balance sheet shows total current assets of 59,633 at Jul 28, 2024."}
+{"rid": "s24", "verdict": "supported", "note": "The repurchase, authorization and dividend figures are all stated verbatim for Q2 and the first half of fiscal 2025."}
+{"rid": "s17", "verdict": "supported", "note": "The passages state the A100/H100 licensing requirements for China and other regions, China's below-pre-October-2023 share of Data Center revenue, and the risk of exclusion from China and the Middle East."}
+{"rid": "s27", "verdict": "supported", "note": "The passage states $246 million in cash dividends paid in Q2 fiscal 2025."}
+{"rid": "s38", "verdict": "supported", "note": "Net income is 14,881 for the quarter ended Apr 28, 2024 and 6,188 for the quarter ended Jul 30, 2023."}
+{"rid": "s06", "verdict": "supported", "note": "Revenue for the Apr 28, 2024 quarter was 26,044 and the quarter-over-quarter change was 15%."}
+{"rid": "s29", "verdict": "supported", "note": "Gaming six-month revenue is 5,527 for Jul 28, 2024 and 4,726 for Jul 30, 2023."}
+{"rid": "s03", "verdict": "partial", "note": "Total liabilities and shareholders' equity of 85,227 at Jul 28, 2024 is stated, but total assets are not in the cited passage, so the match to total assets is not shown."}
+{"rid": "s10", "verdict": "supported", "note": "The three-month stock compensation rows give R&D +232 (832 vs 600, 38.7%), SG&A +71 (282 vs 211, 33.6%) and cost of revenue +9 (40 vs 31, 29.0%)."}
+{"rid": "s20", "verdict": "unsupported", "note": "18,848 and 6,728 are Compute & Networking operating income in the passage, not revenue."}
+{"rid": "s25", "verdict": "unsupported", "note": "The passage says Blackwell systems with Grace CPUs were unveiled, not that they drove growth, and the inference figure is over 40% for the trailing four quarters rather than a growth driver."}
+{"rid": "s11", "verdict": "supported", "note": "The passage states this verbatim for the first half of fiscal 2025 and 2024."}
+{"rid": "s15", "verdict": "supported", "note": "The passage states no material changes to significant accounting policies from the fiscal 2024 Form 10-K."}
+{"rid": "s16", "verdict": "supported", "note": "Cost of revenue 4,045 and revenue 13,507 for the quarter ended Jul 30, 2023 are stated, and 4,045/13,507 is 29.9%."}
+{"rid": "s22", "verdict": "unsupported", "note": "The cited cover-page passage contains no cost of revenue figure."}
+{"rid": "s31", "verdict": "supported", "note": "Revenue of 13,507 and operating income of 6,800 for the quarter ended Jul 30, 2023 are stated."}
+{"rid": "s21", "verdict": "unsupported", "note": "Revenue of 30,040 rose 122% from 13,507; the 174% and $6.8 billion figures are operating income."}
+{"rid": "s02", "verdict": "supported", "note": "The passage states about 11 million shares withheld in Q2 fiscal 2025 for a total value of $1.6 billion."}
+{"rid": "s01", "verdict": "partial", "note": "The passage ties increased inventory to the expanding portfolio and component compatibility and quality, while new supplier integration is tied to supply chain complexity, not inventory levels."}
+{"rid": "s08", "verdict": "supported", "note": "The six-month cash flow statement shows inventories of (1,380) for Jul 28, 2024."}
+{"rid": "s28", "verdict": "supported", "note": "The passage states this sentence verbatim."}
+{"rid": "s07", "verdict": "supported", "note": "Operating expenses were largely driven by compensation and benefits, and the R&D and SG&A increases are attributed to compensation and benefits including stock-based compensation, reflecting employee growth and compensation increases."}
+{"rid": "s39", "verdict": "supported", "note": "The passage states $246 million and $344 million for Q2 and the first half of fiscal 2025."}
+{"rid": "s14", "verdict": "supported", "note": "The passage attributes Data Center growth to demand for Hopper for training and inferencing of LLMs, recommendation engines and generative AI."}
+{"rid": "s30", "verdict": "supported", "note": "Revenue of $30.0 billion (+122% YoY, +15% QoQ) and gross margin of 75.1% for the Jul 28, 2024 quarter are stated."}
+{"rid": "s09", "verdict": "supported", "note": "The passage states this verbatim."}
+{"rid": "s34", "verdict": "supported", "note": "The Jan 28, 2024 column shows cash and cash equivalents of 7,280 and marketable securities of 18,704."}
+{"rid": "s13", "verdict": "partial", "note": "The purchase-order cancellation risk and partners buying fewer products are stated, but buying from competitors is attributed to customers, not partners."}
+{"rid": "s26", "verdict": "supported", "note": "The table shows Customer A at 14% for the three months ended Jul 28, 2024."}
+{"rid": "s12", "verdict": "supported", "note": "Automotive is 346 in the first (three months ended Jul 28, 2024) column of an in-millions table."}
+{"rid": "s32", "verdict": "supported", "note": "Compute & Networking operating income is 18,848 vs 6,728, a 180% change."}
+{"rid": "s37", "verdict": "supported", "note": "Note 7 states the fair value method and the quarterly review of classification."}
+{"rid": "s18", "verdict": "supported", "note": "The passage states the $1.4 billion exception and the availability of other offshore amounts without additional U.S. federal income tax."}
+{"rid": "s00", "verdict": "supported", "note": "Cost of revenue 4,045 and revenue 13,507 for the three months ended Jul 30, 2023 are stated, and the ratio is 29.9%."}
+{"rid": "s19", "verdict": "supported", "note": "The passage states each element, including possible exclusion from China and other markets such as the Middle East."}
+{"rid": "s35", "verdict": "supported", "note": "The Use of Estimates paragraph states this verbatim."}
+{"rid": "s05", "verdict": "partial", "note": "$26.3 billion and +154% are stated and Data Center growth is tied to Hopper, but networking is not named as a driver in the cited passage."}
