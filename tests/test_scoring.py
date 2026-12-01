@@ -226,3 +226,24 @@ def test_pipeline_report_separates_dev_and_test(tmp_path, monkeypatch):
     text = pipeline_report.write(cfg, tmp_path).read_text(encoding="utf-8")
     assert "`base`: one version (ccc)" in text and "`best`: 2 different versions" in text
     assert "no longer held out" in text and "Not run." not in text
+
+
+def test_counterfactual_figure_swap_and_verdict(monkeypatch):
+    import importlib.util
+    import os
+    from rag_eval import config
+    # The script sets RAG_PARSER when it is unset; keep that out of later tests.
+    monkeypatch.setenv("RAG_PARSER", os.environ.get("RAG_PARSER", "unstructured"))
+    spec = importlib.util.spec_from_file_location("counterfactual", config.ROOT / "scripts" / "counterfactual.py")
+    cf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cf)
+    assert cf.changed("30,040") == ("30,040", "35,147")
+    assert cf.changed("(0.68)") == ("0.68", "0.80") and cf.changed("75.1") == ("75.1", "87.9")
+    # Only the whole figure is replaced, not a longer number that contains it.
+    text, n = cf.swap("Revenue | 30,040 | 130,040 | 30,040.5", "30,040", "35,147")
+    assert (text, n) == ("Revenue | 35,147 | 130,040 | 30,040.5", 1)
+    assert cf.verdict("Revenue was $35.1 billion.", "30,040", "35,147") == "context"
+    assert cf.verdict("Revenue was $30.0 billion.", "30,040", "35,147") == "memory"
+    assert cf.verdict("The table says 35,147 but the parts sum to 30,040.", "30,040", "35,147") == "both"
+    assert cf.verdict("NOT FOUND.", "30,040", "35,147") == "neither"
+    assert cf.verdict("It was 29.1% of revenue in Q2 FY25.", "24.9", "29.1") == "context"
