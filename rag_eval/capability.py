@@ -314,6 +314,11 @@ def context_recall(cn, ctx, grader="model"):
         pts = [progscore.point(n, pool) for n in cn]
         if all(p is not None for p in pts):
             return sum(p == "covered" for p in pts) / len(cn), "program"
+        if os.environ.get("RAG_RECALL_MODEL", "1") == "0":
+            # Context recall is a diagnostic and does not enter "fully correct";
+            # it is the largest grading cost, so it can be skipped where the
+            # program cannot compute it.
+            return None, "skipped"
     st = llm.chat_json(CONTEXT_RECALL_SYSTEM, "Key points:\n" + "\n".join(
         f"{i + 1}. {n}" for i, n in enumerate(cn)) + f"\n\nPassages:\n{ctx}",
         model=config.CHECK_MODEL).get("stated") or []
