@@ -133,6 +133,8 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return FullDoc(chunks)
     if name == "perperiod":
         return PerPeriod(Dense(min_tokens, max_tokens))
+    if name == "docroute":
+        return DocRoute(Dense(min_tokens, max_tokens), chunks)
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))
@@ -183,6 +185,72 @@ class PerPeriod:
                     seen.add(lst[rank][0])
                     hits.append(lst[rank])
         return hits[: max(k, min(self.max_chunks, self.per_part * len(parts)))]
+
+
+ROUTE_DOC_SYSTEM = (
+    "A question is asked over the documents listed below. Write the search queries needed to "
+    "answer it: one per period (quarter, year, date) or entity it asks about, each a standalone "
+    "query naming that one period or entity; a question about one thing is one query, unchanged. "
+    "For each query give the number of the document that reports that period as its own "
+    "reporting period, or null when no listed document does or the question is not tied to "
+    "one document. At most four queries.\n"
+    'Reply as JSON: {"queries": [{"query": "...", "document": 0}]}'
+)
+
+
+class DocRoute:
+    """Choose the document first, then search inside it.
+
+    Filings of one company for different quarters read almost the same, so a
+    similarity search for "Q1 fiscal 2025 revenue" returns passages from other
+    quarters too. Here the model sees the list of documents (the source line
+    each chunk starts with), assigns each sub-query a document, and the search
+    keeps only that document's passages. The total stays at k passages, so a
+    comparison with plain top-k is like for like."""
+    name = "docroute"
+
+    def __init__(self, base, chunks, depth=80, threshold=config.DEFAULT_THRESHOLD):
+        self.base, self.depth, self.threshold = base, depth, threshold
+        self.docs = {}  # id prefix -> source label
+        for c in chunks:
+            prefix = c.id.split(":")[0] if ":" in c.id else ""
+            if prefix and prefix not in self.docs and c.text.startswith("[Source:"):
+                self.docs[prefix] = c.text.split("\n", 1)[0].strip("[]").replace("Source: ", "")
+        self.prefixes = list(self.docs)
+        self.parts, self.routes = {}, {}
+
+    def _plan(self, query):
+        if len(self.prefixes) < 2:
+            return [(query, None)]
+        menu = "\n".join(f"[{i}] {self.docs[p]}" for i, p in enumerate(self.prefixes))
+        out = llm.chat_json(ROUTE_DOC_SYSTEM, f"Documents:\n{menu}\n\nQuestion: {query}", model=config.CHAT_MODEL)
+        plan = []
+        for q in (out.get("queries") or [])[:4]:
+            if isinstance(q, dict) and isinstance(q.get("query"), str) and q["query"].strip():
+                d = q.get("document")
+                plan.append((q["query"], self.prefixes[d] if isinstance(d, int) and 0 <= d < len(self.prefixes) else None))
+        return plan or [(query, None)]
+
+    def _search(self, q, prefix, n):
+        if prefix is None:
+            return filter_by_threshold(self.base.search(q, n), self.threshold)
+        hits = [(c, s) for c, s in self.base.search(q, self.depth) if c.startswith(prefix + ":")]
+        return hits[:n]  # inside the chosen document the best passages are kept, whatever their score
+
+    def search(self, query, k):
+        plan = self._plan(query)
+        self.routes[query] = [p for _, p in plan]
+        if len(plan) > 1:
+            self.parts[query] = [q for q, _ in plan]
+        per = -(-k // len(plan))  # ceiling
+        lists = [self._search(q, p, per) for q, p in plan]
+        hits, seen = [], set()
+        for rank in range(per):
+            for lst in lists:
+                if rank < len(lst) and lst[rank][0] not in seen:
+                    seen.add(lst[rank][0])
+                    hits.append(lst[rank])
+        return hits[:k]
 
 
 class FullDoc:

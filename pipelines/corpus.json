@@ -87,6 +87,21 @@
         "k": 8,
         "system": "slotcheck"
       }
+    },
+    {
+      "name": "best_docroute",
+      "env": {
+        "RAG_EMBED_MODEL": "text-embedding-3-large",
+        "RAG_TRANSLATE": "1",
+        "RAG_CHAT_MODEL": "anthropic/claude-haiku-5.5"
+      },
+      "run": {
+        "retrievers": [
+          "docroute"
+        ],
+        "k": 8,
+        "system": "slotcheck"
+      }
     }
   ]
 }
