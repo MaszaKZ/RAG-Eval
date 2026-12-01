@@ -300,11 +300,58 @@ def load(name="items.jsonl"):
 
 # ---------------------------------------------------------------- scoring
 
+def context_recall(cn, ctx, grader="model"):
+    """Share of key points stated in the retrieved passages, and who decided.
+    With the cascade grader, key points that are all figures are checked by the
+    program against the passage text (no model call, any chunking)."""
+    if not cn:
+        return None, None
+    if not ctx:
+        return 0.0, "program"
+    if grader == "cascade":
+        from . import progscore
+        pool = progscore.answer_figures(ctx)
+        pts = [progscore.point(n, pool) for n in cn]
+        if all(p is not None for p in pts):
+            return sum(p == "covered" for p in pts) / len(cn), "program"
+    st = llm.chat_json(CONTEXT_RECALL_SYSTEM, "Key points:\n" + "\n".join(
+        f"{i + 1}. {n}" for i, n in enumerate(cn)) + f"\n\nPassages:\n{ctx}",
+        model=config.CHECK_MODEL).get("stated") or []
+    return sum(bool(x) for x in st[:len(cn)]) / len(cn), "model"
+
+
+def grade_answer(it, text, grader="model"):
+    """Points, behaviour and invented flag for one answer.
+
+    grader="cascade": the program grader's verdict is used when it is one of the
+    two kinds that matched the model grader on 99.6% and 100% of cached answers:
+    every key point is a figure and all are found (fully correct), or an
+    answerable item was refused. Everything else goes to the model grader."""
+    if grader == "cascade":
+        from . import progscore
+        g = progscore.grade(it, text)
+        refused = text.lstrip().upper().startswith("NOT FOUND")
+        all_numeric = all(p is not None for p in g["points"])
+        if (g["decided"] and g["full"] and all_numeric) or (it["expected"] == "answer" and refused):
+            return {"points": [p or "missing" for p in g["points"]], "behaviour_ok": bool(g["behaviour_ok"]),
+                    "invented": False, "reason": "graded by program", "graded_by": "program"}
+    sc = llm.chat_json(
+        ANSWER_SCORE_SYSTEM.format(missing=it.get("missing", "-"), truth=it.get("truth", "-")),
+        f"Question: {it['question']}\nExpected behaviour: {it['expected']}\nKey points:\n"
+        + ("\n".join(f"{i + 1}. {n}" for i, n in enumerate(it["nuggets"])) or "(none)")
+        + f"\n\nSystem answer: {text}", model=config.CHECK_MODEL)
+    return {"points": (sc.get("points") or [])[:len(it["nuggets"])], "behaviour_ok": bool(sc.get("behaviour_ok")),
+            "invented": bool(sc.get("invented")), "reason": sc.get("reason", ""), "graded_by": "model"}
+
+
 def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=config.DEFAULT_THRESHOLD,
-        include_unverified=False, system=None, tag="", cite=False, ids=None):
+        include_unverified=False, system=None, tag="", cite=False, ids=None, grader=None):
     """system: answer prompt variant passed to answer.answer; tag: suffix for
-    the result files, so variants of the RAG system can be compared."""
+    the result files, so variants of the RAG system can be compared.
+    grader: "model" (every answer graded by the model, the default) or
+    "cascade" (program first, model for the rest); RAG_GRADER sets the default."""
     from .answer import answer
+    grader = grader or os.environ.get("RAG_GRADER", "model")
     from .retrieve import build as build_ret
     items = [it for it in load() if it.get("verified") or include_unverified]
     if ids is not None:
@@ -318,26 +365,15 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
         def one(it):
             res = answer(it["question"], ret, by_id, k, threshold, system=system, cite=cite)
             ctx = "\n\n".join(f"[{c}] {by_id[c].text}" for c in res.get("retrieved", []))
-            recall = None
             # Computed results (a change, a percentage) are never stated in the
             # passages; context recall checks the raw facts they are computed from.
             cn = it.get("context_nuggets") or it["nuggets"]
             if ret.name == "fulldoc":
                 cn = []  # the whole filing is the context; nothing to measure
-            if cn and ctx:
-                st = llm.chat_json(CONTEXT_RECALL_SYSTEM, "Key points:\n" + "\n".join(
-                    f"{i + 1}. {n}" for i, n in enumerate(cn)) + f"\n\nPassages:\n{ctx}",
-                    model=config.CHECK_MODEL).get("stated") or []
-                recall = sum(bool(x) for x in st[:len(cn)]) / len(cn)
-            elif cn:
-                recall = 0.0
+            recall, recall_by = context_recall(cn, ctx, grader)
             text = res.get("answer", "") if res.get("found") else ("NOT FOUND. " + res.get("answer", ""))
-            sc = llm.chat_json(
-                ANSWER_SCORE_SYSTEM.format(missing=it.get("missing", "-"), truth=it.get("truth", "-")),
-                f"Question: {it['question']}\nExpected behaviour: {it['expected']}\nKey points:\n"
-                + ("\n".join(f"{i + 1}. {n}" for i, n in enumerate(it["nuggets"])) or "(none)")
-                + f"\n\nSystem answer: {text}", model=config.CHECK_MODEL)
-            pts = (sc.get("points") or [])[:len(it["nuggets"])]
+            sc = grade_answer(it, text, grader)
+            pts = sc["points"]
             return {"id": it["id"], "retriever": name, "capability": it["capability"],
                     "wording": it.get("wording", "original"), "parent": it.get("parent"),
                     "expected": it["expected"], "found": bool(res.get("found")), "answer": text,
@@ -345,8 +381,8 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "answer_recall": (sum(p == "covered" for p in pts) / len(it["nuggets"])) if it["nuggets"] else None,
                     "contradicted": any(p == "contradicted" for p in pts),
                     "points": pts,  # per key point, for rescoring on required points only
-                    "behaviour_ok": bool(sc.get("behaviour_ok")), "invented": bool(sc.get("invented")),
-                    "reason": sc.get("reason", ""),
+                    "behaviour_ok": sc["behaviour_ok"], "invented": sc["invented"],
+                    "reason": sc["reason"], "graded_by": sc["graded_by"], "recall_by": recall_by,
                     "route": getattr(ret, "routes", {}).get(it["question"]),
                     "cite": check_citations(res, by_id, res.get("retrieved", [])) if cite else None}
 

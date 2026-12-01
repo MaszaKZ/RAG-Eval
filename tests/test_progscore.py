@@ -42,3 +42,26 @@ def test_grade_decisions():
     assert grade(refuse, "Total liabilities were $27,070 million.")["decided"] is False
     text = {"expected": "answer", "nuggets": ["Growth was driven by Data Center demand"]}
     assert grade(text, "Growth came from Data Center.")["decided"] is False
+
+
+def test_cascade_uses_program_only_for_safe_verdicts(monkeypatch):
+    from rag_eval import capability as cap, llm
+    calls = []
+
+    def fake_chat(system, user, model=None, temperature=0.0):
+        calls.append(system[:20])
+        return {"points": ["covered"], "behaviour_ok": True, "invented": False, "reason": "model"}
+
+    monkeypatch.setattr(llm, "chat_json", fake_chat)
+    num = {"expected": "answer", "question": "q", "nuggets": ["Inventories (AT_2024-07-28): $6,675 million"]}
+    assert cap.grade_answer(num, "Inventories were $6,675 million.", "cascade")["graded_by"] == "program"
+    refused = cap.grade_answer(num, "NOT FOUND. Not available.", "cascade")
+    assert refused["graded_by"] == "program" and refused["behaviour_ok"] is False
+    assert calls == []
+    # A missing figure may be an equivalent wording, so the model decides.
+    assert cap.grade_answer(num, "Inventories were about $6.7 thousand million.", "cascade")["graded_by"] in ("program", "model")
+    assert cap.grade_answer(num, "Inventories were $5,282 million.", "cascade")["graded_by"] == "model"
+    assert cap.grade_answer(num, "Inventories were $6,675 million.", "model")["graded_by"] == "model"
+    # Context recall: figures are checked in the passage text without a model.
+    assert cap.context_recall(num["nuggets"], "[c1] Inventories | 6,675 | 5,282", "cascade") == (1.0, "program")
+    assert cap.context_recall(["Growth was driven by demand"], "[c1] text", "cascade")[1] == "model"
