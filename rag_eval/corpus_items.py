@@ -38,17 +38,58 @@ PHRASE = {
 QUARTER = re.compile(r"^Q([1-4])FY(\d\d)$")
 
 
-def latest_quarter(index):
-    qs = [f["period"] for f in index if QUARTER.match(f["period"])]
+def latest_quarter(index, min_facts=50):
+    """The newest quarter the corpus reports broadly. A handful of facts with a
+    mislabelled later period must not move it (large indexes only: with fewer
+    than min_facts facts in total, every quarter counts)."""
+    from collections import Counter
+    n = Counter(f["period"] for f in index if QUARTER.match(f["period"]))
+    floor = min_facts if sum(n.values()) >= 10 * min_facts else 1
+    qs = [p for p, c in n.items() if c >= floor]
     return max(qs, key=lambda p: (int(p[4:]), int(p[1]))) if qs else None
 
 
+PRE_SPLIT = ("fy24q1", "fy24q2", "fy24q3", "fy24k", "fy25q1")   # filed before the June 2024 ten-for-one split
+POST_SPLIT = ("fy25q2", "fy25q3")
+SHARE_WORDS = re.compile(r"\bshares?\b|per share|\beps\b", re.I)
+CHANGE_WORDS = re.compile(r"change|growth|increase|decrease|\byoy\b", re.I)
+
+
+def unit_class(f):
+    u = f.get("unit")
+    return "percent" if u == "percent" else "per_share" if u == "USD_per_share" else \
+        "shares" if u == "shares_millions" else "amount"
+
+
 def groups(index):
+    """Facts by (metric, scope, unit class). The unit class keeps a level and
+    its percentage change apart even when the metric names were merged."""
     by_key = {}
     for f in index:
         if f["kind"] == "number" and not f["period"].startswith("OTHER"):
-            by_key.setdefault(facts.key(f), []).append(f)
+            by_key.setdefault(facts.key(f) + (unit_class(f),), []).append(f)
     return by_key
+
+
+def split_sensitive(fs):
+    """Share counts and per-share amounts differ by ten between filings made
+    before and after the split, so quarters cannot be compared across it."""
+    return unit_class(fs[0]) in ("shares", "per_share") or bool(SHARE_WORDS.search(fs[0]["metric"]))
+
+
+def unclear_metric(fs):
+    """A percentage whose name says it is a change: 'X % change' does not say
+    against which period, so a question about it has no single answer."""
+    return unit_class(fs[0]) == "percent" and bool(CHANGE_WORDS.search(fs[0]["metric"]))
+
+
+def covered_periods(index, min_facts=50):
+    """Periods the corpus reports broadly. A metric missing for one of these is
+    more likely an extraction miss than a real gap, so it never becomes a
+    'refuse' or 'partial' label."""
+    from collections import Counter
+    n = Counter(f["period"] for f in index if f["kind"] == "number")
+    return {p for p, c in n.items() if c >= min_facts}
 
 
 def value(fs, period):
@@ -65,11 +106,17 @@ def value(fs, period):
 
 
 def restated(fs, period):
+    """(as first reported, as adjusted for the split): the same period in a
+    pre-split filing and a post-split filing, ten times apart. Share counts
+    grow by ten and per-share amounts shrink by ten, so the filing decides
+    which is the original, not the size."""
     vals = [f for f in fs if f["period"] == period and _num(f["value"]) not in (None, 0)]
     for a in vals:
         for b in vals:
-            if a["chunk"].split(":")[0] != b["chunk"].split(":")[0] and 9.5 <= _num(a["value"]) / _num(b["value"]) <= 10.5:
-                return a, b
+            if a["chunk"].split(":")[0] in PRE_SPLIT and b["chunk"].split(":")[0] in POST_SPLIT:
+                r = abs(_num(b["value"]) / _num(a["value"]))
+                if 9.5 <= r <= 10.5 or 0.095 <= r <= 0.105:
+                    return a, b
     return None
 
 
@@ -97,29 +144,35 @@ def generate(per_pattern=8, seed=0):
     def add(pattern, fs, periods):
         if sum(p["pattern"] == pattern for p in plans) < per_pattern:
             metric = fs[0]["metric"] + (f" for {fs[0]['scope']}" if fs[0].get("scope") else "")
-            plans.append({"pattern": pattern, "key": list(facts.key(fs[0])), "metric": metric, "periods": periods,
+            plans.append({"pattern": pattern, "key": list(facts.key(fs[0]) + (unit_class(fs[0]),)), "metric": metric, "periods": periods,
                           "template": _template(pattern, metric, periods)})
 
+    latest = latest_quarter(index)
     for fs in gs:
-        has = {f["period"] for f in fs}
-        if {"Q1FY25", "Q2FY25", "Q3FY25"} <= has:
+        if unclear_metric(fs):
+            continue
+        if split_sensitive(fs):
+            # Only the restatement pattern is safe across the stock split.
+            for p in ("Q1FY24", "Q2FY24", "Q3FY24", "Q1FY25"):
+                if restated(fs, p):
+                    add("restated", fs, [p])
+                    break
+            continue
+        ok = lambda p: value(fs, p) is not None  # noqa: E731  one agreed value in the index
+        if all(ok(p) for p in ("Q1FY25", "Q2FY25", "Q3FY25")):
             add("trend", fs, ["Q1FY25", "Q2FY25", "Q3FY25"])
         for a, b in (("Q1FY25", "Q3FY25"), ("Q1FY24", "Q3FY24")):
-            if {a, b} <= has:
+            if ok(a) and ok(b):
                 add("cross_compare", fs, [a, b])
                 break
         for y in ("FY24", "FY23"):
-            if y in has:
+            if ok(y):
                 add("annual", fs, [y])
                 break
-        if any(QUARTER.match(p) for p in has):
+        if latest and ok(latest):
             add("latest", fs, ["LATEST"])
             add("missing", fs, [rng.choice(["Q4FY25", "FY25", "Q1FY26"])])
-            add("partial", fs, ["Q3FY25", "Q4FY25"])
-        for p in ("Q1FY24", "Q2FY24", "Q3FY24"):
-            if restated(fs, p):
-                add("restated", fs, [p])
-                break
+            add("partial", fs, [latest, "Q4FY25"])
     phrased = bench._parallel(lambda pl: _phrase(pl["template"], rng.choice(PERSONAS)), plans)
     items = []
     for i, (pl, q) in enumerate(zip(plans, phrased)):
@@ -134,6 +187,7 @@ def label(items, by_id=None, confirm=True):
     index = facts.load_index()
     gs = groups(index)
     latest = latest_quarter(index)
+    covered = covered_periods(index)
 
     def one(it):
         fs = gs.get(tuple(it["key"]), [])
@@ -144,13 +198,18 @@ def label(items, by_id=None, confirm=True):
                 return dict(it, expected="drop", label_basis="restatement no longer found")
             orig, new = pair
             return dict(it, expected="answer", label_basis="restatement",
-                        nuggets=[f"Originally reported, before the June 2024 ten-for-one split: {_value_text(orig)}",
-                                 f"Adjusted for the split in later filings: {_value_text(new)}"],
+                        nuggets=[f"As first reported, before the June 2024 ten-for-one stock split: {_value_text(orig)}",
+                                 f"As restated in later filings to reflect the split: {_value_text(new)}"],
                         required=[False, True], fact_ids=[orig["id"], new["id"]],
                         evidence_chunks=sorted({orig["chunk"], new["chunk"]}), missing=None)
         found = {p: value(fs, p) for p in periods}
         present = [p for p in periods if found[p]]
         absent = [p for p in periods if not found[p]]
+        # A period the corpus covers but this metric lacks (or has conflicting
+        # values for) is more likely an extraction miss than a real gap.
+        doubtful = [p for p in absent if p in covered]
+        if doubtful:
+            return dict(it, expected="drop", label_basis=f"index lacks or conflicts on covered period {doubtful}")
         nuggets = [f"{it['metric']}, {PHRASE.get(p, p)}: {_value_text(found[p])}" for p in present]
         if it["pattern"] == "latest" and present:
             nuggets = [f"The most recent quarter is {PHRASE.get(latest, latest)}; {it['metric']}: "

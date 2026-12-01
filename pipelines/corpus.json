@@ -14,7 +14,7 @@
   },
   "items": {
     "generator": "corpus",
-    "per_pattern": 8,
+    "per_pattern": 25,
     "seed": 0
   },
   "review": {
