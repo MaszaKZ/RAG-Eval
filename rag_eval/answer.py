@@ -29,6 +29,16 @@ SYSTEM_SLOTCHECK = (
 )
 
 
+SYSTEM_SECTION = (
+    "You answer an overview question about {doc} using only the provided sections of the "
+    "filing. Give a complete answer: cover every distinct item the passages give that bears on "
+    "the question (each risk, each legal matter, each commitment, each segment's result and "
+    "driver, each outlook item), with its figures and periods, grouped and concise. Do not add "
+    "anything that is not in the passages, and say if part of the question is not covered. "
+    'Reply as JSON: {{"found": true|false, "answer": "...", "citations": ["c0001", ...]}}'
+)
+
+
 def build_prompt(question, chunks):
     parts = [f"The user asks: {question}", "Here are the relevant texts:"]
     for c in chunks:
@@ -48,6 +58,10 @@ def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
     if not context:
         return {"found": False, "answer": "", "citations": [], "retrieved": []}
     prompt = SYSTEM if system is None else SYSTEM_SLOTCHECK.format(doc=config.DOC_DESCRIPTION)
+    if getattr(retriever, "routes", {}).get(question) == "section":
+        # Whole sections were retrieved for an overview question: ask for a
+        # complete, itemized answer rather than a short precise one.
+        prompt = SYSTEM_SECTION.format(doc=config.DOC_DESCRIPTION)
     out = llm.chat_json(prompt, build_prompt(question, context))
     out["retrieved"] = [cid for cid, _ in hits]
     return out

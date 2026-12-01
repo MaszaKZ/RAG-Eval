@@ -1,0 +1,144 @@
+"""Section-level retrieval for questions that need a whole section.
+
+Top-k passage retrieval cannot answer "what risks does the filing describe" or
+"what legal proceedings are there": the answer runs across a section that is
+many passages long. This module adds:
+
+- a section index: every chunk belongs to the Item or Note heading before it;
+  each section gets a short model-written description of what it covers,
+  which is embedded;
+- a router (run with the system's own answer model): does the question need a
+  whole section, or one or a few passages?
+- a Routed retriever: section questions get every passage of the closest one
+  or two sections; passage questions go to the base retriever unchanged
+  (dense with the similarity threshold), so only routed questions change.
+"""
+import json
+import re
+import threading
+
+import numpy as np
+
+from . import config, llm
+from .ingest import load_chunks
+from .retrieve import Dense, filter_by_threshold
+
+HEADING = re.compile(r"(?m)^(Item \d+[A-Z]?\.\s+[A-Z][^\n|]{3,140}|Note \d+ - [^\n]{3,140})$")
+
+SUMMARY_SYSTEM = (
+    "Describe in three to five sentences what this section of {doc} covers: its topics, the "
+    "kinds of figures or statements it gives and the periods. Write it so that a search for "
+    "questions on these topics would find it. "
+    'Reply as JSON: {{"summary": "..."}}'
+)
+
+ROUTE_SYSTEM = (
+    "Decide how to find the answer to a question about {doc}.\n"
+    "section: the answer needs a whole section read through, because the question asks for a "
+    "list or overview of everything on a topic (all the risks, all legal matters, all "
+    "commitments, how results break down across segments, the outlook, what the market risk "
+    "disclosures say).\n"
+    "passages: one or a few specific passages answer it (a figure, a change, the reason for "
+    "one result, one policy, term or event).\n"
+    'Reply as JSON: {{"route": "section|passages"}}'
+)
+
+
+SELECT_SYSTEM = (
+    "A question about {doc} needs a whole section read. Below is the list of the filing's "
+    "sections with a short description of each. Choose up to three sections that together "
+    "contain the full answer. Choose the section that holds the content itself, not one that "
+    "only refers to another (e.g. if Legal Proceedings points to a note, choose that note too). "
+    'Reply as JSON: {{"sections": [indexes]}}'
+)
+
+
+def _path():
+    tag = f"{config.PARSER}_{config.CHUNK_MIN_TOKENS}_{config.CHUNK_MAX_TOKENS}"
+    return config.DATA / f"sections_{tag}.json"
+
+
+def build_sections():
+    chunks = load_chunks()
+    marks = []  # (chunk index, char position, title)
+    for i, c in enumerate(chunks):
+        for m in HEADING.finditer(c.text):
+            marks.append((i, m.start(), " ".join(m.group(1).split())))
+    sections, current = [], {"title": "Cover and contents", "chunks": []}
+    mi = 0
+    for i, c in enumerate(chunks):
+        # A heading in the first third of a chunk starts the section at that chunk.
+        while mi < len(marks) and (marks[mi][0] < i or (marks[mi][0] == i and marks[mi][1] <= len(c.text) / 3)):
+            if current["chunks"]:
+                sections.append(current)
+            current = {"title": marks[mi][2], "chunks": []}
+            mi += 1
+        current["chunks"].append(c.id)
+        while mi < len(marks) and marks[mi][0] == i:  # heading later in this chunk
+            if current["chunks"]:
+                sections.append(current)
+            current = {"title": marks[mi][2], "chunks": [c.id]}
+            mi += 1
+    sections.append(current)
+    by_id = {c.id: c for c in chunks}
+    system = SUMMARY_SYSTEM.format(doc=config.DOC_DESCRIPTION)
+    for s in sections:
+        text = "\n\n".join(by_id[c].text for c in s["chunks"])[:40000]
+        s["summary"] = llm.chat_json(system, f"Section: {s['title']}\n\n{text}",
+                                     model=config.CHECK_MODEL).get("summary", "")
+    vecs = llm.embed([f"{s['title']}. {s['summary']}" for s in sections])
+    for s, v in zip(sections, vecs):
+        s["vector"] = v
+    _path().write_text(json.dumps(sections, ensure_ascii=False), encoding="utf-8")
+    for s in sections:
+        print(f"{len(s['chunks']):3d} chunks  {s['title'][:80]}")
+    return sections
+
+
+def load_sections():
+    if not _path().exists():
+        return build_sections()
+    return json.loads(_path().read_text(encoding="utf-8"))
+
+
+class Routed:
+    """Section questions: all passages of the closest section (and the next one
+    if it scores within `margin`), capped at `max_chunks`. Other questions: the
+    base retriever, with the dense similarity threshold."""
+    name = "routed"
+
+    def __init__(self, base=None, margin=0.03, max_chunks=40, threshold=config.DEFAULT_THRESHOLD):
+        self.base = base or Dense()
+        self.sections = load_sections()
+        m = np.array([s["vector"] for s in self.sections])
+        self.mat = m / np.linalg.norm(m, axis=1, keepdims=True)
+        self.margin, self.max_chunks, self.threshold = margin, max_chunks, threshold
+        self.routes = {}
+        self._lock = threading.Lock()
+
+    def route(self, query):
+        out = llm.chat_json(ROUTE_SYSTEM.format(doc=config.DOC_DESCRIPTION), query, model=config.CHAT_MODEL)
+        return "section" if out.get("route") == "section" else "passages"
+
+    def search(self, query, k):
+        r = self.route(query)
+        with self._lock:
+            self.routes[query] = r
+        if r == "passages":
+            return filter_by_threshold(self.base.search(query, k), self.threshold)
+        chosen = self.select(query)
+        ids = list(dict.fromkeys(c for i in chosen for c in self.sections[i]["chunks"]))[: self.max_chunks]
+        return [(c, 1.0) for c in ids]
+
+    def select(self, query):
+        """The system's answer model picks sections from their titles and
+        descriptions; embedding similarity alone confused 'Risk Factors' with
+        'Market Risk' and stopped at sections that only point elsewhere."""
+        menu = "\n".join(f"[{i}] {s['title']}: {s['summary']}" for i, s in enumerate(self.sections))
+        out = llm.chat_json(SELECT_SYSTEM.format(doc=config.DOC_DESCRIPTION),
+                            f"Question: {query}\n\nSections:\n{menu}", model=config.CHAT_MODEL)
+        picks = [i for i in (out.get("sections") or []) if isinstance(i, int) and 0 <= i < len(self.sections)]
+        if picks:
+            return picks[:3]
+        q = np.array(llm.embed([query])[0])
+        return [int(np.argmax(self.mat @ (q / np.linalg.norm(q))))]

@@ -63,6 +63,9 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return Dense(min_tokens, max_tokens)
     if name == "hybrid":
         return Hybrid([Dense(min_tokens, max_tokens), BM25(chunks)])
+    if name == "routed":
+        from .sections import Routed
+        return Routed(Dense(min_tokens, max_tokens))
     raise ValueError(name)
 
 

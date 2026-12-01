@@ -298,7 +298,8 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "answer_recall": (sum(p == "covered" for p in pts) / len(it["nuggets"])) if it["nuggets"] else None,
                     "contradicted": any(p == "contradicted" for p in pts),
                     "behaviour_ok": bool(sc.get("behaviour_ok")), "invented": bool(sc.get("invented")),
-                    "reason": sc.get("reason", "")}
+                    "reason": sc.get("reason", ""),
+                    "route": getattr(ret, "routes", {}).get(it["question"])}
 
         rows_out += bench._parallel(one, items)
     report = summarize(rows_out, retrievers)
