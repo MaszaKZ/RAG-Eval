@@ -1,0 +1,344 @@
+{
+  "fulldoc": {
+    "compute": {
+      "n": 10,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "false_premise": {
+      "n": 7,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "find": {
+      "n": 17,
+      "context_recall": null,
+      "answer_recall": [
+        0.9787581699346406,
+        0.94281045751634,
+        1.0
+      ],
+      "fully_correct": [
+        0.8823529411764706,
+        0.7058823529411765,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "integrate": {
+      "n": 5,
+      "context_recall": null,
+      "answer_recall": [
+        0.9349999999999999,
+        0.8550000000000001,
+        1.0
+      ],
+      "fully_correct": [
+        0.6,
+        0.2,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "partial": {
+      "n": 10,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "read_precisely": {
+      "n": 15,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "refuse": {
+      "n": 11,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "robust_wording:casual": {
+      "n": 25,
+      "context_recall": null,
+      "answer_recall": [
+        0.9866666666666667,
+        0.96,
+        1.0
+      ],
+      "fully_correct": [
+        0.96,
+        0.88,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "robust_wording:chinese": {
+      "n": 26,
+      "context_recall": null,
+      "answer_recall": [
+        0.9903846153846154,
+        0.9711538461538461,
+        1.0
+      ],
+      "fully_correct": [
+        0.9615384615384616,
+        0.8846153846153846,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "robust_wording:keywords": {
+      "n": 9,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "robust_wording:paraphrase": {
+      "n": 30,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "summarize": {
+      "n": 7,
+      "context_recall": null,
+      "answer_recall": [
+        0.7462366525557592,
+        0.6588345864661653,
+        0.833109559613319
+      ],
+      "fully_correct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

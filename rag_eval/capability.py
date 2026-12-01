@@ -277,6 +277,8 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
             # Computed results (a change, a percentage) are never stated in the
             # passages; context recall checks the raw facts they are computed from.
             cn = it.get("context_nuggets") or it["nuggets"]
+            if ret.name == "fulldoc":
+                cn = []  # the whole filing is the context; nothing to measure
             if cn and ctx:
                 st = llm.chat_json(CONTEXT_RECALL_SYSTEM, "Key points:\n" + "\n".join(
                     f"{i + 1}. {n}" for i, n in enumerate(cn)) + f"\n\nPassages:\n{ctx}",

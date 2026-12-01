@@ -113,6 +113,8 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return Hybrid([Dense(min_tokens, max_tokens), BM25(chunks)])
     if name == "rerank":
         return Rerank(Dense(min_tokens, max_tokens), chunks)
+    if name == "fulldoc":
+        return FullDoc(chunks)
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))
@@ -124,3 +126,15 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
 
 def filter_by_threshold(hits, threshold):
     return [(cid, s) for cid, s in hits if s >= threshold]
+
+
+class FullDoc:
+    """No retrieval: every passage, in document order. The baseline that tells
+    whether retrieval helps at all on a document that fits in the context."""
+    name = "fulldoc"
+
+    def __init__(self, chunks):
+        self.ids = [c.id for c in chunks]
+
+    def search(self, query, k):
+        return [(cid, 1.0) for cid in self.ids]

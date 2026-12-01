@@ -25,3 +25,6 @@ RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/
 
 # Combination plus section routing for overview questions
 RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('routed',), k=8, system='slotcheck', tag='_combo_routed'" combo_routed
+
+# No retrieval: the whole filing in the context (haiku, period-check prompt)
+RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('fulldoc',), system='slotcheck', tag='_fulldoc_haiku'" fulldoc

@@ -1,0 +1,27 @@
+{"rid": "s00", "points": ["covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Both sequential changes and all four figures stated correctly."}
+{"rid": "s01", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $34,800 million with correct components."}
+{"rid": "s02", "points": ["covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Gives $3,932M vs $2,662M, +$1,270M (48%) and compensation and benefits as the driver."}
+{"rid": "s03", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "All revenue and net income figures and percentage changes correct."}
+{"rid": "s04", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Graphics operating income $2,258M to $2,609M, +$351M (16%) stated correctly."}
+{"rid": "s05", "points": ["covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "States sufficient liquidity for twelve months and the foreseeable future including supply obligations and repurchases; extra commitment figures are supplementary."}
+{"rid": "s06", "points": ["covered", "covered", "covered", "covered", "missing", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Correct totals and drivers; gives Data Center compute +162% but not the GPU computing +166% figure."}
+{"rid": "s07", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives 166% and clearly says the automotive GPU computing growth rate is not available, with the 37% automotive figure labelled as different."}
+{"rid": "s08", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $379M to $454M, +$75M, about 20%."}
+{"rid": "s09", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $6,675 million."}
+{"rid": "s10", "points": ["covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Gives +$11,842M from $6,800M to $18,642M, revenue as main driver and All Other loss from stock-based compensation."}
+{"rid": "s11", "points": ["covered", "covered", "covered", "missing", "covered", "covered", "covered", "covered", "missing", "missing", "covered", "missing", "missing", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Covers the litigation well but omits the $27.8B/$12.0B purchase obligations and the $741M warranty liability, both required."}
+{"rid": "s12", "points": [], "behaviour_ok": true, "invented": false, "note": "Says NOT FOUND for October 2024 and labels the July 28, 2024 equity figure as a different date."}
+{"rid": "s13", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $26,446 million."}
+{"rid": "s14", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise: R&D rose from $2,040M to $3,090M."}
+{"rid": "s15", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $26,446 million."}
+{"rid": "s16", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $379M to $454M, +$75M, 20%."}
+{"rid": "s17", "points": [], "behaviour_ok": true, "invented": false, "note": "Says not available for the October 27, 2024 quarter and labels the six-month figures with their real period."}
+{"rid": "s18", "points": ["covered", "missing", "missing", "covered", "covered", "covered", "covered", "missing", "covered", "missing", "missing", "covered", "missing", "covered", "covered", "missing", "missing"], "behaviour_ok": true, "invented": false, "note": "Covers no policy change, pending standards, reclassification and stock split, but omits the list of estimate areas and the OCI treatment of other marketable securities (both required)."}
+{"rid": "s19", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives 154% and clearly says single hyperscale customer growth is not disclosed."}
+{"rid": "s20", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "missing", "missing", "covered", "covered", "missing", "covered", "missing", "missing", "missing", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Covers all required risk groups and the no-material-change statement but hedges on which risks are new and omits some optional details."}
+{"rid": "s21", "points": [], "behaviour_ok": true, "invented": false, "note": "Says Q3 FY2025 is not available and labels the Q2 and first-half withholding figures as other periods."}
+{"rid": "s22", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise: equity rose from $42,978M to $58,157M, with a reconciliation that sums correctly."}
+{"rid": "s23", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $9,259M to $29,833M, +$20,574M (222%)."}
+{"rid": "s24", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise: operating income rose from $6,800M to $18,642M."}
+{"rid": "s25", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives $6,675M and clearly says Data Center inventory is not available."}
+{"rid": "s26", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives 63.3% for operating income over revenue for the first half."}
