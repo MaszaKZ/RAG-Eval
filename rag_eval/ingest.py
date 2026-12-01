@@ -58,6 +58,76 @@ def load_paragraphs(pdf_path=config.PDF_PATH):
     return paras
 
 
+def _html_rows(html):
+    """Rows of cell texts from unstructured's text_as_html table output."""
+    from html.parser import HTMLParser
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.rows, self.row, self.cell = [], None, None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "tr":
+                self.row = []
+            elif tag in ("td", "th"):
+                self.cell = []
+
+        def handle_endtag(self, tag):
+            if tag in ("td", "th") and self.cell is not None and self.row is not None:
+                self.row.append(_norm("".join(self.cell)))
+                self.cell = None
+            elif tag == "tr" and self.row is not None:
+                self.rows.append(self.row)
+                self.row = None
+
+        def handle_data(self, data):
+            if self.cell is not None:
+                self.cell.append(data)
+
+    p = P()
+    p.feed(html)
+    return p.rows
+
+
+def load_paragraphs_hires(pdf_path=config.PDF_PATH):
+    """unstructured 'hi_res' with table structure (the assignment's library):
+    a layout model finds text blocks and tables, a table model splits tables
+    into cells, and OCR reads the cells. Tables become the same row format as
+    the PyMuPDF parser. Needs Poppler and Tesseract; paths come from
+    RAG_POPPLER_BIN and RAG_TESSERACT_DIR. The parse is cached."""
+    cache = config.DATA / "hires_elements.json"
+    if not cache.exists():
+        os.environ.setdefault("UNSTRUCTURED_DISABLE_NOTICE", "1")
+        extra = [os.environ.get("RAG_POPPLER_BIN", ""), os.environ.get("RAG_TESSERACT_DIR", "")]
+        os.environ["PATH"] = os.pathsep.join([p for p in extra if p] + [os.environ.get("PATH", "")])
+        from unstructured.partition.pdf import partition_pdf
+        els = partition_pdf(filename=str(pdf_path), strategy="hi_res", infer_table_structure=True,
+                            languages=["eng"])
+        cache.write_text(json.dumps([{"category": e.category, "text": str(e),
+                                      "page": e.metadata.page_number or 0,
+                                      "html": getattr(e.metadata, "text_as_html", None)}
+                                     for e in els], ensure_ascii=False), encoding="utf-8")
+    paras = []
+    for e in json.loads(cache.read_text(encoding="utf-8")):
+        if e["category"] == "Table" and e.get("html"):
+            rows = [[c for c in r if c and c not in ("$", "%")] for r in _html_rows(e["html"])]
+            rows = [r for r in rows if r]
+            header_lines = []
+            while rows and _header_like(rows[0]):
+                header_lines.append(" ".join(rows.pop(0)))
+            header = f"[Columns: {' / '.join(header_lines)}]" if header_lines else ""
+            for n, cells in enumerate(rows):
+                if header and n % 10 == 0:
+                    paras.append(Paragraph(header, e["page"]))
+                paras.append(Paragraph(" | ".join(cells), e["page"]))
+        else:
+            text = _norm(e["text"])
+            if text:
+                paras.append(Paragraph(text, e["page"]))
+    return paras
+
+
 def load_paragraphs_tables(pdf_path=config.PDF_PATH):
     """Table-aware parse with PyMuPDF. Text blocks outside tables become
     paragraphs as usual; each table row becomes one paragraph that keeps its
@@ -271,7 +341,8 @@ def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_M
 def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, embed=True):
     from . import llm
     enc = tiktoken.get_encoding(config.TOKENIZER)
-    paras = load_paragraphs_tables() if config.PARSER == "tables" else load_paragraphs()
+    paras = (load_paragraphs_tables() if config.PARSER == "tables" else
+             load_paragraphs_hires() if config.PARSER == "hires" else load_paragraphs())
     doc = build_document(paras)
     save_document(doc)
     chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)

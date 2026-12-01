@@ -66,6 +66,9 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))
+    if name == "decomposed":
+        from .sections import Decomposed
+        return Decomposed(Dense(min_tokens, max_tokens))
     raise ValueError(name)
 
 

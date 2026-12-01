@@ -1,0 +1,9 @@
+set -e
+export RAG_BENCH_DIR=benchmark_v3
+R() { .venv/Scripts/python -u -c "from rag_eval import capability as cap; cap.run($1)" > /dev/null 2>&1 && echo "done: $2 $1"; }
+RAG_PARSER=unstructured R "tag='_unstructured'" unstructured
+RAG_PARSER=tables R "" tables
+RAG_PARSER=tables R "system='slotcheck', tag='_slotcheck'" tables
+RAG_PARSER=tables R "retrievers=('routed',), system='slotcheck', tag='_routed'" tables
+RAG_PARSER=tables R "retrievers=('decomposed',), system='slotcheck', tag='_decomposed2'" tables
+RAG_PARSER=hires R "retrievers=('dense',), system='slotcheck', tag='_hires_slotcheck'" hires

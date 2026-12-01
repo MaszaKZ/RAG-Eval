@@ -142,3 +142,50 @@ class Routed:
             return picks[:3]
         q = np.array(llm.embed([query])[0])
         return [int(np.argmax(self.mat @ (q / np.linalg.norm(q))))]
+
+
+DECOMPOSE_SYSTEM = (
+    "Split a question about {doc} into the separate pieces of information it asks for, as "
+    "self-contained search questions (one to four), each keeping the period and scope it "
+    "needs. A question that asks for one thing stays as one. "
+    'Reply as JSON: {{"parts": ["...", ...]}}'
+)
+
+
+class Decomposed(Routed):
+    """Routed retrieval plus question splitting: a compound question ("revenue and
+    net income, and how they compare with last quarter and last year") is split
+    into parts, each part retrieves its own top passages, and the answer step is
+    told to answer every part. Single-part questions are unchanged."""
+    name = "decomposed"
+
+    def __init__(self, base=None, per_part=3, max_chunks_parts=12, **kw):
+        super().__init__(base, **kw)
+        self.per_part, self.max_chunks_parts = per_part, max_chunks_parts
+        self.parts = {}
+
+    def search(self, query, k):
+        r = self.route(query)
+        with self._lock:
+            self.routes[query] = r
+        if r == "section":
+            chosen = self.select(query)
+            ids = list(dict.fromkeys(c for i in chosen for c in self.sections[i]["chunks"]))[: self.max_chunks]
+            return [(c, 1.0) for c in ids]
+        out = llm.chat_json(DECOMPOSE_SYSTEM.format(doc=config.DOC_DESCRIPTION), query, model=config.CHAT_MODEL)
+        parts = [p for p in (out.get("parts") or []) if isinstance(p, str) and p.strip()][:4] or [query]
+        with self._lock:
+            self.parts[query] = parts
+        if len(parts) == 1:
+            return filter_by_threshold(self.base.search(query, k), self.threshold)
+        # The whole question's own passages come first: retrieving only by the
+        # parts lost passages that answer the question as a whole (e.g. the MD&A
+        # summary of sequential changes), and the answer then said "not available".
+        hits = list(filter_by_threshold(self.base.search(query, k), self.threshold))
+        seen = {cid for cid, _ in hits}
+        for p in parts:
+            for cid, s in filter_by_threshold(self.base.search(p, self.per_part), self.threshold):
+                if cid not in seen:
+                    seen.add(cid)
+                    hits.append((cid, s))
+        return hits[: self.max_chunks_parts]

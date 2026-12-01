@@ -39,8 +39,13 @@ SYSTEM_SECTION = (
 )
 
 
-def build_prompt(question, chunks):
-    parts = [f"The user asks: {question}", "Here are the relevant texts:"]
+def build_prompt(question, chunks, sub_questions=None):
+    parts = [f"The user asks: {question}"]
+    if sub_questions and len(sub_questions) > 1:
+        # A compound question: list its parts so none is skipped in the answer.
+        parts.append("The question has these parts; answer each one in turn, and say plainly "
+                     "if a part is not available:\n" + "\n".join(f"- {q}" for q in sub_questions))
+    parts.append("Here are the relevant texts:")
     for c in chunks:
         parts.append(f"[{c.id}] (pages {c.page_start}-{c.page_end})\n{c.text}")
     parts.append("Please generate an answer.")
@@ -62,6 +67,7 @@ def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
         # Whole sections were retrieved for an overview question: ask for a
         # complete, itemized answer rather than a short precise one.
         prompt = SYSTEM_SECTION.format(doc=config.DOC_DESCRIPTION)
-    out = llm.chat_json(prompt, build_prompt(question, context))
+    out = llm.chat_json(prompt, build_prompt(question, context,
+                                             getattr(retriever, "parts", {}).get(question)))
     out["retrieved"] = [cid for cid, _ in hits]
     return out

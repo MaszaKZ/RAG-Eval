@@ -297,6 +297,7 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "retrieved": res.get("retrieved", []), "context_recall": recall,
                     "answer_recall": (sum(p == "covered" for p in pts) / len(it["nuggets"])) if it["nuggets"] else None,
                     "contradicted": any(p == "contradicted" for p in pts),
+                    "points": pts,  # per key point, for rescoring on required points only
                     "behaviour_ok": bool(sc.get("behaviour_ok")), "invented": bool(sc.get("invented")),
                     "reason": sc.get("reason", ""),
                     "route": getattr(ret, "routes", {}).get(it["question"])}
@@ -408,3 +409,33 @@ def compare(tag_a="", tag_b="_slotcheck", retrievers=("bm25", "dense", "hybrid")
                   f"{e['invented'][0]:.2f} -> {e['invented'][1]:.2f} | "
                   + (f"{orr[0]:.2f} -> {orr[1]:.2f}" if orr else "-") + " |")
     return out
+
+
+def strict_full(row, item):
+    """Fully correct on the required key points: every required point covered,
+    none contradicted, and the expected behaviour. Supporting points count only
+    toward answer recall. Items without a 'required' list require every point."""
+    if not item["nuggets"]:
+        return row["behaviour_ok"]
+    pts = row.get("points") or []
+    req = item.get("required") or [True] * len(item["nuggets"])
+    if len(pts) < len(req):
+        return False
+    need = [p for p, r in zip(pts, req) if r]
+    return all(p == "covered" for p in need) and not any(p == "contradicted" for p in pts) and row["behaviour_ok"]
+
+
+def rescore(tags, retrievers=None):
+    """Recompute the capability table for several saved runs under the current
+    items (dropped variants removed, required points applied)."""
+    items = {it["id"]: it for it in load()}
+    table = defaultdict(dict)
+    for tag in tags:
+        for r in _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl"):
+            it = items.get(r["id"])
+            if it is None or not it.get("verified") or (retrievers and r["retriever"] not in retrievers):
+                continue
+            cap = it["capability"] if it.get("wording", "original") == "original" else "robust_wording"
+            for c in (cap, "ALL"):
+                table[(tag, r["retriever"])].setdefault(c, []).append(r | {"_full": strict_full(r, it)})
+    return table
