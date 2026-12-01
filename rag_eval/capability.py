@@ -259,7 +259,9 @@ def load(name="items.jsonl"):
 # ---------------------------------------------------------------- scoring
 
 def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=config.DEFAULT_THRESHOLD,
-        include_unverified=False):
+        include_unverified=False, system=None, tag=""):
+    """system: answer prompt variant passed to answer.answer; tag: suffix for
+    the result files, so variants of the RAG system can be compared."""
     from .answer import answer
     from .retrieve import build as build_ret
     items = [it for it in load() if it.get("verified") or include_unverified]
@@ -269,7 +271,7 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
         ret = build_ret(name)
 
         def one(it):
-            res = answer(it["question"], ret, by_id, k, threshold)
+            res = answer(it["question"], ret, by_id, k, threshold, system=system)
             ctx = "\n\n".join(f"[{c}] {by_id[c].text}" for c in res.get("retrieved", []))
             recall = None
             # Computed results (a change, a percentage) are never stated in the
@@ -302,10 +304,10 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
     report = summarize(rows_out, retrievers)
     out_dir = config.ROOT / "results_v3"
     out_dir.mkdir(exist_ok=True)
-    with open(out_dir / "capability_rows.jsonl", "w", encoding="utf-8") as f:
+    with open(out_dir / f"capability_rows{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows_out:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    (out_dir / "capability_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False),
+    (out_dir / f"capability_report{tag}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False),
                                                      encoding="utf-8")
     print_report(report, retrievers)
     return report
@@ -354,3 +356,54 @@ def print_report(report, retrievers):
             print(f"| {name} | {cap} | {e['n']} | {_f(e['context_recall'])} | {_f(e['answer_recall'])} | "
                   f"{_f(e['fully_correct'])} | {_f(e['behaviour_ok'])} | {_f(e['contradicted'])} | "
                   f"{_f(e['invented'])} |")
+
+
+def compare(tag_a="", tag_b="_slotcheck", retrievers=("bm25", "dense", "hybrid")):
+    """Paired before/after comparison of two runs of the RAG system, per
+    capability: fully correct, behaviour, invented answers, and over-refusal
+    (answer items the system declined to answer)."""
+    def rows(tag):
+        return {(r["retriever"], r["id"]): r for r in
+                _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl")}
+    a, b = rows(tag_a), rows(tag_b)
+    full = lambda r: (r["answer_recall"] == 1.0 and not r["contradicted"] and r["behaviour_ok"]) \
+        if r["answer_recall"] is not None else r["behaviour_ok"]
+    out = {}
+    for name in retrievers:
+        caps = defaultdict(list)
+        for key, ra in a.items():
+            if key[0] != name or key not in b:
+                continue
+            rb = b[key]
+            cap = ra["capability"] if ra["wording"] == "original" else "robust_wording"
+            caps[cap].append((ra, rb))
+            caps["ALL"].append((ra, rb))
+        out[name] = {}
+        for cap, pairs in sorted(caps.items()):
+            fa = [float(full(x)) for x, _ in pairs]
+            fb = [float(full(y)) for _, y in pairs]
+            ans = [(x, y) for x, y in pairs if x["expected"] == "answer"]
+            out[name][cap] = {
+                "n": len(pairs),
+                "fully_correct": (sum(fa) / len(fa), sum(fb) / len(fb)),
+                "p_not_better": metrics.paired_bootstrap(fa, fb),
+                "behaviour_ok": (sum(x["behaviour_ok"] for x, _ in pairs) / len(pairs),
+                                 sum(y["behaviour_ok"] for _, y in pairs) / len(pairs)),
+                "invented": (sum(x["invented"] for x, _ in pairs) / len(pairs),
+                             sum(y["invented"] for _, y in pairs) / len(pairs)),
+                "over_refusal": ((sum(not x["found"] for x, _ in ans) / len(ans),
+                                  sum(not y["found"] for _, y in ans) / len(ans)) if ans else None),
+            }
+    path = config.ROOT / "results_v3" / f"compare{tag_a or '_baseline'}{tag_b}.json"
+    path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print("| retriever | capability | n | fully correct before -> after | P(not better) | "
+          "behaviour ok | invented | refused answerable |")
+    print("|---|---|---|---|---|---|---|---|")
+    for name in retrievers:
+        for cap, e in out[name].items():
+            orr = e["over_refusal"]
+            print(f"| {name} | {cap} | {e['n']} | {e['fully_correct'][0]:.2f} -> {e['fully_correct'][1]:.2f} | "
+                  f"{e['p_not_better']:.2f} | {e['behaviour_ok'][0]:.2f} -> {e['behaviour_ok'][1]:.2f} | "
+                  f"{e['invented'][0]:.2f} -> {e['invented'][1]:.2f} | "
+                  + (f"{orr[0]:.2f} -> {orr[1]:.2f}" if orr else "-") + " |")
+    return out
