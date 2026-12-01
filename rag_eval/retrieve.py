@@ -131,6 +131,8 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return Rerank(Dense(min_tokens, max_tokens), chunks)
     if name == "fulldoc":
         return FullDoc(chunks)
+    if name == "perperiod":
+        return PerPeriod(Dense(min_tokens, max_tokens))
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))
@@ -142,6 +144,45 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
 
 def filter_by_threshold(hits, threshold):
     return [(cid, s) for cid, s in hits if s >= threshold]
+
+
+SPLIT_SYSTEM = (
+    "A question is asked over a collection of documents. If it asks about several periods "
+    "(quarters, years, dates) or several entities, write one standalone search query for each, "
+    "repeating what is asked and naming that one period or entity. If it asks about one thing, "
+    "return the question unchanged as the only query. At most four queries. "
+    'Reply as JSON: {"queries": ["...", ...]}'
+)
+
+
+class PerPeriod:
+    """One search per period or entity the question names, merged in turn.
+
+    A question about three quarters needs passages from three filings, but a
+    single top-k search often returns k passages from one of them. Each
+    sub-query gets its own top passages; results are interleaved so every
+    sub-query is represented before any gets a second passage. A question with
+    one part is searched as usual."""
+    name = "perperiod"
+
+    def __init__(self, base, per_part=4, max_chunks=12, threshold=config.DEFAULT_THRESHOLD):
+        self.base, self.per_part, self.max_chunks, self.threshold = base, per_part, max_chunks, threshold
+        self.parts = {}
+
+    def search(self, query, k):
+        out = llm.chat_json(SPLIT_SYSTEM, query, model=config.CHAT_MODEL)
+        parts = [p for p in (out.get("queries") or []) if isinstance(p, str) and p.strip()][:4] or [query]
+        if len(parts) == 1:
+            return filter_by_threshold(self.base.search(query, k), self.threshold)
+        self.parts[query] = parts
+        lists = [filter_by_threshold(self.base.search(p, self.per_part), self.threshold) for p in parts]
+        hits, seen = [], set()
+        for rank in range(self.per_part):
+            for lst in lists:
+                if rank < len(lst) and lst[rank][0] not in seen:
+                    seen.add(lst[rank][0])
+                    hits.append(lst[rank])
+        return hits[: max(k, min(self.max_chunks, self.per_part * len(parts)))]
 
 
 class FullDoc:
