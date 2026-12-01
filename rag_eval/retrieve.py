@@ -20,10 +20,58 @@ class Dense:
         self.col = get_collection(min_tokens, max_tokens)
 
     def search(self, query, k):
-        vec = llm.embed([query])[0]
+        vec = llm.embed([translate(query)])[0]
         res = self.col.query(query_embeddings=[vec], n_results=k)
         # Chroma's cosine distance is 1 - cosine similarity.
         return [(i, 1.0 - d) for i, d in zip(res["ids"][0], res["distances"][0])]
+
+
+TRANSLATE_SYSTEM = (
+    "Translate this search query into English for searching an English company filing. Keep "
+    "every figure, period and name. Reply as JSON: {\"query\": \"...\"}"
+)
+
+
+def translate(query):
+    """With RAG_TRANSLATE=1, queries containing CJK characters are translated to
+    English before retrieval, using the system's answer model."""
+    if not config.TRANSLATE_QUERIES or not re.search(r"[぀-ヿ㐀-鿿]", query):
+        return query
+    return llm.chat_json(TRANSLATE_SYSTEM, query, model=config.CHAT_MODEL).get("query") or query
+
+
+RERANK_SYSTEM = (
+    "You rank passages from a company filing by how directly they answer a question, "
+    "including its exact period and scope. Return the ids of the {k} most useful passages, "
+    'best first. Reply as JSON: {{"ids": ["c0001", ...]}}'
+)
+
+
+class Rerank:
+    """Dense retrieval of `depth` passages (with the similarity threshold), then
+    the system's answer model picks the k most useful: a listwise reranker that
+    needs no extra model download."""
+    name = "rerank"
+
+    def __init__(self, base, chunks, depth=20, threshold=config.DEFAULT_THRESHOLD):
+        self.base, self.depth, self.threshold = base, depth, threshold
+        self.text = {c.id: c.text for c in chunks}
+
+    def search(self, query, k):
+        cands = filter_by_threshold(self.base.search(query, self.depth), self.threshold)
+        if len(cands) <= k:
+            return cands
+        listing = "\n\n".join(f"[{cid}] {self.text[cid][:1500]}" for cid, _ in cands)
+        out = llm.chat_json(RERANK_SYSTEM.format(k=k), f"Question: {query}\n\nPassages:\n{listing}",
+                            model=config.CHAT_MODEL)
+        score = dict(cands)
+        picked = [c for c in (out.get("ids") or []) if c in score][:k]
+        for cid, _ in cands:  # fill up if the model returned fewer than k
+            if len(picked) >= k:
+                break
+            if cid not in picked:
+                picked.append(cid)
+        return [(c, score[c]) for c in picked]
 
 
 class BM25:
@@ -63,6 +111,8 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return Dense(min_tokens, max_tokens)
     if name == "hybrid":
         return Hybrid([Dense(min_tokens, max_tokens), BM25(chunks)])
+    if name == "rerank":
+        return Rerank(Dense(min_tokens, max_tokens), chunks)
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))

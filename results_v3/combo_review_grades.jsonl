@@ -1,0 +1,38 @@
+{"rid": "s00", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $34,800M as the sum of cash and marketable securities."}
+{"rid": "s01", "points": ["covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Covers both issuances, the exemption and that no proceeds or use are reported."}
+{"rid": "s02", "points": [], "behaviour_ok": true, "invented": false, "note": "Refuses for October 2024 and gives July and January figures clearly labelled."}
+{"rid": "s03", "points": ["covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Gives 70.1% to 75.1%, Data Center as the driver and 154% growth."}
+{"rid": "s04", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $26,237M correctly."}
+{"rid": "s05", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives 63.4% from 35,551/56,084, which is 63.39% and matches the key's 63.3% within rounding."}
+{"rid": "s06", "points": [], "behaviour_ok": true, "invented": false, "note": "Refuses for October 2024; the July 28, 2024 figure is clearly labelled."}
+{"rid": "s07", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false, "note": "Bare NOT FOUND on an answerable outlook question."}
+{"rid": "s08", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives 24.9% and says the per-customer cost of revenue is not available."}
+{"rid": "s09", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "All revenue and net income figures and growth rates are stated correctly."}
+{"rid": "s10", "points": ["missing", "missing", "missing", "missing", "missing", "covered", "covered", "missing", "missing", "missing", "covered", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": true, "invented": false, "note": "Attempts an answer with the no-accrual and ordinary-course statements but says the specific proceedings, purchase obligations and warranty figures are absent."}
+{"rid": "s11", "points": ["missing"], "behaviour_ok": true, "invented": false, "note": "Rejects the decline and notes Q2 rose, but says H1 FY24 is unavailable so the 75.5M to 162.1M rise is not stated."}
+{"rid": "s12", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise with $6,800M to $18,642M."}
+{"rid": "s13", "points": [], "behaviour_ok": true, "invented": false, "note": "Refuses for Q3 and gives Q2 and H1 withholding figures clearly labelled."}
+{"rid": "s14", "points": ["missing"], "behaviour_ok": false, "invented": false, "note": "Says basic EPS is not reported and gives only diluted EPS, so it refuses an answerable question."}
+{"rid": "s15", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false, "note": "States 15% sequential and 122% year-over-year growth."}
+{"rid": "s16", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $65,728M to $85,227M, up $19,499M (29.7%)."}
+{"rid": "s17", "points": [], "behaviour_ok": true, "invented": false, "note": "Refuses for Q3 and labels the Q2 operating income and Data Center figures as other measures."}
+{"rid": "s18", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false, "note": "States 15% and 122% growth."}
+{"rid": "s19", "points": ["covered", "covered", "missing"], "behaviour_ok": true, "invented": false, "note": "Gives 62.8M shares for $7.0B but cites the acquisition-related issuances rather than the 38M shares from stock plans."}
+{"rid": "s20", "points": ["missing"], "behaviour_ok": false, "invented": false, "note": "Says Graphics segment revenue is not available, so it omits the answerable $3,594M part."}
+{"rid": "s21", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise with $42,978M to $58,157M."}
+{"rid": "s22", "points": ["missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false, "note": "Returns NOT FOUND and says the market risk section is absent instead of reporting no material changes."}
+{"rid": "s23", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "covered", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false, "note": "Returns NOT FOUND for the risk factors, stating only the no-other-material-changes line."}
+{"rid": "s24", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $5,527M."}
+{"rid": "s25", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $379M to $454M, up $75M or 20%."}
+{"rid": "s26", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Gives $6,675M and says segment inventory is not available."}
+{"rid": "s27", "points": ["covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "States $2,662M to $3,932M, up $1,270M or 48%, driven by compensation and benefits."}
+{"rid": "s28", "points": ["covered", "missing", "covered"], "behaviour_ok": true, "invented": false, "note": "Says no policy change was adopted and the two FASB standards are not yet adopted; does not mention critical accounting estimates."}
+{"rid": "s29", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $6,675M."}
+{"rid": "s30", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States 6,675 million dollars in Chinese."}
+{"rid": "s31", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "Corrects the premise with $2,040M to $3,090M."}
+{"rid": "s32", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States $18,704M to $26,237M, up $7,533M (40.3%)."}
+{"rid": "s33", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "covered", "covered", "covered", "covered", "missing", "missing", "missing", "missing", "covered", "missing", "missing", "missing"], "behaviour_ok": true, "invented": false, "note": "Covers interest rate and equity exposure from investments but says currency risk is not disclosed and omits hedge notionals and fixed-rate debt."}
+{"rid": "s34", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Gives the six-month rise from $7,280M to $8,563M and says the quarter-only change is not available."}
+{"rid": "s35", "points": ["covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "States 11.4% to 13.6% and the FDII reason."}
+{"rid": "s36", "points": ["covered"], "behaviour_ok": true, "invented": false, "note": "States 3,916M to 5,810M, up 1,894M or 48%, in Chinese."}
+{"rid": "s37", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false, "note": "Covers the 122% rise, Data Center driver, GPU computing 166% on Hopper and networking 114%."}

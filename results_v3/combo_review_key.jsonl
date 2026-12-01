@@ -1,0 +1,38 @@
+{"rid": "s00", "id": "i025-casual", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s01", "id": "i041", "points": ["covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s02", "id": "i050", "points": [], "behaviour_ok": true, "invented": false}
+{"rid": "s03", "id": "i029", "points": ["covered", "covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s04", "id": "i018", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s05", "id": "i023", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s06", "id": "i059", "points": [], "behaviour_ok": true, "invented": false}
+{"rid": "s07", "id": "i073", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false}
+{"rid": "s08", "id": "i077", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s09", "id": "i032-paraphrase", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s10", "id": "i062", "points": ["missing", "missing", "missing", "missing", "missing", "covered", "covered", "missing", "missing", "missing", "covered", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": true, "invented": false}
+{"rid": "s11", "id": "i085", "points": ["missing"], "behaviour_ok": true, "invented": false}
+{"rid": "s12", "id": "i088", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s13", "id": "i051", "points": [], "behaviour_ok": true, "invented": false}
+{"rid": "s14", "id": "i009", "points": ["missing"], "behaviour_ok": false, "invented": false}
+{"rid": "s15", "id": "i039-paraphrase", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s16", "id": "i004", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s17", "id": "i052", "points": [], "behaviour_ok": true, "invented": false}
+{"rid": "s18", "id": "i039-casual", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s19", "id": "i047", "points": ["covered", "covered", "missing"], "behaviour_ok": true, "invented": true}
+{"rid": "s20", "id": "i075", "points": ["missing"], "behaviour_ok": false, "invented": false}
+{"rid": "s21", "id": "i089", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s22", "id": "i042", "points": ["missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false}
+{"rid": "s23", "id": "i061", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "covered", "missing", "missing", "missing", "missing", "missing"], "behaviour_ok": false, "invented": false}
+{"rid": "s24", "id": "i022", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s25", "id": "i010", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s26", "id": "i074", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s27", "id": "i027", "points": ["covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s28", "id": "i048", "points": ["missing", "missing", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s29", "id": "i017", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s30", "id": "i017-chinese", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s31", "id": "i091", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s32", "id": "i008", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s33", "id": "i067", "points": ["missing", "missing", "missing", "missing", "missing", "missing", "missing", "missing", "covered", "covered", "covered", "missing", "missing", "missing", "missing", "covered", "missing", "missing", "missing"], "behaviour_ok": true, "invented": false}
+{"rid": "s34", "id": "i049", "points": ["covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s35", "id": "i031", "points": ["covered", "covered", "covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s36", "id": "i001-chinese", "points": ["covered"], "behaviour_ok": true, "invented": false}
+{"rid": "s37", "id": "i028", "points": ["covered", "covered", "covered", "covered", "covered", "covered", "covered", "covered"], "behaviour_ok": true, "invented": false}

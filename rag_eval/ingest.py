@@ -310,7 +310,9 @@ def _sfx():
 
 
 def collection_name(min_tokens, max_tokens):
-    return f"chunks{_sfx()}_{min_tokens}_{max_tokens}"
+    # Vectors from another embedding model live in their own collection.
+    emb = "" if config.EMBED_MODEL == "text-embedding-3-small" else "_" + config.EMBED_MODEL.replace("/", "-")
+    return f"chunks{_sfx()}{emb}_{min_tokens}_{max_tokens}"
 
 
 def chunks_path(min_tokens, max_tokens):

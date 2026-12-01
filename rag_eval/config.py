@@ -15,8 +15,10 @@ EMBED_MODEL = os.environ.get("RAG_EMBED_MODEL", "text-embedding-3-small")
 CHAT_MODEL = os.environ.get("RAG_CHAT_MODEL", "gpt-4.1-mini")
 JUDGE_MODEL = os.environ.get("RAG_JUDGE_MODEL", "gpt-4.1")
 
-CHUNK_MIN_TOKENS = 300
-CHUNK_MAX_TOKENS = 500
+CHUNK_MIN_TOKENS = int(os.environ.get("RAG_CHUNK_MIN", "300"))
+CHUNK_MAX_TOKENS = int(os.environ.get("RAG_CHUNK_MAX", "500"))
+# Translate non-English queries to English before retrieval (the corpus is English).
+TRANSLATE_QUERIES = os.environ.get("RAG_TRANSLATE", "") == "1"
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser) or "tables" (PyMuPDF with table rows kept whole)
 PARSER = os.environ.get("RAG_PARSER", "unstructured")
