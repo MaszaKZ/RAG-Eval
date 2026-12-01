@@ -177,7 +177,8 @@ def label(items, by_id=None, confirm=True):
             elif expected == "answer" and len(present) == 1:
                 want = figures(str(found[present[0]]["value"]))[0]
                 chk = qcheck.candidates(it["question"], by_id, extra_ids=rec["evidence_chunks"])
-                got = [g for c in chk["fitting"] for g in figures(c.get("answer", ""))]
+                # "fitting" holds indexes into "candidates"
+                got = [g for i in chk["fitting"] for g in figures(str(chk["candidates"][i].get("answer", "")))]
                 if not any(same_figure(want, g) for g in got):
                     rec["expected"], rec["label_basis"] = "drop", "candidate search did not find the value"
         return rec
