@@ -1,12 +1,14 @@
 import json, sys
 from collections import defaultdict
-from rag_eval import metrics
+sys.path.insert(0, ".")
+from rag_eval import capability as cap, metrics
 L = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
 ra_path, rb_path = sys.argv[1], sys.argv[2]
 ret_a = sys.argv[3] if len(sys.argv) > 3 else None
 a = {r["id"]: r for r in L(ra_path) if ret_a is None or r["retriever"] == ret_a}
 b = {r["id"]: r for r in L(rb_path)}
-full = lambda r: (r["answer_recall"] == 1.0 and not r["contradicted"] and r["behaviour_ok"]) if r["answer_recall"] is not None else r["behaviour_ok"]
+_items = {it["id"]: it for it in cap.load()}
+full = lambda r: cap._full(r, _items)  # required key points, as in the report
 caps = defaultdict(list)
 for i, rb in b.items():
     if i not in a: continue

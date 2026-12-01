@@ -76,11 +76,11 @@ def _retriever():
     return _ret
 
 
-def candidates(question, by_id, extra_ids=(), k=10):
+def candidates(question, by_id, extra_ids=(), k=10, model=None):
     ids = list(dict.fromkeys(list(extra_ids) + [c for c, _ in _retriever().search(question, k)]))
     passages = "\n\n".join(f"[{cid}] {by_id[cid].text}" for cid in ids)
     out = llm.chat_json(CANDIDATES_SYSTEM.format(doc=config.DOC_DESCRIPTION),
-                        f"Question: {question}\n\nPassages:\n{passages}", model=config.CHECK_MODEL)
+                        f"Question: {question}\n\nPassages:\n{passages}", model=model or config.CHECK_MODEL)
     cands = out.get("candidates") or []
     fitting = [i for i in (out.get("fitting") or []) if isinstance(i, int) and 0 <= i < len(cands)]
     return {"candidates": cands, "fitting": fitting, "ambiguous": bool(out.get("ambiguous")),

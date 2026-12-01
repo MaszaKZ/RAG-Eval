@@ -39,5 +39,7 @@ out = {"retriever": retriever, "k": k, "model": config.CHAT_MODEL, "n": len(time
        "median_s": round(st.median(times), 2), "p10_s": round(q[0], 2), "p90_s": round(q[-1], 2),
        "mean_s": round(st.mean(times), 2)}
 print(json.dumps(out))
+# RAG_NO_CACHE=1 skips both reading and writing the cache, so timing runs leave
+# the cached answers behind the saved results untouched.
 with open(config.ROOT / "results_v3" / "latency.jsonl", "a", encoding="utf-8") as f:
     f.write(json.dumps(out) + "\n")

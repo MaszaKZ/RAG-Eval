@@ -33,6 +33,8 @@ def _get(key):
 
 
 def _put(key, value):
+    if os.environ.get("RAG_NO_CACHE") == "1":
+        return  # a timing run must not replace the answers the saved results came from
     with _lock:
         _db().execute("INSERT OR REPLACE INTO cache VALUES (?,?)", (key, json.dumps(value)))
         _db().commit()

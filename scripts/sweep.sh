@@ -4,8 +4,11 @@
 set -e
 export RAG_PARSER=tables RAG_BENCH_DIR=benchmark_v3
 PY=.venv/Scripts/python
-run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > /dev/null 2>&1 && echo "done: $2"; }
-# ingest the new chunk sizes and the large embedding
+mkdir -p results_v3/logs
+run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results_v3/logs/$2.log" 2>&1 && echo "done: $2" || { echo "FAILED: $2 (see results_v3/logs/$2.log)"; exit 1; }; }
+# The final configuration is the 'combo_routed' line below.
+# ingest the base index, the new chunk sizes and the large embedding
+$PY -m rag_eval ingest | tail -1
 RAG_CHUNK_MIN=200 RAG_CHUNK_MAX=300 $PY -m rag_eval ingest --min-tokens 200 --max-tokens 300 | tail -1
 RAG_CHUNK_MIN=600 RAG_CHUNK_MAX=800 $PY -m rag_eval ingest --min-tokens 600 --max-tokens 800 | tail -1
 RAG_EMBED_MODEL=text-embedding-3-large $PY -m rag_eval ingest | tail -1

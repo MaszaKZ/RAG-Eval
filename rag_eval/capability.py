@@ -22,7 +22,9 @@ first questions), summarize (section-wide, many key points), partial,
 refuse, false_premise, and robust_wording (reworded variants of answer items).
 """
 import json
+import os
 import re
+from pathlib import Path
 import random
 from collections import Counter, defaultdict
 
@@ -245,8 +247,47 @@ def add_variants(items, types=("paraphrase", "casual", "chinese", "keywords")):
     return out
 
 
+def items_path(name="items.jsonl"):
+    """RAG_ITEMS points a pipeline run at its own item file."""
+    override = os.environ.get("RAG_ITEMS")
+    return Path(override) if override and name == "items.jsonl" else config.ROOT / V3 / name
+
+
+def out_dir():
+    """RAG_RUN_DIR keeps a pipeline run's results apart from earlier ones."""
+    return Path(os.environ.get("RAG_RUN_DIR") or config.ROOT / "results_v3")
+
+
+def family(model):
+    """Provider family of a model name, to keep writer, reviewer, grader and
+    answerer apart: 'anthropic/claude-haiku-5.5' -> 'anthropic', 'gpt-4.1' -> 'openai'."""
+    if "/" in model:
+        return model.split("/")[0]
+    return "openai" if model.startswith(("gpt-", "text-embedding", "o1", "o3", "o4")) else model
+
+
+def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
+    """Short hash of everything that defines the system under test: its prompts
+    (for the active RAG_PROMPT_SET), models, retriever and k. A test set is only
+    held out for the first fingerprint scored on it; the pipeline logs each one."""
+    import hashlib
+    from . import answer as ans, sections as sec
+    general = system == "general" or (system is not None and config.PROMPT_SET == "general")
+    prompts = [ans.SYSTEM if system is None else ans.SYSTEM_GENERAL if general else ans.SYSTEM_SLOTCHECK]
+    if retriever in ("routed", "decomposed"):
+        prompts += ([ans.SYSTEM_SECTION_GENERAL, sec.ROUTE_SYSTEM_GENERAL, sec.SELECT_SYSTEM_GENERAL]
+                    if config.PROMPT_SET == "general" or general else
+                    [ans.SYSTEM_SECTION, sec.ROUTE_SYSTEM, sec.SELECT_SYSTEM])
+    if retriever == "decomposed":
+        prompts.append(sec.DECOMPOSE_SYSTEM)
+    parts = prompts + [retriever, str(k), config.CHAT_MODEL, config.EMBED_MODEL, config.PARSER,
+                       str(config.CHUNK_MIN_TOKENS), str(config.CHUNK_MAX_TOKENS),
+                       str(config.TRANSLATE_QUERIES)]
+    return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:12]
+
+
 def save(items, name="items.jsonl"):
-    path = config.ROOT / V3 / name
+    path = items_path(name)
     with open(path, "w", encoding="utf-8") as f:
         for it in items:
             f.write(json.dumps(it, ensure_ascii=False) + "\n")
@@ -254,7 +295,7 @@ def save(items, name="items.jsonl"):
 
 
 def load(name="items.jsonl"):
-    return _load(config.ROOT / V3 / name)
+    return _load(items_path(name))
 
 
 # ---------------------------------------------------------------- scoring
@@ -310,13 +351,13 @@ def run(retrievers=("bm25", "dense", "hybrid"), k=config.DEFAULT_K, threshold=co
                     "cite": check_citations(res, by_id, res.get("retrieved", [])) if cite else None}
 
         rows_out += bench._parallel(one, items)
-    report = summarize(rows_out, retrievers)
-    out_dir = config.ROOT / "results_v3"
-    out_dir.mkdir(exist_ok=True)
-    with open(out_dir / f"capability_rows{tag}.jsonl", "w", encoding="utf-8") as f:
+    report = summarize(rows_out, retrievers, {it["id"]: it for it in items})
+    out = out_dir()
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / f"capability_rows{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows_out:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    (out_dir / f"capability_report{tag}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False),
+    (out / f"capability_report{tag}.json").write_text(json.dumps(report, indent=2, ensure_ascii=False),
                                                      encoding="utf-8")
     print_report(report, retrievers)
     return report
@@ -327,7 +368,19 @@ def _ci(xs):
     return metrics.bootstrap_ci(xs) if xs else None
 
 
-def summarize(rows, retrievers):
+def _full(row, items=None):
+    """Fully correct, on the required key points when the item is known
+    (strict_full); otherwise on every key point."""
+    it = (items or {}).get(row["id"])
+    if it is not None:
+        return strict_full(row, it)
+    return (row["answer_recall"] == 1.0 and not row["contradicted"] and row["behaviour_ok"]) \
+        if row["answer_recall"] is not None else row["behaviour_ok"]
+
+
+def summarize(rows, retrievers, items=None):
+    """items: {id: item}; when given, fully_correct uses the required key
+    points, the definition the report uses."""
     report = {}
     for name in retrievers:
         rs = [r for r in rows if r["retriever"] == name]
@@ -342,8 +395,7 @@ def summarize(rows, retrievers):
                 "n": len(group),
                 "context_recall": _ci([g["context_recall"] for g in group]),
                 "answer_recall": _ci([g["answer_recall"] for g in group]),
-                "fully_correct": _ci([(g["answer_recall"] == 1.0 and not g["contradicted"] and g["behaviour_ok"])
-                                      if g["answer_recall"] is not None else g["behaviour_ok"] for g in group]),
+                "fully_correct": _ci([_full(g, items) for g in group]),
                 "behaviour_ok": _ci([g["behaviour_ok"] for g in group]),
                 "contradicted": _ci([g["contradicted"] for g in answer_type]) if answer_type else None,
                 "invented": _ci([g["invented"] for g in group]),
@@ -373,10 +425,10 @@ def compare(tag_a="", tag_b="_slotcheck", retrievers=("bm25", "dense", "hybrid")
     (answer items the system declined to answer)."""
     def rows(tag):
         return {(r["retriever"], r["id"]): r for r in
-                _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl")}
+                _load(out_dir() / f"capability_rows{tag}.jsonl")}
     a, b = rows(tag_a), rows(tag_b)
-    full = lambda r: (r["answer_recall"] == 1.0 and not r["contradicted"] and r["behaviour_ok"]) \
-        if r["answer_recall"] is not None else r["behaviour_ok"]
+    items = {it["id"]: it for it in load()}
+    full = lambda r: _full(r, items)
     out = {}
     for name in retrievers:
         caps = defaultdict(list)
@@ -403,7 +455,7 @@ def compare(tag_a="", tag_b="_slotcheck", retrievers=("bm25", "dense", "hybrid")
                 "over_refusal": ((sum(not x["found"] for x, _ in ans) / len(ans),
                                   sum(not y["found"] for _, y in ans) / len(ans)) if ans else None),
             }
-    path = config.ROOT / "results_v3" / f"compare{tag_a or '_baseline'}{tag_b}.json"
+    path = out_dir() / f"compare{tag_a or '_baseline'}{tag_b}.json"
     path.write_text(json.dumps(out, indent=2), encoding="utf-8")
     print("| retriever | capability | n | fully correct before -> after | P(not better) | "
           "behaviour ok | invented | refused answerable |")
@@ -432,15 +484,22 @@ def strict_full(row, item):
     return all(p == "covered" for p in need) and not any(p == "contradicted" for p in pts) and row["behaviour_ok"]
 
 
-def rescore(tags, retrievers=None):
+EXTRA_CAPABILITIES = ("out_of_scope", "injection")  # added by extra_items after the main runs
+
+
+def rescore(tags, retrievers=None, exclude=()):
     """Recompute the capability table for several saved runs under the current
-    items (dropped variants removed, required points applied)."""
+    items (dropped variants removed, required points applied). exclude: item
+    capabilities to leave out, e.g. EXTRA_CAPABILITIES for the 172 core items
+    every run has."""
     items = {it["id"]: it for it in load()}
     table = defaultdict(dict)
     for tag in tags:
-        for r in _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl"):
+        for r in _load(out_dir() / f"capability_rows{tag}.jsonl"):
             it = items.get(r["id"])
             if it is None or not it.get("verified") or (retrievers and r["retriever"] not in retrievers):
+                continue
+            if it["capability"] in exclude:
                 continue
             cap = it["capability"] if it.get("wording", "original") == "original" else "robust_wording"
             for c in (cap, "ALL"):
@@ -510,7 +569,7 @@ def check_citations(out, by_id, context_ids):
 
 def citation_summary(tag, ret):
     items = {it["id"]: it for it in load()}
-    rows = [r for r in _load(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl")
+    rows = [r for r in _load(out_dir() / f"capability_rows{tag}.jsonl")
             if r["retriever"] == ret and items.get(r["id"], {}).get("verified") and r.get("cite")]
     tot = Counter()
     for r in rows:

@@ -10,7 +10,9 @@ VERSIONS = [("_unstructured", "dense", "A spec"), ("", "dense", "B tables"),
 CAPS = ["ALL", "read_precisely", "compute", "integrate", "find", "summarize", "partial",
         "false_premise", "refuse", "robust_wording"]
 
-t = cap.rescore([v[0] for v in VERSIONS])
+# The 172 core items: the out-of-scope and injection items were added later
+# and only some versions were rerun with them.
+t = cap.rescore([v[0] for v in VERSIONS], exclude=cap.EXTRA_CAPABILITIES)
 m = lambda xs: sum(xs) / len(xs) if xs else float("nan")
 print("Fully correct on required points (answer recall over all points in brackets)\n")
 print("| ability | n | " + " | ".join(v[2] for v in VERSIONS) + " |")

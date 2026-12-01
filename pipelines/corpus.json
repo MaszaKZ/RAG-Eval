@@ -1,0 +1,25 @@
+{
+  "name": "corpus_v1",
+  "description": "Seven NVIDIA filings (10-Qs for Q1-Q3 fiscal 2024 and 2025, 10-K fiscal 2024). Structured questions labelled from the fact index, reviewed by a fourth model family, split into dev and test. Three RAG systems: the assignment's baseline, the best configuration with the prompts tuned on the single-filing benchmark, and the same with the general prompts.",
+  "env": {
+    "RAG_PARSER": "corpus",
+    "RAG_DOC_DESCRIPTION": "NVIDIA Form 10-Q and 10-K filings for fiscal 2024 and fiscal 2025 (seven filings, quarters ended April 2023 to October 2024)"
+  },
+  "corpus": {"embed_models": ["text-embedding-3-small", "text-embedding-3-large"]},
+  "items": {"generator": "corpus", "per_pattern": 8, "seed": 0},
+  "review": {"model": "x-ai/grok-4.7", "rate": 0.25, "min_per": 4, "max_error": 0.15},
+  "split": {"test_fraction": 0.5, "seed": 0},
+  "external_items": "pipelines/external_items.jsonl",
+  "baseline": "baseline",
+  "systems": [
+    {"name": "baseline",
+     "env": {"RAG_EMBED_MODEL": "text-embedding-3-small", "RAG_CHAT_MODEL": "gpt-4.1-mini"},
+     "run": {"retrievers": ["dense"], "k": 5}},
+    {"name": "best",
+     "env": {"RAG_EMBED_MODEL": "text-embedding-3-large", "RAG_TRANSLATE": "1", "RAG_CHAT_MODEL": "anthropic/claude-haiku-5.5"},
+     "run": {"retrievers": ["dense"], "k": 8, "system": "slotcheck"}},
+    {"name": "best_general",
+     "env": {"RAG_EMBED_MODEL": "text-embedding-3-large", "RAG_TRANSLATE": "1", "RAG_CHAT_MODEL": "anthropic/claude-haiku-5.5"},
+     "run": {"retrievers": ["dense"], "k": 8, "system": "general"}}
+  ]
+}

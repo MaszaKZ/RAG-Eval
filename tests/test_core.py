@@ -139,3 +139,17 @@ def test_slot_verdicts_and_figure_check():
     assert v["review"] and v["verdict"] == "related_mismatch"
     # Questions without figures pass through unchanged.
     assert figure_check({"verdict": "answers"}, "No material changes", "x") == {"verdict": "answers"}
+
+
+def test_sampled_review_acceptance_bound():
+    from rag_eval.sampled_review import wilson_upper
+    assert wilson_upper(0, 20) < 0.17      # no errors in 20: accepted at 0.17
+    assert wilson_upper(0, 4) > 0.4        # 4 clean items prove little
+    assert wilson_upper(5, 20) > 0.45
+
+
+def test_latest_quarter_moves_with_the_corpus():
+    from rag_eval.corpus_items import latest_quarter
+    idx = [{"period": p} for p in ("Q1FY24", "Q3FY24", "Q1FY25", "FY24", "AT_2024-07-28")]
+    assert latest_quarter(idx) == "Q1FY25"
+    assert latest_quarter(idx + [{"period": "Q3FY25"}]) == "Q3FY25"

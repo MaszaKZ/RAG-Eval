@@ -408,7 +408,17 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         doc = build_document(paras)
         chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     save_document(doc)
-    with open(chunks_path(min_tokens, max_tokens), "w", encoding="utf-8") as f:
+    path = chunks_path(min_tokens, max_tokens)
+    if path.exists():
+        # The fact index, section index and benchmark items refer to chunk ids,
+        # so a parse that moves chunk boundaries silently breaks them.
+        old = {c.id: c.text for c in load_chunks(min_tokens, max_tokens)}
+        moved = sum(old.get(c.id) != c.text for c in chunks) + abs(len(old) - len(chunks))
+        if moved:
+            print(f"WARNING: {moved} chunks differ from the existing {path.name} (another parser "
+                  "version?). Files keyed by chunk id (data/facts_*, data/sections_*, "
+                  "benchmark_v3 evidence) no longer match; restore the file or rebuild them.")
+    with open(path, "w", encoding="utf-8") as f:
         for c in chunks:
             f.write(json.dumps(asdict(c), ensure_ascii=False) + "\n")
     sizes = [c.n_tokens for c in chunks]

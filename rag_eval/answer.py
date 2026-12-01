@@ -39,6 +39,36 @@ SYSTEM_SECTION = (
 )
 
 
+# General prompts (RAG_PROMPT_SET=general). SYSTEM_SLOTCHECK and SYSTEM_SECTION
+# above were edited while looking at the benchmark's failures and carry its
+# question types in their wording: the metric/scope/period slots, the "decline
+# that was an increase" example, the list of overview topics. These state the
+# intended behaviour without examples taken from the questions, and without
+# assuming the question is a financial figure or the parser's table format.
+SYSTEM_GENERAL = (
+    "You answer questions about {doc} using only the provided context.\n"
+    "First work out exactly what is asked, including every qualifier that tells it apart from "
+    "similar information (which entity, category, time or version it refers to). Answer only "
+    "from passages that match those qualifiers. If the context has related information that "
+    "does not match, do not present it as the answer; mention it only if you state what it "
+    "actually refers to.\n"
+    "If the question asks for several things, address each one and say plainly which the "
+    "context does not cover. If the question takes for granted something the context "
+    "contradicts, say so and give what the context states.\n"
+    "Set found to false only when the context covers nothing that was asked. Reply as JSON: "
+    '{{"asked": "what the question asks for", "found": true|false, "answer": "...", '
+    '"citations": ["c0001", ...]}}'
+)
+
+SYSTEM_SECTION_GENERAL = (
+    "You answer an overview question about {doc} using only the provided sections of the "
+    "document. Give a complete answer: cover every distinct item in the passages that bears "
+    "on the question, with the specifics the passages give, grouped and concise. Do not add "
+    "anything that is not in the passages, and say if part of the question is not covered. "
+    'Reply as JSON: {{"found": true|false, "answer": "...", "citations": ["c0001", ...]}}'
+)
+
+
 def build_prompt(question, chunks, sub_questions=None):
     parts = [f"The user asks: {question}"]
     if sub_questions and len(sub_questions) > 1:
@@ -62,11 +92,13 @@ def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
     context = [chunk_by_id[cid] for cid, _ in hits]
     if not context:
         return {"found": False, "answer": "", "citations": [], "retrieved": []}
-    prompt = SYSTEM if system is None else SYSTEM_SLOTCHECK.format(doc=config.DOC_DESCRIPTION)
+    general = system == "general" or (system is not None and config.PROMPT_SET == "general")
+    prompt = SYSTEM if system is None else (SYSTEM_GENERAL if general else SYSTEM_SLOTCHECK).format(
+        doc=config.DOC_DESCRIPTION)
     if getattr(retriever, "routes", {}).get(question) == "section":
         # Whole sections were retrieved for an overview question: ask for a
         # complete, itemized answer rather than a short precise one.
-        prompt = SYSTEM_SECTION.format(doc=config.DOC_DESCRIPTION)
+        prompt = (SYSTEM_SECTION_GENERAL if general else SYSTEM_SECTION).format(doc=config.DOC_DESCRIPTION)
     if cite:
         # Replace the reply format with claim-level citations and exact quotes.
         prompt = prompt.split("Reply as JSON")[0] + CITE_FORMAT

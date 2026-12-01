@@ -5,6 +5,10 @@ answer prompt is rebuilt from the passages that run actually retrieved and
 counted with tiktoken; extra calls (query translation, reranking) are counted
 the same way. Prices are OpenRouter list prices checked on 2026-11-30 (USD per
 token). Evaluation calls (scoring) are not part of the system's cost.
+Tokens are counted with cl100k_base for every model. Claude models tokenize
+differently (usually more tokens for the same text), so absolute costs for
+claude-haiku are underestimates; ratios between configurations that use the
+same answer model are unaffected.
 
 Run from the project root: python scripts/sweep_report.py
 """
@@ -57,7 +61,8 @@ def n_tok(s):
 
 def main():
     items = {it["id"]: it for it in cap.load()}
-    table = cap.rescore([c[0] for c in CONFIGS], retrievers=("dense", "rerank", "routed"))
+    table = cap.rescore([c[0] for c in CONFIGS], retrievers=("dense", "rerank", "routed"),
+                        exclude=cap.EXTRA_CAPABILITIES)  # the 172 items every run has
     m = lambda xs: sum(xs) / len(xs) if xs else float("nan")
     base = {r["id"]: float(r["_full"]) for r in table[("_slotcheck", "dense")]["ALL"]}
     sys_prompt = SYSTEM_SLOTCHECK.format(doc=config.DOC_DESCRIPTION)

@@ -53,6 +53,26 @@ SELECT_SYSTEM = (
 )
 
 
+# General versions (RAG_PROMPT_SET=general): ROUTE_SYSTEM lists the topics of
+# six of the benchmark's seven overview questions, and SELECT_SYSTEM's example
+# is the fix for one of them. These describe the two routes without them.
+ROUTE_SYSTEM_GENERAL = (
+    "Decide how to find the answer to a question about {doc}.\n"
+    "section: the question asks for an overview, or a complete list, of what the document "
+    "says on a topic, so a whole section has to be read through.\n"
+    "passages: the question asks for specific facts that one or a few passages state.\n"
+    'Reply as JSON: {{"route": "section|passages"}}'
+)
+
+SELECT_SYSTEM_GENERAL = (
+    "A question about {doc} needs a whole section read. Below is the list of the document's "
+    "sections with a short description of each. Choose up to three sections that together "
+    "contain the full answer. If a section only refers the reader elsewhere for the content, "
+    "choose the section that holds the content. "
+    'Reply as JSON: {{"sections": [indexes]}}'
+)
+
+
 def _path():
     tag = f"{config.PARSER}_{config.CHUNK_MIN_TOKENS}_{config.CHUNK_MAX_TOKENS}"
     # Section vectors must come from the same embedding model as the queries.
@@ -120,7 +140,8 @@ class Routed:
         self._lock = threading.Lock()
 
     def route(self, query):
-        out = llm.chat_json(ROUTE_SYSTEM.format(doc=config.DOC_DESCRIPTION), query, model=config.CHAT_MODEL)
+        system = ROUTE_SYSTEM_GENERAL if config.PROMPT_SET == "general" else ROUTE_SYSTEM
+        out = llm.chat_json(system.format(doc=config.DOC_DESCRIPTION), query, model=config.CHAT_MODEL)
         return "section" if out.get("route") == "section" else "passages"
 
     def search(self, query, k):
@@ -138,7 +159,8 @@ class Routed:
         descriptions; embedding similarity alone confused 'Risk Factors' with
         'Market Risk' and stopped at sections that only point elsewhere."""
         menu = "\n".join(f"[{i}] {s['title']}: {s['summary']}" for i, s in enumerate(self.sections))
-        out = llm.chat_json(SELECT_SYSTEM.format(doc=config.DOC_DESCRIPTION),
+        system = SELECT_SYSTEM_GENERAL if config.PROMPT_SET == "general" else SELECT_SYSTEM
+        out = llm.chat_json(system.format(doc=config.DOC_DESCRIPTION),
                             f"Question: {query}\n\nSections:\n{menu}", model=config.CHAT_MODEL)
         picks = [i for i in (out.get("sections") or []) if isinstance(i, int) and 0 <= i < len(self.sections)]
         if picks:

@@ -47,7 +47,32 @@ EXTRACT_SYSTEM = (
     '{{"kind": "statement", "topic": "...", "period": "Q2FY25", "text": "...", "quote": "..."}}]}}'
 )
 
-PERIOD_RE = re.compile(r"^(Q[1-4]FY\d\d|H[12]FY\d\d|FY\d\d|AT_\d{4}-\d\d-\d\d|Q[1-4]FY\d\dE|NONE|OTHER:.*)$")
+PERIOD_RE = re.compile(r"^(Q[1-4]FY\d\d|H[12]FY\d\d|9MFY\d\d|FY\d\d|AT_\d{4}-\d\d-\d\d|Q[1-4]FY\d\dE|NONE|OTHER:.*)$")
+
+# For several filings: NVIDIA's fiscal calendar, so each table column can be coded.
+EXTRACT_SYSTEM_CORPUS = (
+    "Extract the facts stated in a passage from {doc}. The passage starts with a [Source: ...] "
+    "line naming its filing.\n"
+    "NVIDIA's fiscal quarters end on these dates: Q1FY23 May 1, 2022; Q2FY23 Jul 31, 2022; "
+    "Q3FY23 Oct 30, 2022; Q4FY23 and FY23 Jan 29, 2023; Q1FY24 Apr 30, 2023; Q2FY24 Jul 30, "
+    "2023; Q3FY24 Oct 29, 2023; Q4FY24 and FY24 Jan 28, 2024; Q1FY25 Apr 28, 2024; Q2FY25 Jul "
+    "28, 2024; Q3FY25 Oct 27, 2024; FY22 Jan 30, 2022.\n"
+    "Numeric facts: one per value. metric is the line item or quantity as the filing names it; "
+    "scope narrows it (segment, market platform, region, line item group) or null; period is one "
+    "code: QnFYyy (the three months ending that quarter), H1FYyy (six months), 9MFYyy (nine "
+    "months), FYyy (fiscal year), AT_YYYY-MM-DD (a balance at a date), QnFYyyE (an outlook for "
+    "that quarter), NONE, or OTHER:<text>. Use the [Columns: ...] lines to tell which period each "
+    "table column is; spanning headers apply to consecutive column pairs in order. If you cannot "
+    "tell the period, use OTHER:unclear. value is the number as written; unit is one of "
+    "USD_millions, USD_billions, USD_per_share, percent, shares_millions, count, other.\n"
+    "Statements: facts that are not single numbers. topic is a short noun phrase; text is a "
+    "one-sentence paraphrase.\n"
+    "quote: the shortest verbatim span of the passage that states the fact.\n"
+    "Skip page numbers, note numbers and boilerplate. At most 40 facts.\n"
+    'Reply as JSON: {{"facts": [{{"kind": "number", "metric": "...", "scope": null, '
+    '"period": "Q2FY25", "value": "16,599", "unit": "USD_millions", "quote": "..."}}, '
+    '{{"kind": "statement", "topic": "...", "period": "Q2FY25", "text": "...", "quote": "..."}}]}}'
+)
 
 
 def _norm(s):
@@ -79,7 +104,8 @@ def _valid(f, text):
     return None
 
 
-_COLUMN_PERIODS = ("Q2FY25", "Q2FY24", "H1FY25", "H1FY24", "Q1FY25", "FY24")
+_COLUMN_PERIODS = ("Q2FY25", "Q2FY24", "H1FY25", "H1FY24", "Q1FY25", "FY24", "Q1FY24", "Q3FY24",
+                   "Q3FY25", "H1FY24", "9MFY24", "9MFY25", "FY23", "FY22", "Q1FY23", "Q2FY23", "Q3FY23")
 
 
 def _unheaded_row(f, text):
@@ -96,7 +122,8 @@ def _unheaded_row(f, text):
 
 
 def extract(chunk, model=None):
-    out = llm.chat_json(EXTRACT_SYSTEM.format(doc=config.DOC_DESCRIPTION),
+    prompt = EXTRACT_SYSTEM_CORPUS if config.PARSER == "corpus" else EXTRACT_SYSTEM
+    out = llm.chat_json(prompt.format(doc=config.DOC_DESCRIPTION),
                         f"Passage (pages {chunk.page_start}-{chunk.page_end}):\n{chunk.text}",
                         model=model or config.CHECK_MODEL)
     kept, rejected = [], []

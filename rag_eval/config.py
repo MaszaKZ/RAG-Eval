@@ -19,6 +19,10 @@ CHUNK_MIN_TOKENS = int(os.environ.get("RAG_CHUNK_MIN", "300"))
 CHUNK_MAX_TOKENS = int(os.environ.get("RAG_CHUNK_MAX", "500"))
 # Translate non-English queries to English before retrieval (the corpus is English).
 TRANSLATE_QUERIES = os.environ.get("RAG_TRANSLATE", "") == "1"
+# "tuned": the answer and routing prompts the reported results used, written
+# while looking at the benchmark. "general": the same behaviour stated without
+# examples taken from the benchmark's questions.
+PROMPT_SET = os.environ.get("RAG_PROMPT_SET", "tuned")
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser) or "tables" (PyMuPDF with table rows kept whole)
 PARSER = os.environ.get("RAG_PARSER", "unstructured")

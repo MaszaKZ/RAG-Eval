@@ -20,7 +20,10 @@ def main():
     sp = sub.add_parser("ask", help="answer one question")
     chunk_opts(sp)
     sp.add_argument("question")
-    sp.add_argument("--retriever", default="hybrid", choices=["dense", "bm25", "hybrid"])
+    sp.add_argument("--retriever", default="hybrid",
+                    choices=["dense", "bm25", "hybrid", "rerank", "routed", "decomposed", "fulldoc"])
+    sp.add_argument("--system", default=None, choices=["slotcheck", "general"],
+                    help="answer prompt: default is the assignment's; slotcheck checks the period first")
     sp.add_argument("-k", type=int, default=config.DEFAULT_K)
     sp.add_argument("--threshold", type=float, default=config.DEFAULT_THRESHOLD)
 
@@ -56,6 +59,11 @@ def main():
     sp.add_argument("--n", type=int, default=10)
     sp.add_argument("--second-model", default=None, help="e.g. google/gemini-3.8-flash")
 
+    sp = sub.add_parser("pipeline", help="corpus -> facts -> items -> review -> systems -> report")
+    sp.add_argument("--config", required=True)
+    sp.add_argument("--force", default="", help="comma-separated stages to rerun")
+    sp.add_argument("--stages", default="", help="comma-separated stages to run (default all)")
+
     sp = sub.add_parser("calibrate", help="judge vs human agreement")
     sp.add_argument("--tag", required=True, help="e.g. hybrid_k5_300_500")
 
@@ -69,7 +77,7 @@ def main():
         from .retrieve import build
         by_id = {c.id: c for c in load_chunks(a.min_tokens, a.max_tokens)}
         ret = build(a.retriever, a.min_tokens, a.max_tokens)
-        print(json.dumps(answer(a.question, ret, by_id, a.k, a.threshold), indent=2,
+        print(json.dumps(answer(a.question, ret, by_id, a.k, a.threshold, system=a.system), indent=2,
                          ensure_ascii=False))
     elif a.cmd == "bench":
         from . import bench
@@ -95,6 +103,10 @@ def main():
     elif a.cmd == "pilot-slots":
         from .slots import pilot
         pilot(a.n, second_model=a.second_model)
+    elif a.cmd == "pipeline":
+        from .pipeline import run
+        run(a.config, force=tuple(x for x in a.force.split(",") if x),
+            stages=[x for x in a.stages.split(",") if x] or None)
     elif a.cmd == "calibrate":
         from .evaluate import calibrate
         calibrate(a.tag)
