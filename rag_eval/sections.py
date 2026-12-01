@@ -55,6 +55,9 @@ SELECT_SYSTEM = (
 
 def _path():
     tag = f"{config.PARSER}_{config.CHUNK_MIN_TOKENS}_{config.CHUNK_MAX_TOKENS}"
+    # Section vectors must come from the same embedding model as the queries.
+    if config.EMBED_MODEL != "text-embedding-3-small":
+        tag += "_" + config.EMBED_MODEL.replace("/", "-")
     return config.DATA / f"sections_{tag}.json"
 
 

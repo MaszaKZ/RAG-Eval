@@ -22,6 +22,7 @@ from rag_eval import capability as cap, config, metrics  # noqa: E402
 from rag_eval.answer import SYSTEM_SLOTCHECK, build_prompt  # noqa: E402
 from rag_eval.ingest import load_chunks  # noqa: E402
 from rag_eval.retrieve import RERANK_SYSTEM, TRANSLATE_SYSTEM  # noqa: E402
+from rag_eval.sections import ROUTE_SYSTEM, SELECT_SYSTEM  # noqa: E402
 
 PRICE = {  # (input, output) USD per token, OpenRouter, checked 2026-11-30
     "gpt-4.1-mini": (0.4e-6, 1.6e-6), "gpt-4.1": (2e-6, 8e-6),
@@ -42,6 +43,7 @@ CONFIGS = [
     ("_ans_gpt41", "answer model gpt-4.1", (300, 500), "gpt-4.1", "text-embedding-3-small", ()),
     ("_ans_haiku", "answer model claude-haiku-5.5", (300, 500), "anthropic/claude-haiku-5.5", "text-embedding-3-small", ()),
     ("_combo", "combo: 3-large + translate + k=8 + haiku", (300, 500), "anthropic/claude-haiku-5.5", "text-embedding-3-large", ("translate",)),
+    ("_combo_routed", "combo + section routing", (300, 500), "anthropic/claude-haiku-5.5", "text-embedding-3-large", ("translate", "route")),
 ]
 CAPS = ["ALL", "read_precisely", "compute", "integrate", "find", "summarize", "partial",
         "false_premise", "refuse", "robust_wording"]
@@ -55,7 +57,7 @@ def n_tok(s):
 
 def main():
     items = {it["id"]: it for it in cap.load()}
-    table = cap.rescore([c[0] for c in CONFIGS], retrievers=("dense", "rerank"))
+    table = cap.rescore([c[0] for c in CONFIGS], retrievers=("dense", "rerank", "routed"))
     m = lambda xs: sum(xs) / len(xs) if xs else float("nan")
     base = {r["id"]: float(r["_full"]) for r in table[("_slotcheck", "dense")]["ALL"]}
     sys_prompt = SYSTEM_SLOTCHECK.format(doc=config.DOC_DESCRIPTION)
@@ -63,7 +65,7 @@ def main():
           "partial | premise | refuse | wording | input tok/q | $ per 1k q |")
     print("|---" * 14 + "|")
     for tag, label, (lo, hi), ans_model, emb_model, extras in CONFIGS:
-        ret = "rerank" if "rerank" in extras else "dense"
+        ret = "rerank" if "rerank" in extras else "routed" if "route" in extras else "dense"
         groups = table.get((tag, ret))
         if not groups:
             print(f"| {label} | (not run) |")
@@ -81,6 +83,13 @@ def main():
             if "translate" in extras and CJK.search(q):
                 tin += n_tok(TRANSLATE_SYSTEM) + n_tok(q)
                 tout += 30
+            if "route" in extras:
+                # every question is routed; overview questions also read the section menu
+                tin += n_tok(ROUTE_SYSTEM.format(doc=config.DOC_DESCRIPTION)) + n_tok(q)
+                tout += 10
+                if r.get("route") == "section":
+                    tin += n_tok(SELECT_SYSTEM.format(doc=config.DOC_DESCRIPTION)) + n_tok(q) + 24 * 90
+                    tout += 15
             if "rerank" in extras:
                 # the reranker reads up to 20 candidates, 1,500 characters each
                 tin += n_tok(RERANK_SYSTEM.format(k=5)) + n_tok(q) + 20 * 375

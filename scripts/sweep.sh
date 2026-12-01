@@ -22,3 +22,6 @@ RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('dense',), system='sl
 
 # Combination of the cost-effective single changes
 RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('dense',), k=8, system='slotcheck', tag='_combo'" combo
+
+# Combination plus section routing for overview questions
+RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 run "retrievers=('routed',), k=8, system='slotcheck', tag='_combo_routed'" combo_routed
