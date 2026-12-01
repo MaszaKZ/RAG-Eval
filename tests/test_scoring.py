@@ -192,6 +192,15 @@ def test_prompt_fingerprint_tracks_prompts_and_settings(monkeypatch):
     monkeypatch.setattr(config, "PROMPT_SET", "general")
     assert cap.prompt_fingerprint("slotcheck", "dense", 8) == cap.prompt_fingerprint("general", "dense", 8)
 
+    # A retriever's own planning prompt is part of the system too.
+    from rag_eval import retrieve
+    for name, attr in (("perperiod", "SPLIT_SYSTEM"), ("docroute", "ROUTE_DOC_SYSTEM"), ("rerank", "RERANK_SYSTEM")):
+        before = cap.prompt_fingerprint("slotcheck", name, 8)
+        assert before != cap.prompt_fingerprint("slotcheck", "dense", 8)
+        with monkeypatch.context() as m:
+            m.setattr(retrieve, attr, getattr(retrieve, attr) + " Changed.")
+            assert cap.prompt_fingerprint("slotcheck", name, 8) != before
+
 
 def test_pipeline_report_separates_dev_and_test(tmp_path, monkeypatch):
     from rag_eval import pipeline_report

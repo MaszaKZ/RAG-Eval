@@ -280,6 +280,13 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
                     [ans.SYSTEM_SECTION, sec.ROUTE_SYSTEM, sec.SELECT_SYSTEM])
     if retriever == "decomposed":
         prompts.append(sec.DECOMPOSE_SYSTEM)
+    # Retrievers that plan their searches with a prompt of their own.
+    from . import retrieve as ret
+    own = {"perperiod": [ret.SPLIT_SYSTEM], "docroute": [ret.ROUTE_DOC_SYSTEM],
+           "rerank": [ret.RERANK_SYSTEM]}
+    prompts += own.get(retriever, [])
+    if config.TRANSLATE_QUERIES:
+        prompts.append(ret.TRANSLATE_SYSTEM)
     parts = prompts + [retriever, str(k), config.CHAT_MODEL, config.EMBED_MODEL, config.PARSER,
                        str(config.CHUNK_MIN_TOKENS), str(config.CHUNK_MAX_TOKENS),
                        str(config.TRANSLATE_QUERIES)]
