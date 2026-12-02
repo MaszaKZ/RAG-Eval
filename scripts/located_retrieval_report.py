@@ -51,6 +51,9 @@ for group in ("body_wide", "exhibits_wide"):
               f"{sorted(r[i]['passages'] for i in ids)[len(ids) // 2]} passages")
 print("\ntable-cell probes: row label and figure read")
 for s, r in cells.items():
+    if not r:
+        print(f"  {s[1:]:10s} none in this split")
+        continue
     k = sum(x["found"] for x in r.values())
     print(f"  {s[1:]:10s} {k:3d}/{len(r):<3d} = {k / len(r):.2f} {interval(k, len(r))}")
 if "_oldfinal" in rows and "_chains" in rows:

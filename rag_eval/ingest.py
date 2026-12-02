@@ -575,7 +575,7 @@ def chunk_paragraphs(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS,
 
 
 def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS,
-                 context=None):
+                 context=None, units_out=None, unit="paragraph"):
     """Chunks for the "layout" parser. Two guarantees chunk_paragraphs does not give:
 
     - every table row has its table's column header before it in the same chunk.
@@ -585,7 +585,21 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
       table, the header is inserted into the chunk text (the chunk's span in
       the document stays the rows');
     - a chunk under min_tokens is joined to the one before it, or the two are
-      re-divided, whenever that keeps both inside min_tokens..max_tokens.
+      re-divided, whenever that keeps both inside min_tokens..max_tokens;
+    - a chunk does not end on a heading. A heading belongs to the text under
+      it: left at the end of a chunk, it labels that chunk with a part none of
+      whose text is there, and a search for the heading finds a chunk that
+      does not hold what was asked for. It goes to the next chunk with its
+      text, as a table's column header goes with its rows.
+
+    `units_out`, a dict, is filled with each chunk's search units: the smaller
+    pieces of its text that are indexed beside it (see Dense). A chunk has one
+    vector for 300-500 tokens, so a sentence in a chunk that is mostly about
+    something else is hardly visible in it; the chunk is found through its
+    best unit and still read whole. With unit="paragraph" a unit is a
+    paragraph, or the rows of one table with their column header; with
+    unit="part" it is the text from one heading to the next. A heading goes
+    with the text after it. A chunk that is a single unit gets none.
     """
     head = {}
     for p in paras:
@@ -599,6 +613,13 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
         for title in chain:
             counts[title] = counts.get(title, 0) + end - start
     common = {t for t, n in counts.items() if n >= 0.9 * len(doc)}
+
+    pages_of = {}
+    for p in paras:
+        if p.heading:
+            pages_of.setdefault(p.text, set()).add(p.page)
+    # A title printed on three or more pages is a running header, not the start of a part.
+    heads = {p.start for p in paras if p.heading and len(pages_of[p.text]) < 3}
 
     def where(start, end=None):
         """A first line saying where a chunk is: the document, then the chain of
@@ -667,7 +688,8 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
     def flush():
         nonlocal g
         carry = []
-        while len(g) > 1 and g[-1][4]:  # a header left at the end goes with its rows
+        # a column header left at the end goes with its rows, a heading with its text
+        while len(g) > 1 and (g[-1][4] or g[-1][0] in heads):
             carry.insert(0, g.pop())
         groups.append(g)
         g = carry
@@ -675,8 +697,13 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
     for piece in pieces:
         if g and size(g + [piece]) > max_tokens:
             flush()
+            if g and size(g + [piece]) > max_tokens:
+                # No room for the heading beside text this long: the size limit
+                # comes first, and the heading stays where it was.
+                groups[-1] += g
+                g = []
         g.append(piece)
-        if size(g) >= min_tokens:
+        if size(g) >= min_tokens and piece[0] not in heads:  # after a heading, wait for its text
             flush()
     if g:
         groups.append(g)
@@ -691,7 +718,7 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
             groups[i - 1:i + 1] = [both]
             continue
         cuts = [(abs(size(both[:j]) - size(both[j:])), j) for j in range(1, len(both))
-                if not both[j - 1][4] and min_tokens <= size(both[:j]) <= max_tokens
+                if not both[j - 1][4] and both[j - 1][0] not in heads and min_tokens <= size(both[:j]) <= max_tokens
                 and min_tokens <= size(both[j:]) <= max_tokens]
         if cuts:
             j = min(cuts)[1]
@@ -703,6 +730,24 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
         text = render(group)
         chunks.append(Chunk(f"c{len(chunks):04d}", text, size(group),
                             group[0][0], group[-1][1], group[0][2], group[-1][2]))
+    if units_out is not None:
+        for chunk, group in zip(chunks, groups):
+            blocks = []
+            for piece in group:
+                if not blocks:
+                    blocks.append([piece])
+                elif all(q[0] in heads for q in blocks[-1]):
+                    blocks[-1].append(piece)  # the heading goes with what follows it
+                elif unit == "part" and piece[0] not in heads:
+                    blocks[-1].append(piece)
+                elif piece[3] >= 0 and blocks[-1][-1][3] == piece[3]:
+                    blocks[-1].append(piece)  # rows of the same table
+                else:
+                    blocks.append([piece])
+            if len(blocks) > 1 and all(q[0] in heads for q in blocks[-1]):
+                last = blocks.pop()  # a heading whose text is in the next chunk
+                blocks[-1] += last
+            units_out[chunk.id] = [render(b, label=False) for b in blocks] if len(blocks) > 1 else []
     return chunks
 
 
@@ -772,14 +817,53 @@ def load_chunks(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return [Chunk(**json.loads(line)) for line in f]
 
 
-def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, plain=False):
+def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, plain=False,
+                   units=False):
     """plain=True: the second index kept when RAG_CONTEXT=1, of the same chunks
-    without their context line (see Dense)."""
+    without their context line (see Dense). units=True: the search units inside
+    the chunks (RAG_UNITS, see chunk_layout)."""
     import chromadb
     db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
     # Chroma defaults to L2 distance; the assignment asks for cosine.
-    return db.get_or_create_collection(collection_name(min_tokens, max_tokens) + ("_plain" if plain else ""),
+    return db.get_or_create_collection(collection_name(min_tokens, max_tokens)
+                                       + ("_units_" + config.UNITS if units else "_plain" if plain else ""),
                                        metadata={"hnsw:space": "cosine"})
+
+
+def units_path(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    return config.DATA / f"units{_sfx()}_{config.UNITS}_{min_tokens}_{max_tokens}.jsonl"
+
+
+def index_units(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    """Write and embed the search units of the chunks already built (RAG_UNITS).
+    The chunks are made again from the same parse, only to learn where their
+    paragraphs and headings fall; they must come out as they are stored."""
+    from . import llm
+    enc = tiktoken.get_encoding(config.TOKENIZER)
+    paras = load_paragraphs_layout()
+    units = {}
+    chunks = chunk_layout(paras, build_document(paras), enc, min_tokens, max_tokens,
+                          units_out=units, unit=config.UNITS)
+    stored = {c.id: c.text for c in load_chunks(min_tokens, max_tokens)}
+    if {c.id: c.text for c in chunks} != stored:
+        raise SystemExit("The stored chunks do not match this parse; run the build again.")
+    rows = [{"id": f"{cid}:{n}", "chunk": cid, "text": t} for cid, texts in units.items() for n, t in enumerate(texts)]
+    with open(units_path(min_tokens, max_tokens), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    import chromadb
+    db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    name = collection_name(min_tokens, max_tokens) + "_units_" + config.UNITS
+    if name in [c.name if hasattr(c, "name") else c for c in db.list_collections()]:
+        db.delete_collection(name)
+    col = get_collection(min_tokens, max_tokens, units=True)
+    vectors = llm.embed([r["text"] for r in rows])
+    for s in range(0, len(rows), 1000):
+        col.upsert(ids=[r["id"] for r in rows[s:s + 1000]], embeddings=vectors[s:s + 1000],
+                   documents=[r["text"] for r in rows[s:s + 1000]],
+                   metadatas=[{"chunk": r["chunk"]} for r in rows[s:s + 1000]])
+    print(f"stored {col.count()} unit vectors ({config.UNITS}) for "
+          f"{sum(bool(t) for t in units.values())} of {len(chunks)} chunks in {col.name}")
 
 
 def strip_context(text):
@@ -864,6 +948,7 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         else:
             chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     save_document(doc)
+    config.DESCRIPTION_PATH.write_text(config.DOC_DESCRIPTION, encoding="utf-8")
     path = chunks_path(min_tokens, max_tokens)
     if path.exists():
         # The fact index, section index and benchmark items refer to chunk ids,
@@ -907,4 +992,6 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         plain.upsert(ids=[c.id for c in chunks], documents=[strip_context(c.text) for c in chunks],
                      embeddings=llm.embed([strip_context(c.text) for c in chunks]))
         print(f"stored {plain.count()} vectors in collection {plain.name}")
+    if config.UNITS and config.PARSER == "layout":
+        index_units(min_tokens, max_tokens)
     return chunks

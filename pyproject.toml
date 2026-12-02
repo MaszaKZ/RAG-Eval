@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-eval"
+version = "0.1.0"
+description = "Question answering over a PDF by retrieval, with checks and probes to evaluate it"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.0",
+    "chromadb>=1.0",
+    "tiktoken",
+    "numpy",
+    "pymupdf",
+    "rank-bm25",
+    # The improved parser replaces one internal function of unstructured so that
+    # table cells are read from the PDF's text layer (ingest._unstructured_tables_parse).
+    # That function is version-specific, hence the exact pin.
+    "unstructured[pdf]==0.27.38",
+    # The layout models behind unstructured's high-resolution parse. unstructured's
+    # own "pdf" extra leaves this out on Windows with Python 3.13, where it does
+    # install and run, so it is named here.
+    "unstructured-inference==1.6.18",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+rag-eval = "rag_eval.cli:main"
+
+[tool.setuptools]
+packages = ["rag_eval"]

@@ -42,6 +42,15 @@ class Dense:
                 mats.append(m / np.linalg.norm(m, axis=1, keepdims=True))
                 self.ids = [got["ids"][i] for i in order]
             self.two = mats
+        self.units = None
+        if self.two and config.UNITS:
+            # Smaller pieces of the same chunks (see ingest.chunk_layout). A chunk
+            # scores the best of its own two vectors and its units' vectors.
+            got = get_collection(min_tokens, max_tokens, units=True).get(include=["embeddings", "metadatas"])
+            row = {cid: n for n, cid in enumerate(self.ids)}
+            m = np.array(got["embeddings"])
+            self.units = (m / np.linalg.norm(m, axis=1, keepdims=True),
+                          np.array([row[d["chunk"]] for d in got["metadatas"]]))
         if self.dims:
             # Shortened embeddings (OpenAI text-embedding-3): keep the first
             # `dims` values and renormalize; search exactly with numpy.
@@ -56,6 +65,8 @@ class Dense:
             q = np.array(vec)
             q = q / np.linalg.norm(q)
             sims = np.maximum(self.two[0] @ q, self.two[1] @ q)
+            if self.units:
+                np.maximum.at(sims, self.units[1], self.units[0] @ q)
             order = np.argsort(-sims)[:k]
             return [(self.ids[i], float(sims[i])) for i in order]
         if self.dims:

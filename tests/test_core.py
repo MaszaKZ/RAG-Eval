@@ -271,3 +271,92 @@ def test_layout_chunks_carry_their_heading_chain():
     plain = chunk_layout(paras, doc, enc, 100, 200, context=False)
     assert not any(c.text.startswith("Context:") for c in plain)
     assert [(c.start, c.end, c.n_tokens) for c in plain] == [(c.start, c.end, c.n_tokens) for c in chunks]
+
+
+def test_layout_chunks_do_not_end_on_a_heading():
+    import tiktoken
+    from rag_eval.ingest import Paragraph, build_document, chunk_layout
+    paras = []
+    for n in range(8):  # each part: a heading, then text that fills a chunk on its own
+        paras.append(Paragraph(f"Part {n} heading", 1 + n, heading=10.0))
+        paras += [Paragraph(f"Sentence about subject {n}. " * 12, 1 + n) for _ in range(2)]
+    doc = build_document(paras)
+    chunks = chunk_layout(paras, doc, tiktoken.get_encoding("cl100k_base"), 100, 200, context=False)
+    assert all(c.n_tokens <= 200 for c in chunks)
+    assert not any(c.text.rstrip().endswith("heading") for c in chunks)
+    assert "".join(doc[c.start:c.end] for c in chunks).count("heading") == 8  # nothing lost
+
+
+def test_search_units_cover_the_chunk_and_keep_headings_with_their_text():
+    import tiktoken
+    from rag_eval.ingest import Paragraph, build_document, chunk_layout
+    paras = [Paragraph("First subject", 1, heading=10.0), Paragraph("Alpha text. " * 30, 1),
+             Paragraph("Second subject", 1, heading=10.0), Paragraph("Beta text. " * 10, 1),
+             Paragraph("[Columns: 2024 2023]", 1, table=1, header=True)]
+    paras += [Paragraph(f"Row {n} | {n * 11} | {n * 7}", 1, table=1) for n in range(4)]
+    paras += [Paragraph("One long paragraph. " * 60, 2)]
+    doc = build_document(paras)
+    enc = tiktoken.get_encoding("cl100k_base")
+    for unit in ("paragraph", "part"):
+        units = {}
+        chunks = chunk_layout(paras, doc, enc, 100, 400, context=False, units_out=units, unit=unit)
+        assert set(units) == {c.id for c in chunks}
+        flat = lambda t: "".join(t.split())  # noqa: E731
+        for c in chunks:
+            if units[c.id]:
+                assert len(units[c.id]) > 1
+                assert flat("".join(units[c.id])) == flat(c.text)  # the units are the chunk, cut up
+            assert not any(u.strip() in ("First subject", "Second subject") for u in units[c.id])
+    every = [u for c in chunks for u in units[c.id]]  # by part: a unit runs from one heading to the next
+    assert any(u.startswith("Second subject") and "Beta text." in u for u in every)
+    units = {}
+    chunks = chunk_layout(paras, doc, enc, 100, 400, context=False, units_out=units)
+    every = [u for c in chunks for u in units[c.id]]  # by paragraph: a table's rows stay under their header
+    assert all(u.startswith("[Columns:") for u in every if "Row " in u)
+    one, units = [Paragraph("One long paragraph. " * 60, 1)], {}
+    chunks = chunk_layout(one, build_document(one), enc, 100, 400, context=False, units_out=units)
+    assert units == {chunks[0].id: []}  # a chunk that is one paragraph has no units of its own
+
+
+def test_sentence_probes_skip_text_set_in_columns():
+    import pymupdf
+    from rag_eval.probes import _prose_blocks
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_textbox((50, 50, 550, 110), "Revenue for the year rose to a record on demand for accelerated "
+                        "computing, and gross margin widened as the mix moved to data center products.", fontsize=10)
+    for n, (label, a, b, c) in enumerate([("Revenue", "$ 60,922", "$ 26,974", "Up 126%"),
+                                          ("Gross margin", "72.7 %", "56.9 %", "Up 15.8 pts"),
+                                          ("Net income", "$ 29,760", "$ 4,368", "Up 581%")]):
+        for x, text in ((50, label), (250, a), (350, b), (450, c)):
+            page.insert_text((x, 200 + 14 * n), text, fontsize=10)
+    kept = " ".join(_prose_blocks(page))
+    assert "accelerated" in kept and "widened" in kept
+    assert "60,922" not in kept and "Up 581%" not in kept
+
+
+def test_cli_takes_common_options_before_or_after_the_command(tmp_path):
+    from rag_eval import cli
+    for argv in (["--preset", "baseline", "--pdf", "a.pdf", "ask", "q"], ["ask", "q", "--preset", "baseline", "--pdf", "a.pdf"]):
+        a = cli.parser().parse_args(argv)
+        assert (a.preset, a.pdf, a.questions) == ("baseline", "a.pdf", ["q"])
+    a = cli.parser().parse_args(["info"])
+    assert not hasattr(a, "preset")  # main fills in the defaults, so neither position overwrites the other
+    listed = tmp_path / "q.txt"
+    listed.write_text("# mine\nFirst question?\n\nSecond question?\n", encoding="utf-8")
+    a = cli.parser().parse_args(["ask", "Zeroth?", "-f", str(listed)])
+    assert list(cli.questions_from(a)) == ["Zeroth?", "First question?", "Second question?"]
+
+
+def test_cli_keeps_questions_apart_from_actions():
+    from rag_eval import cli
+    a = cli.parser().parse_args(["ask", "What", "was", "total", "revenue?", "--compare"])
+    assert list(cli.questions_from(a)) == ["What was total revenue?"] and a.compare  # unquoted words: one question
+    a = cli.parser().parse_args(["ask", "What was revenue?", "And net income?"])
+    assert list(cli.questions_from(a)) == ["What was revenue?", "And net income?"]
+    assert cli.parser().parse_args([]).cmd is None  # no command: a session
+    a = cli.parser().parse_args(["ask"])
+    a.preset = "improved"
+    assert cli.action(a, "/compare") and a.compare and cli.action(a, "/compare") and not a.compare
+    assert cli.action(a, "/sources") and a.sources
+    assert cli.action(a, "/quit") is False

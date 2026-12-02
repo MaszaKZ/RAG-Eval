@@ -15,7 +15,15 @@ The intangible assets NVIDIA picked up through acquisitions, carried at net of a
 
 **改进后的系统（对）：**
 
-At July 28, 2024, acquisition-related intangible assets were carried at $776 million net of accumulated amortization, versus $922 million at January 28, 2024, a decrease of $146 million. The gross carrying amount rose from $2,642 million to $2,752 million while accumulated amortization rose from $1,720 million to $1,976 million; the context does not attribute the gross increase to specific acquisitions. Patents and licensed technology were separately $176 million (vs. $190 million), and total intangible assets, net, were $952 million (vs. $1,112 million). First-half fiscal 2025 total intangible amortization expense was $289 million.
+Acquisition-related intangible assets were carried at $776 million, net of accumulated amortization, at July 28, 2024. At January 28, 2024 they were carried at $922 million, so the net carrying amount fell by $146 million.
+
+The components were:
+- July 28, 2024: gross carrying amount $2,752 million, accumulated amortization $(1,976) million, net $776 million.
+- January 28, 2024: gross carrying amount $2,642 million, accumulated amortization $(1,720) million, net $922 million.
+
+The filing does not break out acquisitions as a separate item, so it does not state how much was added through acquisitions during the period. Amortization expense for all intangible assets was $146 million in the second quarter and $289 million in the first half of fiscal 2025.
+
+If you want the total for all amortizable intangibles, which also includes patents and licensed technology, the net figure is $952 million at July 28, 2024, down from $1,112 million at January 28, 2024.
 
 ## 2. What was NVIDIA's net income for the quarter ended July 28, 2024, and what did that come to per basic share?
 
@@ -57,7 +65,7 @@ Yes, NVIDIA owned bonds issued by foreign governments at its January 28, 2024 ye
 
 **改进后的系统（对）：**
 
-Yes. At January 28, 2024, NVIDIA held foreign government bonds with a total estimated fair value of $174 million (amortized cost also $174 million, with no unrealized gains or losses). Of that, $60 million was reported as cash equivalents and $114 million as marketable securities. They were classified as Level 2 in the fair value hierarchy, and they were included in the total of marketable securities with fair value changes recorded in other comprehensive income, which was $25,724 million at that date. The filing does not identify the issuing countries. The July 28, 2024 fair value table shows no foreign government bonds ("—").
+Yes. At January 28, 2024, NVIDIA held $174 million of foreign government bonds, all at amortized cost and estimated fair value of $174 million, with no unrealized gains or losses. Of that, $60 million was reported in cash equivalents and $114 million in marketable securities. They were Level 2 fair value assets and were grouped with the debt securities whose fair value changes are recorded in other comprehensive income. The 10-Q does not identify the issuing governments or break out their maturities separately. By July 28, 2024, the foreign government bonds line shows no balance ("—").
 
 ## 5. What average price per share did NVIDIA pay for the stock it repurchased between late May and late June 2024, and how many shares did it buy in that period?
 
@@ -71,7 +79,7 @@ Between late May and late June 2024, NVIDIA repurchased 31.5 million shares for 
 
 **改进后的系统（对）：**
 
-For the period May 27, 2024 through June 23, 2024, NVIDIA repurchased 14.7 million shares at an average price of $121.36 per share, as shown in the 10-Q's issuer purchases table. All 14.7 million shares were bought under the publicly announced program. The table reports the period as May 27 to June 23, which is the closest match to your 'late May to late June' window. The next period, June 24 to July 28, 2024, is separate (25.1 million shares at $123.63).
+The 10-Q's share repurchase table reports that for the period May 27, 2024 through June 23, 2024, NVIDIA repurchased 14.7 million shares at an average price paid of $121.36 per share. The table's approximate dollar value remaining under the program after that period was $10.6 billion. The filing's period ends June 23, not June 30, and the next reported period (June 24 through July 28, 2024) is outside the window you asked about.
 
 ## 6. How much gross profit did NVIDIA report for the three months ended July 28, 2024, and what was its cost of revenue for that quarter?
 
@@ -85,7 +93,7 @@ For the three months ended July 28, 2024, NVIDIA reported a gross profit of $22,
 
 **改进后的系统（对）：**
 
-For the three months ended July 28, 2024, NVIDIA reported gross profit of $22,574 million and cost of revenue of $7,466 million (in millions, per the Condensed Consolidated Statements of Income). These figures reconcile to revenue of $30,040 million ($30,040 − $7,466 = $22,574). The MD&A reports a gross margin of 75.1% for the quarter.
+For the three months ended July 28, 2024, NVIDIA reported gross profit of $22,574 million and cost of revenue of $7,466 million, on revenue of $30,040 million. The gross profit and cost of revenue figures are in the Condensed Consolidated Statements of Income, and the reported gross margin for the quarter was 75.1%.
 
 ## 7. If someone holding stock options under NVIDIA's equity incentive plan has to stop working because they become disabled, how long do they have to exercise the options?
 
@@ -113,11 +121,7 @@ When NVIDIA decides whether the targets attached to a performance award under it
 
 **改进后的系统（对）：**
 
-The Compensation Committee may make these adjustments. For an award not intended to qualify as "performance-based compensation" under Section 162(m) of the Code, the Board may make them instead. The Plan authorizes the Committee (or, for non-162(m) awards, the Board) to "appropriately make adjustments in the method of calculating the attainment of Performance Goals" for a Performance Period. The adjustments can exclude listed items, such as stock-based compensation, restructuring charges, and acquisition-related amortization.
-
-The limit is that any such adjustment "must be objectively determinable" to the extent the award is intended to qualify as performance-based compensation under Section 162(m). For awards not intended to qualify, the Board may also make "any other adjustments selected by the Board" under the list's final item. The context does not describe any further cap on these adjustments.
-
-Separately, the Plan gives the Committee (or, for non-162(m) awards, the Board) sole discretion to define how Performance Criteria are calculated and to conclusively determine whether and to what degree Performance Goals were attained.
+The Committee may adjust how achievement of Performance Goals is calculated. For awards not intended to qualify as "performance-based compensation" under Section 162(m), the Board may do so instead. The Plan says the Committee (or the Board, for non-162(m) awards) is "authorized to appropriately make adjustments in the method of calculating the attainment of Performance Goals" for a Performance Period. The adjustments are limited to the listed categories, such as excluding stock-based compensation, restructuring charges, and the effects of acquisitions, and so on. The limit is that any such adjustment "must be objectively determinable to the extent that the Award is intended to qualify as 'performance-based compensation' under Section 162(m)." Separately, the Committee (or the Board, for non-162(m) awards) conclusively determines the measure of whether and to what degree Performance Goals were attained, in its sole discretion. The context does not state a dollar or share cap on these adjustments.
 
 ## 9. What does NVIDIA say could stop it from selling to its customers, from its reliance on a small number of buyers to regulation and export controls, and what effects of these has it already seen?
 
@@ -158,27 +162,31 @@ Once an award has been granted under NVIDIA's equity incentive plan, the company
 
 **改进后的系统（对）：**
 
-Under the Plan's terms (the Amended and Restated 2007 Equity Incentive Plan, as reproduced in the 10-Q), the company's obligations and rights after a grant are roughly as follows. The Plan text does not describe how individual award agreements may modify these terms, so those agreements could differ.
+The excerpts describe the Company's covenants and the holder's position under the plan, but they do not say what an award's vesting or payment terms are, since those sit in individual award agreements.
 
-**What the company owes or undertakes:**
-- **Keeping shares available:** During the term of the Stock Awards, the company will keep available at all times the number of shares reasonably required to satisfy them (Section 7(a)).
-- **Securities law:** The company will seek required regulatory authority to grant awards and issue shares, but is not required to register the Plan or awards under the Securities Act if the cost is unreasonable relative to the benefit. If it cannot obtain necessary authority after reasonable efforts and at reasonable cost, it is relieved of liability for failing to issue shares until that authority is obtained (Section 7(b)).
-- **Death:** Restricted Stock Unit Awards become fully vested on the holder's death. Performance Stock Awards are deemed earned at 100% of target and fully vested. Other Stock Awards also fully vest on death (Sections 6(a)(ii), 6(c)(i), 6(d)).
-- **Dividends:** Dividend equivalents may be credited, but not paid before the underlying shares vest. Credited amounts are subject to the award's vesting terms and are forfeited if the shares are forfeited (Section 2(g)).
+**What the Company owes the holder**
+- **Keeping shares available:** During the terms of the Stock Awards, the Company "will keep available at all times the number of shares of Common Stock reasonably required to satisfy such Stock Awards." This is a covenant to keep shares reasonably required, not a guarantee of any particular share count.
+- **Securities law:** The Company "will seek" any regulatory authority needed to grant awards and issue shares. It need not register the plan or awards under the Securities Act, or seek approval where the cost is unreasonable relative to the benefit, as the Company determines in its sole discretion. If it cannot obtain necessary authority after reasonable efforts at reasonable cost, it is relieved of liability for failing to issue shares until that authority is obtained.
+- **Certain vesting on death:** For Performance Stock Awards, if service ends due to death, the award is deemed earned at 100% of target and fully vested, with shares issued promptly. For Other Stock Awards, death of the participant causes full vesting as of the termination date.
+- **No tax or timing advice:** The Company has no duty to advise on the time or manner of exercise, to warn of pending expiration or termination, or to minimize the holder's tax consequences.
 
-**What the company disclaims:**
-- **Stockholder rights:** A participant is not a holder of, and has no holder's rights in, shares subject to an award until the award's requirements are satisfied and the issuance is entered in the company's books and records (Section 8(c)).
-- **Employment or service:** Nothing in the Plan or any award confers a right to continue service. The company may terminate an employee with or without notice and with or without cause, subject to applicable local law and any employment contract. The same applies to consultants under their agreements and to directors under the Bylaws (Section 8(d)).
-- **Advice and taxes:** The company has no duty to advise on the time or manner of exercise, to warn of a pending termination or expiration, or to minimize the holder's tax consequences (Section 7(c)).
+**Shareholder rights**
+- A participant is not treated as a holder of, and does not have holder rights in, the underlying shares until (i) all requirements for exercise or issuance under the award are met and (ii) issuance is entered in the Company's books and records.
+- Dividends or dividend equivalents may be paid or credited as set in the award agreement, but not before the shares vest. Credited amounts are subject to the award's vesting conditions and are forfeited if the shares are forfeited or repurchased.
 
-**What the company can require or do:**
-- **Reduced time commitment:** If a participant's regular time commitment is reduced (for example, full-time to part-time), the Board may, in its sole discretion and subject to local law, reduce the unvested shares or cash subject to the award, extend the vesting or payment schedule, or do both. The participant has no right to the reduced portion (Section 8(e)).
-- **Forfeiture:** Unless the award agreement provides otherwise, unvested Restricted Stock Unit Awards are forfeited when Continuous Service terminates (Section 6(c)(v)).
-- **Tax withholding:** The company may, in its sole discretion, satisfy tax withholding by requiring a cash payment, withholding shares (not above the legally required maximum amount, or any amount needed to avoid liability classification), withholding cash from cash-settled awards, or withholding from other payments. It may also withhold from compensation paid by the company or an affiliate (Section 8(h)).
-- **Investment assurances:** As a condition of exercising or acquiring shares, the company may require written assurances about the holder's financial knowledge and that the shares are being acquired for the holder's own account. These requirements do not apply if the issuance is registered or counsel determines they are unnecessary (Section 8(g)).
-- **Clawback:** Awards are subject to recoupment under any required clawback policy or applicable law. The Board may also impose additional clawback or reacquisition rights, including reacquisition of previously acquired shares upon a Cause event (Section 8(l)).
-- **Deferrals and Section 409A:** The Board may permit deferral of delivery or payment, and awards are to be interpreted to be exempt from or compliant with Section 409A (Sections 8(j), 8(k)).
-- **Capitalization adjustments:** The Board adjusts the plan share limits and outstanding award securities and prices for capitalization changes, and its determinations are final (Section 9(a)).
-- **Board determinations:** Good-faith Board determinations, interpretations and constructions are final and binding (Section 2(e)).
+**Job security**
+- Nothing in the plan or any award gives a participant a right to continue service in the same capacity. It does not affect the Company's or an affiliate's right to terminate employment, consultant service, or director service, with or without notice or cause, subject to applicable law and any employment contract.
+
+**Reduced working hours**
+- If a participant's regular time commitment is reduced after grant (for example, full-time to part-time), the Board may, in its sole discretion and subject to local law, reduce the shares or cash subject to the portion of the award scheduled to vest or pay after the change, extend the vesting or payment schedule, or do both. Any reduced portion gives the participant no right.
+
+**What the Company can require or do to the holder**
+- **Tax withholding:** The Company may satisfy withholding obligations, unless the award agreement prohibits it, by requiring a cash tender, withholding shares (up to the maximum tax required by law or an amount needed to avoid liability classification), withholding cash from cash-settled awards, withholding from other amounts payable, or other methods in the award agreement. It may also withhold from compensation paid.
+- **Investment assurances:** As a condition of exercising or acquiring stock, the Company may require written assurances of the participant's financial knowledge and experience and that the shares are acquired for the participant's own account, unless the issuance is registered or counsel determines the requirement is unnecessary. Transfer-restricting legends may be placed on certificates.
+- **Clawback:** Awards are subject to recoupment under any required clawback policy, Dodd-Frank, or other applicable law. The Board may also impose additional clawback or reacquisition rights in an award agreement, including reacquisition of previously acquired shares upon Cause.
+- **Deferrals and Section 409A:** The Board may allow deferral of delivery or payment, and the plan is to be interpreted to be exempt from or comply with Section 409A, including a six-month delay for specified employees on separation from service.
+- **Forfeiture and reversion:** Shares forfeited or repurchased under vesting conditions revert to the reserve, and awards settled in cash also return shares to the reserve.
+- **Board discretion:** Determinations made by the Board in good faith are final and binding. The Board may adjust outstanding awards for capitalization changes. Option or SAR repricing and cash-out of underwater options are restricted unless stockholders approve within 12 months.
+- **ISO limit:** Incentive stock options exceeding the $100,000 annual exercisability limit, or otherwise non-compliant, are treated as nonstatutory options.
 
 合计：基线答对 3 道，改进后的系统答对 9 道。

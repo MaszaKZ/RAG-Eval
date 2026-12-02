@@ -29,13 +29,18 @@ agreement between two table readers:
 """
 import collections
 import json
+import os
 import random
 import re
 import sys
 
 from . import config
 
-DIR = config.ROOT / "benchmark_located"
+# Probes and their results sit beside the assignment's other questions, or, for
+# another document (RAG_DATA_DIR), in that document's own folder.
+OTHER = bool(os.environ.get("RAG_DATA_DIR"))
+DIR = config.DATA / "probes" if OTHER else config.ROOT / "benchmark_located"
+OUT = config.DATA / "probes" if OTHER else config.ROOT / "results_located"
 PER_TABLE = 4
 
 
@@ -227,13 +232,13 @@ def retrieve(split, retriever, k=config.DEFAULT_K, tag="", name="probe_items.jso
         print(f"{tag or retriever:12s} cell probes, {split}: none (every usable table was used in dev and test)")
         return []
     rows = _parallel(one, items)
-    out = config.ROOT / "results_located"
-    out.mkdir(exist_ok=True)
+    out = OUT
+    out.mkdir(parents=True, exist_ok=True)
     stem = "probes" if name == "probe_items.jsonl" else name.split("_")[0]
     with open(out / f"{stem}_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    print(f"{tag or retriever:12s} cell probes, {split}: label and figure retrieved "
+    print(f"{tag or retriever:12s} {stem} probes, {split}: anchors retrieved "
           f"{sum(r['found'] for r in rows)}/{len(rows)}, median passages "
           f"{sorted(r['passages'] for r in rows)[len(rows) // 2]}")
     return rows
@@ -287,6 +292,24 @@ def _captions(found):
                 caption = " ".join(e["text"].split()[-18:])
                 break
         out.append(caption)
+    return out
+
+
+def _prose_blocks(page):
+    """The text blocks of a page that are running text. A block set in columns
+    is a table whatever its cells hold ("Revenue  $ 60,922  $ 26,974  Up 126%"
+    is not a row of plain amounts, so `tables` does not claim it), and read
+    left to right it looks like one long sentence full of figures. Columns show
+    in the layout: most printed lines of such a block break into three or more
+    phrases separated by gaps, where a line of prose is one phrase."""
+    lines = collections.defaultdict(lambda: collections.defaultdict(list))
+    for x0, _, x1, y1, word, block, *_ in page.get_text("words"):
+        lines[block][round(y1 / 3)].append((x0, x1, word))
+    out = []
+    for b in page.get_text("blocks"):
+        rows = [sorted(ws) for ws in lines[b[5]].values() if len(ws) > 1]
+        if not rows or 2 * sum(len(_phrases(ws)) >= 3 for ws in rows) <= len(rows):
+            out.append(b[4])
     return out
 
 
@@ -366,7 +389,7 @@ def auto(seed=21, per_table=4):
                           "question": f'{where} figure does the document report for "{label}" under "{header}"?',
                           "anchors": [label if len(label.split()) <= 8 else " ".join(label.split()[-8:]), _digits(fig)]})
     with pymupdf.open(config.PDF_PATH) as doc:
-        pages = [[b[4] for b in p.get_text("blocks")] for p in doc]
+        pages = [_prose_blocks(p) for p in doc]
     # its own random stream, so the sentences drawn do not depend on the table probes
     for pno, cue, fig, before, after in _cloze(pages, random.Random(seed + 1)):
         # a run of words next to the figure, as printed, to recognise the passage by
@@ -378,7 +401,8 @@ def auto(seed=21, per_table=4):
     for n, it in enumerate(items, 1):
         it.update({"id": f"a{n:03d}", "source": "auto", "expected": "answer", "nuggets": [it["answer"]],
                    "evidence_chunks": [], "wording": "original", "split": "auto", "probe": False, "wide": False,
-                   "stratum": "exhibits" if it["page"] >= 43 else "body", "verified": True})
+                   "stratum": "exhibits" if not OTHER and it["page"] >= 43 else "body", "verified": True})
+    DIR.mkdir(parents=True, exist_ok=True)
     with open(DIR / "auto_items.jsonl", "w", encoding="utf-8") as f:
         for it in items:
             f.write(json.dumps(it, ensure_ascii=False) + "\n")
@@ -395,7 +419,7 @@ def stated(answer, value):
     return re.search(r"(?<![\d.])" + re.escape(re.sub(r"[,$()]", "", value)) + r"(?![\d]|\.\d)", flat) is not None
 
 
-def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl"):
+def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl", system="general"):
     """Generate answers for a sample and grade them by exact match. No grading model."""
     from . import answer as ans, located
     from .bench import _parallel
@@ -407,14 +431,15 @@ def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl"):
     sample = random.Random(seed).sample(items, min(n, len(items)))
 
     def one(it):
-        res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system="general")
+        res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system=system)
         text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
         return {"id": it["id"], "kind": it["capability"], "part": it["stratum"], "answer": res.get("answer", ""),
                 "found": bool(res.get("found")), "right": stated(res.get("answer", ""), it["answer"]),
                 "retrieved": located.anchors_found(it, text)}
 
     rows = _parallel(one, sample)
-    with open(config.ROOT / "results_located" / f"auto_answers{tag}.jsonl", "w", encoding="utf-8") as f:
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / f"auto_answers{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     for kind in sorted({r["kind"] for r in rows}):
@@ -426,9 +451,65 @@ def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl"):
     return rows
 
 
+# ---------------------------------------------------------------------------
+# Short questions. A blanked-figure probe repeats its sentence word for word, so
+# the passage holding the sentence is found however much other text surrounds
+# it. A person asks in a few words of their own, and then one sentence inside a
+# long passage on another subject can go unfound. These probes ask that way.
+# A model words the question; the place, the figure and the scoring stay the
+# program's.
+
+SHORT_WRITE = (
+    "You are given one sentence and a figure it states. Write the question a person would ask to "
+    "learn that figure, not having seen the sentence. Ask as people type into a search box: one "
+    "plain question of at most {words} words, in your own words rather than the sentence's. Say "
+    "what is being measured, keep a period or condition only if another figure could be the "
+    "answer without it, and leave the figure itself out. "
+    "Reply as JSON: {{\"question\": \"...\"}}"
+)
+SHORT_ANSWER = (
+    "Answer the question from the sentence alone, giving any figure as the sentence prints it. "
+    "If the sentence does not answer the question, answer \"unknown\". "
+    "Reply as JSON: {\"answer\": \"...\"}"
+)
+
+
+def short(words=15):
+    """Build short_items.jsonl from the blanked-figure probes: the same sentences and figures,
+    asked as a short question. An item is kept when the question is within the length asked for,
+    does not contain the figure, and a second reading of the sentence alone answers it with the
+    figure. Whether another passage of the document could also answer it is not checked, so a
+    miss here can be an unclear question; the probes compare systems on the same questions."""
+    from . import llm
+    from .bench import _parallel
+    items = [it for it in load(None, "auto_items.jsonl") if it["capability"] == "cloze"]
+
+    def one(it):
+        sentence = it["question"].split('"', 1)[1].rsplit('"', 1)[0].replace("____", it["answer"])
+        q = str(llm.chat_json(SHORT_WRITE.format(words=words), f"Sentence: {sentence}\nFigure: {it['answer']}").get("question", ""))
+        if not q or len(q.split()) > words or stated(q, it["answer"]):
+            return None
+        back = str(llm.chat_json(SHORT_ANSWER, f"Sentence: {sentence}\nQuestion: {q}").get("answer", ""))
+        if not stated(back, it["answer"]):
+            return None
+        return dict(it, capability="short", question=q, id="s" + it["id"][1:], source="auto-short")
+
+    kept = [r for r in _parallel(one, items) if r]
+    with open(DIR / "short_items.jsonl", "w", encoding="utf-8") as f:
+        for it in kept:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"short questions: {len(kept)} kept of {len(items)} sentences")
+    return kept
+
+
 if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if cmd == "build":
+    if cmd == "short":
+        short()
+    elif cmd == "short-retrieve":
+        retrieve("auto", args[0], int(args[1]) if len(args) > 1 else config.DEFAULT_K,
+                 args[2] if len(args) > 2 else "", name="short_items.jsonl")
+    elif cmd == "build":
         build()
     elif cmd == "auto":
         auto()

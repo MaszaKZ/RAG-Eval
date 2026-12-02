@@ -2,7 +2,11 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# Where data and results live: RAG_HOME if set; the repository when run from a
+# checkout; otherwise (installed as a package) the current directory.
+_repo = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ["RAG_HOME"]).resolve() if os.environ.get("RAG_HOME") else \
+    _repo if (_repo / "data").exists() else Path.cwd()
 # RAG_PDF and RAG_DATA_DIR point the whole pipeline at another document, with its
 # parse, chunks and index kept apart from the assignment's (scripts/checks.py).
 DATA = ROOT / os.environ.get("RAG_DATA_DIR", "data")
@@ -28,6 +32,9 @@ PROMPT_SET = os.environ.get("RAG_PROMPT_SET", "tuned")
 # Put the chain of headings a passage falls under in front of it, for embedding
 # and for reading (ingest.heading_chains). Layout parser only.
 CONTEXT = os.environ.get("RAG_CONTEXT", "") == "1"
+# Search units inside a passage (see ingest.chunk_layout): "paragraph", "part" (cut at
+# headings only) or "" for none. The passages themselves are the same in every case.
+UNITS = os.environ.get("RAG_UNITS", "")
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser), "tables" (PyMuPDF with table rows kept whole),
 # or "layout" (unstructured's Title and Table elements, with every table row's column
@@ -36,8 +43,15 @@ PARSER = os.environ.get("RAG_PARSER", "unstructured")
 # What the corpus is; judges use it to know which company and period are implied.
 # Model for question checks and the main passage judge (chosen on the dev blind set).
 CHECK_MODEL = os.environ.get("RAG_CHECK_MODEL", "google/gemini-3.8-flash")
-DOC_DESCRIPTION = os.environ.get(
-    "RAG_DOC_DESCRIPTION", "NVIDIA's Form 10-Q for the fiscal quarter ended July 28, 2024")
+# What the document is, in a few words: it heads every passage's context line and
+# is named in the prompts. The index is built with it, so the build writes it
+# beside the index and later commands on the same data directory read it back;
+# asking a question must not need the description to be given again.
+DESCRIPTION_PATH = DATA / "description.txt"
+DOC_DESCRIPTION = os.environ.get("RAG_DOC_DESCRIPTION") or (
+    DESCRIPTION_PATH.read_text(encoding="utf-8").strip() if DESCRIPTION_PATH.exists()
+    else f'the document "{PDF_PATH.stem}"' if os.environ.get("RAG_PDF")
+    else "NVIDIA's Form 10-Q for the fiscal quarter ended July 28, 2024")
 
 DEFAULT_K = 5
 # The assignment's cutoff on cosine similarity. A cosine score means something

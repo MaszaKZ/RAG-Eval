@@ -23,7 +23,7 @@ RAG_PARSER=tables RAG_EMBED_MODEL=text-embedding-3-large RAG_THRESHOLD=0.5 RAG_T
 RAG_PARSER=layout RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU \
   run "retrievers=('expanded',), system='general', ids=$IDS, tag='_${SPLIT}_candidate'" ${SPLIT}_candidate
 # 3b. The candidate with each passage's heading chain in front of it (added after the dev diagnosis).
-RAG_PARSER=layout RAG_CONTEXT=1 RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU   run "retrievers=('expanded',), system='general', ids=$IDS, tag='_${SPLIT}_chains'" ${SPLIT}_chains
+RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU   run "retrievers=('expanded',), system='general', ids=$IDS, tag='_${SPLIT}_chains'" ${SPLIT}_chains
 # 4. The whole document in context, same parse and prompt as the candidate (located questions only).
 RAG_PARSER=layout RAG_PROMPT_SET=general RAG_CHAT_MODEL=$HAIKU \
   run "retrievers=('fulldoc',), system='general', ids=$MAIN, tag='_${SPLIT}_fulldoc'" ${SPLIT}_fulldoc

@@ -16,12 +16,12 @@ systems() {  # ids, tag part, items file
   RAG_PARSER=unstructured run "retrievers=('dense',), ids=$1, tag='_${SPLIT}_$2_baseline'" ${SPLIT}_$2_baseline
   RAG_PARSER=tables RAG_EMBED_MODEL=text-embedding-3-large RAG_THRESHOLD=0.5 RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU \
     run "retrievers=('routed',), k=8, system='slotcheck', ids=$1, tag='_${SPLIT}_$2_oldfinal'" ${SPLIT}_$2_oldfinal
-  RAG_PARSER=layout RAG_CONTEXT=1 RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU \
+  RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=$HAIKU \
     run "retrievers=('expanded',), system='general', ids=$1, tag='_${SPLIT}_$2_chains'" ${SPLIT}_$2_chains
 }
 systems "$WIDE" wide benchmark_located/items.jsonl
 RAG_GRADER=cascade systems "$CELL" cell benchmark_located/probe_items.jsonl
 if [ "$SPLIT" = test ]; then
-  RAG_ITEMS=benchmark_located/items.jsonl RAG_PARSER=layout RAG_CONTEXT=1 RAG_PROMPT_SET=general RAG_CHAT_MODEL=$HAIKU \
+  RAG_ITEMS=benchmark_located/items.jsonl RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_CHAT_MODEL=$HAIKU \
     run "retrievers=('fulldoc',), system='general', ids=$WIDE, tag='_test_wide_fulldoc'" test_wide_fulldoc
 fi
