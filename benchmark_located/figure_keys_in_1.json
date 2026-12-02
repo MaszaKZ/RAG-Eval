@@ -1,0 +1,370 @@
+[
+ {
+  "id": "q283",
+  "pages": [
+   3
+  ],
+  "question": "How much gross profit did NVIDIA report for the three months ended July 28, 2024, and what was its cost of revenue for that quarter?",
+  "reference_answer": "Gross profit was $22,574 million, after cost of revenue of $7,466 million."
+ },
+ {
+  "id": "q284",
+  "pages": [
+   3
+  ],
+  "question": "What did NVIDIA spend on research and development and on selling, general and administrative costs in the quarter ended July 28, 2024, and what did its operating expenses total?",
+  "reference_answer": "Research and development was $3,090 million and sales, general and administrative was $842 million, for total operating expenses of $3,932 million."
+ },
+ {
+  "id": "q285",
+  "pages": [
+   3
+  ],
+  "question": "What was NVIDIA's net income for the quarter ended July 28, 2024, and what did that come to per basic share?",
+  "reference_answer": "Net income was $16,599 million, or $0.68 per basic share."
+ },
+ {
+  "id": "q286",
+  "pages": [
+   3
+  ],
+  "question": "What were NVIDIA's diluted earnings per share for the three months and for the six months ended July 28, 2024?",
+  "reference_answer": "Diluted net income per share was $0.67 for the three months and $1.27 for the six months ended July 28, 2024."
+ },
+ {
+  "id": "q287",
+  "pages": [
+   4
+  ],
+  "question": "For the quarter ended July 28, 2024, how did NVIDIA's cash flow hedges affect other comprehensive income: what was the unrealized gain, what was reclassified for realized losses already in net income, and what was the net change?",
+  "reference_answer": "Cash flow hedges showed a $23 million net change in unrealized gain and a $(8) million reclassification adjustment for net realized loss included in net income, for a net change of $15 million."
+ },
+ {
+  "id": "q288",
+  "pages": [
+   5
+  ],
+  "question": "How much did NVIDIA hold in cash and cash equivalents and in marketable securities at July 28, 2024, and how did each compare with January 28, 2024?",
+  "reference_answer": "At July 28, 2024 cash and cash equivalents were $8,563 million (up from $7,280 million) and marketable securities were $26,237 million (up from $18,704 million)."
+ },
+ {
+  "id": "q289",
+  "pages": [
+   5
+  ],
+  "question": "What were NVIDIA's net property and equipment and its goodwill on the balance sheet at July 28, 2024, compared with January 28, 2024?",
+  "reference_answer": "Property and equipment, net was $4,885 million (vs. $3,914 million) and goodwill was $4,622 million (vs. $4,430 million)."
+ },
+ {
+  "id": "q290",
+  "pages": [
+   5
+  ],
+  "question": "How large was NVIDIA's balance sheet in total assets at July 28, 2024, and how much had it grown since January 28, 2024?",
+  "reference_answer": "Total assets were $85,227 million at July 28, 2024, up from $65,728 million at January 28, 2024 (an increase of $19,499 million)."
+ },
+ {
+  "id": "q291",
+  "pages": [
+   5
+  ],
+  "question": "How much long-term debt was on NVIDIA's balance sheet at July 28, 2024, and what were its total liabilities at that date?",
+  "reference_answer": "Long-term debt was $8,461 million and total liabilities were $27,070 million at July 28, 2024."
+ },
+ {
+  "id": "q292",
+  "pages": [
+   6
+  ],
+  "question": "In the statement of shareholders' equity for the quarter ended July 28, 2024, how much other comprehensive income was added to equity, and how many shares were issued under stock plans?",
+  "reference_answer": "Other comprehensive income added $165 million to equity, and 38 million shares were issued from stock plans."
+ },
+ {
+  "id": "q293",
+  "pages": [
+   6
+  ],
+  "question": "How much did NVIDIA pay out in cash dividends during the quarter ended July 28, 2024, and what was the dividend per share?",
+  "reference_answer": "It declared and paid $246 million in cash dividends, $0.01 per common share."
+ },
+ {
+  "id": "q294",
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at April 30, 2023, the start of its second quarter of fiscal 2024, and how much of that was retained earnings?",
+  "reference_answer": "Total shareholders' equity was $24,520 million at April 30, 2023, of which retained earnings were $12,115 million."
+ },
+ {
+  "id": "q295",
+  "pages": [
+   6
+  ],
+  "question": "In the quarter ended July 30, 2023, did other comprehensive income add to or reduce NVIDIA's shareholders' equity, by how much, and how many shares were issued from stock plans in that quarter?",
+  "reference_answer": "There was an other comprehensive loss of $1 million, reducing equity, and 52 million shares were issued from stock plans (adding $1 million)."
+ },
+ {
+  "id": "q296",
+  "pages": [
+   6
+  ],
+  "question": "For the quarter ended July 30, 2023, how much did NVIDIA pay in cash dividends and at what rate per share, and how much stock-based compensation was added to equity?",
+  "reference_answer": "Cash dividends were $99 million ($0.004 per common share), and stock-based compensation added $848 million to equity."
+ },
+ {
+  "id": "q297",
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at July 30, 2023, and how many common shares were outstanding then?",
+  "reference_answer": "Total shareholders' equity was $27,501 million, with 24,692 million common shares outstanding."
+ },
+ {
+  "id": "q298",
+  "pages": [
+   7
+  ],
+  "question": "Which components of equity does NVIDIA's year-to-date (six-month) statement of changes in shareholders' equity break out, and which two periods does it cover?",
+  "reference_answer": "It covers the six months ended July 28, 2024 and July 30, 2023 and breaks equity into common stock outstanding (shares and amount), additional paid-in capital, accumulated other comprehensive income (loss), retained earnings and total shareholders' equity."
+ },
+ {
+  "id": "q299",
+  "pages": [
+   7
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at the start of fiscal 2025 (January 28, 2024), and how much net income and other comprehensive income were added to it over the following six months?",
+  "reference_answer": "Equity started at $42,978 million; net income added $31,480 million and other comprehensive income added $29 million in the six months ended July 28, 2024."
+ },
+ {
+  "id": "q301",
+  "pages": [
+   7
+  ],
+  "question": "How much stock-based compensation was credited to NVIDIA's equity over the six months ended July 28, 2024, and where did additional paid-in capital stand at the end of that period?",
+  "reference_answer": "Stock-based compensation added $2,181 million, and additional paid-in capital was $12,115 million at July 28, 2024."
+ },
+ {
+  "id": "q302",
+  "pages": [
+   7
+  ],
+  "question": "How many shares did NVIDIA issue under its stock plans in the six months ended July 30, 2023, and how much did those issuances add to shareholders' equity?",
+  "reference_answer": "It issued 143 million shares from stock plans, adding $247 million to equity (additional paid-in capital)."
+ },
+ {
+  "id": "q303",
+  "pages": [
+   7
+  ],
+  "question": "In the first half of fiscal 2024 (six months ended July 30, 2023), how much stock-based compensation did NVIDIA record in equity, and how much did it pay in cash dividends?",
+  "reference_answer": "Stock-based compensation was $1,591 million, and cash dividends were $199 million ($0.008 per common share)."
+ },
+ {
+  "id": "q304",
+  "pages": [
+   8
+  ],
+  "question": "How much cash did NVIDIA spend buying back its own shares in the first six months of fiscal 2025, and how does that compare with the same period a year earlier?",
+  "reference_answer": "$14,898 million in the six months ended July 28, 2024, versus $3,067 million in the six months ended July 30, 2023."
+ },
+ {
+  "id": "q305",
+  "pages": [
+   10
+  ],
+  "question": "What kinds of property does NVIDIA rent under its leases, and over what span of years do those leases run out?",
+  "reference_answer": "Mainly operating leases for its headquarters complex, domestic and international office facilities, and data center space, with lease periods expiring between fiscal years 2025 and 2035."
+ },
+ {
+  "id": "q306",
+  "pages": [
+   10
+  ],
+  "question": "On average, how long do NVIDIA's operating leases still have to run as of late July 2024, and what discount rate is applied to them?",
+  "reference_answer": "As of July 28, 2024, the weighted average remaining lease term was 6.4 years and the weighted average discount rate was 4.03% (versus 6.1 years and 3.76% at January 28, 2024)."
+ },
+ {
+  "id": "q307",
+  "pages": [
+   11
+  ],
+  "question": "How much of NVIDIA's share-based pay expense was charged to cost of revenue in the quarter ended July 28, 2024, compared with the same quarter a year before?",
+  "reference_answer": "$40 million in the three months ended July 28, 2024, versus $31 million in the three months ended July 30, 2023."
+ },
+ {
+  "id": "q308",
+  "pages": [
+   11
+  ],
+  "question": "What share count did NVIDIA use for basic earnings per share in the second quarter of fiscal 2025, and how many shares did outstanding equity awards add to reach the diluted count?",
+  "reference_answer": "Basic weighted average shares were 24,578 million; equity awards added 270 million, giving 24,848 million diluted weighted average shares."
+ },
+ {
+  "id": "q309",
+  "pages": [
+   11
+  ],
+  "question": "What were NVIDIA's basic earnings per share for the quarter ended July 28, 2024 and for the first half of fiscal 2025, and what were they in the year-earlier periods?",
+  "reference_answer": "Basic net income per share was $0.68 for the quarter (vs $0.25 a year earlier) and $1.28 for the six months (vs $0.33 a year earlier)."
+ },
+ {
+  "id": "q310",
+  "pages": [
+   11
+  ],
+  "question": "How many equity awards did NVIDIA leave out of its diluted earnings-per-share calculation because including them would have raised rather than lowered the per-share figure, in the second quarter of fiscal 2025 and a year earlier?",
+  "reference_answer": "5 million in the three months ended July 28, 2024, versus 104 million in the three months ended July 30, 2023 (68 million and 136 million for the respective six-month periods)."
+ },
+ {
+  "id": "q311",
+  "pages": [
+   12
+  ],
+  "question": "How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities?",
+  "reference_answer": "At July 28, 2024, U.S. Treasury debt securities had an estimated fair value of $14,083 million (amortized cost $14,051 million), of which $2,132 million was reported as cash equivalents and $11,951 million as marketable securities."
+ },
+ {
+  "id": "q312",
+  "pages": [
+   12
+  ],
+  "question": "What was the fair value of NVIDIA's holdings of publicly traded stocks at July 28, 2024, and were they counted as cash equivalents or as marketable securities?",
+  "reference_answer": "$419 million, all reported as marketable securities (none as cash equivalents)."
+ },
+ {
+  "id": "q313",
+  "pages": [
+   13
+  ],
+  "question": "At the end of fiscal 2024 (January 28, 2024), how much did NVIDIA hold in debt issued by U.S. government agencies, and how much of it sat in cash equivalents versus marketable securities?",
+  "reference_answer": "Estimated fair value of $2,333 million (amortized cost $2,326 million), with $89 million reported as cash equivalents and $2,244 million as marketable securities."
+ },
+ {
+  "id": "q314",
+  "pages": [
+   13
+  ],
+  "question": "Did NVIDIA own any bonds issued by foreign governments at its January 28, 2024 year-end, and if so how much and how were they classified?",
+  "reference_answer": "Yes: $174 million of foreign government bonds (cost equal to fair value), of which $60 million was reported as cash equivalents and $114 million as marketable securities."
+ },
+ {
+  "id": "q315",
+  "pages": [
+   13
+  ],
+  "question": "As of January 28, 2024, what was the total fair value of NVIDIA's investment securities whose value changes go through other comprehensive income, and how much of that was shown as cash equivalents versus marketable securities?",
+  "reference_answer": "Total estimated fair value was $25,724 million, of which $7,020 million was reported as cash equivalents and $18,704 million as marketable securities."
+ },
+ {
+  "id": "q316",
+  "pages": [
+   13
+  ],
+  "question": "At July 28, 2024, how much of NVIDIA's U.S. government agency debt was worth less than it cost, how big was the paper loss, and how much of it had been underwater for under a year versus a year or more?",
+  "reference_answer": "Agency debt in a loss position had a fair value of $4,888 million with a gross unrealized loss of $10 million: $4,031 million (loss $8 million) for less than 12 months and $857 million (loss $2 million) for 12 months or greater."
+ },
+ {
+  "id": "q317",
+  "pages": [
+   14
+  ],
+  "question": "Under which level of the fair value hierarchy does NVIDIA price its certificates of deposit, and what were they worth at July 28, 2024 compared with January 28, 2024?",
+  "reference_answer": "Level 2; $141 million at July 28, 2024 versus $510 million at January 28, 2024."
+ },
+ {
+  "id": "q318",
+  "pages": [
+   14
+  ],
+  "question": "What was the market (fair) value of NVIDIA's notes that mature in 2028 at the end of July 2024, and how had it changed since the January 2024 year-end?",
+  "reference_answer": "The 1.55% Notes Due 2028 had a fair value of $1,126 million at July 28, 2024, up from $1,115 million at January 28, 2024 (Level 2)."
+ },
+ {
+  "id": "q319",
+  "pages": [
+   15
+  ],
+  "question": "What was the carrying value of NVIDIA's equity stakes that are not publicly traded at the start of the second quarter of fiscal 2025, and what was it at the start of the same quarter a year earlier?",
+  "reference_answer": "$1,463 million at the beginning of the three months ended July 28, 2024, versus $496 million at the beginning of the three months ended July 30, 2023."
+ },
+ {
+  "id": "q320",
+  "pages": [
+   15
+  ],
+  "question": "How much were the intangible assets NVIDIA picked up through acquisitions carried at, after amortization, at July 28, 2024, and how does that compare with January 28, 2024?",
+  "reference_answer": "Net carrying amount of $776 million at July 28, 2024 (gross $2,752 million less $1,976 million accumulated amortization), down from $922 million at January 28, 2024 (gross $2,642 million less $1,720 million)."
+ },
+ {
+  "id": "q321",
+  "pages": [
+   15
+  ],
+  "question": "How much amortization did NVIDIA expense on its intangible assets in the second quarter and first half of fiscal 2025, and what were the comparable amounts in fiscal 2024?",
+  "reference_answer": "$146 million for the second quarter and $289 million for the first half of fiscal 2025; $146 million and $327 million for the same periods of fiscal 2024."
+ },
+ {
+  "id": "q322",
+  "pages": [
+   15
+  ],
+  "question": "How much amortization of its existing intangible assets does NVIDIA expect to book in the remainder of fiscal 2025 and in each of fiscal 2026 and 2027?",
+  "reference_answer": "$295 million in the remainder of fiscal 2025 (excluding the first half), $304 million in fiscal 2026 and $192 million in fiscal 2027."
+ },
+ {
+  "id": "q323",
+  "pages": [
+   16
+  ],
+  "question": "How much did NVIDIA charge to cost of revenue for inventory write-down provisions in the second quarter and the first half of fiscal 2025, and what were the amounts a year earlier?",
+  "reference_answer": "An inventory provision of $345 million in the second quarter of fiscal 2025 (vs $343 million a year earlier) and $555 million in the first half of fiscal 2025 (vs $448 million a year earlier), recorded in cost of revenue."
+ },
+ {
+  "id": "q324",
+  "pages": [
+   16
+  ],
+  "question": "What was the total of NVIDIA's long-term other assets at July 28, 2024, and how much of it was prepaid tax compared with the January 28, 2024 year-end?",
+  "reference_answer": "Total other assets were $4,001 million at July 28, 2024 (down from $4,500 million at January 28, 2024); prepaid tax was $331 million, up from $2 million."
+ },
+ {
+  "id": "q325",
+  "pages": [
+   16
+  ],
+  "question": "How much had NVIDIA accrued for payroll and related costs within its current liabilities at the end of the July 2024 quarter, and what was the figure at the start of the fiscal year?",
+  "reference_answer": "Accrued payroll and related expenses were $941 million at July 28, 2024, up from $675 million at January 28, 2024."
+ },
+ {
+  "id": "q326",
+  "pages": [
+   17
+  ],
+  "question": "How much income tax did NVIDIA owe beyond the next twelve months (the long-term tax payable) at July 28, 2024, and how did that compare with six months earlier?",
+  "reference_answer": "Long-term income tax payable was $1,670 million at July 28, 2024, compared with $1,361 million at January 28, 2024."
+ },
+ {
+  "id": "q327",
+  "pages": [
+   17
+  ],
+  "question": "What did NVIDIA's other long-term liabilities add up to at the end of the second quarter of fiscal 2025, and what was the total at the prior fiscal year end?",
+  "reference_answer": "Total other long-term liabilities were $3,336 million at July 28, 2024, up from $2,541 million at January 28, 2024."
+ },
+ {
+  "id": "q328",
+  "pages": [
+   17
+  ],
+  "question": "What was the notional amount of NVIDIA's currency forward contracts accounted for as cash flow hedges at July 28, 2024, and how did it compare with the start of the fiscal year?",
+  "reference_answer": "Foreign currency contracts designated as cash flow hedges had a notional value of $1,278 million at July 28, 2024, versus $1,168 million at January 28, 2024."
+ },
+ {
+  "id": "q329",
+  "pages": [
+   18
+  ],
+  "question": "In NVIDIA's long-term debt schedule, what amount is carried for the notes that were due in 2024, at July 28, 2024 and at the start of the fiscal year?",
+  "reference_answer": "The 0.584% Notes Due 2024 were carried at $1,250 million at January 28, 2024 and at nil at July 28, 2024."
+ }
+]

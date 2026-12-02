@@ -65,7 +65,7 @@ def check(parser, search=True):
     n_rows = with_header = 0
     for c in chunks:
         seen = False
-        for line in c.text.split("\n"):
+        for line in ingest.strip_context(c.text).split("\n"):  # the context line is not a table row
             if line.startswith("[Columns:"):
                 seen = True
             elif line.count(" | ") >= 2 and re.search(r"\d[\d,]{2,}", line):

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "a001",
+  "kind": "cell",
+  "page": 4,
+  "question": "What figure does the document report for \"Net change in unrealized gain\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "20"
+ },
+ {
+  "id": "a002",
+  "kind": "cell",
+  "page": 4,
+  "question": "What figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "6,187"
+ },
+ {
+  "id": "a003",
+  "kind": "cell",
+  "page": 4,
+  "question": "What figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "16,764"
+ },
+ {
+  "id": "a004",
+  "kind": "cell",
+  "page": 4,
+  "question": "What figure does the document report for \"Other comprehensive income (loss), net of tax\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "165"
+ },
+ {
+  "id": "a005",
+  "kind": "cell",
+  "page": 5,
+  "question": "What figure does the document report for \"Operating lease assets\" under \"Jan 28, 2024\"?",
+  "answer": "1,346"
+ },
+ {
+  "id": "a006",
+  "kind": "cell",
+  "page": 5,
+  "question": "What figure does the document report for \"Deferred income tax assets\" under \"Jan 28, 2024\"?",
+  "answer": "6,081"
+ },
+ {
+  "id": "a007",
+  "kind": "cell",
+  "page": 5,
+  "question": "What figure does the document report for \"Property and equipment, net\" under \"Jul 28, 2024\"?",
+  "answer": "4,885"
+ },
+ {
+  "id": "a008",
+  "kind": "cell",
+  "page": 5,
+  "question": "What figure does the document report for \"Total assets\" under \"Jul 28, 2024\"?",
+  "answer": "85,227"
+ },
+ {
+  "id": "a009",
+  "kind": "cell",
+  "page": 8,
+  "question": "What figure does the document report for \"Restricted cash, included in prepaid expenses and other current assets\" under \"Jul 30, 2023\"?",
+  "answer": "99"
+ },
+ {
+  "id": "a010",
+  "kind": "cell",
+  "page": 8,
+  "question": "What figure does the document report for \"Proceeds from maturities of marketable securities\" under \"Jul 30, 2023\"?",
+  "answer": "5,111"
+ },
+ {
+  "id": "a011",
+  "kind": "cell",
+  "page": 8,
+  "question": "What figure does the document report for \"Cash paid for income taxes, net\" under \"Jul 28, 2024\"?",
+  "answer": "7,449"
+ },
+ {
+  "id": "a012",
+  "kind": "cell",
+  "page": 8,
+  "question": "What figure does the document report for \"Purchases related to property and equipment and intangible assets\" under \"Jul 30, 2023\"?",
+  "answer": "(537)"
+ },
+ {
+  "id": "a013",
+  "kind": "cell",
+  "page": 11,
+  "question": "What figure does the document report for \"Basic weighted average shares\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "24,578"
+ },
+ {
+  "id": "a014",
+  "kind": "cell",
+  "page": 11,
+  "question": "What figure does the document report for \"Diluted weighted average shares\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "24,948"
+ },
+ {
+  "id": "a015",
+  "kind": "cell",
+  "page": 11,
+  "question": "What figure does the document report for \"Dilutive impact of outstanding equity awards\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "265"
+ },
+ {
+  "id": "a016",
+  "kind": "cell",
+  "page": 11,
+  "question": "What figure does the document report for \"Dilutive impact of outstanding equity awards\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "270"
+ },
+ {
+  "id": "a017",
+  "kind": "cell",
+  "page": 15,
+  "question": "What figure does the document report for \"Net additions\" under \"Three Months Ended\"?",
+  "answer": "294"
+ },
+ {
+  "id": "a018",
+  "kind": "cell",
+  "page": 15,
+  "question": "What figure does the document report for \"Net additions\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "402"
+ },
+ {
+  "id": "a019",
+  "kind": "cell",
+  "page": 15,
+  "question": "What figure does the document report for \"Net additions\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "421"
+ },
+ {
+  "id": "a020",
+  "kind": "cell",
+  "page": 15,
+  "question": "What figure does the document report for \"Net additions\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "181"
+ },
+ {
+  "id": "a021",
+  "kind": "cell",
+  "page": 19,
+  "question": "What figure does the document report for \"Utilization\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(36)"
+ },
+ {
+  "id": "a022",
+  "kind": "cell",
+  "page": 19,
+  "question": "What figure does the document report for \"Additions\" under \"Three Months Ended\"?",
+  "answer": "237"
+ },
+ {
+  "id": "a023",
+  "kind": "cell",
+  "page": 19,
+  "question": "What figure does the document report for \"Additions\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "55"
+ },
+ {
+  "id": "a024",
+  "kind": "cell",
+  "page": 19,
+  "question": "What figure does the document report for \"Utilization\" under \"Three Months Ended\"?",
+  "answer": "(28)"
+ },
+ {
+  "id": "a025",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Acquisition-related and other costs\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(311)"
+ },
+ {
+  "id": "a026",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Three Months Ended\"?",
+  "answer": "(280)"
+ },
+ {
+  "id": "a027",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(508)"
+ },
+ {
+  "id": "a028",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Acquisition-related and other costs\" under \"Three Months Ended\"?",
+  "answer": "(144)"
+ },
+ {
+  "id": "a029",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"China (including Hong Kong)\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "4,330"
+ },
+ {
+  "id": "a030",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Singapore\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "1,804"
+ },
+ {
+  "id": "a031",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"United States\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "6,043"
+ },
+ {
+  "id": "a032",
+  "kind": "cell",
+  "page": 22,
+  "question": "What figure does the document report for \"Singapore\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "9,659"
+ },
+ {
+  "id": "a033",
+  "kind": "cell",
+  "page": 23,
+  "question": "What figure does the document report for \"Networking\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "2,638"
+ },
+ {
+  "id": "a034",
+  "kind": "cell",
+  "page": 23,
+  "question": "What figure does the document report for \"Data Center\" under \"Three Months Ended\"?",
+  "answer": "26,272"
+ },
+ {
+  "id": "a035",
+  "kind": "cell",
+  "page": 23,
+  "question": "What figure does the document report for \"Compute\" under \"Three Months Ended\"?",
+  "answer": "22,604"
+ },
+ {
+  "id": "a036",
+  "kind": "cell",
+  "page": 23,
+  "question": "What figure does the document report for \"Automotive\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "549"
+ },
+ {
+  "id": "a037",
+  "kind": "cell",
+  "page": 26,
+  "question": "What figure does the document report for \"Operating expenses\" under \"Three Months Ended Apr 28, 2024\"?",
+  "answer": "3,497"
+ },
+ {
+  "id": "a038",
+  "kind": "cell",
+  "page": 26,
+  "question": "What figure does the document report for \"Net income per diluted share\" under \"Year-over-Year Change\"?",
+  "answer": "168"
+ },
+ {
+  "id": "a039",
+  "kind": "cell",
+  "page": 26,
+  "question": "What figure does the document report for \"Operating expenses\" under \"Jul 28, 2024\"?",
+  "answer": "3,932"
+ },
+ {
+  "id": "a040",
+  "kind": "cell",
+  "page": 26,
+  "question": "What figure does the document report for \"Operating expenses\" under \"Quarter-over-Quarter Change\"?",
+  "answer": "12"
+ },
+ {
+  "id": "a041",
+  "kind": "cloze",
+  "page": 1,
+  "question": "Give the missing figure in this statement from the document: \"Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§232.405 of this chapter) during the preceding ____ months (or for such shorter period that the registrant was required to submit such files)\"",
+  "answer": "12"
+ },
+ {
+  "id": "a042",
+  "kind": "cloze",
+  "page": 10,
+  "question": "Give the missing figure in this statement from the document: \"Operating lease expenses were $____ million and $67 million for the second quarter of fiscal years 2025 and 2024, respectively, and $164 million and $126 million for the first half of fiscal years 2025 and 2024, respectively\"",
+  "answer": "84"
+ },
+ {
+  "id": "a043",
+  "kind": "cloze",
+  "page": 10,
+  "question": "Give the missing figure in this statement from the document: \"In addition, operating leases of $____ billion, primarily for our data centers, are expected to commence during fiscal year 2025 with lease terms of 2 to 10.5 years.\"",
+  "answer": "1.0"
+ },
+ {
+  "id": "a044",
+  "kind": "cloze",
+  "page": 11,
+  "question": "Give the missing figure in this statement from the document: \"As of July 28, 2024, aggregate unearned stock-based compensation expense was $____ billion, which is expected to be recognized over a weighted average period of 2.5 years for RSUs, PSUs, and market-based PSUs, and 0.8 years for ESPP.\"",
+  "answer": "12.8"
+ },
+ {
+  "id": "a045",
+  "kind": "cloze",
+  "page": 12,
+  "question": "Give the missing figure in this statement from the document: \"Effective tax rates for the first half of fiscal years 2025 and 2024 were lower than the U.S. federal statutory rate of ____% due to tax benefits from stock-based compensation, the foreign-derived intangible income deduction, income earned in jurisdictions that are subject to taxes lower than the U.S. federal statutory tax rate, and the U.S. federal research tax credit.\"",
+  "answer": "21"
+ },
+ {
+  "id": "a046",
+  "kind": "cloze",
+  "page": 12,
+  "question": "Give the missing figure in this statement from the document: \"Income tax expense was $____ billion and $5.0 billion for the second quarter and first half of fiscal year 2025, respectively, and $793 million and $958 million for the second quarter and first half of fiscal year 2024, respectively\"",
+  "answer": "2.6"
+ },
+ {
+  "id": "a047",
+  "kind": "cloze",
+  "page": 12,
+  "question": "Give the missing figure in this statement from the document: \"As of July 28, 2024, we do not believe that our estimates, as otherwise provided for, on such tax positions will significantly increase or decrease within the next ____ months.\"",
+  "answer": "12"
+ },
+ {
+  "id": "a048",
+  "kind": "cloze",
+  "page": 15,
+  "question": "Give the missing figure in this statement from the document: \"In the first half of fiscal year 2025, goodwill increased by $____ million from business combinations assigned to our Compute & Networking reporting unit.\"",
+  "answer": "192"
+ }
+]

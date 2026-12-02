@@ -3,51 +3,51 @@
 Reads saved results only; no model calls. Run from the project root:
   python scripts/ten_questions.py
 
-Writes results_v3/ten_questions.md. The ten were picked by hand to cover the
-capability types, and include one the final configuration gets wrong. They are
-not a random sample: on all 172 questions the two systems score 0.34 and 0.86.
+The ten were drawn at random (seed 10) from the fresh test questions: six on the
+filing's body, two on its exhibits, and two that need several places.
+benchmark_located/ten_questions.json holds their ids. Writes
+results_located/ten_questions.md and prints a summary table.
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, ".")
-os.environ.setdefault("RAG_BENCH_DIR", "benchmark_v3")
+os.environ["RAG_RUN_DIR"] = "results_located"
 
-from rag_eval import capability as cap, config  # noqa: E402
+from rag_eval import capability as cap, located  # noqa: E402
 
-IDS = ["i013", "i019", "i006", "i007", "i031", "i046", "i050", "i079", "i091", "i073"]
-KIND = {"read_precisely": "读准期间", "compute": "计算变化", "integrate": "跨段落整合", "find": "一般查找",
-        "refuse": "文档里没有，应拒答", "partial": "只有一半能答", "false_premise": "前提是错的",
-        "summarize": "汇总一节"}
-ITEMS = {it["id"]: it for it in cap.load()}
+KIND = {"body": "正文", "exhibits": "附件", "body_wide": "正文，多处汇总", "exhibits_wide": "附件，多处汇总"}
 
 
-def rows(tag, retriever):
-    path = config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl"
-    return {r["id"]: r for r in map(json.loads, open(path, encoding="utf-8")) if r["retriever"] == retriever}
+def rows(tag):
+    path = f"results_located/capability_rows{tag}.jsonl"
+    return {r["id"]: r for r in map(json.loads, open(path, encoding="utf-8"))}
 
 
 def main():
-    base, final = rows("_unstructured", "dense"), rows("_combo_routed", "routed")
-    mark = lambda r: "对" if cap._full(r, ITEMS) else "错"  # noqa: E731
-    out = ["# 十个问题：按作业规定的基线和最终配置的回答", "",
-           "由 `scripts/ten_questions.py` 从保存的逐题结果生成，没有重新调用模型。",
-           "十道题是手工挑的，覆盖各类题型，并包含一道最终配置答错的题；不是随机样本。",
-           "全部 172 道题上，基线完全答对 0.34，最终配置 0.86。", ""]
-    n_base = n_final = 0
-    for n, i in enumerate(IDS, 1):
-        it, a, f = ITEMS[i], base[i], final[i]
+    ids = json.load(open("benchmark_located/ten_questions.json"))
+    items = {it["id"]: it for it in located.load("test2")}
+    base, new = rows("_test2_ten_baseline"), rows("_test2_twoway")
+    mark = lambda r: "对" if cap._full(r, items) else "错"  # noqa: E731
+    out = ["# 十个问题：按作业规定的基线和改进后的系统", "",
+           "由 `scripts/ten_questions.py` 从保存的结果生成。十道题从 93 道测试题里随机抽取（种子 10）：",
+           "正文 6 道，附件 2 道，需要从多处汇总的 2 道。回答是否正确由评分模型对照参考要点判定。", ""]
+    table = ["| # | 问题 | 范围 | 基线 | 改进后的系统 |", "|---|---|---|---|---|"]
+    n_base = n_new = 0
+    for n, i in enumerate(ids, 1):
+        it, a, b = items[i], base[i], new[i]
         n_base += mark(a) == "对"
-        n_final += mark(f) == "对"
-        expect = "；".join(it["nuggets"]) if it["nuggets"] else "应说明文档里没有这个数"
-        out += [f"## {n}. {it['question']}", "", f"题型：{KIND[it['capability']]}（{i}）", "",
-                f"参考要点：{expect}", "", f"**基线（{mark(a)}）：**", "", a["answer"].strip(), "",
-                f"**最终配置（{mark(f)}）：**", "", f["answer"].strip(), ""]
-    out += [f"合计：基线答对 {n_base} 道，最终配置答对 {n_final} 道。", ""]
-    path = config.ROOT / "results_v3" / "ten_questions.md"
-    path.write_text("\n".join(out), encoding="utf-8")
-    print(f"wrote {path} (baseline {n_base}/10, final {n_final}/10)")
+        n_new += mark(b) == "对"
+        table.append(f"| {n} | {it['question']} | {KIND[it['capability']]} | {mark(a)} | {mark(b)} |")
+        out += [f"## {n}. {it['question']}", "", f"范围：{KIND[it['capability']]}，第 {it['page']} 页（{i}）", "",
+                f"参考答案：{it.get('answer', '')}", "", f"**基线（{mark(a)}）：**", "", a["answer"].strip(), "",
+                f"**改进后的系统（{mark(b)}）：**", "", b["answer"].strip(), ""]
+    out += [f"合计：基线答对 {n_base} 道，改进后的系统答对 {n_new} 道。", ""]
+    with open("results_located/ten_questions.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(out))
+    print("\n".join(table))
+    print(f"\n基线 {n_base}/10，改进后的系统 {n_new}/10")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,13 @@ a figure can be found and read with the right row and column; nothing more.
 
   python -m rag_eval.probes build                 # benchmark_located/probe_items.jsonl
   python -m rag_eval.probes retrieve SPLIT RETRIEVER [K] [TAG]
+
+The program-only set (see the end of this file) adds blanked-figure probes
+from sentences and replaces the page-by-page check of table probes with
+agreement between two table readers:
+  python -m rag_eval.probes auto                          # benchmark_located/auto_items.jsonl
+  python -m rag_eval.probes auto-retrieve RETRIEVER [K] [TAG]
+  python -m rag_eval.probes auto-answers RETRIEVER [N] [TAG]   # exact-match grading, no grading model
 """
 import collections
 import json
@@ -97,23 +104,34 @@ def tables(pdf_path=config.PDF_PATH):
                 # heads it and widens what counts as that column; a phrase over
                 # several heads each of them.
                 ext = [[a - 12, z + 12] for a, z in b["ext"]]
-                heads = [[] for _ in ext]
+                heads = [[] for _ in ext]   # per column: (line, phrase, columns it spans)
                 top = lines[b["first"]][0]
+                clear = True
+                left = min(lo for lo, _ in ext) - 20  # column headers sit over the value columns
                 for n in range(b["first"] - 1, max(-1, b["first"] - 7), -1):
                     y, ws = lines[n]
                     if top - y > 70 or len(ws) > 14 or _row(ws):
                         break
+                    taken = set()
                     for a, z, text in _phrases(ws):
                         if text.startswith("(") or not re.search(r"[A-Za-z]|\b(19|20)\d\d\b", text):
                             continue
+                        if a < left:
+                            continue  # starts over the label column: a title or a line of prose, not a header
                         over = [k for k, (lo, hi) in enumerate(ext) if a < hi and z > lo]
+                        if taken & set(over):
+                            clear = False  # two phrases of one line over the same column
+                        taken |= set(over)
                         for k in over:
-                            heads[k].insert(0, text)
+                            heads[k].insert(0, (text, len(over)))
                         if len(over) == 1:
                             ext[over[0]] = [min(ext[over[0]][0], a), max(ext[over[0]][1], z)]
-                names = [" ".join(dict.fromkeys(h)) for h in heads]
-                # Usable only if every column has a header and no two columns share one.
-                if all(names) and len(set(names)) == len(names):
+                # A phrase over every column (a table title, a unit note) tells no
+                # column from another and is not part of any column's header.
+                names = [" ".join(dict.fromkeys(t for t, n in h if n < len(ext) or len(ext) == 1)) for h in heads]
+                # Usable only if every column has a header, no two share one, and no
+                # header line was ambiguous about which column a phrase is over.
+                if clear and all(names) and len(set(names)) == len(names):
                     found.append({"page": page.number + 1, "rows": b["rows"], "headers": names})
     return found
 
@@ -155,12 +173,12 @@ def build(seed=11):
     return items
 
 
-def load(split=None):
-    items = [json.loads(line) for line in open(DIR / "probe_items.jsonl", encoding="utf-8")]
+def load(split=None, name="probe_items.jsonl"):
+    items = [json.loads(line) for line in open(DIR / name, encoding="utf-8")]
     return [it for it in items if split is None or it["split"] == split]
 
 
-def retrieve(split, retriever, k=config.DEFAULT_K, tag=""):
+def retrieve(split, retriever, k=config.DEFAULT_K, tag="", name="probe_items.jsonl"):
     """Retrieval only: are the row label and the figure in what the system read?"""
     from . import located
     from .bench import _parallel
@@ -174,16 +192,18 @@ def retrieve(split, retriever, k=config.DEFAULT_K, tag=""):
         if ret.name == "dense":
             hits = filter_by_threshold(hits, config.DEFAULT_THRESHOLD)
         text = "\n".join(located._body(by_id[c].text) for c, _ in hits)
-        return {"id": it["id"], "found": located.anchors_found(it, text), "passages": len(hits)}
+        return {"id": it["id"], "kind": it["capability"], "part": it["stratum"],
+                "found": located.anchors_found(it, text), "passages": len(hits)}
 
-    items = load(split)
+    items = load(split, name)
     if not items:
         print(f"{tag or retriever:12s} cell probes, {split}: none (every usable table was used in dev and test)")
         return []
     rows = _parallel(one, items)
     out = config.ROOT / "results_located"
     out.mkdir(exist_ok=True)
-    with open(out / f"probes_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
+    stem = "probes" if name == "probe_items.jsonl" else name.split("_")[0]
+    with open(out / f"{stem}_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     print(f"{tag or retriever:12s} cell probes, {split}: label and figure retrieved "
@@ -192,10 +212,159 @@ def retrieve(split, retriever, k=config.DEFAULT_K, tag=""):
     return rows
 
 
+# ---------------------------------------------------------------------------
+# The program-only evaluation: nothing below is written, checked or graded by a
+# model or an agent. `auto` builds the probes; retrieval is scored by `retrieve`
+# and answers by `stated`.
+
+def _second_reader():
+    """Table rows as unstructured read them: {page: [(label, {figures})]}."""
+    from .ingest import _unstructured_tables_elements
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+    out = collections.defaultdict(list)
+    for e in _unstructured_tables_elements():
+        if e["category"] == "Table":
+            for r in e.get("rows") or []:
+                if len(r) > 1:
+                    out[e["page"]].append((norm(r[0]), {_digits(c) for c in r[1:]}))
+    return out
+
+
+SENTENCE = re.compile(r"(?<=[a-z0-9)%])\. (?=[A-Z])")
+FIGURE = re.compile(r"(?:\$\s?(\d[\d,]*(?:\.\d+)?)(?= (?:million|billion)\b))|(?:\b(\d[\d,]*(?:\.\d+)?)(?=%| ?(?:months|days|years|shares)\b))")
+
+
+def _cloze(pages, rng, per_page=3):
+    """Sentences that state a figure, with the figure blanked: [(page, cue, figure, text before, text after)].
+    Kept only when the blanked sentence occurs once in the document."""
+    flat = lambda t: re.sub(r"\s+", " ", t)  # noqa: E731
+    whole = flat(" ".join(b for blocks in pages for b in blocks))
+    out = []
+    for pno, blocks in enumerate(pages, 1):
+        cands = []
+        # Sentences are taken within one text block, so a page header or a page
+        # number is never run into the sentence next to it.
+        for sent in [x for b in blocks for x in SENTENCE.split(flat(b))]:
+            words = sent.split()
+            m = FIGURE.search(sent)
+            if not m or not 12 <= len(words) <= 60 or " | " in sent:
+                continue
+            fig = m.group(1) or m.group(2)
+            a, z = m.span(1) if m.group(1) else m.span(2)
+            cue = sent[:a] + "____" + sent[z:]
+            before, after = sent[:a], sent[z:]
+            if len(_digits(fig)) < 2 or whole.count(before[-60:]) != 1 or whole.count(after[:60]) > 3:
+                continue
+            cands.append((pno, cue.strip(), fig, before, after))
+        out += rng.sample(cands, min(per_page, len(cands)))
+    return out
+
+
+def auto(seed=21, per_table=4):
+    """Build benchmark_located/auto_items.jsonl: table cells two readers agree on, and blanked figures."""
+    import pymupdf
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+    rng = random.Random(seed)
+    found, second = tables(), _second_reader()
+    values = collections.defaultdict(set)
+    for t in found:
+        for label, figs in t["rows"]:
+            for header, fig in zip(t["headers"], figs):
+                values[norm(label), norm(header)].add(_digits(fig))
+    # A row label must name one row of figures in the whole document (the same row
+    # printed twice is fine). "Revenue" or "Additions" alone does not say which table.
+    rows_of = collections.defaultdict(set)
+    for rows in second.values():
+        for lab, figs2 in rows:
+            rows_of[lab].add(frozenset(figs2))
+    items, n_cells, n_agree = [], 0, 0
+    for ti, t in enumerate(found):
+        cells = []
+        for label, figs in t["rows"]:
+            for header, fig in zip(t["headers"], figs):
+                if len(values[norm(label), norm(header)]) != 1 or len(_digits(fig)) < 2 \
+                        or len(rows_of[norm(label)]) != 1:
+                    continue
+                n_cells += 1
+                # The second reader must have a row on this page with the same label and the same figure.
+                if any(lab == norm(label) and _digits(fig) in figs2 for lab, figs2 in second[t["page"]]):
+                    n_agree += 1
+                    cells.append((label, header, fig))
+        for label, header, fig in rng.sample(cells, min(per_table, len(cells))):
+            items.append({"capability": "cell", "page": t["page"], "table": ti, "answer": fig.strip("$"),
+                          "question": f'What figure does the document report for "{label}" under "{header}"?',
+                          "anchors": [label if len(label.split()) <= 8 else " ".join(label.split()[-8:]), _digits(fig)]})
+    with pymupdf.open(config.PDF_PATH) as doc:
+        pages = [[b[4] for b in p.get_text("blocks")] for p in doc]
+    for pno, cue, fig, before, after in _cloze(pages, rng):
+        # a run of words next to the figure, as printed, to recognise the passage by
+        lead, tail = before.replace("$", " ").split(), after.split()
+        phrase = " ".join(lead[-6:]) if len(lead) >= 6 else " ".join(tail[1:7])
+        items.append({"capability": "cloze", "page": pno, "answer": fig,
+                      "question": f'Give the missing figure in this statement from the document: "{cue}"',
+                      "anchors": [phrase, fig]})
+    for n, it in enumerate(items, 1):
+        it.update({"id": f"a{n:03d}", "source": "auto", "expected": "answer", "nuggets": [it["answer"]],
+                   "evidence_chunks": [], "wording": "original", "split": "auto", "probe": False, "wide": False,
+                   "stratum": "exhibits" if it["page"] >= 43 else "body", "verified": True})
+    with open(DIR / "auto_items.jsonl", "w", encoding="utf-8") as f:
+        for it in items:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    kinds = collections.Counter((it["capability"], it["stratum"]) for it in items)
+    print(f"tables read with a clear header: {len(found)}; cells with one value in the document: {n_cells}; "
+          f"second reader agrees on {n_agree}; probes: {dict(kinds)}")
+    return items
+
+
+def stated(answer, value):
+    """Exact-match grading: the figure, as printed, appears in the answer as a number of its own
+    (commas, dollar signs and brackets ignored). A converted unit ("$1.1 billion" for 1,094) does not count."""
+    flat = re.sub(r"[,$()]", "", answer)
+    return re.search(r"(?<![\d.])" + re.escape(re.sub(r"[,$()]", "", value)) + r"(?![\d]|\.\d)", flat) is not None
+
+
+def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl"):
+    """Generate answers for a sample and grade them by exact match. No grading model."""
+    from . import answer as ans, located
+    from .bench import _parallel
+    from .ingest import load_chunks
+    from .retrieve import build as build_retriever
+    by_id = {c.id: c for c in load_chunks()}
+    ret = build_retriever(retriever)
+    items = load(None, name)
+    sample = random.Random(seed).sample(items, min(n, len(items)))
+
+    def one(it):
+        res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system="general")
+        text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
+        return {"id": it["id"], "kind": it["capability"], "part": it["stratum"], "answer": res.get("answer", ""),
+                "found": bool(res.get("found")), "right": stated(res.get("answer", ""), it["answer"]),
+                "retrieved": located.anchors_found(it, text)}
+
+    rows = _parallel(one, sample)
+    with open(config.ROOT / "results_located" / f"auto_answers{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    for kind in sorted({r["kind"] for r in rows}):
+        sub_ = [r for r in rows if r["kind"] == kind]
+        print(f"{tag or retriever:10s} {kind:6s} figure stated exactly {sum(r['right'] for r in sub_)}/{len(sub_)} | "
+              f"retrieved {sum(r['retrieved'] for r in sub_)}/{len(sub_)} | "
+              f"right although not retrieved {sum(r['right'] and not r['retrieved'] for r in sub_)}, "
+              f"retrieved but not right {sum(r['retrieved'] and not r['right'] for r in sub_)}")
+    return rows
+
+
 if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if cmd == "build":
         build()
+    elif cmd == "auto":
+        auto()
+    elif cmd == "auto-retrieve":
+        retrieve("auto", args[0], int(args[1]) if len(args) > 1 else config.DEFAULT_K,
+                 args[2] if len(args) > 2 else "", name="auto_items.jsonl")
+    elif cmd == "auto-answers":
+        answers(args[0], int(args[1]) if len(args) > 1 else 60, tag=args[2] if len(args) > 2 else "")
     elif cmd == "retrieve":
         retrieve(args[0], args[1], int(args[2]) if len(args) > 2 else config.DEFAULT_K,
                  args[3] if len(args) > 3 else "")

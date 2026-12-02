@@ -1,0 +1,1666 @@
+{
+ "keys": {
+  "q283": {
+   "id": "q283",
+   "figures": [
+    "22,574",
+    "7,466"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q284": {
+   "id": "q284",
+   "figures": [
+    "3,090",
+    "842",
+    "3,932"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q285": {
+   "id": "q285",
+   "figures": [
+    "16,599",
+    "0.68"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q286": {
+   "id": "q286",
+   "figures": [
+    "0.67",
+    "1.27"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q287": {
+   "id": "q287",
+   "figures": [
+    "23",
+    "8",
+    "15"
+   ],
+   "check": "ok",
+   "note": "The reclassification is printed in parentheses as (8); the digits alone are listed."
+  },
+  "q288": {
+   "id": "q288",
+   "figures": [
+    "8,563",
+    "7,280",
+    "26,237",
+    "18,704"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q289": {
+   "id": "q289",
+   "figures": [
+    "4,885",
+    "3,914",
+    "4,622",
+    "4,430"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q290": {
+   "id": "q290",
+   "figures": [
+    "85,227"
+   ],
+   "check": "ok",
+   "note": "The growth (19,499) is worked out, not printed; the January figure 65,728 is not itself asked for, so a correct answer may state only the increase."
+  },
+  "q291": {
+   "id": "q291",
+   "figures": [
+    "8,461",
+    "27,070"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q292": {
+   "id": "q292",
+   "figures": [
+    "165",
+    "38"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q293": {
+   "id": "q293",
+   "figures": [
+    "246",
+    "0.01"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q294": {
+   "id": "q294",
+   "figures": [
+    "24,520",
+    "12,115"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q295": {
+   "id": "q295",
+   "figures": [
+    "1",
+    "52"
+   ],
+   "check": "ok",
+   "note": "The loss is printed as (1); a single digit is a weak key for program matching."
+  },
+  "q296": {
+   "id": "q296",
+   "figures": [
+    "99",
+    "0.004",
+    "848"
+   ],
+   "check": "ok",
+   "note": "Dividends are printed as (99)."
+  },
+  "q297": {
+   "id": "q297",
+   "figures": [
+    "27,501",
+    "24,692"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q298": {
+   "id": "q298",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for the names of equity components and the periods covered, not a figure."
+  },
+  "q299": {
+   "id": "q299",
+   "figures": [
+    "42,978",
+    "31,480",
+    "29"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q301": {
+   "id": "q301",
+   "figures": [
+    "2,181",
+    "12,115"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q302": {
+   "id": "q302",
+   "figures": [
+    "143",
+    "247"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q303": {
+   "id": "q303",
+   "figures": [
+    "1,591",
+    "199"
+   ],
+   "check": "ok",
+   "note": "The per-share rate 0.008 in the reference was not asked for."
+  },
+  "q304": {
+   "id": "q304",
+   "figures": [
+    "14,898",
+    "3,067"
+   ],
+   "check": "ok",
+   "note": "Both are printed in parentheses as cash outflows."
+  },
+  "q305": {
+   "id": "q305",
+   "figures": [
+    "2025",
+    "2035"
+   ],
+   "check": "ok",
+   "note": "The two fiscal years are the asked-for span and do not appear in the question's wording; the property types are not figures."
+  },
+  "q306": {
+   "id": "q306",
+   "figures": [
+    "6.4",
+    "4.03%"
+   ],
+   "check": "ok",
+   "note": "The January comparatives (6.1, 3.76%) in the reference were not asked for."
+  },
+  "q307": {
+   "id": "q307",
+   "figures": [
+    "40",
+    "31"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q308": {
+   "id": "q308",
+   "figures": [
+    "24,578",
+    "270"
+   ],
+   "check": "ok",
+   "note": "The diluted count 24,848 is named only as the destination, not asked for."
+  },
+  "q309": {
+   "id": "q309",
+   "figures": [
+    "0.68",
+    "1.28",
+    "0.25",
+    "0.33"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q310": {
+   "id": "q310",
+   "figures": [
+    "5",
+    "104"
+   ],
+   "check": "ok",
+   "note": "The six-month figures (68, 136) in the reference were not asked for; a single digit 5 is a weak key."
+  },
+  "q311": {
+   "id": "q311",
+   "figures": [
+    "14,083",
+    "2,132",
+    "11,951"
+   ],
+   "check": "ok",
+   "note": "Amortized cost 14,051 in the reference was not asked for."
+  },
+  "q312": {
+   "id": "q312",
+   "figures": [
+    "419"
+   ],
+   "check": "ok",
+   "note": "The classification (marketable securities, none in cash equivalents) is not a figure."
+  },
+  "q313": {
+   "id": "q313",
+   "figures": [
+    "2,333",
+    "89",
+    "2,244"
+   ],
+   "check": "ok",
+   "note": "Amortized cost 2,326 in the reference was not asked for."
+  },
+  "q314": {
+   "id": "q314",
+   "figures": [
+    "174",
+    "60",
+    "114"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q315": {
+   "id": "q315",
+   "figures": [
+    "25,724",
+    "7,020",
+    "18,704"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q316": {
+   "id": "q316",
+   "figures": [
+    "4,888",
+    "10",
+    "4,031",
+    "857"
+   ],
+   "check": "ok",
+   "note": "The split by duration is taken as the fair values; the per-bucket losses (8) and (2) are left out because the question's 'how much of it' is ambiguous."
+  },
+  "q317": {
+   "id": "q317",
+   "figures": [
+    "141",
+    "510"
+   ],
+   "check": "ok",
+   "note": "The answer also needs 'Level 2', which is a category label and is not listed as a figure."
+  },
+  "q318": {
+   "id": "q318",
+   "figures": [
+    "1,126",
+    "1,115"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q319": {
+   "id": "q319",
+   "figures": [
+    "1,463",
+    "496"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q320": {
+   "id": "q320",
+   "figures": [
+    "776",
+    "922"
+   ],
+   "check": "ok",
+   "note": "Gross amounts and accumulated amortization in the reference were not asked for."
+  },
+  "q321": {
+   "id": "q321",
+   "figures": [
+    "146",
+    "289",
+    "327"
+   ],
+   "check": "ok",
+   "note": "146 is the figure for the second quarter of both fiscal years."
+  },
+  "q322": {
+   "id": "q322",
+   "figures": [
+    "295",
+    "304",
+    "192"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q323": {
+   "id": "q323",
+   "figures": [
+    "345",
+    "555",
+    "343",
+    "448"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q324": {
+   "id": "q324",
+   "figures": [
+    "4,001",
+    "331",
+    "2"
+   ],
+   "check": "ok",
+   "note": "The January total 4,500 in the reference was not asked for; the January prepaid tax is the single digit 2, a weak key."
+  },
+  "q325": {
+   "id": "q325",
+   "figures": [
+    "941",
+    "675"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q326": {
+   "id": "q326",
+   "figures": [
+    "1,670",
+    "1,361"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q327": {
+   "id": "q327",
+   "figures": [
+    "3,336",
+    "2,541"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q328": {
+   "id": "q328",
+   "figures": [
+    "1,278",
+    "1,168"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q329": {
+   "id": "q329",
+   "figures": [
+    "1,250"
+   ],
+   "check": "ok",
+   "note": "The July 28, 2024 amount is printed as a dash (nil), so only the January figure is a printed number."
+  },
+  "q330": {
+   "id": "q330",
+   "figures": [
+    "2.93%",
+    "5.7",
+    "1,500"
+   ],
+   "check": "ok",
+   "note": "Row '2.85% Notes Due 2030': 5.7 years, 2.93%, carrying value 1,500 (in millions) at both dates."
+  },
+  "q331": {
+   "id": "q331",
+   "figures": [
+    "21,934",
+    "10,671"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q332": {
+   "id": "q332",
+   "figures": [
+    "741",
+    "306"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q333": {
+   "id": "q333",
+   "figures": [],
+   "check": "ok",
+   "note": "Yes/no and reason question; no figure asked."
+  },
+  "q334": {
+   "id": "q334",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for categories of customers, not a figure."
+  },
+  "q335": {
+   "id": "q335",
+   "figures": [
+    "26,272",
+    "10,323"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q336": {
+   "id": "q336",
+   "figures": [
+    "3,668",
+    "1,711"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "q337": {
+   "id": "q337",
+   "figures": [
+    "16,044"
+   ],
+   "check": "ok",
+   "note": "The page also prints the rise as 154 % (with a space); an answer giving only the percentage or only 10,402 and 26,446 would not match this key."
+  },
+  "q338": {
+   "id": "q338",
+   "figures": [
+    "6,963",
+    "5,837"
+   ],
+   "check": "ok",
+   "note": "The change (1,126, 19 %) is also printed but the two period figures are what a comparison must state."
+  },
+  "q339": {
+   "id": "q339",
+   "figures": [
+    "5,810",
+    "1,894"
+   ],
+   "check": "ok",
+   "note": "The increase is also printed as 48 %; 3,916 is the prior-year figure and was not asked for."
+  },
+  "q340": {
+   "id": "q340",
+   "figures": [
+    "34,800",
+    "8,563",
+    "26,237"
+   ],
+   "check": "ok",
+   "note": "The total is also printed in the text on the same page as $34.8 billion."
+  },
+  "q341": {
+   "id": "q341",
+   "figures": [
+    "23.0",
+    "91.50"
+   ],
+   "check": "ok",
+   "note": "Share count is printed as 23.0 (in millions); an answer writing '23 million' would not match the string exactly."
+  },
+  "q342": {
+   "id": "q342",
+   "figures": [
+    "121.36",
+    "14.7"
+   ],
+   "check": "ok",
+   "note": ""
+  },
+  "v036": {
+   "id": "v036",
+   "figures": [
+    "29,833",
+    "14,898",
+    "344",
+    "3,389",
+    "58,157",
+    "24,562"
+   ],
+   "check": "ok",
+   "note": "Ending equity and share count are taken as the required statement of the effect; the opening balances (42,978 and 24,643), 15,063 and 162 are printed too but an answer could omit them."
+  },
+  "v037": {
+   "id": "v037",
+   "figures": [
+    "33,966",
+    "1,819"
+   ],
+   "check": "ok",
+   "note": "Gross unrealized loss is printed as (19) on fair value 9,781; left out because a correct answer could describe the exposure in words."
+  },
+  "v038": {
+   "id": "v038",
+   "figures": [
+    "8,461",
+    "39,781",
+    "21,934",
+    "10,671",
+    "1,721",
+    "741"
+   ],
+   "check": "ok",
+   "note": "Later-year commitments (2,778; 2,436; 1,543; 419) are printed but the reference and a reasonable answer may summarise them."
+  },
+  "v039": {
+   "id": "v039",
+   "figures": [
+    "30,040",
+    "13,507",
+    "26,446",
+    "3,594",
+    "26,272",
+    "2,880",
+    "454",
+    "346",
+    "88",
+    "13,022",
+    "5,740",
+    "5,622",
+    "3,667",
+    "1,989",
+    "14%",
+    "11%",
+    "10%"
+   ],
+   "check": "ok",
+   "note": "Customer shares are printed in the table with a space before the percent sign (14 %, 11 %, 11 %, 10 %); prior-year segment and market figures are printed but only the total 13,507 is treated as required."
+  },
+  "v040": {
+   "id": "v040",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for growth drivers and challenges, not figures."
+  },
+  "v041": {
+   "id": "v041",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks why the results changed; the amounts and percentages in the reference are supporting detail, not what was asked."
+  },
+  "v042": {
+   "id": "v042",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for reasons and consequences."
+  },
+  "v043": {
+   "id": "v043",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for risks and effects; customer percentages in the reference go beyond what was asked."
+  },
+  "v044": {
+   "id": "v044",
+   "figures": [
+    "10,289,710,640",
+    "10,000,000,000",
+    "80,000,000",
+    "6,000,000"
+   ],
+   "check": "ok",
+   "note": "152,767,766 and 9,260,739,576 are components of the reserve the reference adds; both agree with the page."
+  },
+  "v045": {
+   "id": "v045",
+   "figures": [
+    "90",
+    "12",
+    "18"
+   ],
+   "check": "ok",
+   "note": "The ten-year term is printed as 'ten (10) years' and may be spelled out in an answer, so it is not listed; 110% and five years apply only to ten percent stockholders."
+  },
+  "v046": {
+   "id": "v046",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for obligations and rights, not figures."
+  },
+  "v048": {
+   "id": "v048",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks how the plans relate and what they offer."
+  },
+  "v049": {
+   "id": "v049",
+   "figures": [
+    "3,737,293,320",
+    "25,000"
+   ],
+   "check": "ok",
+   "note": "Other limits are printed as 27 months, 20 hours per week, and in words (two years, five months, five percent); 3,363,563,988 is a component the reference adds and agrees with the page."
+  },
+  "q357": {
+   "id": "q357",
+   "figures": [
+    "2030",
+    "2024"
+   ],
+   "check": "ok",
+   "note": "The answers are dates, printed as April 26, 2030 and June 7, 2024; only the years can be given as figures without words."
+  },
+  "q358": {
+   "id": "q358",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  },
+  "q359": {
+   "id": "q359",
+   "figures": [
+    "101,845,177"
+   ],
+   "check": "ok",
+   "note": "The adjusted number 152,767,766 and the 3-for-2 split are the explanation; only the original number is strictly asked for as a figure."
+  },
+  "q360": {
+   "id": "q360",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks who is eligible."
+  },
+  "q361": {
+   "id": "q361",
+   "figures": [
+    "110%"
+   ],
+   "check": "ok",
+   "note": "The other condition is printed as 'five (5) years' and may be spelled out, so it is not listed."
+  },
+  "q362": {
+   "id": "q362",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks how a mechanism works."
+  },
+  "q363": {
+   "id": "q363",
+   "figures": [
+    "12"
+   ],
+   "check": "ok",
+   "note": "Printed as '12 months'; an answer saying 'twelve months' or 'one year' would be correct but would not match."
+  },
+  "q364": {
+   "id": "q364",
+   "figures": [],
+   "check": "ok",
+   "note": "The period is printed as 'six (6) months', which an answer may spell out; no figure can be required safely."
+  },
+  "q365": {
+   "id": "q365",
+   "figures": [],
+   "check": "ok",
+   "note": "Yes/no question."
+  },
+  "q366": {
+   "id": "q366",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  },
+  "q367": {
+   "id": "q367",
+   "figures": [],
+   "check": "ok",
+   "note": "The period is printed as 'six (6) months', which an answer may spell out; no figure can be required safely."
+  },
+  "q368": {
+   "id": "q368",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  },
+  "q369": {
+   "id": "q369",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a jurisdiction and a yes/no."
+  },
+  "q371": {
+   "id": "q371",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a method."
+  },
+  "q372": {
+   "id": "q372",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks who and what limit, not a figure."
+  },
+  "q373": {
+   "id": "q373",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a definition and who chooses."
+  },
+  "q374": {
+   "id": "q374",
+   "figures": [
+    "2012"
+   ],
+   "check": "ok",
+   "note": "The answers are dates, printed as March 22, 2012 and May 17, 2012; only the year can be given as a figure without words."
+  },
+  "q375": {
+   "id": "q375",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  },
+  "q376": {
+   "id": "q376",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  },
+  "q377": {
+   "id": "q377",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks who receives."
+  },
+  "q378": {
+   "id": "q378",
+   "figures": [],
+   "check": "ok",
+   "note": "Asks for a rule."
+  }
+ },
+ "regrade": [
+  {
+   "id": "q283",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "22,574",
+    "7,466"
+   ]
+  },
+  {
+   "id": "q284",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "3,090",
+    "842",
+    "3,932"
+   ]
+  },
+  {
+   "id": "q285",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "16,599",
+    "0.68"
+   ]
+  },
+  {
+   "id": "q286",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "0.67",
+    "1.27"
+   ]
+  },
+  {
+   "id": "q287",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "23",
+    "8",
+    "15"
+   ]
+  },
+  {
+   "id": "q288",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "8,563",
+    "7,280",
+    "26,237",
+    "18,704"
+   ]
+  },
+  {
+   "id": "q289",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "4,885",
+    "3,914",
+    "4,622",
+    "4,430"
+   ]
+  },
+  {
+   "id": "q290",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "85,227"
+   ]
+  },
+  {
+   "id": "q291",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "8,461",
+    "27,070"
+   ]
+  },
+  {
+   "id": "q292",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "165",
+    "38"
+   ]
+  },
+  {
+   "id": "q293",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "246",
+    "0.01"
+   ]
+  },
+  {
+   "id": "q294",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "24,520",
+    "12,115"
+   ]
+  },
+  {
+   "id": "q295",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "1",
+    "52"
+   ]
+  },
+  {
+   "id": "q296",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "99",
+    "0.004",
+    "848"
+   ]
+  },
+  {
+   "id": "q297",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "27,501",
+    "24,692"
+   ]
+  },
+  {
+   "id": "q299",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "42,978",
+    "31,480",
+    "29"
+   ]
+  },
+  {
+   "id": "q301",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "2,181",
+    "12,115"
+   ]
+  },
+  {
+   "id": "q302",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "143",
+    "247"
+   ]
+  },
+  {
+   "id": "q303",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,591",
+    "199"
+   ]
+  },
+  {
+   "id": "q304",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "14,898",
+    "3,067"
+   ]
+  },
+  {
+   "id": "q305",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "2025",
+    "2035"
+   ]
+  },
+  {
+   "id": "q306",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "6.4",
+    "4.03%"
+   ]
+  },
+  {
+   "id": "q307",
+   "wide": false,
+   "part": "body",
+   "program": false,
+   "model": false,
+   "weak": false,
+   "figures": [
+    "40",
+    "31"
+   ]
+  },
+  {
+   "id": "q308",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "24,578",
+    "270"
+   ]
+  },
+  {
+   "id": "q309",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "0.68",
+    "1.28",
+    "0.25",
+    "0.33"
+   ]
+  },
+  {
+   "id": "q310",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "5",
+    "104"
+   ]
+  },
+  {
+   "id": "q311",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "14,083",
+    "2,132",
+    "11,951"
+   ]
+  },
+  {
+   "id": "q312",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "419"
+   ]
+  },
+  {
+   "id": "q313",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "2,333",
+    "89",
+    "2,244"
+   ]
+  },
+  {
+   "id": "q314",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "174",
+    "60",
+    "114"
+   ]
+  },
+  {
+   "id": "q315",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "25,724",
+    "7,020",
+    "18,704"
+   ]
+  },
+  {
+   "id": "q316",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "4,888",
+    "10",
+    "4,031",
+    "857"
+   ]
+  },
+  {
+   "id": "q317",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "141",
+    "510"
+   ]
+  },
+  {
+   "id": "q318",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,126",
+    "1,115"
+   ]
+  },
+  {
+   "id": "q319",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,463",
+    "496"
+   ]
+  },
+  {
+   "id": "q320",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "776",
+    "922"
+   ]
+  },
+  {
+   "id": "q321",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "146",
+    "289",
+    "327"
+   ]
+  },
+  {
+   "id": "q322",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "295",
+    "304",
+    "192"
+   ]
+  },
+  {
+   "id": "q323",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "345",
+    "555",
+    "343",
+    "448"
+   ]
+  },
+  {
+   "id": "q324",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "4,001",
+    "331",
+    "2"
+   ]
+  },
+  {
+   "id": "q325",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "941",
+    "675"
+   ]
+  },
+  {
+   "id": "q326",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,670",
+    "1,361"
+   ]
+  },
+  {
+   "id": "q327",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "3,336",
+    "2,541"
+   ]
+  },
+  {
+   "id": "q328",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,278",
+    "1,168"
+   ]
+  },
+  {
+   "id": "q329",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "1,250"
+   ]
+  },
+  {
+   "id": "q330",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "2.93%",
+    "5.7",
+    "1,500"
+   ]
+  },
+  {
+   "id": "q331",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "21,934",
+    "10,671"
+   ]
+  },
+  {
+   "id": "q332",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "741",
+    "306"
+   ]
+  },
+  {
+   "id": "q335",
+   "wide": false,
+   "part": "body",
+   "program": false,
+   "model": false,
+   "weak": false,
+   "figures": [
+    "26,272",
+    "10,323"
+   ]
+  },
+  {
+   "id": "q336",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "3,668",
+    "1,711"
+   ]
+  },
+  {
+   "id": "q337",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "16,044"
+   ]
+  },
+  {
+   "id": "q338",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "6,963",
+    "5,837"
+   ]
+  },
+  {
+   "id": "q339",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "5,810",
+    "1,894"
+   ]
+  },
+  {
+   "id": "q340",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "34,800",
+    "8,563",
+    "26,237"
+   ]
+  },
+  {
+   "id": "q341",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "23.0",
+    "91.50"
+   ]
+  },
+  {
+   "id": "q342",
+   "wide": false,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "121.36",
+    "14.7"
+   ]
+  },
+  {
+   "id": "v036",
+   "wide": true,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "29,833",
+    "14,898",
+    "344",
+    "3,389",
+    "58,157",
+    "24,562"
+   ]
+  },
+  {
+   "id": "v037",
+   "wide": true,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "33,966",
+    "1,819"
+   ]
+  },
+  {
+   "id": "v038",
+   "wide": true,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "8,461",
+    "39,781",
+    "21,934",
+    "10,671",
+    "1,721",
+    "741"
+   ]
+  },
+  {
+   "id": "v039",
+   "wide": true,
+   "part": "body",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "30,040",
+    "13,507",
+    "26,446",
+    "3,594",
+    "26,272",
+    "2,880",
+    "454",
+    "346",
+    "88",
+    "13,022",
+    "5,740",
+    "5,622",
+    "3,667",
+    "1,989",
+    "14%",
+    "11%",
+    "10%"
+   ]
+  },
+  {
+   "id": "v044",
+   "wide": true,
+   "part": "exhibits",
+   "program": true,
+   "model": false,
+   "weak": false,
+   "figures": [
+    "10,289,710,640",
+    "10,000,000,000",
+    "80,000,000",
+    "6,000,000"
+   ]
+  },
+  {
+   "id": "v045",
+   "wide": true,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "90",
+    "12",
+    "18"
+   ]
+  },
+  {
+   "id": "v049",
+   "wide": true,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "3,737,293,320",
+    "25,000"
+   ]
+  },
+  {
+   "id": "q357",
+   "wide": false,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "2030",
+    "2024"
+   ]
+  },
+  {
+   "id": "q359",
+   "wide": false,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "101,845,177"
+   ]
+  },
+  {
+   "id": "q361",
+   "wide": false,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "110%"
+   ]
+  },
+  {
+   "id": "q363",
+   "wide": false,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": false,
+   "figures": [
+    "12"
+   ]
+  },
+  {
+   "id": "q374",
+   "wide": false,
+   "part": "exhibits",
+   "program": true,
+   "model": true,
+   "weak": true,
+   "figures": [
+    "2012"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,338 @@
+[
+ {
+  "id": "a049",
+  "kind": "cloze",
+  "page": 15,
+  "question": "Give the missing figure in this statement from the document: \"Non-marketable equity securities had cumulative gross unrealized gains of $____ million and cumulative gross losses and impairments of $60 million as of July 28, 2024.\"",
+  "answer": "362"
+ },
+ {
+  "id": "a050",
+  "kind": "cloze",
+  "page": 15,
+  "question": "Give the missing figure in this statement from the document: \"For the second quarter and first half of fiscal year 2024, amortization expense was $____ million and $327 million, respectively.\"",
+  "answer": "146"
+ },
+ {
+  "id": "a051",
+  "kind": "cloze",
+  "page": 16,
+  "question": "Give the missing figure in this statement from the document: \"Two customers accounted for ____% and 11% of our accounts receivable balance as of January 28, 2024.\"",
+  "answer": "24"
+ },
+ {
+  "id": "a052",
+  "kind": "cloze",
+  "page": 16,
+  "question": "Give the missing figure in this statement from the document: \"July 28, 2024 and January 28, 2024 included $____ million and $233 million of customer advances, respectively.\"",
+  "answer": "340"
+ },
+ {
+  "id": "a053",
+  "kind": "cloze",
+  "page": 16,
+  "question": "Give the missing figure in this statement from the document: \"(1) As of July 28, 2024 and January 28, 2024, there were $____ billion and $2.5 billion of short-term prepaid supply and capacity agreements included in short term Prepaid expenses and other current\"",
+  "answer": "3.3"
+ },
+ {
+  "id": "a054",
+  "kind": "cloze",
+  "page": 17,
+  "question": "Give the missing figure in this statement from the document: \"We recognized revenue of $____ million and $199 million for the first half of fiscal years 2025 and 2024 respectively, that were included in the prior year end deferred revenue balances.\"",
+  "answer": "323"
+ },
+ {
+  "id": "a055",
+  "kind": "cloze",
+  "page": 17,
+  "question": "Give the missing figure in this statement from the document: \"As of July 28, 2024, all designated foreign currency contracts mature within ____ months and the expected realized gains and losses were not significant.\"",
+  "answer": "18"
+ },
+ {
+  "id": "a056",
+  "kind": "cloze",
+  "page": 17,
+  "question": "Give the missing figure in this statement from the document: \"For revenue contracts with a length greater than one year, $____ billion is included in deferred revenue and $123 million has not yet been billed nor recognized as revenue as of July 28, 2024\"",
+  "answer": "1.3"
+ },
+ {
+  "id": "a057",
+  "kind": "cloze",
+  "page": 18,
+  "question": "Give the missing figure in this statement from the document: \"Other non-inventory purchase obligations were $____ billion, including $9.8 billion of multi-year cloud service agreements\"",
+  "answer": "12.0"
+ },
+ {
+  "id": "a058",
+  "kind": "cloze",
+  "page": 18,
+  "question": "Give the missing figure in this statement from the document: \"As of July 28, 2024, we had outstanding inventory purchases and long-term supply and capacity obligations totaling $____ billion, an increase from the prior year due to commitments for Hopper and Blackwell capacity and components\"",
+  "answer": "27.8"
+ },
+ {
+  "id": "a059",
+  "kind": "cloze",
+  "page": 18,
+  "question": "Give the missing figure in this statement from the document: \"(1) We repaid the ____% Notes Due 2024 in the second quarter of fiscal year 2025.\"",
+  "answer": "0.584"
+ },
+ {
+  "id": "a060",
+  "kind": "cloze",
+  "page": 19,
+  "question": "Give the missing figure in this statement from the document: \"The estimated amount of product warranty liabilities was $____ million and $306 million as of July 28, 2024 and January 28, 2024, respectively\"",
+  "answer": "741"
+ },
+ {
+  "id": "a061",
+  "kind": "cloze",
+  "page": 20,
+  "question": "Give the missing figure in this statement from the document: \"During the second quarter and first half of fiscal year 2024, we paid $____ million and $199 million in cash dividends to our shareholders, respectively\"",
+  "answer": "99"
+ },
+ {
+  "id": "a062",
+  "kind": "cloze",
+  "page": 22,
+  "question": "Give the missing figure in this statement from the document: \"One customer represented approximately ____% and 13% of total revenue for the second quarter and first half of fiscal year 2024, respectively, and was attributable to the Compute & Networking segment.\"",
+  "answer": "17"
+ },
+ {
+  "id": "a063",
+  "kind": "cloze",
+  "page": 26,
+  "question": "Give the missing figure in this statement from the document: \"Networking revenue was $____ billion, up 114% from a year ago driven by InfiniBand and Ethernet for AI revenue, which includes Spectrum-X end-to-end ethernet platform\"",
+  "answer": "3.7"
+ },
+ {
+  "id": "a064",
+  "kind": "cloze",
+  "page": 26,
+  "question": "Give the missing figure in this statement from the document: \"Cloud service providers represented roughly ____% of our Data Center revenue, and more than 50% stemmed from consumer internet and enterprise companies\"",
+  "answer": "45"
+ },
+ {
+  "id": "a065",
+  "kind": "cloze",
+  "page": 26,
+  "question": "Give the missing figure in this statement from the document: \"Data Center compute revenue was $____ billion, up 162% from a year ago and up 17% sequentially\"",
+  "answer": "22.6"
+ },
+ {
+  "id": "a066",
+  "kind": "cloze",
+  "page": 27,
+  "question": "Give the missing figure in this statement from the document: \"Gaming revenue for the second quarter of fiscal year 2025 was $____ billion, up 9% from the previous quarter and up 16% from a year ago\"",
+  "answer": "2.9"
+ },
+ {
+  "id": "a067",
+  "kind": "cloze",
+  "page": 27,
+  "question": "Give the missing figure in this statement from the document: \"Over the trailing four quarters, we estimate that inference drove over ____% of our Data Center revenue.\"",
+  "answer": "40"
+ },
+ {
+  "id": "a068",
+  "kind": "cloze",
+  "page": 27,
+  "question": "Give the missing figure in this statement from the document: \"Data Center revenue for the second quarter of fiscal year 2025 was $____ billion, up 16% from the previous quarter and up 154% from a year ago\"",
+  "answer": "26.3"
+ },
+ {
+  "id": "a069",
+  "kind": "cloze",
+  "page": 28,
+  "question": "Give the missing figure in this statement from the document: \"Networking was also up ____% year-on-year and 159% compared to the first half of last year driven by both InfiniBand and Ethernet for AI revenue.\"",
+  "answer": "114"
+ },
+ {
+  "id": "a070",
+  "kind": "cloze",
+  "page": 28,
+  "question": "Give the missing figure in this statement from the document: \"Revenue from GPU computing grew ____% year- on-year and 257% compared to the first half of fiscal year 2024, was driven by demand for our Hopper GPU architecture computing platform for training and inferencing of large language models, recommendation engines, and generative AI applications\"",
+  "answer": "166"
+ },
+ {
+  "id": "a071",
+  "kind": "cloze",
+  "page": 29,
+  "question": "Give the missing figure in this statement from the document: \"Our overall gross margin increased to ____% and 76.6% for the second quarter and first half of fiscal year 2025, respectively, from 70.1% and 68.2% for the second quarter and first half of fiscal year 2024, respectively\"",
+  "answer": "75.1"
+ },
+ {
+  "id": "a072",
+  "kind": "cloze",
+  "page": 29,
+  "question": "Give the missing figure in this statement from the document: \"Revenue from sales to customers outside of the United States accounted for ____% and 53% of total revenue for the second quarter and first half of fiscal year 2025, respectively, and 55% and 59% of total revenue for the second quarter and first half of fiscal year 2024, respectively.\"",
+  "answer": "57"
+ },
+ {
+  "id": "a073",
+  "kind": "cloze",
+  "page": 29,
+  "question": "Give the missing figure in this statement from the document: \"The increases in the second quarter and first half of fiscal year 2025 compared to the second quarter and first half of fiscal year 2024 were primarily due to strong Data Center revenue growth of ____% and 234% for the second quarter and first half of 2025, respectively.\"",
+  "answer": "154"
+ },
+ {
+  "id": "a074",
+  "kind": "cloze",
+  "page": 30,
+  "question": "Give the missing figure in this statement from the document: \"For fiscal year 2025, we expect gross margins to be in the mid-____% range.\"",
+  "answer": "70"
+ },
+ {
+  "id": "a075",
+  "kind": "cloze",
+  "page": 30,
+  "question": "Give the missing figure in this statement from the document: \"The increases in research and development expenses for the second quarter and first half of fiscal year 2025 were driven by ____% and 34% increase in compensation and benefits, including stock-based compensation, reflecting employee growth and compensation increases, and 118% and 117% increase in compute and infrastructure investments, respectively.\"",
+  "answer": "35"
+ },
+ {
+  "id": "a076",
+  "kind": "cloze",
+  "page": 30,
+  "question": "Give the missing figure in this statement from the document: \"For fiscal year 2025, we expect operating expenses to grow in the mid to upper ____% range as we work on developing our next generation of products.\"",
+  "answer": "40"
+ },
+ {
+  "id": "a077",
+  "kind": "cloze",
+  "page": 31,
+  "question": "Give the missing figure in this statement from the document: \"We recognized income tax expense of $____ billion and $5.0 billion for the second quarter and first half of fiscal year 2025, respectively, and $793 million and $958 million for the second quarter and first half of fiscal year 2024, respectively\"",
+  "answer": "2.6"
+ },
+ {
+  "id": "a078",
+  "kind": "cloze",
+  "page": 31,
+  "question": "Give the missing figure in this statement from the document: \"Income tax expense as a percentage of income before income tax was ____% and 13.7% for the second quarter and first half of fiscal year 2025, respectively, and 11.4% and 10.4% for the second quarter and first half of fiscal year 2024, respectively.\"",
+  "answer": "13.6"
+ },
+ {
+  "id": "a079",
+  "kind": "cloze",
+  "page": 31,
+  "question": "Give the missing figure in this statement from the document: \"As of July 28, 2024, we had $____ billion in cash, cash equivalents, and marketable securities\"",
+  "answer": "34.8"
+ },
+ {
+  "id": "a080",
+  "kind": "cloze",
+  "page": 32,
+  "question": "Give the missing figure in this statement from the document: \"Unrecognized tax benefits were $____ billion, which includes related interest and penalties of $186 million recorded in non-current income tax payable as of July 28, 2024\"",
+  "answer": "1.7"
+ },
+ {
+  "id": "a081",
+  "kind": "cloze",
+  "page": 36,
+  "question": "Give the missing figure in this statement from the document: \"Sales to direct Customers, A, B, C and D represented ____%,11%, 11% and 10% of total revenue, respectively, for the second quarter of fiscal year 2025, all of which were primarily attributable to the Compute & Networking segment\"",
+  "answer": "14"
+ },
+ {
+  "id": "a082",
+  "kind": "cloze",
+  "page": 40,
+  "question": "Give the missing figure in this statement from the document: \"During the second quarter and first half of fiscal year 2025, we withheld approximately 11 million and 32 million, respectively, for a total value of $____ billion and $3.4 billion, respectively, through net share settlements.\"",
+  "answer": "1.6"
+ },
+ {
+  "id": "a083",
+  "kind": "cloze",
+  "page": 40,
+  "question": "Give the missing figure in this statement from the document: \"On July 22, 2024, Ajay K. Puri, Executive Vice President, Worldwide Field Operations, terminated a Rule 10b5-1 trading arrangement adopted on April 12, 2024 for the sale of up to ____ shares of our common stock on a post-split basis through July 11, 2025. 100,110 shares were sold under the plan prior to termination.\"",
+  "answer": "1,008,320"
+ },
+ {
+  "id": "a084",
+  "kind": "cloze",
+  "page": 40,
+  "question": "Give the missing figure in this statement from the document: \"On July 2, 2024, we issued a total of ____ shares of our common stock, valued at approximately $26 million based on our closing stock price on the date of issuance, to key employees of a company we acquired.\"",
+  "answer": "212,353"
+ },
+ {
+  "id": "a085",
+  "kind": "cloze",
+  "page": 46,
+  "question": "Give the missing figure in this statement from the document: \"The initial ____ shares approved in June 2007 were adjusted to 152,767,766 pursuant to a 3-for-2 stock split effective September 10, 2007.\"",
+  "answer": "101,845,177"
+ },
+ {
+  "id": "a086",
+  "kind": "cloze",
+  "page": 46,
+  "question": "Give the missing figure in this statement from the document: \"Subject to the provisions of Section 9(a) relating to Capitalization Adjustments, the aggregate number of shares of Common Stock of the Company that may be issued pursuant to Stock Awards after the Effective Date will not exceed ____ shares (the “2007 Plan Reserve”)\"",
+  "answer": "10,289,710,640"
+ },
+ {
+  "id": "a087",
+  "kind": "cloze",
+  "page": 47,
+  "question": "Give the missing figure in this statement from the document: \"(i) Options, Stock Appreciation Rights and Other Stock Awards whose value is determined by reference to an increase over an exercise or strike price of at least one hundred percent (____%) of the Fair Market Value on the date the Stock Award is granted covering more than 80,000,000 shares of Common Stock;\"",
+  "answer": "100"
+ },
+ {
+  "id": "a088",
+  "kind": "cloze",
+  "page": 47,
+  "question": "Give the missing figure in this statement from the document: \"(ii) Performance Stock Awards covering more than ____ shares of Common Stock; and\"",
+  "answer": "80,000,000"
+ },
+ {
+  "id": "a089",
+  "kind": "cloze",
+  "page": 47,
+  "question": "Give the missing figure in this statement from the document: \"Subject to the 2007 Plan Reserve and the provisions of Section 9(a) relating to Capitalization Adjustments, the aggregate maximum number of shares of Common Stock that may be issued pursuant to the exercise of Incentive Stock Options under the Plan (including Incentive Stock Options granted under the Prior Plans) will be ____ shares of Common Stock.\"",
+  "answer": "10,000,000,000"
+ },
+ {
+  "id": "a090",
+  "kind": "cloze",
+  "page": 48,
+  "question": "Give the missing figure in this statement from the document: \"A Ten Percent Stockholder will not be granted an Incentive Stock Option unless the exercise price of such Option is at least one hundred ten percent (____%) of the Fair Market Value on the date of grant and the Option is not exercisable after the expiration of five (5) years from the date of grant.\"",
+  "answer": "110"
+ },
+ {
+  "id": "a091",
+  "kind": "cloze",
+  "page": 52,
+  "question": "Give the missing figure in this statement from the document: \"In the event a Participant’s Continuous Service terminates as a result of his or her death, then the Performance Stock Award will be deemed to have been earned at ____% of the target level of performance, will be fully vested, as of the date of death, and shares thereunder will be issued promptly following the date of death\"",
+  "answer": "100"
+ },
+ {
+  "id": "a092",
+  "kind": "cloze",
+  "page": 62,
+  "question": "Give the missing figure in this statement from the document: \"14(d) of the Exchange Act) that, as of the Effective Date as set forth in Section 11, is the Owner, directly or indirectly, of securities of the Company representing more than fifty percent (____%) of the combined voting power of the Company’s then outstanding securities.\"",
+  "answer": "50"
+ },
+ {
+  "id": "a093",
+  "kind": "cloze",
+  "page": 65,
+  "question": "Give the missing figure in this statement from the document: \"(ddd) “Ten Percent Stockholder” means a person who Owns (or is deemed to Own pursuant to Section 424(d) of the Code) stock possessing more than ten percent (____%) of the total combined voting power of all classes of stock of the Company or any Affiliate.\"",
+  "answer": "10"
+ },
+ {
+  "id": "a094",
+  "kind": "cloze",
+  "page": 70,
+  "question": "Give the missing figure in this statement from the document: \"(ii) an amount equal to ____% of the Fair Market Value of a share of Common Stock on the applicable Purchase Date.\"",
+  "answer": "85"
+ },
+ {
+  "id": "a095",
+  "kind": "cloze",
+  "page": 70,
+  "question": "Give the missing figure in this statement from the document: \"(i) an amount equal to ____% of such Participant’s Offering Date Price; or\"",
+  "answer": "85"
+ },
+ {
+  "id": "a096",
+  "kind": "cloze",
+  "page": 73,
+  "question": "Give the missing figure in this statement from the document: \"No Purchase Rights will be exercised unless and until the Plan has been approved by the stockholders of the Company, which approval must be within ____ months before or after the date the Plan is adopted (or if required under Section 12(a) above, materially amended) by the Board.\"",
+  "answer": "12"
+ }
+]
