@@ -24,7 +24,9 @@ TRANSLATE_QUERIES = os.environ.get("RAG_TRANSLATE", "") == "1"
 # examples taken from the benchmark's questions.
 PROMPT_SET = os.environ.get("RAG_PROMPT_SET", "tuned")
 TOKENIZER = "cl100k_base"
-# "unstructured" (the assignment's parser) or "tables" (PyMuPDF with table rows kept whole)
+# "unstructured" (the assignment's parser), "tables" (PyMuPDF with table rows kept whole),
+# or "layout" (unstructured's Title and Table elements, with every table row's column
+# header in its chunk and an outline of the titles for whole-section reading)
 PARSER = os.environ.get("RAG_PARSER", "unstructured")
 # What the corpus is; judges use it to know which company and period are implied.
 # Model for question checks and the main passage judge (chosen on the dev blind set).
@@ -33,5 +35,8 @@ DOC_DESCRIPTION = os.environ.get(
     "RAG_DOC_DESCRIPTION", "NVIDIA's Form 10-Q for the fiscal quarter ended July 28, 2024")
 
 DEFAULT_K = 5
-DEFAULT_THRESHOLD = 0.5
+# The assignment's cutoff on cosine similarity. A cosine score means something
+# different for each embedding model, so the number belongs to one model.
+DEFAULT_THRESHOLD = float(os.environ.get("RAG_THRESHOLD", "0.5"))
+THRESHOLD_EMBED_MODEL = "text-embedding-3-small"
 MAX_WORKERS = int(os.environ.get("RAG_MAX_WORKERS", "8"))

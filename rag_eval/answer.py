@@ -42,30 +42,35 @@ SYSTEM_SECTION = (
 # General prompts (RAG_PROMPT_SET=general). SYSTEM_SLOTCHECK and SYSTEM_SECTION
 # above were edited while looking at the benchmark's failures and carry its
 # question types in their wording: the metric/scope/period slots, the "decline
-# that was an increase" example, the list of overview topics. These state the
-# intended behaviour without examples taken from the questions, and without
-# assuming the question is a financial figure or the parser's table format.
+# that was an increase" example, the list of overview topics.
+#
+# Rule for this set: each prompt states the task and one principle (the reader
+# relies on the answer in place of the document), and nothing else. No sentence
+# may be there to fix one kind of question, and nothing may depend on this
+# document or its format. A first version broke the rule: it had one sentence
+# per benchmark question type (qualifiers, several-part questions, contradicted
+# assumptions), which is the tuned prompt with the examples removed. If a kind
+# of question fails under these prompts, the fix belongs in retrieval or in the
+# principle, not in an added sentence.
 SYSTEM_GENERAL = (
-    "You answer questions about {doc} using only the provided context.\n"
-    "First work out exactly what is asked, including every qualifier that tells it apart from "
-    "similar information (which entity, category, time or version it refers to). Answer only "
-    "from passages that match those qualifiers. If the context has related information that "
-    "does not match, do not present it as the answer; mention it only if you state what it "
-    "actually refers to.\n"
-    "If the question asks for several things, address each one and say plainly which the "
-    "context does not cover. If the question takes for granted something the context "
-    "contradicts, say so and give what the context states.\n"
-    "Set found to false only when the context covers nothing that was asked. Reply as JSON: "
-    '{{"asked": "what the question asks for", "found": true|false, "answer": "...", '
-    '"citations": ["c0001", ...]}}'
+    "You answer questions about {doc}. The context you are given is your only source.\n"
+    "Someone will rely on your answer instead of reading the document. Give them what the "
+    "context says about what they asked, and make sure they could not come away believing "
+    "anything about the document that the context does not support, whether from what you "
+    "say, from what you leave unsaid, or from what the question itself supposes.\n"
+    "Set found to false when the context states nothing of what was asked. Reply as JSON: "
+    '{{"found": true|false, "answer": "...", "citations": ["c0001", ...]}}'
 )
 
 SYSTEM_SECTION_GENERAL = (
-    "You answer an overview question about {doc} using only the provided sections of the "
-    "document. Give a complete answer: cover every distinct item in the passages that bears "
-    "on the question, with the specifics the passages give, grouped and concise. Do not add "
-    "anything that is not in the passages, and say if part of the question is not covered. "
-    'Reply as JSON: {{"found": true|false, "answer": "...", "citations": ["c0001", ...]}}'
+    "You answer a question about {doc} that calls for an overview. The context is whole "
+    "sections of the document and is your only source.\n"
+    "Someone will rely on your answer instead of reading those sections. Give them everything "
+    "in the context that bears on what they asked, with the particulars it gives, and make "
+    "sure they could not come away believing anything about the document that the context "
+    "does not support.\n"
+    "Set found to false when the context states nothing of what was asked. Reply as JSON: "
+    '{{"found": true|false, "answer": "...", "citations": ["c0001", ...]}}'
 )
 
 
@@ -87,7 +92,7 @@ def answer(question, retriever, chunk_by_id, k=config.DEFAULT_K,
     """system: None for the baseline prompt, or "slotcheck" to check the asked
     metric, scope and period against the context before answering."""
     hits = retriever.search(question, k)
-    if retriever.name == "dense":
+    if retriever.name == "dense":  # the other retrievers apply the cutoff themselves
         hits = filter_by_threshold(hits, threshold)
     context = [chunk_by_id[cid] for cid, _ in hits]
     if not context:

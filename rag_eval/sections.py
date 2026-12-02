@@ -67,8 +67,7 @@ ROUTE_SYSTEM_GENERAL = (
 SELECT_SYSTEM_GENERAL = (
     "A question about {doc} needs a whole section read. Below is the list of the document's "
     "sections with a short description of each. Choose up to three sections that together "
-    "contain the full answer. If a section only refers the reader elsewhere for the content, "
-    "choose the section that holds the content. "
+    "contain the full answer. "
     'Reply as JSON: {{"sections": [indexes]}}'
 )
 
@@ -81,8 +80,46 @@ def _path():
     return config.DATA / f"sections_{tag}.json"
 
 
+MAX_SECTION_CHUNKS = 40  # the most passages read for one overview question
+
+
+def outline(chunks, headings):
+    """The document's outline: one entry per heading, holding the chunks from
+    that heading to the next. `headings` are the Title elements unstructured
+    found (written by the "layout" parser), flat and in document order. A
+    title that appears on three or more pages is a running header and is left
+    out; titles in the same chunk make one entry, named by all of them. Text
+    before the first heading is an entry too. Every chunk is covered.
+
+    The titles carry no level, so nothing here decides which entries belong
+    together; Expanded reads the entries its hits fall in."""
+    pages = {}
+    for h in headings:
+        pages.setdefault(h["text"], set()).add(h["page"])
+    marks = sorted((h["start"], h["text"]) for h in headings if len(pages[h["text"]]) < 3)
+    starts, last = [(chunks[0].start, "")], chunks[0].id
+    for pos, text in marks:
+        here = next((c.id for c in chunks if c.start <= pos < c.end), None)
+        if here is None:
+            continue
+        if here == last:  # another title in the same chunk: same entry, both names
+            starts[-1] = (starts[-1][0], " / ".join(t for t in (starts[-1][1], text) if t))
+        else:
+            starts.append((pos, text))
+            last = here
+    starts[0] = (starts[0][0], starts[0][1] or "Start of the document")
+    ends = [pos for pos, _ in starts[1:]] + [chunks[-1].end]
+    return [{"title": title, "chunks": [c.id for c in chunks if c.start < b and c.end > a]}
+            for (a, title), b in zip(starts, ends)]
+
+
 def build_sections():
     chunks = load_chunks()
+    if config.PARSER == "layout":
+        from .ingest import headings_path
+        sections = outline(chunks, json.loads(headings_path().read_text(encoding="utf-8")))
+        _path().write_text(json.dumps(sections, ensure_ascii=False), encoding="utf-8")
+        return sections
     marks = []  # (chunk index, char position, title)
     for i, c in enumerate(chunks):
         for m in HEADING.finditer(c.text):
@@ -103,6 +140,10 @@ def build_sections():
             current = {"title": marks[mi][2], "chunks": [c.id]}
             mi += 1
     sections.append(current)
+    return _describe(sections, chunks)
+
+
+def _describe(sections, chunks):
     by_id = {c.id: c for c in chunks}
     system = SUMMARY_SYSTEM.format(doc=config.DOC_DESCRIPTION)
     for s in sections:
@@ -130,9 +171,12 @@ class Routed:
     base retriever, with the dense similarity threshold."""
     name = "routed"
 
-    def __init__(self, base=None, margin=0.03, max_chunks=40, threshold=config.DEFAULT_THRESHOLD):
+    def __init__(self, base=None, margin=0.03, max_chunks=MAX_SECTION_CHUNKS, threshold=config.DEFAULT_THRESHOLD):
         self.base = base or Dense()
         self.sections = load_sections()
+        if "vector" not in self.sections[0]:
+            raise ValueError("the layout parser has an outline, not described sections: use the "
+                             "'expanded' retriever, which needs no routing step")
         m = np.array([s["vector"] for s in self.sections])
         self.mat = m / np.linalg.norm(m, axis=1, keepdims=True)
         self.margin, self.max_chunks, self.threshold = margin, max_chunks, threshold
@@ -167,6 +211,92 @@ class Routed:
             return picks[:3]
         q = np.array(llm.embed([query])[0])
         return [int(np.argmax(self.mat @ (q / np.linalg.norm(q))))]
+
+
+def cutoff_path():
+    return config.DATA / _path().name.replace("sections_", "cutoff_")
+
+
+def calibrate_cutoff(dense, keep=0.95):
+    """A similarity cutoff taken from the document itself.
+
+    A fixed cosine value does not measure relevance: a short query scores low
+    against every passage, its own included. Searching for each heading's own
+    words ranks the text under that heading near the top, yet a cutoff of 0.5
+    removes it for a third of the headings. What does hold across queries is
+    how far the right passage falls below the best one. So each heading is
+    searched for, the score of the best passage under it is divided by the
+    best score of that search, and the cutoff is the ratio that keeps the
+    heading's own text in `keep` of the searches. It needs no questions and is
+    recomputed for any document or embedding model."""
+    path = cutoff_path()
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    ratios = []
+    for entry in load_sections():
+        title = entry["title"].split(" / ")[0]
+        if len(title) < 12:
+            continue
+        hits = dense.search(title, 50)
+        own = [s for c, s in hits if c in entry["chunks"]]
+        ratios.append(max(own) / hits[0][1] if own else 0.0)
+    ratios.sort()
+    ratio = ratios[int(len(ratios) * (1 - keep))] if ratios else 0.0
+    out = {"ratio": round(ratio, 3), "headings": len(ratios), "keep": keep,
+           "embed_model": config.EMBED_MODEL}
+    path.write_text(json.dumps(out), encoding="utf-8")
+    return out
+
+
+class Expanded:
+    """Find by passage, read by section: each passage the base retriever returns
+    brings the rest of its outline entry with it.
+
+    This replaces the routing step. Routed asks a model, from the question
+    alone, whether the answer needs a whole section; that cannot be told from
+    the question, because it depends on how the document treats the subject,
+    and the prompt that seemed to manage it listed the topics of the questions
+    it was written against. Here nothing is guessed: a passage is found
+    because it is similar to the question, and it is read with the text around
+    it under the same heading, because that is the unit it was written in. A
+    question about one fact gets a little surrounding text; a question about a
+    whole subject finds several passages under the same headings and gets
+    those parts whole. No model call, and the same prompt for every question.
+
+    Entries are added in the order of their best hit until `max_chunks` is
+    reached; the hits themselves are always kept. Passages are returned in
+    document order.
+
+    The cutoff is relative: a hit is kept when it scores at least `ratio`
+    times the best hit of the same search (see calibrate_cutoff). A search
+    therefore always returns its best hit, and saying that the document does
+    not cover a question is left to the answer step."""
+    name = "expanded"
+
+    def __init__(self, base=None, max_chunks=MAX_SECTION_CHUNKS, ratio=None):
+        self.base = base or Dense()
+        self.max_chunks = max_chunks
+        self.ratio = calibrate_cutoff(self.base)["ratio"] if ratio is None else ratio
+        self.entries = [s["chunks"] for s in load_sections()]
+        self.order = {c.id: n for n, c in enumerate(load_chunks())}
+        self.home = {}  # chunk id -> entries it belongs to (two at a boundary)
+        for chunks in self.entries:
+            for c in chunks:
+                self.home.setdefault(c, []).append(chunks)
+
+    def search(self, query, k):
+        hits = self.base.search(query, k)
+        hits = [(c, s) for c, s in hits if s >= self.ratio * hits[0][1]]
+        score = dict(hits)
+        keep = list(score)
+        for cid, s in hits:
+            for entry in self.home.get(cid, []):
+                new = [c for c in entry if c not in score]
+                if len(keep) + len(new) > self.max_chunks:
+                    continue  # a smaller entry further down may still fit
+                keep += new
+                score.update((c, s) for c in new)
+        return [(c, score[c]) for c in sorted(keep, key=self.order.get)]
 
 
 DECOMPOSE_SYSTEM = (

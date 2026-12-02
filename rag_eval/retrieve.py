@@ -3,8 +3,11 @@
 Every retriever returns [(chunk_id, score)] sorted best first. Only dense
 scores are cosine similarities, so the similarity threshold applies to dense.
 """
+import functools
 import os
 import re
+import unicodedata
+import warnings
 
 import numpy as np
 
@@ -21,6 +24,11 @@ class Dense:
 
     def __init__(self, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
         self.col = get_collection(min_tokens, max_tokens)
+        if config.EMBED_MODEL != config.THRESHOLD_EMBED_MODEL and "RAG_THRESHOLD" not in os.environ:
+            warnings.warn(f"The similarity cutoff {config.DEFAULT_THRESHOLD} was set for "
+                          f"{config.THRESHOLD_EMBED_MODEL}; {config.EMBED_MODEL} scores are on another "
+                          "scale, so the same number keeps a different share of passages. Set "
+                          "RAG_THRESHOLD for this model.")
         self.dims = int(os.environ.get("RAG_EMBED_DIMS", "0"))
         if self.dims:
             # Shortened embeddings (OpenAI text-embedding-3): keep the first
@@ -55,10 +63,31 @@ TRANSLATE_SYSTEM_GENERAL = (
 )
 
 
+def scripts(text):
+    """Writing systems of the letters in a text, e.g. {"LATIN"} or {"CJK", "LATIN"}."""
+    return {unicodedata.name(ch, "?").split()[0] for ch in text if ch.isalpha()}
+
+
+@functools.lru_cache(maxsize=4)
+def document_scripts(parser=None):
+    """Writing systems that make up at least 1% of the document's letters."""
+    text = " ".join(c.text for c in load_chunks())
+    names = [unicodedata.name(ch, "?").split()[0] for ch in text[:200000] if ch.isalpha()]
+    return {s for s in set(names) if names.count(s) >= len(names) / 100}
+
+
+def needs_translation(query, doc_scripts):
+    """A query written in a script the document does not use. Its embedding sits
+    further from every passage than a same-language query's does, so the fixed
+    similarity cutoff removes passages that would otherwise be kept. This does
+    not detect another language written in the document's own script."""
+    return not scripts(query) <= doc_scripts
+
+
 def translate(query):
-    """With RAG_TRANSLATE=1, queries containing CJK characters are translated to
-    English before retrieval, using the system's answer model."""
-    if not config.TRANSLATE_QUERIES or not re.search(r"[぀-ヿ㐀-鿿]", query):
+    """With RAG_TRANSLATE=1, a query in a script the document does not use is
+    translated before retrieval, using the system's answer model."""
+    if not config.TRANSLATE_QUERIES or not needs_translation(query, document_scripts(config.PARSER)):
         return query
     system = TRANSLATE_SYSTEM_GENERAL if config.PROMPT_SET == "general" else TRANSLATE_SYSTEM
     return llm.chat_json(system, query, model=config.CHAT_MODEL).get("query") or query
@@ -146,6 +175,9 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
     if name == "routed":
         from .sections import Routed
         return Routed(Dense(min_tokens, max_tokens))
+    if name == "expanded":
+        from .sections import Expanded
+        return Expanded(Dense(min_tokens, max_tokens))
     if name == "decomposed":
         from .sections import Decomposed
         return Decomposed(Dense(min_tokens, max_tokens))

@@ -153,3 +153,81 @@ def test_latest_quarter_moves_with_the_corpus():
     idx = [{"period": p} for p in ("Q1FY24", "Q3FY24", "Q1FY25", "FY24", "AT_2024-07-28")]
     assert latest_quarter(idx) == "Q1FY25"
     assert latest_quarter(idx + [{"period": "Q3FY25"}]) == "Q3FY25"
+
+
+def test_layout_chunks_keep_each_tables_header_with_its_rows():
+    """A chunk that starts part-way through a table still says what the columns are."""
+    import tiktoken
+    from rag_eval.ingest import Paragraph, build_document, chunk_layout
+    paras = [Paragraph("Intro " * 40, 1), Paragraph("[Columns: 2024 2023]", 1, table=1, header=True)]
+    paras += [Paragraph(f"Line item {n} | {n * 11} | {n * 7}", 1, table=1) for n in range(120)]
+    paras += [Paragraph("Closing text. " * 30, 2)]
+    doc = build_document(paras)
+    chunks = chunk_layout(paras, doc, tiktoken.get_encoding("cl100k_base"), 100, 200)
+    assert len(chunks) > 4 and all(c.n_tokens <= 200 for c in chunks)
+    for c in chunks:
+        lines = c.text.split("\n")
+        rows = [n for n, line in enumerate(lines) if " | " in line]
+        if rows:
+            assert any(line.startswith("[Columns:") for line in lines[:rows[0]]), c.id
+    assert doc.count("[Columns:") == 1  # written once in the document itself
+
+
+def test_outline_covers_every_chunk_and_drops_running_headers():
+    from rag_eval.ingest import Chunk
+    from rag_eval.sections import outline
+    chunks = [Chunk(f"c{n:04d}", "x", 1, n * 100, n * 100 + 99, 1 + n // 3, 1 + n // 3) for n in range(12)]
+    heads = [{"start": 300, "page": 2, "text": "Part A"}, {"start": 310, "page": 2, "text": "First topic"},
+             {"start": 700, "page": 3, "text": "Part B"}]
+    heads += [{"start": n * 100 + 50, "page": 1 + n // 3, "text": "Running header"} for n in range(12)]
+    parts = outline(chunks, heads)
+    assert [p["title"] for p in parts] == ["Start of the document", "Part A / First topic", "Part B"]
+    assert [len(p["chunks"]) for p in parts] == [3, 4, 5]
+    assert outline(chunks, [])[0]["chunks"] == [c.id for c in chunks]
+
+
+def test_table_header_needs_no_particular_words():
+    """The layout parser's header is whatever sits above the first row of amounts."""
+    from rag_eval.ingest import _table_paragraphs
+    paras = _table_paragraphs([["Plant", "Capacity", "Output"], ["North", "1,200", "950"], ["South", "800", "640"]], 1, table=3)
+    assert paras[0].header and paras[0].text == "[Columns: Plant Capacity Output]"
+    assert [p.text for p in paras[1:]] == ["North | 1,200 | 950", "South | 800 | 640"]
+    assert all(p.table == 3 for p in paras)
+    assert not any(p.header for p in _table_paragraphs([["Name", "Role"], ["Ann", "Chair"]], 1, table=4))
+
+
+def test_translation_is_triggered_by_script_not_by_one_language():
+    from rag_eval.retrieve import needs_translation
+    assert not needs_translation("What was total revenue in Q2?", {"LATIN"})
+    assert needs_translation("第二季度总收入是多少?", {"LATIN"})
+    assert needs_translation("Какова выручка за квартал?", {"LATIN"})
+    assert not needs_translation("第二季度总收入是多少?", {"CJK", "LATIN"})
+
+
+def test_expanded_reads_the_sections_its_hits_fall_in(monkeypatch):
+    from rag_eval import sections as sec
+    from rag_eval.ingest import Chunk
+    chunks = [Chunk(f"c{n}", "x", 1, n, n + 1, 1, 1) for n in range(12)]
+    entries = [{"title": "A", "chunks": ["c0", "c1", "c2"]}, {"title": "B", "chunks": ["c3", "c4"]},
+               {"title": "C", "chunks": ["c5", "c6", "c7", "c8", "c9"]}, {"title": "D", "chunks": ["c10", "c11"]}]
+    monkeypatch.setattr(sec, "load_sections", lambda: entries)
+    monkeypatch.setattr(sec, "load_chunks", lambda: chunks)
+
+    class Base:
+        def __init__(self, hits):
+            self.hits = hits
+        def search(self, q, k):
+            return self.hits[:k]
+
+    # One hit: its whole entry comes back, in document order, and nothing else.
+    r = sec.Expanded(Base([("c4", 0.9)]), max_chunks=6, ratio=0.8)
+    assert [c for c, _ in r.search("q", 5)] == ["c3", "c4"]
+    # The best hit's entry is read first; an entry that no longer fits is skipped,
+    # a smaller one further down still fits, and every hit is kept.
+    r = sec.Expanded(Base([("c1", 0.9), ("c6", 0.8), ("c10", 0.75)]), max_chunks=6, ratio=0.8)
+    assert [c for c, _ in r.search("q", 5)] == ["c0", "c1", "c2", "c6", "c10", "c11"]
+    # The cutoff is relative to the best hit: a weak search still returns its
+    # best passage, and a hit far below the best is dropped before expanding.
+    assert [c for c, _ in sec.Expanded(Base([("c4", 0.2)]), max_chunks=6, ratio=0.8).search("q", 5)] == ["c3", "c4"]
+    r = sec.Expanded(Base([("c4", 0.9), ("c10", 0.5)]), max_chunks=6, ratio=0.8)
+    assert [c for c, _ in r.search("q", 5)] == ["c3", "c4"]

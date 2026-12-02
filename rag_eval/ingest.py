@@ -20,6 +20,10 @@ class Paragraph:
     page: int
     start: int = 0
     end: int = 0
+    # Set by the "layout" parser only:
+    table: int = -1        # which table this row or column header belongs to
+    header: bool = False   # the table's column header line
+    heading: bool = False  # unstructured classified the element as a Title
 
 
 @dataclass
@@ -267,11 +271,24 @@ def _clean_cell(cell):
     return " ".join(words)
 
 
-def _table_paragraphs(rows, page):
+def _table_paragraphs(rows, page, table=-1):
     """Table rows -> the same paragraphs as the other table parsers: a
-    "[Columns: ...]" line, then "label | v1 | v2" rows."""
+    "[Columns: ...]" line, then "label | v1 | v2" rows.
+
+    With `table` given (the "layout" parser), the column header is every row
+    of two or more cells above the first row that holds an amount, whatever
+    its words are; it is written once and marked, and chunk_layout puts it in
+    front of the table's rows in each chunk. A table with no amounts has no
+    header."""
     rows = [[c for c in (_clean_cell(c) for c in r) if c] for r in rows]
     rows = [r for r in rows if r]
+    if table >= 0:
+        first = next((n for n, r in enumerate(rows) if any(_AMOUNT.fullmatch(c) for c in r)), None)
+        top = rows[:first] if first else []
+        lines = [" ".join(r) for r in top if len(r) > 1]
+        paras = [Paragraph(f"[Columns: {' / '.join(lines)}]", page, table=table, header=True)] if lines else []
+        body = [r for r in top if len(r) == 1] + rows[len(top):]
+        return paras + [Paragraph(" | ".join(r), page, table=table) for r in body]
     first_amounts = next((n for n, r in enumerate(rows) if any(_AMOUNT.fullmatch(c) for c in r)),
                          len(rows))
     header_lines, body = [], []
@@ -296,23 +313,25 @@ def _table_paragraphs(rows, page):
     return paras
 
 
+def _unstructured_tables_elements(pdf_path=config.PDF_PATH, cache=None):
+    if cache is None and str(pdf_path) == str(config.PDF_PATH):
+        cache = config.DATA / "unstructured_tables_elements.json"
+    if cache is None:
+        return _unstructured_tables_parse(pdf_path)
+    if not cache.exists():
+        cache.write_text(json.dumps(_unstructured_tables_parse(pdf_path), ensure_ascii=False),
+                         encoding="utf-8")
+    return json.loads(cache.read_text(encoding="utf-8"))
+
+
 def load_paragraphs_unstructured_tables(pdf_path=config.PDF_PATH, cache=None):
     """RAG_PARSER=unstructured_tables: unstructured 'hi_res' tables with the
     cell text read from the PDF text layer (see _unstructured_tables_parse), so
     digits are exact. Needs Poppler and Tesseract like 'hires' (Tesseract still
     reads the page outside tables, where it only fills blocks that have no text
     layer). The parse of the assignment PDF is cached."""
-    if cache is None and str(pdf_path) == str(config.PDF_PATH):
-        cache = config.DATA / "unstructured_tables_elements.json"
-    if cache is None:
-        els = _unstructured_tables_parse(pdf_path)
-    else:
-        if not cache.exists():
-            cache.write_text(json.dumps(_unstructured_tables_parse(pdf_path), ensure_ascii=False),
-                             encoding="utf-8")
-        els = json.loads(cache.read_text(encoding="utf-8"))
     paras = []
-    for e in els:
+    for e in _unstructured_tables_elements(pdf_path, cache):
         if e["category"] == "Table" and (e.get("rows") is not None or e.get("html")):
             rows = e["rows"] if e.get("rows") is not None else _html_rows(e["html"])
             paras.extend(_table_paragraphs(rows, e["page"]))
@@ -320,6 +339,26 @@ def load_paragraphs_unstructured_tables(pdf_path=config.PDF_PATH, cache=None):
             text = _norm(e["text"])
             if text:
                 paras.append(Paragraph(text, e["page"]))
+    return paras
+
+
+def load_paragraphs_layout(pdf_path=config.PDF_PATH, cache=None):
+    """RAG_PARSER=layout: the same unstructured parse, relying on the element
+    types unstructured assigns instead of rules written for one document:
+    Title elements are the headings, Table elements are the tables (each row
+    records its table), Header and Footer elements are left out."""
+    paras, n_tables = [], 0
+    for e in _unstructured_tables_elements(pdf_path, cache):
+        if e["category"] in ("Header", "Footer", "PageBreak"):
+            continue
+        if e["category"] == "Table" and (e.get("rows") is not None or e.get("html")):
+            n_tables += 1
+            rows = e["rows"] if e.get("rows") is not None else _html_rows(e["html"])
+            paras.extend(_table_paragraphs(rows, e["page"], table=n_tables))
+        else:
+            text = _norm(e["text"])
+            if text:
+                paras.append(Paragraph(text, e["page"], heading=e["category"] == "Title"))
     return paras
 
 
@@ -466,6 +505,93 @@ def chunk_paragraphs(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS,
     return chunks
 
 
+def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    """Chunks for the "layout" parser. Two guarantees chunk_paragraphs does not give:
+
+    - every table row has its table's column header before it in the same chunk.
+      A figure without its column header cannot be told apart from the same
+      row's figure for another column, so the header is a property of the table
+      and goes wherever its rows go. When a chunk starts part-way through a
+      table, the header is inserted into the chunk text (the chunk's span in
+      the document stays the rows');
+    - a chunk under min_tokens is joined to the one before it, or the two are
+      re-divided, whenever that keeps both inside min_tokens..max_tokens.
+    """
+    head = {}
+    for p in paras:
+        if p.header:
+            head.setdefault(p.table, p.text)
+    pieces = []  # (start, end, page, table, is header)
+    for p in paras:
+        toks = enc.encode(p.text)
+        if len(toks) <= max_tokens:
+            pieces.append((p.start, p.end, p.page, p.table, p.header))
+            continue
+        offset = p.start
+        for s in range(0, len(toks), max_tokens):
+            part = enc.decode(toks[s:s + max_tokens])
+            end = p.end if s + max_tokens >= len(toks) else min(offset + len(part), p.end)
+            pieces.append((offset, end, p.page, -1, False))
+            offset = end
+
+    def render(group):
+        out, pos, seen = [], group[0][0], set()
+        for start, _, _, table, is_header in group:
+            if table >= 0 and table not in seen:
+                seen.add(table)
+                if not is_header and table in head:
+                    out.append(doc[pos:start] + head[table] + "\n")
+                    pos = start
+        out.append(doc[pos:group[-1][1]])
+        return "".join(out)
+
+    def size(group):
+        return len(enc.encode(render(group)))
+
+    groups, g = [], []
+
+    def flush():
+        nonlocal g
+        carry = []
+        while len(g) > 1 and g[-1][4]:  # a header left at the end goes with its rows
+            carry.insert(0, g.pop())
+        groups.append(g)
+        g = carry
+
+    for piece in pieces:
+        if g and size(g + [piece]) > max_tokens:
+            flush()
+        g.append(piece)
+        if size(g) >= min_tokens:
+            flush()
+    if g:
+        groups.append(g)
+
+    i = 1
+    while i < len(groups):
+        if size(groups[i]) >= min_tokens:
+            i += 1
+            continue
+        both = groups[i - 1] + groups[i]
+        if size(both) <= max_tokens:
+            groups[i - 1:i + 1] = [both]
+            continue
+        cuts = [(abs(size(both[:j]) - size(both[j:])), j) for j in range(1, len(both))
+                if not both[j - 1][4] and min_tokens <= size(both[:j]) <= max_tokens
+                and min_tokens <= size(both[j:]) <= max_tokens]
+        if cuts:
+            j = min(cuts)[1]
+            groups[i - 1:i + 1] = [both[:j], both[j:]]
+        i += 1
+
+    chunks = []
+    for group in groups:
+        text = render(group)
+        chunks.append(Chunk(f"c{len(chunks):04d}", text, len(enc.encode(text)),
+                            group[0][0], group[-1][1], group[0][2], group[-1][2]))
+    return chunks
+
+
 def find_span(doc, quote, max_len=1200):
     """Locate a quote in the document, ignoring whitespace differences and case.
 
@@ -512,6 +638,11 @@ def collection_name(min_tokens, max_tokens):
 
 def chunks_path(min_tokens, max_tokens):
     return config.DATA / f"chunks{_sfx()}_{min_tokens}_{max_tokens}.jsonl"
+
+
+def headings_path():
+    """The document's Title elements with their position in the document text."""
+    return config.DATA / f"headings{_sfx()}.json"
 
 
 def save_document(doc):
@@ -599,11 +730,18 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         paras = []  # unstructured made the chunks directly
     else:
         paras = (load_paragraphs_tables() if config.PARSER == "tables" else
+                 load_paragraphs_layout() if config.PARSER == "layout" else
                  load_paragraphs_hires() if config.PARSER == "hires" else
                  load_paragraphs_unstructured_tables() if config.PARSER == "unstructured_tables"
                  else load_paragraphs())
         doc = build_document(paras)
-        chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
+        if config.PARSER == "layout":
+            chunks = chunk_layout(paras, doc, enc, min_tokens, max_tokens)
+            headings_path().write_text(json.dumps(
+                [{"start": p.start, "page": p.page, "text": p.text}
+                 for p in paras if p.heading], ensure_ascii=False, indent=1), encoding="utf-8")
+        else:
+            chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     save_document(doc)
     path = chunks_path(min_tokens, max_tokens)
     if path.exists():
