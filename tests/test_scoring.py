@@ -272,3 +272,20 @@ def test_a_statement_of_absence_is_not_a_found_answer():
                            {"answer": "$39,331 million", "period": "quarter ended Jan 26, 2025",
                             "passages": ["x:c0001"]}], "fitting": [0, 1]}
     assert real_candidates(near, ["Q4FY25"]) == [near["candidates"][1]]
+
+
+def test_general_prompts_carry_no_benchmark_cues():
+    """The general prompt set must not name the benchmark's question types:
+    its overview topics, its wrong-premise pattern, or its figure slots."""
+    import re
+    from rag_eval import answer as ans, retrieve as ret, sections as sec
+    cues = ["risk", "legal", "litigation", "commitment", "segment", "outlook", "guidance", "accounting",
+            "decline", "decrease", "increase", "fell", "rose", "metric", "period", "quarter", "fiscal",
+            "revenue", "platform", "line item", "columns", "filing", "nvidia"]
+    for name, prompt in [("answer", ans.SYSTEM_GENERAL), ("section", ans.SYSTEM_SECTION_GENERAL),
+                         ("route", sec.ROUTE_SYSTEM_GENERAL), ("select", sec.SELECT_SYSTEM_GENERAL),
+                         ("translate", ret.TRANSLATE_SYSTEM_GENERAL)]:
+        found = [c for c in cues if re.search(rf"{re.escape(c)}", prompt.lower())]
+        assert not found, f"{name} prompt names benchmark content: {found}"
+    # The tuned set does carry them, which is why it is not the one to report.
+    assert "decline that was an increase" in ans.SYSTEM_SLOTCHECK and "all the risks" in sec.ROUTE_SYSTEM

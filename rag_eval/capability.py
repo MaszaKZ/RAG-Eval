@@ -286,7 +286,7 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
            "rerank": [ret.RERANK_SYSTEM]}
     prompts += own.get(retriever, [])
     if config.TRANSLATE_QUERIES:
-        prompts.append(ret.TRANSLATE_SYSTEM)
+        prompts.append(ret.TRANSLATE_SYSTEM_GENERAL if config.PROMPT_SET == "general" else ret.TRANSLATE_SYSTEM)
     parts = prompts + [retriever, str(k), config.CHAT_MODEL, config.EMBED_MODEL, config.PARSER,
                        str(config.CHUNK_MIN_TOKENS), str(config.CHUNK_MAX_TOKENS),
                        str(config.TRANSLATE_QUERIES)]

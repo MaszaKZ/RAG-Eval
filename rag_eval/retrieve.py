@@ -48,12 +48,20 @@ TRANSLATE_SYSTEM = (
 )
 
 
+# General version (RAG_PROMPT_SET=general): no mention of filings or periods.
+TRANSLATE_SYSTEM_GENERAL = (
+    "Translate this search query into English. Keep every number, date and name as written. "
+    "Reply as JSON: {\"query\": \"...\"}"
+)
+
+
 def translate(query):
     """With RAG_TRANSLATE=1, queries containing CJK characters are translated to
     English before retrieval, using the system's answer model."""
     if not config.TRANSLATE_QUERIES or not re.search(r"[぀-ヿ㐀-鿿]", query):
         return query
-    return llm.chat_json(TRANSLATE_SYSTEM, query, model=config.CHAT_MODEL).get("query") or query
+    system = TRANSLATE_SYSTEM_GENERAL if config.PROMPT_SET == "general" else TRANSLATE_SYSTEM
+    return llm.chat_json(system, query, model=config.CHAT_MODEL).get("query") or query
 
 
 RERANK_SYSTEM = (

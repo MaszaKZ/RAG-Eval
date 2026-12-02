@@ -1,0 +1,141 @@
+{
+  "fulldoc": {
+    "false_premise": {
+      "n": 11,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "find": {
+      "n": 12,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "partial": {
+      "n": 6,
+      "context_recall": null,
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "refuse": {
+      "n": 10,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "summarize": {
+      "n": 6,
+      "context_recall": null,
+      "answer_recall": [
+        0.7730158730158729,
+        0.6396825396825396,
+        0.9111111111111111
+      ],
+      "fully_correct": [
+        0.6666666666666666,
+        0.3333333333333333,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

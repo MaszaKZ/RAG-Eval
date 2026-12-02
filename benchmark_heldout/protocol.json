@@ -1,0 +1,21 @@
+{
+ "written": "2026-12-01 17:14:38",
+ "seed": 0,
+ "n_sections": 12,
+ "writer": "gpt-4.1",
+ "reviewer": "x-ai/grok-4.7",
+ "grader": "google/gemini-3.8-flash",
+ "prompt_hashes": {
+  "SYSTEM_SLOTCHECK": "a3c3c6ebcbee",
+  "SYSTEM_SECTION": "815c759d0c90",
+  "ROUTE_SYSTEM": "c91130323641",
+  "SELECT_SYSTEM": "15d44c6f2e83",
+  "TRANSLATE_SYSTEM": "ab73f81bd047",
+  "SYSTEM_GENERAL": "148918b56781",
+  "SYSTEM_SECTION_GENERAL": "e0d0d2f1b21b",
+  "ROUTE_SYSTEM_GENERAL": "aad2ef843615",
+  "SELECT_SYSTEM_GENERAL": "d25a2db39e6c",
+  "TRANSLATE_SYSTEM_GENERAL": "9dfea476e507"
+ },
+ "rule": "The system prompts are frozen at these hashes. Each system is scored on this set once; a later run after any prompt change is not a held-out score."
+}

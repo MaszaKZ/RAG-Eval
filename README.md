@@ -1,6 +1,6 @@
 # RAG-Eval
 
-结论和最终配置见 [REPORT.md](REPORT.md)，完整过程记录见 [RESULTS.md](RESULTS.md)。
+作业要求的逐条对照和十个问题的问答见 [REPORT.md](REPORT.md) 的开头两节，结论和最终配置也在那里；完整过程记录见 [RESULTS.md](RESULTS.md)。
 下面的说明写于项目早期，介绍的是基础流程和第一版评测；后来加入的能力评测、事实表和配置实验见 REPORT.md。
 
 课程作业 4.1 的 PDF 语义搜索 RAG，重点放在评测上。文档是 NVIDIA 截至 2024 年 7 月 28 日的季度 10-Q（80 页），按作业要求：unstructured 解析，tiktoken 切成 300 到 500 token 的块，OpenAI `text-embedding-3-small` 做 embedding，存进 Chroma（cosine），top-K 检索加阈值过滤，再由 LLM 根据检索结果回答。

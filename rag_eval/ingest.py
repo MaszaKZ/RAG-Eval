@@ -128,6 +128,201 @@ def load_paragraphs_hires(pdf_path=config.PDF_PATH):
     return paras
 
 
+_AMOUNT = re.compile(r"\(?-?\$?\d[\d,]*(?:\.\d+)?\)?%?|—|-")
+
+
+def _text_layer_tokens(extracted_regions, box):
+    """Table tokens for the table-structure model, taken from the text lines
+    unstructured already extracted with pdfminer instead of from OCR. Boxes are
+    relative to the table crop, as the model expects."""
+    tokens = []
+    if extracted_regions is None:
+        return tokens
+    for (x1, y1, x2, y2), text in zip(extracted_regions.element_coords, extracted_regions.texts):
+        text = _norm(str(text or ""))
+        if text and box[0] <= (x1 + x2) / 2 <= box[2] and box[1] <= (y1 + y2) / 2 <= box[3]:
+            tokens.append({"bbox": [float(x1 - box[0]), float(y1 - box[1]),
+                                    float(x2 - box[0]), float(y2 - box[1])],
+                           "text": text, "span_num": len(tokens), "line_num": 0, "block_num": 0})
+    return tokens
+
+
+def _table_lines(cells, tokens):
+    """Rows of cell texts, top to bottom, from the table model's cells. Tokens
+    the model put in no cell (spanning headers, rows it missed) are not thrown
+    away: one that sits on a recognised row joins it, the rest form rows of
+    their own by vertical position. Returns (rows, number of such tokens)."""
+    rows, placed = {}, set()
+    for c in cells:
+        spans = c.get("spans") or []
+        placed.update(s["span_num"] for s in spans)
+        text = _norm(c.get("cell text") or "")
+        if text:
+            row = rows.setdefault(min(c["row_nums"]), {"y0": 1e9, "y1": -1e9, "cells": []})
+            row["y0"] = min([row["y0"]] + [s["bbox"][1] for s in spans])
+            row["y1"] = max([row["y1"]] + [s["bbox"][3] for s in spans])
+            row["cells"].append((min([s["bbox"][0] for s in spans] or [c["bbox"][0]]), text))
+    rows = sorted(rows.values(), key=lambda r: r["y0"])
+    recovered = 0
+    for t in sorted((t for t in tokens if t["span_num"] not in placed), key=lambda t: t["bbox"][1]):
+        x0, y0, x1, y1 = t["bbox"]
+        mid = (y0 + y1) / 2
+        home = next((r for r in rows if r["y0"] <= mid <= r["y1"]), None)
+        if home is None:
+            home = {"y0": y0, "y1": y1, "cells": []}
+            rows.append(home)
+        home["cells"].append((x0, _norm(t["text"])))
+        recovered += 1
+    rows.sort(key=lambda r: r["y0"])
+    return [[text for _, text in sorted(r["cells"])] for r in rows], recovered
+
+
+def _unstructured_tables_parse(pdf_path):
+    """unstructured 'hi_res', with one step replaced: the tokens handed to
+    unstructured's table-structure model come from the PDF text layer, not
+    from Tesseract. unstructured still finds the tables (layout model), splits
+    them into rows and columns (table transformer) and extracts the text layer
+    (pdfminer); it already passes that text layer to
+    supplement_element_with_table_extraction as `extracted_regions`, but the
+    installed version ignores it and always runs OCR on the table image.
+    Returns element dicts; a table also carries its rows and page box."""
+    os.environ.setdefault("UNSTRUCTURED_DISABLE_NOTICE", "1")
+    extra = [os.environ.get("RAG_POPPLER_BIN", ""), os.environ.get("RAG_TESSERACT_DIR", "")]
+    os.environ["PATH"] = os.pathsep.join([p for p in extra if p] + [os.environ.get("PATH", "")])
+    import numpy as np
+    from unstructured.documents.elements import ElementType
+    from unstructured.partition.pdf import partition_pdf
+    from unstructured.partition.pdf_image import ocr as u_ocr
+    from unstructured.partition.utils.config import env_config
+
+    records, page_no = [], [0]
+
+    def fill_tables(elements, image, tables_agent, ocr_agent, extracted_regions=None):
+        from unstructured_inference.models.tables import cells_to_html
+        page_no[0] += 1  # called once per page, in page order
+        table_id = {v: k for k, v in elements.element_class_id_map.items()}.get(ElementType.TABLE)
+        if table_id is None:
+            return elements
+        pad = env_config.TABLE_IMAGE_CROP_PAD
+        for i in np.where(elements.element_class_ids == table_id)[0]:
+            x1, y1, x2, y2 = (float(v) for v in elements.element_coords[i])
+            box = (x1 - pad, y1 - pad, x2 + pad, y2 + pad)
+            crop = image.crop(box)
+            tokens, source = _text_layer_tokens(extracted_regions, box), "text_layer"
+            if not tokens:  # a table with no text layer (a picture): OCR as before
+                tokens = u_ocr.get_table_tokens(table_element_image=crop, ocr_agent=ocr_agent)
+                source = "ocr"
+                for t in tokens:
+                    t["bbox"] = [float(v) for v in t["bbox"]]
+            cells = tables_agent.predict(crop, ocr_tokens=tokens, result_format="cells") or []
+            elements.text_as_html[i] = cells_to_html(cells) if cells else ""
+            rows, recovered = _table_lines(cells, tokens)
+            records.append({"page": page_no[0], "bbox": [x1, y1, x2, y2], "source": source,
+                            "rows": rows, "recovered_tokens": recovered, "tokens": len(tokens)})
+        return elements
+
+    original = u_ocr.supplement_element_with_table_extraction
+    u_ocr.supplement_element_with_table_extraction = fill_tables
+    try:
+        els = partition_pdf(filename=str(pdf_path), strategy="hi_res", infer_table_structure=True,
+                            languages=["eng"])
+    finally:
+        u_ocr.supplement_element_with_table_extraction = original
+
+    out = []
+    for e in els:
+        pts = getattr(getattr(e.metadata, "coordinates", None), "points", None)
+        bbox = ([float(min(p[0] for p in pts)), float(min(p[1] for p in pts)),
+                 float(max(p[0] for p in pts)), float(max(p[1] for p in pts))] if pts else None)
+        d = {"category": e.category, "text": str(e), "page": e.metadata.page_number or 0,
+             "html": getattr(e.metadata, "text_as_html", None), "bbox": bbox}
+        if e.category == "Table" and bbox:
+            near = [r for r in records if r["page"] == d["page"]
+                    and sum(abs(a - b) for a, b in zip(r["bbox"], bbox)) < 8]
+            if near:
+                d.update({k: near[0][k] for k in ("rows", "source", "recovered_tokens", "tokens")})
+        out.append(d)
+    # The text lines inside a table box are now in the table's rows; unstructured
+    # also leaves many of them behind as loose one-number elements. Drop those.
+    boxes = [(d["page"], d["bbox"]) for d in out if d.get("rows") is not None]
+
+    def loose(d):
+        if d["category"] == "Table" or not d["bbox"]:
+            return False
+        cx, cy = (d["bbox"][0] + d["bbox"][2]) / 2, (d["bbox"][1] + d["bbox"][3]) / 2
+        return any(p == d["page"] and b[0] <= cx <= b[2] and b[1] <= cy <= b[3] for p, b in boxes)
+
+    return [d for d in out if not loose(d)]
+
+
+def _clean_cell(cell):
+    """Drop currency signs that pdfminer glued to a number ("30,040 $") and
+    attach a separate percent sign ("56.1 %" -> "56.1%")."""
+    words = []
+    for w in cell.split():
+        if w == "%" and words:
+            words[-1] += "%"
+        elif w not in ("$", "%"):
+            words.append(w)
+    return " ".join(words)
+
+
+def _table_paragraphs(rows, page):
+    """Table rows -> the same paragraphs as the other table parsers: a
+    "[Columns: ...]" line, then "label | v1 | v2" rows."""
+    rows = [[c for c in (_clean_cell(c) for c in r) if c] for r in rows]
+    rows = [r for r in rows if r]
+    first_amounts = next((n for n, r in enumerate(rows) if any(_AMOUNT.fullmatch(c) for c in r)),
+                         len(rows))
+    header_lines, body = [], []
+    for r in rows[:first_amounts]:  # rows above the first amounts: column headers or labels
+        if not _header_like(r):
+            body.append(r)
+            continue
+        if len(r) > 1 and not _PERIOD_WORDS.search(r[0]):
+            body.append([r[0]])  # a row label the table model put in the header row
+            r = r[1:]
+        header_lines.append(" ".join(r))
+    rows = rows[first_amounts:]
+    if body and rows and _AMOUNT.fullmatch(rows[0][0]):
+        rows[0] = body.pop() + rows[0]  # ...it labels the first row of amounts
+    rows = body + rows
+    header = f"[Columns: {' / '.join(header_lines)}]" if header_lines else ""
+    paras = []
+    for n, cells in enumerate(rows):
+        if header and n % 10 == 0:
+            paras.append(Paragraph(header, page))
+        paras.append(Paragraph(" | ".join(cells), page))
+    return paras
+
+
+def load_paragraphs_unstructured_tables(pdf_path=config.PDF_PATH, cache=None):
+    """RAG_PARSER=unstructured_tables: unstructured 'hi_res' tables with the
+    cell text read from the PDF text layer (see _unstructured_tables_parse), so
+    digits are exact. Needs Poppler and Tesseract like 'hires' (Tesseract still
+    reads the page outside tables, where it only fills blocks that have no text
+    layer). The parse of the assignment PDF is cached."""
+    if cache is None and str(pdf_path) == str(config.PDF_PATH):
+        cache = config.DATA / "unstructured_tables_elements.json"
+    if cache is None:
+        els = _unstructured_tables_parse(pdf_path)
+    else:
+        if not cache.exists():
+            cache.write_text(json.dumps(_unstructured_tables_parse(pdf_path), ensure_ascii=False),
+                             encoding="utf-8")
+        els = json.loads(cache.read_text(encoding="utf-8"))
+    paras = []
+    for e in els:
+        if e["category"] == "Table" and (e.get("rows") is not None or e.get("html")):
+            rows = e["rows"] if e.get("rows") is not None else _html_rows(e["html"])
+            paras.extend(_table_paragraphs(rows, e["page"]))
+        else:
+            text = _norm(e["text"])
+            if text:
+                paras.append(Paragraph(text, e["page"]))
+    return paras
+
+
 def load_paragraphs_tables(pdf_path=config.PDF_PATH):
     """Table-aware parse with PyMuPDF. Text blocks outside tables become
     paragraphs as usual; each table row becomes one paragraph that keeps its
@@ -404,7 +599,9 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         paras = []  # unstructured made the chunks directly
     else:
         paras = (load_paragraphs_tables() if config.PARSER == "tables" else
-                 load_paragraphs_hires() if config.PARSER == "hires" else load_paragraphs())
+                 load_paragraphs_hires() if config.PARSER == "hires" else
+                 load_paragraphs_unstructured_tables() if config.PARSER == "unstructured_tables"
+                 else load_paragraphs())
         doc = build_document(paras)
         chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)
     save_document(doc)
