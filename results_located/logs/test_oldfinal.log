@@ -1,0 +1,7 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| routed | body | 24 | 0.97 | 0.96 | 1.00 | 1.00 | 0.00 | 0.00 |
+| routed | exhibits | 14 | 0.64 | 0.67 | 0.64 | 0.64 | 0.00 | 0.00 |
+| routed | false_premise | 8 | 0.69 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| routed | refuse | 8 | - | - | 1.00 | 1.00 | - | 0.00 |

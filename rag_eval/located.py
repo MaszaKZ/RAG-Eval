@@ -247,7 +247,15 @@ def more(seed=8):
 
 
 def _norm(s):
-    return re.sub(r"\s+", " ", s.replace(",", "").replace("$", " ").replace(" ", " ")).strip().lower()
+    """Text as compared for anchors: case, commas, dollar signs and spacing are
+    ignored, and so is a space before a percent sign. The PDF stores "14 %";
+    the table parsers write "14%", and an anchor copied from the page must
+    still be found in their text."""
+    return re.sub(r"\s+%", "%", _spaces(s))
+
+
+def _spaces(s):
+    return re.sub(r"\s+", " ",s.replace(",", "").replace("$", " ").replace(" ", " ")).strip().lower()
 
 def _pages():
     import pymupdf

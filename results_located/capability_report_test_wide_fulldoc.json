@@ -1,0 +1,62 @@
+{
+  "fulldoc": {
+    "body_wide": {
+      "n": 10,
+      "context_recall": null,
+      "answer_recall": [
+        0.8517857142857143,
+        0.75,
+        0.9428571428571428
+      ],
+      "fully_correct": [
+        0.8,
+        0.5,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "exhibits_wide": {
+      "n": 8,
+      "context_recall": null,
+      "answer_recall": [
+        0.9330357142857143,
+        0.8839285714285714,
+        0.9821428571428571
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

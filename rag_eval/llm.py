@@ -4,6 +4,7 @@ Uses OPENAI_API_KEY when set; otherwise OPENROUTER_API_KEY through OpenRouter's
 OpenAI-compatible endpoint, with model names prefixed "openai/"."""
 import hashlib
 import os
+import time
 import json
 import sqlite3
 import threading
@@ -91,20 +92,30 @@ def chat_json(system, user, model=None, temperature=0.0):
     hit = _get(key)
     if hit is not None:
         return hit
-    for attempt in range(3):
+    waits = (0, 2, 6, 15, 30)  # seconds before each attempt
+    for attempt, wait in enumerate(waits):
+        if wait:
+            time.sleep(wait)
         resp = client().chat.completions.create(
             model=_remote(model),
             temperature=temperature,
             response_format={"type": "json_object"},
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         )
+        choice = resp.choices[0] if resp.choices else None
+        text = (choice.message.content or "") if choice else ""
         try:
-            result = _parse_json(resp.choices[0].message.content or "")
+            result = _parse_json(text)
             break
         except (json.JSONDecodeError, ValueError):
-            # Empty or truncated replies happen occasionally through the router.
-            if attempt == 2:
-                raise
+            # The router now and then returns a reply with no JSON in it (usually
+            # empty). Asking again at once tends to get the same; wait, and if it
+            # never recovers say what came back, so the cause can be seen.
+            if attempt == len(waits) - 1:
+                raise ValueError(
+                    f"no JSON from {model} after {len(waits)} attempts: finish_reason="
+                    f"{getattr(choice, 'finish_reason', None)!r}, provider={getattr(resp, 'provider', None)!r}, "
+                    f"{len(text)} characters, starts {text[:80]!r}") from None
     _put(key, result)
     return result
 

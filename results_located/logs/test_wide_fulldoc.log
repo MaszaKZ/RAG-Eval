@@ -1,0 +1,5 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| fulldoc | body_wide | 10 | - | 0.85 | 0.80 | 1.00 | 0.00 | 0.00 |
+| fulldoc | exhibits_wide | 8 | - | 0.93 | 1.00 | 1.00 | 0.00 | 0.00 |

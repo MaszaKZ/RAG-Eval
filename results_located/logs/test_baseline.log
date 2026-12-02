@@ -1,0 +1,7 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | body | 24 | 0.72 | 0.66 | 0.71 | 0.88 | 0.17 | 0.17 |
+| dense | exhibits | 14 | 0.29 | 0.48 | 0.57 | 0.64 | 0.07 | 0.14 |
+| dense | false_premise | 8 | 0.56 | 0.56 | 0.25 | 0.25 | 0.25 | 0.00 |
+| dense | refuse | 8 | - | - | 0.50 | 0.50 | - | 0.38 |

@@ -1,0 +1,5 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | body_wide | 10 | 0.40 | 0.31 | 0.00 | 0.90 | 0.60 | 0.50 |
+| dense | exhibits_wide | 8 | 0.24 | 0.25 | 0.00 | 0.75 | 0.25 | 0.00 |

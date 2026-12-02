@@ -1,0 +1,124 @@
+{
+  "expanded": {
+    "body": {
+      "n": 24,
+      "context_recall": [
+        0.8159722222222222,
+        0.65625,
+        0.9444444444444445
+      ],
+      "answer_recall": [
+        0.8125,
+        0.6597222222222222,
+        0.9375
+      ],
+      "fully_correct": [
+        0.8333333333333334,
+        0.6666666666666666,
+        0.9583333333333334
+      ],
+      "behaviour_ok": [
+        0.8333333333333334,
+        0.6666666666666666,
+        0.9583333333333334
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "exhibits": {
+      "n": 14,
+      "context_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "false_premise": {
+      "n": 8,
+      "context_recall": [
+        0.6875,
+        0.4375,
+        0.875
+      ],
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "refuse": {
+      "n": 8,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": null,
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

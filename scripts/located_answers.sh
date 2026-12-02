@@ -10,7 +10,7 @@ HAIKU=anthropic/claude-haiku-5.5
 mkdir -p results_located/logs
 WIDE="[it['id'] for it in __import__('rag_eval.located', fromlist=['x']).load('$SPLIT', probes=False) if it['wide']]"
 CELL="[i for i in __import__('json').load(open('benchmark_located/probe_verified.json'))['verified'] if i in {it['id'] for it in __import__('rag_eval.probes', fromlist=['x']).load('$SPLIT')}]"
-run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results_located/logs/$2.log" 2>&1 && echo "done: $2" || { echo "FAILED: $2 (see results_located/logs/$2.log)"; exit 1; }; }
+run() { for try in 1 2 3; do $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results_located/logs/$2.log" 2>&1 && { echo "done: $2"; return 0; }; echo "attempt $try failed: $2 ($(tail -1 results_located/logs/$2.log | cut -c1-150))"; done; echo "FAILED: $2"; exit 1; }
 systems() {  # ids, tag part, items file
   export RAG_ITEMS=$3
   RAG_PARSER=unstructured run "retrievers=('dense',), ids=$1, tag='_${SPLIT}_$2_baseline'" ${SPLIT}_$2_baseline

@@ -1,0 +1,20 @@
+_baseline    body           all anchors  34/83  mean share 0.56  median passages 5
+_baseline    body_wide      all anchors   1/9   mean share 0.43  median passages 5
+_baseline    exhibits       all anchors  18/37  mean share 0.49  median passages 5
+_baseline    exhibits_wide  all anchors   0/8   mean share 0.25  median passages 5
+_baseline    cell probes, dev: label and figure retrieved 21/40, median passages 5
+_oldfinal    body           all anchors  61/83  mean share 0.80  median passages 8
+_oldfinal    body_wide      all anchors   4/9   mean share 0.81  median passages 9
+_oldfinal    exhibits       all anchors  21/37  mean share 0.59  median passages 6
+_oldfinal    exhibits_wide  all anchors   1/8   mean share 0.55  median passages 8
+_oldfinal    cell probes, dev: label and figure retrieved 38/40, median passages 8
+_candidate   body           all anchors  70/83  mean share 0.88  median passages 17
+_candidate   body_wide      all anchors   4/9   mean share 0.85  median passages 24
+_candidate   exhibits       all anchors  24/37  mean share 0.67  median passages 30
+_candidate   exhibits_wide  all anchors   5/8   mean share 0.75  median passages 27
+_candidate   cell probes, dev: label and figure retrieved 39/40, median passages 12
+_chains      body           all anchors  67/83  mean share 0.85  median passages 15
+_chains      body_wide      all anchors   5/9   mean share 0.90  median passages 17
+_chains      exhibits       all anchors  37/37  mean share 1.00  median passages 29
+_chains      exhibits_wide  all anchors   7/8   mean share 0.98  median passages 27
+_chains      cell probes, dev: label and figure retrieved 38/40, median passages 10
