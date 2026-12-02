@@ -1,0 +1,105 @@
+[
+ {
+  "n": 10,
+  "page": 7,
+  "question": "On which specific dates did NVIDIA buy back its shares during the six months ended July 30, 2023?",
+  "points": [],
+  "missing": "The dates of the individual repurchase transactions in the first half of fiscal 2024."
+ },
+ {
+  "n": 11,
+  "page": 7,
+  "question": "Given that NVIDIA paid out more in cash dividends than it spent on share buybacks in the six months ended July 30, 2023, how much larger were the dividends?",
+  "points": [
+   "Share repurchases in the six months ended July 30, 2023 were $3,284 million, far more than dividends, so the premise is wrong.",
+   "Cash dividends declared and paid in that period were $199 million ($0.008 per common share)."
+  ],
+  "truth": "Dividends were far smaller than buybacks in that period: $199 million of cash dividends ($0.008 per share) against $3,284 million of shares repurchased."
+ },
+ {
+  "n": 12,
+  "page": 8,
+  "question": "In NVIDIA's cash flow statement for the six months ended July 28, 2024, how much stock-based compensation expense and how much depreciation and amortization were added back to net income?",
+  "answer": "Stock-based compensation expense of $2,164 million and depreciation and amortization of $843 million were added back to net income of $31,480 million.",
+  "points": [
+   "Stock-based compensation expense for the six months ended July 28, 2024 was $2,164 million.",
+   "Depreciation and amortization for the six months ended July 28, 2024 was $843 million.",
+   "Net income for the six months ended July 28, 2024 was $31,480 million."
+  ]
+ },
+ {
+  "n": 13,
+  "page": 8,
+  "question": "By how much did NVIDIA's cash, cash equivalents and restricted cash change over the six months ended July 28, 2024, and what was the balance at the end of that period?",
+  "answer": "It increased by $1,291 million, from $7,280 million at the beginning of the period to $8,571 million at the end.",
+  "points": [
+   "Cash, cash equivalents and restricted cash increased by $1,291 million in the six months ended July 28, 2024.",
+   "The balance at the end of the period was $8,571 million.",
+   "The balance at the beginning of the period was $7,280 million."
+  ]
+ },
+ {
+  "n": 14,
+  "page": 9,
+  "question": "What stock split did NVIDIA carry out in 2024, and what happened to its number of authorized common shares as a result?",
+  "answer": "A ten-for-one stock split announced in May 2024 and effected in June 2024; authorized common stock rose proportionately from 8.0 billion to 80.0 billion shares, and shareholders of record on June 6, 2024 received nine additional shares per share, distributed after the close on June 7, 2024.",
+  "points": [
+   "NVIDIA carried out a ten-for-one split of its common stock.",
+   "Authorized common stock increased from 8.0 billion to 80.0 billion shares.",
+   "Shareholders of record at the close of market on June 6, 2024 received nine additional shares, distributed after the close on June 7, 2024.",
+   "The split was announced in May 2024 and effected in June 2024 by an amendment to the certificate of incorporation.",
+   "All share, equity award and per share amounts in the report were retrospectively adjusted for the split."
+  ]
+ },
+ {
+  "n": 15,
+  "page": 9,
+  "question": "Which newly issued accounting standards had NVIDIA not yet adopted as of this quarterly report, and when does it expect to adopt each?",
+  "answer": "Two FASB standards: one issued in November 2023 requiring disclosure of significant expenses in operating segments, to be adopted in annual reporting starting with fiscal year 2025, and one issued in December 2023 with new and updated income tax disclosures, to be adopted in annual reporting starting with fiscal year 2026. NVIDIA is still evaluating the impact of both.",
+  "points": [
+   "A FASB standard issued in November 2023 requires disclosures of significant expenses in operating segments, and NVIDIA expects to adopt it in annual reporting starting with fiscal year 2025.",
+   "A FASB standard issued in December 2023 adds new and updated income tax disclosures, and NVIDIA expects to adopt it in annual reporting starting with fiscal year 2026.",
+   "NVIDIA says it is currently evaluating the impact of both standards on its consolidated financial statements."
+  ]
+ },
+ {
+  "n": 16,
+  "page": 9,
+  "question": "What dollar impact does NVIDIA estimate the new FASB segment expense and income tax disclosure standards will have on its financial statements?",
+  "points": [],
+  "missing": "A quantified estimate of the standards' impact; NVIDIA only says it is still evaluating the impact."
+ },
+ {
+  "n": 17,
+  "page": 9,
+  "question": "Now that NVIDIA has adopted the FASB's December 2023 income tax disclosure standard, what changes did it make to its tax disclosures in this quarterly report?",
+  "points": [
+   "The December 2023 income tax disclosure standard is listed as not yet adopted.",
+   "NVIDIA expects to adopt it in annual reporting starting with fiscal year 2026.",
+   "NVIDIA is still evaluating the standard's impact on its consolidated financial statements."
+  ],
+  "truth": "NVIDIA has not yet adopted that standard; it expects to adopt it in its annual reporting starting with fiscal year 2026 and is still evaluating its impact."
+ },
+ {
+  "n": 18,
+  "page": 10,
+  "question": "What kinds of property does NVIDIA lease, and over what span of years do those leases run out?",
+  "answer": "Mainly operating leases for its headquarters complex, domestic and international office facilities, and data center space, with lease periods expiring between fiscal years 2025 and 2035.",
+  "points": [
+   "The lease obligations are primarily operating leases for the headquarters complex, domestic and international office facilities, and data center space.",
+   "The lease periods expire between fiscal years 2025 and 2035."
+  ]
+ },
+ {
+  "n": 19,
+  "page": 10,
+  "question": "As of July 28, 2024, what was the total of NVIDIA's future minimum payments under its operating leases, and what is their present value once imputed interest is taken out?",
+  "answer": "Total future minimum operating lease payments were $1,772 million; less imputed interest of $218 million, the present value was $1,554 million.",
+  "points": [
+   "Total future minimum operating lease payments as of July 28, 2024 were $1,772 million.",
+   "The present value of net future minimum lease payments was $1,554 million.",
+   "Imputed interest was $218 million.",
+   "Of the present value, $250 million was short-term and $1,304 million long-term operating lease liabilities."
+  ]
+ }
+]

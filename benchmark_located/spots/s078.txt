@@ -1,0 +1,20 @@
+Place s078
+Page 75 of the document; page image: pages/p075.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Document” approved by the Board for that Offering.
+(w) “Offering Date” means a date selected by the Board for an Offering to commence.
+(x) “Offering Date Price” means, with respect to each Participant participating in an Offering, the Fair Market Value of a share of Common
+Stock on the Offering Date applicable to such Participant (i.e., the date on which such Participant is granted a Purchase Right for such Offering).
+(y) “Officer” means a person who is an officer of the Company or a Related Corporation within the meaning of Section 16 of the Exchange
+Act and the rules and regulations promulgated thereunder.
+(z) “Participant” means an Eligible Employee who holds an outstanding Purchase Right.
+(aa) “Plan” means this NVIDIA Corporation Amended and Restated 2012 Employee Stock Purchase Plan, including both the 423 and Non-
+423 Components, as amended from time to time.
+(bb) “Purchase Date” means one or more dates during an Offering selected by the Board on which Purchase Rights will be exercised and
+on which purchases of shares of Common Stock will be carried out in accordance with such Offering.
+(cc) “Purchase Period” means a period of time specified within an Offering, generally beginning on the Offering Date or on the first Trading
+Day following a Purchase Date, and ending on a Purchase Date. An Offering may consist of one or more Purchase Periods.
+(dd) “Purchase Right” means an option to purchase shares of Common Stock granted pursuant to the Plan.

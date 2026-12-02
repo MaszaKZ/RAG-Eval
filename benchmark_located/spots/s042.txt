@@ -1,0 +1,20 @@
+Place s042
+Page 37 of the document; page image: pages/p037.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+We are subject to laws and regulations domestically and worldwide, affecting our operations in areas including, but not limited to, IP ownership and infringement;
+taxes; import and export requirements and tariffs; anti-corruption, including the Foreign Corrupt Practices Act; business acquisitions; foreign exchange controls
+and cash repatriation restrictions; data privacy requirements; competition and antitrust; advertising; employment; product regulations; cybersecurity;
+environmental, health, and safety requirements; the responsible use of AI; sustainability; cryptocurrency; and consumer laws. Compliance with such
+requirements can be onerous and expensive, could impact our competitive position, and may negatively impact our business operations and ability to
+manufacture and ship our products. There can be no assurance that our employees, contractors, suppliers, customers or agents will not violate applicable laws
+or the policies, controls, and procedures that we have designed to help ensure compliance with such laws, and violations could result in fines, criminal sanctions
+against us, our officers, or our employees, prohibitions on the conduct of our business, and damage to our reputation. Changes to the laws, rules and regulations
+to which we are subject, or changes to their interpretation and enforcement, could lead to materially greater compliance and other costs and/or further
+restrictions on our ability to manufacture and supply our products and operate our business. For example, we may face increased compliance costs as a result
+of changes or increases in antitrust legislation, regulation, administrative rule making, increased focus from regulators on cybersecurity vulnerabilities and risks.
+Our position in markets relating to AI has led to increased interest in our business from regulators worldwide, including the European Union, the United States,
+the United Kingdom, South Korea and China. For example, the French Competition Authority collected information from us regarding our business and
+competition in the graphics card and cloud service provider market as part of an ongoing inquiry into competition in those markets. We have also received

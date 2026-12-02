@@ -1,0 +1,20 @@
+Place s062
+Page 59 of the document; page image: pages/p059.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+following events:
+(i)
+any Exchange Act Person becomes the Owner, directly or indirectly, of securities of the Company representing more than 50%
+of the combined voting power of the Company’s then outstanding securities other than by virtue of a merger, consolidation or similar transaction.
+Notwithstanding the foregoing, a Change in Control will not be deemed to occur (A) on account of the acquisition of securities of the Company by
+an investor, any affiliate thereof or any other Exchange Act Person that acquires the Company’s securities in a transaction or series of related
+transactions the primary purpose of which is to obtain financing for the Company through the issuance of equity securities, or (B) solely because
+the level of Ownership held by any Exchange Act Person (the “Subject Person”) exceeds the designated percentage threshold of the
+outstanding voting securities as a result of a repurchase or other acquisition of voting securities by the Company reducing the number of shares
+outstanding, provided that if a Change in Control would occur (but for the operation of this sentence) as a result of the acquisition of voting
+securities by the Company, and after such share acquisition, the Subject Person becomes the Owner of any additional voting securities that,
+assuming the repurchase or other acquisition had not occurred, increases the percentage of the then outstanding voting securities Owned by the
+Subject Person over the designated percentage threshold, then a Change in Control will be deemed to occur;
+(ii)

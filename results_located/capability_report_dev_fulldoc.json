@@ -1,0 +1,62 @@
+{
+  "fulldoc": {
+    "body": {
+      "n": 24,
+      "context_recall": null,
+      "answer_recall": [
+        0.9652777777777778,
+        0.9097222222222222,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "exhibits": {
+      "n": 15,
+      "context_recall": null,
+      "answer_recall": [
+        0.9777777777777777,
+        0.9333333333333333,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

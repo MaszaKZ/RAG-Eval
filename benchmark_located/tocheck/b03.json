@@ -1,0 +1,102 @@
+[
+ {
+  "n": 20,
+  "page": 11,
+  "question": "How much did NVIDIA's total stock-based compensation expense in its income statement grow between the first half of fiscal 2024 and the first half of fiscal 2025?",
+  "answer": "It rose from $1,576 million for the six months ended July 30, 2023 to $2,164 million for the six months ended July 28, 2024, an increase of $588 million.",
+  "points": [
+   "Total stock-based compensation expense for the six months ended July 28, 2024 was $2,164 million.",
+   "Total stock-based compensation expense for the six months ended July 30, 2023 was $1,576 million.",
+   "The increase was $588 million (about 37%)."
+  ]
+ },
+ {
+  "n": 21,
+  "page": 11,
+  "question": "What were NVIDIA's diluted earnings per share for the quarter ended July 28, 2024, and what were they in the same quarter a year earlier?",
+  "answer": "Diluted net income per share was $0.67 for the three months ended July 28, 2024, compared with $0.25 for the three months ended July 30, 2023.",
+  "points": [
+   "Diluted net income per share for the three months ended July 28, 2024 was $0.67.",
+   "Diluted net income per share for the three months ended July 30, 2023 was $0.25."
+  ]
+ },
+ {
+  "n": 22,
+  "page": 11,
+  "question": "By how much did NVIDIA's diluted earnings per share for the quarter ended July 28, 2024 beat Wall Street analysts' consensus estimate?",
+  "points": [],
+  "missing": "The analysts' consensus earnings-per-share estimate for the quarter."
+ },
+ {
+  "n": 23,
+  "page": 11,
+  "question": "Why was NVIDIA's diluted net income per share of $0.68 higher than its basic net income per share in the quarter ended July 28, 2024?",
+  "points": [
+   "Diluted net income per share for the three months ended July 28, 2024 was $0.67, not $0.68.",
+   "Basic net income per share was $0.68, so diluted was lower than basic."
+  ],
+  "truth": "Diluted net income per share was $0.67, which is lower than basic net income per share of $0.68, not higher."
+ },
+ {
+  "n": 24,
+  "page": 12,
+  "question": "How much did NVIDIA hold in U.S. Treasury debt securities at July 28, 2024, and how was that amount split between cash equivalents and marketable securities?",
+  "answer": "U.S. Treasury debt securities had an estimated fair value of $14,083 million (amortized cost $14,051 million), of which $2,132 million was reported as cash equivalents and $11,951 million as marketable securities.",
+  "points": [
+   "The estimated fair value of U.S. Treasury debt securities at July 28, 2024 was $14,083 million.",
+   "$2,132 million of that was reported as cash equivalents.",
+   "$11,951 million of that was reported as marketable securities.",
+   "The amortized cost was $14,051 million, with unrealized gains of $42 million and unrealized losses of $10 million."
+  ]
+ },
+ {
+  "n": 25,
+  "page": 14,
+  "question": "What was the fair value of NVIDIA's holdings of debt issued by U.S. government agencies at July 28, 2024 compared with January 28, 2024, and which fair value level are they priced at?",
+  "answer": "$2,466 million at July 28, 2024 versus $2,333 million at January 28, 2024, classified as Level 2.",
+  "points": [
+   "The fair value of debt securities issued by U.S. government agencies was $2,466 million at July 28, 2024.",
+   "The fair value was $2,333 million at January 28, 2024.",
+   "These securities are in the Level 2 pricing category."
+  ]
+ },
+ {
+  "n": 26,
+  "page": 14,
+  "question": "What was the fair value of NVIDIA's 3.50% notes maturing in 2050 at July 28, 2024, and how had it changed since January 28, 2024?",
+  "answer": "The 3.50% Notes Due 2050 had a fair value of $1,559 million at July 28, 2024, down from $1,604 million at January 28, 2024 (Level 2).",
+  "points": [
+   "The fair value of the 3.50% Notes Due 2050 was $1,559 million at July 28, 2024.",
+   "The fair value was $1,604 million at January 28, 2024.",
+   "The notes are in the Level 2 pricing category."
+  ]
+ },
+ {
+  "n": 27,
+  "page": 18,
+  "question": "For NVIDIA's notes that mature in 2060, what is the effective interest rate, how long is the expected remaining term, and how much is outstanding at July 28, 2024?",
+  "answer": "The 3.70% Notes Due 2060 have an effective interest rate of 3.73%, an expected remaining term of 35.7 years, and a carrying value of $500 million at July 28, 2024.",
+  "points": [
+   "The effective interest rate on the 3.70% Notes Due 2060 is 3.73%.",
+   "The expected remaining term is 35.7 years.",
+   "The carrying value at July 28, 2024 is $500 million."
+  ]
+ },
+ {
+  "n": 28,
+  "page": 18,
+  "question": "What credit rating do the rating agencies assign to NVIDIA's notes due 2050 and 2060?",
+  "points": [],
+  "missing": "The credit ratings of the notes."
+ },
+ {
+  "n": 29,
+  "page": 18,
+  "question": "Why are the 3.70% notes due 2060 NVIDIA's largest outstanding note issue, at $2,000 million?",
+  "points": [
+   "The 3.70% Notes Due 2060 have a carrying value of $500 million, not $2,000 million.",
+   "The $2,000 million issue is the 3.50% Notes Due 2050."
+  ],
+  "truth": "The 3.70% Notes Due 2060 are carried at $500 million; the $2,000 million issue is the 3.50% Notes Due 2050."
+ }
+]

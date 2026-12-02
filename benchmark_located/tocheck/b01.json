@@ -1,0 +1,105 @@
+[
+ {
+  "n": 0,
+  "page": 2,
+  "question": "Besides press releases and SEC filings, which social media and online channels does NVIDIA say it uses to disclose company information to investors?",
+  "answer": "The NVIDIA Corporate Blog, the NVIDIA Technical Blog, and its LinkedIn, Facebook, Instagram and X accounts (with videos also on YouTube); NVIDIA says information posted there may be deemed material, so investors should monitor them, though it is not part of the 10-Q.",
+  "points": [
+   "The channels listed include the NVIDIA Corporate Blog and the NVIDIA Technical Blog.",
+   "The channels listed include NVIDIA's LinkedIn, Facebook, Instagram and X accounts.",
+   "NVIDIA says the information posted through these channels may be deemed material and investors should monitor them.",
+   "NVIDIA videos can also be viewed on YouTube.",
+   "Information posted through these channels is not part of the Quarterly Report on Form 10-Q."
+  ]
+ },
+ {
+  "n": 1,
+  "page": 3,
+  "question": "How much interest income did NVIDIA earn in the quarter ended July 28, 2024, and how did that compare with the interest expense it incurred in the same quarter?",
+  "answer": "Interest income was $444 million and interest expense was $61 million for the three months ended July 28, 2024, so interest income exceeded interest expense by $383 million.",
+  "points": [
+   "Interest income for the three months ended July 28, 2024 was $444 million.",
+   "Interest expense for the three months ended July 28, 2024 was $61 million.",
+   "Interest income was well above interest expense in the quarter (by $383 million)."
+  ]
+ },
+ {
+  "n": 2,
+  "page": 4,
+  "question": "What was NVIDIA's net income for the three months ended July 28, 2024, and what was it in the same quarter a year earlier?",
+  "answer": "Net income was $16,599 million for the three months ended July 28, 2024, up from $6,188 million for the three months ended July 30, 2023.",
+  "points": [
+   "Net income for the three months ended July 28, 2024 was $16,599 million (about $16.6 billion).",
+   "Net income for the three months ended July 30, 2023 was $6,188 million (about $6.2 billion)."
+  ]
+ },
+ {
+  "n": 3,
+  "page": 4,
+  "question": "What was NVIDIA's total comprehensive income for the quarter ended July 28, 2024, and how did it compare with the year-earlier quarter?",
+  "answer": "Total comprehensive income was $16,764 million for the three months ended July 28, 2024, compared with $6,187 million for the three months ended July 30, 2023.",
+  "points": [
+   "Total comprehensive income for the three months ended July 28, 2024 was $16,764 million.",
+   "Total comprehensive income for the three months ended July 30, 2023 was $6,187 million."
+  ]
+ },
+ {
+  "n": 4,
+  "page": 4,
+  "question": "How much of NVIDIA's other comprehensive income for the quarter ended July 28, 2024 came from foreign currency translation adjustments?",
+  "points": [],
+  "missing": "A foreign currency translation component of other comprehensive income; the statement only breaks it into available-for-sale securities and cash flow hedges."
+ },
+ {
+  "n": 5,
+  "page": 4,
+  "question": "Why did NVIDIA's total comprehensive income come in below its net income for the quarter ended July 28, 2024?",
+  "points": [
+   "Total comprehensive income for the three months ended July 28, 2024 was $16,764 million, which is above, not below, net income of $16,599 million.",
+   "Other comprehensive income, net of tax, was a positive $165 million in that quarter."
+  ],
+  "truth": "Total comprehensive income ($16,764 million) was higher than net income ($16,599 million) in that quarter, because other comprehensive income was a positive $165 million."
+ },
+ {
+  "n": 6,
+  "page": 5,
+  "question": "What were NVIDIA's total liabilities on its balance sheet at July 28, 2024, and how much of that was long-term debt?",
+  "answer": "Total liabilities were $27,070 million at July 28, 2024, of which long-term debt was $8,461 million.",
+  "points": [
+   "Total liabilities at July 28, 2024 were $27,070 million.",
+   "Long-term debt at July 28, 2024 was $8,461 million.",
+   "Total liabilities were $22,750 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 7,
+  "page": 5,
+  "question": "How much retained earnings did NVIDIA report on its balance sheet at July 28, 2024, and how much had it reported at the end of the prior fiscal year?",
+  "answer": "Retained earnings were $45,961 million at July 28, 2024, up from $29,817 million at January 28, 2024.",
+  "points": [
+   "Retained earnings at July 28, 2024 were $45,961 million.",
+   "Retained earnings at January 28, 2024 were $29,817 million."
+  ]
+ },
+ {
+  "n": 8,
+  "page": 6,
+  "question": "How many NVIDIA common shares were outstanding at April 28, 2024, the start of its second quarter of fiscal 2025, and what were retained earnings at that date?",
+  "answer": "24,598 million common shares were outstanding at April 28, 2024, and retained earnings were $36,598 million.",
+  "points": [
+   "Common shares outstanding at April 28, 2024 were 24,598 million (about 24.6 billion).",
+   "Retained earnings at April 28, 2024 were $36,598 million."
+  ]
+ },
+ {
+  "n": 9,
+  "page": 7,
+  "question": "In the six months ended July 30, 2023, how much did NVIDIA's share buybacks reduce shareholders' equity, and how many shares were bought back?",
+  "answer": "Share repurchases reduced shareholders' equity by $3,284 million in the six months ended July 30, 2023, covering 75 million shares.",
+  "points": [
+   "Shares repurchased reduced total shareholders' equity by $3,284 million in the six months ended July 30, 2023.",
+   "75 million shares were repurchased in that period.",
+   "Almost all of the reduction ($3,283 million) was charged to retained earnings."
+  ]
+ }
+]

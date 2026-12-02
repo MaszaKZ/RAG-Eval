@@ -1,0 +1,20 @@
+Place s055
+Page 50 of the document; page image: pages/p050.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+the Participant and the Company, in the event that a Participant’s Continuous Service terminates (other than for Cause or upon the Participant’s
+death or Disability), the Participant may exercise his or her Option or SAR (to the extent that the Participant was entitled to exercise such Award
+as of the date of termination of Continuous Service) but only within such period of time ending on the earlier of (i) the date 90 days following the
+termination of the Participant’s Continuous Service, or (ii) the expiration of the term of the Option or SAR as set forth in the Award Agreement. If,
+after termination of Continuous Service, the Participant does not exercise his or her Option or SAR within the time specified herein or in the
+Award Agreement (as applicable), the Option or SAR will terminate.
+(h) Extension of Termination Date. If the exercise of an Option or SAR following the termination of the Participant’s Continuous Service
+(other than for Cause or upon the Participant’s death or Disability) would either (i) be prohibited solely because the issuance of shares of
+Common Stock would violate the registration requirements under the Securities Act, or (ii) subject the Participant to short-swing liability under
+Section 16(b) of the Exchange Act due to a transaction engaged in by the Participant prior to his or her termination of Continuous Service, then
+the Option or SAR will terminate on the earlier of (A) the expiration of a period of 90 days after the termination of the Participant’s Continuous
+Service during which the exercise of the Option or SAR would not be in violation of such registration requirements and would not subject the
+Participant to short-swing liability under Section 16(b) of the Exchange Act, or (B) the expiration of the term of the Option or SAR as set forth in
+the Award Agreement. All determinations under this Section 5(h) will be made in the sole discretion of the Board.

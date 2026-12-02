@@ -1,0 +1,105 @@
+[
+ {
+  "n": 80,
+  "page": 50,
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, how long does someone who leaves the company, other than for cause, death or disability, have to exercise vested stock options?",
+  "answer": "Until the earlier of 90 days after their Continuous Service terminates or the expiration of the option's term in the Award Agreement, unless the agreement provides otherwise; after that the option terminates.",
+  "points": [
+   "The Participant may exercise within the period ending 90 days following termination of Continuous Service.",
+   "The period ends earlier if the term of the Option or SAR set in the Award Agreement expires first.",
+   "Only the portion exercisable as of the termination date may be exercised.",
+   "If not exercised within that time, the Option or SAR terminates."
+  ]
+ },
+ {
+  "n": 81,
+  "page": 53,
+  "question": "Does NVIDIA have to warn holders of awards under its 2007 Equity Incentive Plan that an award is about to expire, or help them reduce the tax they owe on it?",
+  "answer": "No. The Company has no duty to advise a Participant on when or how to exercise, no duty to warn of a pending termination or expiration of an Award or a period when it cannot be exercised, and neither it nor its Affiliates has any duty to minimize the tax consequences of an Award.",
+  "points": [
+   "The Company has no duty or obligation to warn a holder of a pending termination or expiration of an Award.",
+   "Neither the Company nor its Affiliates has any duty to minimize the tax consequences of an Award to its holder.",
+   "The Company has no duty to advise a Participant as to the time or manner of exercising a Stock Award."
+  ]
+ },
+ {
+  "n": 82,
+  "page": 53,
+  "question": "How many awards under NVIDIA's 2007 Equity Incentive Plan expired unexercised during the quarter because their holders were not reminded of the deadline?",
+  "points": [],
+  "missing": "A count of awards that expired unexercised for lack of notice."
+ },
+ {
+  "n": 83,
+  "page": 53,
+  "question": "Since the 2007 Equity Incentive Plan obliges NVIDIA to register the plan and every stock award under the Securities Act, what happens to awards if the registration is not completed?",
+  "points": [
+   "The plan does not require the Company to register the Plan, any Stock Award or the Common Stock under the Securities Act.",
+   "If the Company cannot obtain the needed regulatory authority after reasonable efforts and at reasonable cost, it is relieved from liability for failing to issue and sell Common Stock until the authority is obtained."
+  ],
+  "truth": "The plan says the Company's undertaking to seek regulatory authority does not require it to register the Plan, any Stock Award or the underlying Common Stock under the Securities Act."
+ },
+ {
+  "n": 84,
+  "page": 54,
+  "question": "At what point does someone holding an award under NVIDIA's 2007 Equity Incentive Plan get the rights of a stockholder in the underlying shares?",
+  "answer": "Only once the Participant has satisfied all requirements for exercise of, or issuance of shares under, the Award and the issuance of the Common Stock has been entered into the books and records of the Company.",
+  "points": [
+   "The Participant must have satisfied all requirements for exercise of, or the issuance of shares under, the Award.",
+   "The issuance of the Common Stock must have been entered into the books and records of the Company.",
+   "Until both conditions are met, the Participant has none of the rights of a holder of the shares."
+  ]
+ },
+ {
+  "n": 85,
+  "page": 54,
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, what is the yearly dollar cap on incentive stock options that first become exercisable, and what happens to options above it?",
+  "answer": "$100,000 of aggregate Fair Market Value (measured at grant) first exercisable by an Optionholder in a calendar year, across all plans of the Company and Affiliates, or such other limit set in the Code; options or portions above the limit are treated as Nonstatutory Stock Options.",
+  "points": [
+   "The limit is $100,000 of aggregate Fair Market Value of stock for which Incentive Stock Options first become exercisable by an Optionholder in a calendar year.",
+   "Options or portions exceeding the limit are treated as Nonstatutory Stock Options.",
+   "Fair Market Value is determined at the time of grant and the limit applies across all plans of the Company and its Affiliates."
+  ]
+ },
+ {
+  "n": 86,
+  "page": 57,
+  "question": "If NVIDIA is acquired, what may the acquiring company do with stock awards outstanding under the 2007 Equity Incentive Plan?",
+  "answer": "Unless the Stock Award Agreement says otherwise, the surviving or acquiring corporation (or its parent) may assume or continue any or all outstanding Stock Awards or substitute similar stock awards, for all or only a portion of an award, and the Company may assign its reacquisition or repurchase rights to the successor.",
+  "points": [
+   "The surviving or acquiring corporation (or its parent) may assume or continue any or all outstanding Stock Awards.",
+   "It may instead substitute similar stock awards for the outstanding Stock Awards.",
+   "It may choose to assume, continue or substitute only a portion of a Stock Award.",
+   "The Company's reacquisition or repurchase rights may be assigned to the successor."
+  ]
+ },
+ {
+  "n": 87,
+  "page": 57,
+  "question": "If NVIDIA is taken over and the buyer does not take on the stock awards held by people still in service, when do those awards vest under the 2007 Equity Incentive Plan?",
+  "answer": "Their vesting (and exercisability) is accelerated in full, contingent on the Change in Control becoming effective, to a date before the effective time that the Board determines, or, if the Board sets none, five business days before the effective time; the awards terminate if not exercised at or before the effective time, and the Company's repurchase rights lapse.",
+  "points": [
+   "Vesting of the unassumed Stock Awards is accelerated in full, contingent on the effectiveness of the Change in Control.",
+   "Acceleration is to a date before the effective time set by the Board, or five business days before the effective time if the Board sets none.",
+   "The Stock Awards terminate if not exercised (if applicable) at or prior to the effective time of the Change in Control.",
+   "The Company's reacquisition or repurchase rights over such awards lapse."
+  ]
+ },
+ {
+  "n": 88,
+  "page": 57,
+  "question": "How many shares under NVIDIA's 2007 Equity Incentive Plan would vest early if a change in control happened today and the buyer assumed none of the awards?",
+  "points": [],
+  "missing": "A count of unvested shares that would accelerate on a change in control."
+ },
+ {
+  "n": 89,
+  "page": 57,
+  "question": "Since unassumed stock awards held by former NVIDIA employees also vest in full on a change in control under the 2007 Equity Incentive Plan, by when must those former employees exercise them?",
+  "points": [
+   "Stock Awards not assumed and held by persons other than Current Participants do not have their vesting accelerated.",
+   "Full acceleration applies only to unassumed awards held by Current Participants."
+  ],
+  "truth": "For unassumed Stock Awards held by persons other than Current Participants, vesting will not be accelerated."
+ }
+]

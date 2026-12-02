@@ -1,0 +1,20 @@
+Place s043
+Page 37 of the document; page image: pages/p037.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+business and results of operations.
+Government actions, including trade protection and national and economic security policies of U.S. and foreign government bodies, such as tariffs, import or
+export regulations, including deemed export restrictions and restrictions on the activities of U.S. persons, trade and economic sanctions, decrees, quotas or
+other trade barriers and restrictions could affect our ability to ship products, provide services to our customers and employees, do business without an export
+license with entities on the U.S. Department of Commerce’s U.S. Entity List or other USG restricted parties lists (which is expected to change from time to time),
+and generally fulfill our contractual obligations and have a material adverse effect on our business. If we were ever found to have violated export control laws or
+sanctions of the U.S. or similar applicable non-U.S. laws, even if the violation occurred without our knowledge, we may be subject to various penalties available
+under the laws, any of which could have a material and adverse impact on our business, operating results and financial condition.
+For example, in response to the war in Ukraine, the United States and other jurisdictions imposed economic sanctions and export control measures which
+blocked the passage of our products, services and support into Russia, Belarus, and certain regions of Ukraine. In fiscal year 2023, we stopped direct sales to
+Russia and closed business operations in Russia. Concurrently, the war in Ukraine has impacted sales in EMEA and may continue to do so in the future.
+The increasing focus on the risks and strategic importance of AI technologies has resulted in regulatory restrictions that target products and services capable of
+enabling or facilitating AI and may in the future result in additional restrictions impacting some or all of our product and service offerings.
+Concerns regarding third-party use of AI for purposes contrary to local governmental interests, including concerns relating to the misuse of AI applications,

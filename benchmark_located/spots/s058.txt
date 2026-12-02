@@ -1,0 +1,20 @@
+Place s058
+Page 54 of the document; page image: pages/p054.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Employee has a change in status from a full-time Employee to a part-time Employee) after the date of grant of any Award to the Participant, the
+Board has the right in its sole discretion (provided in compliance with applicable local laws) to (i) make a corresponding reduction in the number
+of shares or cash amount subject to any portion of such Award that is scheduled to vest or become payable after the date of such change in time
+commitment, and (ii) in lieu of or in combination with such a reduction, extend the vesting or payment schedule applicable to such Award. In the
+event of any such reduction, the Participant will have no right with respect to any portion of the Award that is so reduced.
+(f)
+Incentive Stock Option Limitation. To the extent that the aggregate Fair Market Value (determined at the time of grant) with respect to
+which Incentive Stock Options are exercisable for the first time by any Optionholder during any calendar year (under all plans of the Company
+and any Affiliates) exceeds $100,000 (or such other limit established in the Code) or otherwise does not comply with the rules governing
+Incentive Stock Options, the Options or portions thereof that exceed such limit (according to the order in which they were granted) or otherwise
+do not comply with the rules will be treated as Nonstatutory Stock Options, notwithstanding any contrary provision of the applicable Option
+Agreement(s) or any Board or Committee resolutions related thereto.
+(g) Investment Assurances. The Company may require a Participant, as a condition of exercising or acquiring Common Stock under any
+Award, (i) to give written assurances satisfactory to the Company as to the Participant’s knowledge and experience in financial and business

@@ -1,0 +1,105 @@
+[
+ {
+  "n": 60,
+  "page": 36,
+  "question": "In the second quarter of fiscal 2025, how many of NVIDIA's indirect customers were estimated to account for a tenth or more of total revenue, and how do they buy its products?",
+  "answer": "Two indirect customers were each estimated to represent 10% or more of total revenue, attributable to the Compute & Networking segment; they buy primarily through system integrators and distributors, including through Customer B and Customer E.",
+  "points": [
+   "Two indirect customers were each estimated to represent 10% or more of total revenue.",
+   "They purchase primarily through system integrators and distributors, including through Customer B and Customer E.",
+   "The revenue is attributable to the Compute & Networking segment."
+  ]
+ },
+ {
+  "n": 61,
+  "page": 37,
+  "question": "Which competition regulator has gathered information from NVIDIA about the graphics card and cloud service provider markets, and where else are regulators taking an interest in its AI position?",
+  "answer": "The French Competition Authority collected information from NVIDIA as part of an ongoing inquiry into competition in the graphics card and cloud service provider market; regulators in the European Union, the United States, the United Kingdom, South Korea and China have also shown increased interest.",
+  "points": [
+   "The French Competition Authority collected information from NVIDIA about its business and competition in the graphics card and cloud service provider market.",
+   "NVIDIA's position in AI markets has drawn increased regulatory interest worldwide, including from the European Union, the United States, the United Kingdom, South Korea and China.",
+   "The French information request is part of an ongoing inquiry into competition in those markets."
+  ]
+ },
+ {
+  "n": 62,
+  "page": 37,
+  "question": "What did NVIDIA do about its business in Russia after the sanctions that followed the war in Ukraine, and when?",
+  "answer": "In fiscal year 2023 NVIDIA stopped direct sales to Russia and closed its business operations there, after sanctions and export controls blocked its products, services and support from Russia, Belarus and certain regions of Ukraine.",
+  "points": [
+   "NVIDIA stopped direct sales to Russia.",
+   "NVIDIA closed its business operations in Russia.",
+   "This happened in fiscal year 2023.",
+   "Sanctions and export controls blocked NVIDIA's products, services and support from going into Russia, Belarus and certain regions of Ukraine."
+  ]
+ },
+ {
+  "n": 63,
+  "page": 38,
+  "question": "Has the United States already restricted exports of NVIDIA's GPUs, and does the company expect more such controls?",
+  "answer": "Yes. The United States has imposed unilateral controls restricting GPUs and associated products, and NVIDIA says it is likely that additional unilateral or multilateral controls will be adopted.",
+  "points": [
+   "The United States has imposed unilateral controls restricting GPUs and associated products.",
+   "NVIDIA considers it likely that additional unilateral or multilateral controls will be adopted.",
+   "Such controls could prohibit NVIDIA from exporting to any or all customers in one or more markets, including but not limited to China."
+  ]
+ },
+ {
+  "n": 64,
+  "page": 38,
+  "question": "How many dollars of revenue did NVIDIA lose in the quarter because of U.S. export controls on its GPUs?",
+  "points": [],
+  "missing": "A dollar figure for revenue lost to export controls in the quarter."
+ },
+ {
+  "n": 65,
+  "page": 38,
+  "question": "Given that the export controls on AI chips apply equally to NVIDIA's competitors, why does NVIDIA say the controls hurt its competitive position?",
+  "points": [
+   "The document does not say the controls apply equally to competitors; it says competitors may not be subject to similar restrictions.",
+   "That difference creates a competitive disadvantage for NVIDIA."
+  ],
+  "truth": "NVIDIA says competitors may not be subject to similar restrictions, which is what creates a competitive disadvantage for it."
+ },
+ {
+  "n": 66,
+  "page": 38,
+  "question": "What have regulators in China been asking NVIDIA about, and what could happen if they find against the company?",
+  "answer": "Chinese regulators have inquired about NVIDIA's sales and efforts to supply the China market and its fulfillment of the commitments it made at the close of the Mellanox acquisition; if they conclude NVIDIA failed to fulfill those commitments or broke Chinese law, it could face penalties or restrictions on its ability to conduct business.",
+  "points": [
+   "Regulators in China have inquired about NVIDIA's sales and efforts to supply the China market.",
+   "They have also inquired about NVIDIA's fulfillment of commitments entered at the close of the Mellanox acquisition.",
+   "If regulators conclude NVIDIA failed to fulfill the commitments or violated Chinese law, it could be subject to penalties or restrictions on its ability to conduct business."
+  ]
+ },
+ {
+  "n": 67,
+  "page": 39,
+  "question": "Because of U.S. export licensing requirements, which rival chip suppliers does NVIDIA say customers in China may turn to instead of its products?",
+  "answer": "NVIDIA says the licensing requirements may encourage customers in China to pursue alternatives to its products, including semiconductor suppliers based in China, Europe, and Israel.",
+  "points": [
+   "Customers in China may pursue alternatives from semiconductor suppliers based in China, Europe, and Israel.",
+   "The licensing process makes NVIDIA's pre-sale and post-sale technical support more cumbersome and less certain, which may benefit certain competitors."
+  ]
+ },
+ {
+  "n": 68,
+  "page": 39,
+  "question": "Where is a substantial portion of NVIDIA's products warehoused and shipped from, and why does that location matter for export controls?",
+  "answer": "A substantial portion of NVIDIA's products are warehoused in and distributed from Hong Kong, so export controls may disrupt its supply and distribution chain.",
+  "points": [
+   "A substantial portion of NVIDIA's products are warehoused in and distributed from Hong Kong.",
+   "Export controls may disrupt the supply and distribution chain for those products."
+  ]
+ },
+ {
+  "n": 69,
+  "page": 41,
+  "question": "How can an NVIDIA shareholder get copies of exhibits that are not included in the quarterly report itself?",
+  "answer": "By written request to Investor Relations, NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, CA 95051.",
+  "points": [
+   "Copies are available to any shareholder upon written request.",
+   "The request goes to Investor Relations, NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, CA 95051."
+  ]
+ }
+]

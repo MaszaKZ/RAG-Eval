@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 70, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 71, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 72, "clear": true, "answer_ok": false, "single": true, "absent_ok": true, "premise_ok": true, "valid": false, "note": "Page 45 Section 2(b)(viii) goes on to say that, notwithstanding the consent rule, the Board may amend Awards without the affected Participant's consent if necessary to maintain Incentive Stock Option status, to clarify or achieve Section 409A exemption/compliance, or to comply with other applicable laws, and the answer and points omit this explicit no-consent carve-out, which is the direct answer to the question."},
+{"n": 73, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 74, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 75, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 76, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 77, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 78, "clear": true, "answer_ok": true, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "Section 5(c) continues on page 49 with two further permitted methods, (iii) a net exercise arrangement for Nonstatutory Stock Options and (iv) any other legal consideration acceptable to the Board and specified in the Award Agreement, so the answer and points from page 48 cover only two of the four methods."},
+{"n": 79, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

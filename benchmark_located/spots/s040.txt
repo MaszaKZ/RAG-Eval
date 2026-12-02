@@ -1,0 +1,20 @@
+Place s040
+Page 36 of the document; page image: pages/p036.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+these impacts has increased and may continue to increase as our purchase obligations and prepaids have grown and are expected to continue to grow and
+become a greater portion of our total supply. All of these factors may negatively impact our gross margins and financial results.
+Demand estimates for our new products, applications, and services can be incorrect and create volatility in our revenue or supply levels. We may not be able to
+generate significant revenue from them. Recent technologies, such as generative AI models, have emerged, and while they have driven increased demand for
+Data Center, the long-term trajectory is unknown. Because our products may be used in multiple use cases and applications, it is difficult for us to estimate with
+any reasonable degree of precision the impact of generative AI models on our reported revenue or forecasted demand.
+Challenges in estimating demand could become more pronounced or volatile in the future on both a global and regional basis. Extended lead times may occur if
+we experience other supply constraints caused by natural disasters, pandemics or other events. In addition, geopolitical tensions, such as those involving Taiwan
+and China, which comprise a significant portion of our revenue and where we have suppliers, contract manufacturers, and assembly partners who are critical to
+our supply continuity, could have a material adverse impact on us.
+The use of our GPUs other than that for which they were designed and marketed, including new and unexpected use cases, has impacted and can in the future
+impact demand for our products, including by leading to inconsistent spikes and drops in demand. For example, several years ago, our Gaming GPUs began to
+be used for mining digital currencies, such as Ethereum. It is difficult for us to estimate with any reasonable degree of precision the past or current impact of
+cryptocurrency mining, or forecast the future impact of cryptocurrency mining, on demand for our products. Volatility in the cryptocurrency market, including new

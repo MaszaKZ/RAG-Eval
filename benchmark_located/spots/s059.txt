@@ -1,0 +1,20 @@
+Place s059
+Page 57 of the document; page image: pages/p057.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(d) Change in Control.
+(i)
+Stock Awards May Be Assumed. Except as otherwise stated in the Stock Award Agreement, in the event of a Change in
+Control, any surviving corporation or acquiring corporation (or the surviving or acquiring corporation’s parent company) may assume or continue
+any or all Stock Awards outstanding under the Plan or may substitute similar stock awards for Stock Awards outstanding under the Plan
+(including but not limited to, awards to acquire the same consideration paid to the stockholders of the Company pursuant to the Change in
+Control), and any reacquisition or repurchase rights held by the Company in respect of Common Stock issued pursuant to Stock Awards may be
+assigned by the Company to the successor of the Company (or the successor’s parent company, if any), in connection with such Change in
+Control. A surviving corporation or acquiring corporation (or its parent) may choose to assume or continue only a portion of a Stock Award or
+substitute a similar stock award for only a portion of a Stock Award.
+(ii)
+Stock Awards Not Assumed Held by Current Participants. Except as otherwise stated in the Stock Award Agreement
+(including an option and stock award agreement subject to the terms of the Prior Plans, which terms remain applicable as to outstanding options
+and stock awards thereunder), in the event of a Change in Control in which the surviving corporation or acquiring corporation (or its parent

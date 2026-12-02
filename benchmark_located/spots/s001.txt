@@ -1,0 +1,20 @@
+Place s001
+Page 2 of the document; page image: pages/p002.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+products, our planned financial and other announcements and attendance at upcoming investor and industry conferences, and other matters, and for complying
+with our disclosure obligations under Regulation FD:
+NVIDIA Corporate Blog (http://blogs.nvidia.com)
+NVIDIA Technical Blog (http://developer.nvidia.com/blog/)
+NVIDIA LinkedIn Page (http://www.linkedin.com/company/nvidia)
+NVIDIA Facebook Page (https://www.facebook.com/nvidia)
+NVIDIA Instagram Page (https://www.instagram.com/nvidia)
+NVIDIA X Account (https://x.com/nvidia)
+In addition, investors and others can view NVIDIA videos on YouTube (https://www.YouTube.com/nvidia).
+The information we post through these social media channels may be deemed material. Accordingly, investors should monitor these accounts and the blog, in
+addition to following our press releases, SEC filings and public conference calls and webcasts. This list may be updated from time to time. The information we
+post through these channels is not a part of this Quarterly Report on Form 10-Q. These channels may be updated from time to time on NVIDIA's investor
+relations website.
+2

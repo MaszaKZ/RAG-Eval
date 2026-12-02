@@ -23,7 +23,7 @@ class Paragraph:
     # Set by the "layout" parser only:
     table: int = -1        # which table this row or column header belongs to
     header: bool = False   # the table's column header line
-    heading: bool = False  # unstructured classified the element as a Title
+    heading: float = 0.0   # unstructured classified the element as a Title: its type size in points
 
 
 @dataclass
@@ -348,7 +348,13 @@ def load_paragraphs_layout(pdf_path=config.PDF_PATH, cache=None):
     Title elements are the headings, Table elements are the tables (each row
     records its table), Header and Footer elements are left out."""
     paras, n_tables = [], 0
-    for e in _unstructured_tables_elements(pdf_path, cache):
+    elements = _unstructured_tables_elements(pdf_path, cache)
+    # The largest type any running text is set in. unstructured sometimes leaves a
+    # title unclassified; a short unclassified element set larger than all running
+    # text is a heading too.
+    running = max((_type_size(pdf_path, e["page"], _norm(e["text"])) for e in elements
+                   if e["category"] == "NarrativeText"), default=0.0)
+    for e in elements:
         if e["category"] in ("Header", "Footer", "PageBreak"):
             continue
         if e["category"] == "Table" and (e.get("rows") is not None or e.get("html")):
@@ -358,8 +364,71 @@ def load_paragraphs_layout(pdf_path=config.PDF_PATH, cache=None):
         else:
             text = _norm(e["text"])
             if text:
-                paras.append(Paragraph(text, e["page"], heading=e["category"] == "Title"))
+                size = 0.0
+                if e["category"] == "Title":
+                    size = _type_size(pdf_path, e["page"], text)
+                elif e["category"] == "UncategorizedText" and len(text) <= 140 and re.search(r"[A-Za-z]{3}", text):
+                    size = _type_size(pdf_path, e["page"], text)
+                    size = size if size > running else 0.0
+                paras.append(Paragraph(text, e["page"], heading=size))
     return paras
+
+
+_LINES = {}
+
+
+def _type_size(pdf_path, page, text):
+    """Type size of an element, read from the PDF lines that make it up (a
+    line that starts it, or one of five or more characters inside it). A heading
+    that cannot be matched gets the smallest size, so it still counts as a
+    heading but ranks below the others."""
+    import pymupdf
+    key = str(pdf_path)
+    if key not in _LINES:
+        _LINES[key] = {}
+        with pymupdf.open(pdf_path) as doc:
+            for p in doc:
+                lines = []
+                for block in p.get_text("dict")["blocks"]:
+                    for line in block.get("lines", []):
+                        spans = [s for s in line["spans"] if s["text"].strip()]
+                        if spans:
+                            lines.append((_squash("".join(s["text"] for s in spans)),
+                                          max(s["size"] for s in spans)))
+                _LINES[key][p.number + 1] = lines
+    want = _squash(text)
+    sizes = [size for line, size in _LINES[key].get(page, [])
+             if (len(line) >= 3 and (want.startswith(line) or line.startswith(want)))
+             or (len(line) >= 5 and line in want)]
+    return round(max(sizes), 1) if sizes else 0.1
+
+
+def _squash(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def heading_chains(paras):
+    """For each position in the document, the headings it falls under, from the
+    broadest down: [(start, [titles])], one entry per heading, in order.
+
+    unstructured says which elements are headings but not how they nest. Type
+    size does: a heading set in larger type than the one before it closes that
+    one, and a smaller one sits inside it. Headings of the same size are
+    siblings. A heading repeated on three or more pages is a running header and
+    is ignored, as in the outline."""
+    pages = {}
+    for p in paras:
+        if p.heading:
+            pages.setdefault(p.text, set()).add(p.page)
+    stack, out = [], []
+    for p in paras:
+        if not p.heading or len(pages[p.text]) >= 3:
+            continue
+        while stack and stack[-1][0] <= p.heading:
+            stack.pop()
+        stack.append((p.heading, p.text))
+        out.append((p.start, [t for _, t in stack]))
+    return out
 
 
 def load_paragraphs_tables(pdf_path=config.PDF_PATH):
@@ -505,7 +574,8 @@ def chunk_paragraphs(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS,
     return chunks
 
 
-def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS,
+                 context=None):
     """Chunks for the "layout" parser. Two guarantees chunk_paragraphs does not give:
 
     - every table row has its table's column header before it in the same chunk.
@@ -521,21 +591,45 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
     for p in paras:
         if p.header:
             head.setdefault(p.table, p.text)
+    chains = heading_chains(paras) if (config.CONTEXT if context is None else context) else []
+    # A heading every passage falls under tells none of them apart: leave it out.
+    counts = {}
+    for n, (start, chain) in enumerate(chains):
+        end = chains[n + 1][0] if n + 1 < len(chains) else len(doc)
+        for title in chain:
+            counts[title] = counts.get(title, 0) + end - start
+    common = {t for t, n in counts.items() if n >= 0.9 * len(doc)}
+
+    def where(start):
+        """The chain of headings in force where a chunk begins, as a first line.
+        A passage inside a long part never repeats the part's name, but a
+        question about it usually does; without this line the search matches
+        the name and returns the part's title page."""
+        chain = []
+        for pos, titles in chains:
+            if pos > start:
+                break
+            chain = titles
+        chain = [t for t in chain if t not in common]
+        return ("Context: " + " > ".join(chain) + "\n") if chain else ""
+
+    # Room left for text once the longest heading chain is in front of it.
+    room = max_tokens - max((len(enc.encode(where(pos))) for pos, _ in chains), default=0)
     pieces = []  # (start, end, page, table, is header)
     for p in paras:
         toks = enc.encode(p.text)
-        if len(toks) <= max_tokens:
+        if len(toks) <= room:
             pieces.append((p.start, p.end, p.page, p.table, p.header))
             continue
         offset = p.start
-        for s in range(0, len(toks), max_tokens):
-            part = enc.decode(toks[s:s + max_tokens])
-            end = p.end if s + max_tokens >= len(toks) else min(offset + len(part), p.end)
+        for s in range(0, len(toks), room):
+            part = enc.decode(toks[s:s + room])
+            end = p.end if s + room >= len(toks) else min(offset + len(part), p.end)
             pieces.append((offset, end, p.page, -1, False))
             offset = end
 
     def render(group):
-        out, pos, seen = [], group[0][0], set()
+        out, pos, seen = [where(group[0][0])], group[0][0], set()
         for start, _, _, table, is_header in group:
             if table >= 0 and table not in seen:
                 seen.add(table)
@@ -627,7 +721,7 @@ def relevant_chunk_ids(chunks, span, min_overlap=0.5):
 def _sfx():
     """File and collection suffix for the parser; the default parser keeps the
     original names so earlier results stay valid."""
-    return "" if config.PARSER == "unstructured" else f"_{config.PARSER}"
+    return "" if config.PARSER == "unstructured" else f"_{config.PARSER}" + ("_ctx" if config.CONTEXT else "")
 
 
 def collection_name(min_tokens, max_tokens):
@@ -738,7 +832,7 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         if config.PARSER == "layout":
             chunks = chunk_layout(paras, doc, enc, min_tokens, max_tokens)
             headings_path().write_text(json.dumps(
-                [{"start": p.start, "page": p.page, "text": p.text}
+                [{"start": p.start, "page": p.page, "size": p.heading, "text": p.text}
                  for p in paras if p.heading], ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             chunks = chunk_paragraphs(paras, doc, enc, min_tokens, max_tokens)

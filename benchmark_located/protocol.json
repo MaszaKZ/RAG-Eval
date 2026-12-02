@@ -1,0 +1,23 @@
+{
+ "written": "2026-12-02 03:20:12",
+ "seed": 7,
+ "places": {
+  "body": 48,
+  "exhibits": 32
+ },
+ "exhibits_from_page": 43,
+ "system_commit": "cd17a7ff8eb35a1695ab8b8d93b8fe718b3b87ca",
+ "candidate_fingerprint": "f467165ca54d",
+ "brief_hashes": {
+  "writer_brief.md": "dfa1b3534a25",
+  "checker_brief.md": "7af6a32c5d6a"
+ },
+ "rule": "The system is fixed at system_commit before any question exists. Dev places may be looked at when deciding about the system. Test places are scored once, at the end; a score after any later change is not a test score.",
+ "revisions": [
+  {
+   "what": "Heading chains in front of each passage (RAG_CONTEXT=1), reported as \"chains\".",
+   "when": "after the dev half was scored and its exhibit misses diagnosed; the test half had not been scored",
+   "note": "Developed on the dev questions, so its dev score is optimistic. The test half is to be scored once, on the commit that adds this."
+  }
+ ]
+}

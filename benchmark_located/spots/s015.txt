@@ -1,0 +1,20 @@
+Place s015
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+842 
+$
+2,164 
+$
+1,576 
+Equity Award Activity
+The following is a summary of our equity award transactions under our equity incentive plans:
+RSUs, PSUs, and Market-based PSUs Outstanding
+Number of Shares
+Weighted Average Grant-Date Fair
+Value Per Share
+(In millions, except per share data)
+Balances, Jan 28, 2024

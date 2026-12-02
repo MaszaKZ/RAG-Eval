@@ -1,0 +1,102 @@
+[
+ {
+  "n": 70,
+  "page": 41,
+  "question": "What email address or phone number can a shareholder use to request copies of the exhibits to NVIDIA's quarterly report?",
+  "points": [],
+  "missing": "An email address or phone number for exhibit requests; only a postal address for written requests is given."
+ },
+ {
+  "n": 71,
+  "page": 41,
+  "question": "Since the certifications in Exhibits 32.1 and 32.2 are filed with the quarterly report for purposes of Section 18 of the Exchange Act, are they also incorporated by reference into NVIDIA's other securities filings?",
+  "points": [
+   "The Exhibit 32.1 and 32.2 certifications are not deemed filed for purposes of Section 18 of the Exchange Act; they are furnished and deemed to accompany the Form 10-Q.",
+   "They are not deemed incorporated by reference into any Securities Act or Exchange Act filing unless the registrant specifically incorporates them."
+  ],
+  "truth": "The certifications in Exhibits 32.1 and 32.2 are furnished and deemed to accompany the report, not deemed filed for purposes of Section 18 of the Exchange Act."
+ },
+ {
+  "n": 72,
+  "page": 45,
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, can the Board change the terms of an award someone already holds in a way that hurts them without their agreement?",
+  "answer": "Generally no. The Board may amend awards, including to give more favorable terms, but rights under an award will not be materially impaired by an amendment unless the Company requests the affected Participant's consent and the Participant consents in writing, except for amendments that disqualify or impair Incentive Stock Option status or as otherwise provided in the Plan or an Award Agreement.",
+  "points": [
+   "The Board has the power to amend the terms of awards, including to provide more favorable terms.",
+   "Rights under an award will not be materially impaired by an amendment unless the Company requests the affected Participant's consent and the Participant consents in writing.",
+   "Exceptions exist for amendments that disqualify or impair the status of an Incentive Stock Option or as otherwise provided in the Plan or an Award Agreement."
+  ]
+ },
+ {
+  "n": 73,
+  "page": 46,
+  "question": "Can NVIDIA's board reprice underwater stock options under the 2007 Equity Incentive Plan without going to shareholders?",
+  "answer": "No. Neither the Board nor any Committee may reduce the exercise or strike price of outstanding Options or Stock Appreciation Rights, or cancel underwater ones in exchange for cash or other Stock Awards, unless the stockholders approved the action within twelve (12) months before it.",
+  "points": [
+   "Neither the Board nor any Committee may reduce the exercise or strike price of outstanding Options or Stock Appreciation Rights without stockholder approval.",
+   "They also may not cancel Options or Stock Appreciation Rights priced above current Fair Market Value in exchange for cash or other Stock Awards without stockholder approval.",
+   "Stockholder approval must have been given within twelve months prior to the event."
+  ]
+ },
+ {
+  "n": 74,
+  "page": 46,
+  "question": "What is the maximum number of NVIDIA common shares that can be issued under the Amended and Restated 2007 Equity Incentive Plan?",
+  "answer": "No more than 10,289,710,640 shares (the 2007 Plan Reserve), subject to capitalization adjustments.",
+  "points": [
+   "The aggregate number of shares that may be issued under the plan will not exceed 10,289,710,640.",
+   "The limit is subject to Capitalization Adjustments.",
+   "The reserve includes 152,767,766 shares approved by stockholders at the 2007 Annual Meeting."
+  ]
+ },
+ {
+  "n": 75,
+  "page": 48,
+  "question": "How long can a stock option or stock appreciation right granted under NVIDIA's 2007 Equity Incentive Plan remain exercisable?",
+  "answer": "No longer than ten (10) years from the date of grant, or a shorter period specified in the Award Agreement, subject to the special rule for Ten Percent Stockholders.",
+  "points": [
+   "No Option or SAR is exercisable after ten years from its grant date.",
+   "The Award Agreement may specify a shorter period.",
+   "The term is subject to the provisions regarding Ten Percent Stockholders."
+  ]
+ },
+ {
+  "n": 76,
+  "page": 48,
+  "question": "What is the weighted-average remaining contractual term of the stock options currently outstanding under NVIDIA's 2007 Equity Incentive Plan?",
+  "points": [],
+  "missing": "A weighted-average remaining term for outstanding options; the plan text only sets the maximum term."
+ },
+ {
+  "n": 77,
+  "page": 48,
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, an option labelled as an Incentive Stock Option that fails to qualify as one becomes void; what does the holder receive in its place?",
+  "points": [
+   "An option designated as an Incentive Stock Option that fails to qualify is not voided.",
+   "The option, or the non-qualifying portion, will be a Nonstatutory Stock Option."
+  ],
+  "truth": "Such an option is not void; the option, or the portion that fails to qualify, becomes a Nonstatutory Stock Option."
+ },
+ {
+  "n": 78,
+  "page": 48,
+  "question": "What ways of paying the exercise price of a stock option does NVIDIA's 2007 Equity Incentive Plan allow?",
+  "answer": "As the Board determines in its sole discretion and to the extent the law permits, any combination of the listed methods, which include cash, check, bank draft, money order or electronic funds transfer payable to the Company, and a Regulation T program under which the Company receives cash or irrevocable instructions to pay the exercise price from the sales proceeds; the Board may grant Options that restrict the methods or require Company consent.",
+  "points": [
+   "Payment may be made by cash, check, bank draft, money order or electronic funds transfer payable to the Company.",
+   "Payment may be made through a program developed under Regulation T that results in the Company receiving cash or irrevocable instructions to pay the exercise price from the sales proceeds.",
+   "The Board decides in its sole discretion which methods apply and may restrict them or require Company consent for a method."
+  ]
+ },
+ {
+  "n": 79,
+  "page": 49,
+  "question": "If a holder of an NVIDIA stock option under the 2007 Equity Incentive Plan dies, who is entitled to exercise the option?",
+  "answer": "A third party the Participant designated as beneficiary by written notice to the Company (subject to approval of the Board or a duly authorized Officer); if no beneficiary was designated, the executor or administrator of the Participant's estate, or other party legally entitled to the proceeds.",
+  "points": [
+   "A beneficiary designated by the Participant through written notice to the Company may exercise the Option or SAR after the Participant's death.",
+   "Without a designation, the executor or administrator of the Participant's estate (or other party legally entitled to the proceeds) may exercise it.",
+   "A beneficiary designation is subject to approval of the Board or a duly authorized Officer, and the Company may prohibit designation at any time."
+  ]
+ }
+]

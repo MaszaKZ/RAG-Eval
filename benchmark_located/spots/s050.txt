@@ -1,0 +1,20 @@
+Place s050
+Page 46 of the document; page image: pages/p046.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(iii) determine the terms of such Stock Awards; provided, however, that the Board or Committee action regarding such delegation will fix the
+terms of such delegation in accordance with applicable law, including without limitation Sections 152 and 157 of the Delaware General
+Corporation Law. Unless provided otherwise in the Board or Committee action regarding such delegation, each Stock Award granted pursuant to
+this section will be granted on the applicable form of Stock Award Agreement most recently approved for use by the Board or the Committee,
+with any modifications necessary to incorporate or reflect the terms of such Stock Award. Notwithstanding anything to the contrary in this Section
+2(d), neither the Board nor any Committee may delegate to any person or body (who is not a Director or that is not comprised solely of Directors,
+respectively) the authority to determine the Fair Market Value pursuant to Section 13(x)(iii) below.
+(e) Effect of Board’s Decision. All determinations, interpretations and constructions made by the Board in good faith will not be subject to
+review by any person and will be final, binding and conclusive on all persons.
+(f)
+Cancellation and Re-Grant of Stock Awards. Neither the Board nor any Committee will have the authority to: (i) reduce the exercise
+or strike price of any outstanding Options or Stock Appreciation Rights under the Plan, or (ii) cancel any outstanding Options or Stock
+Appreciation Rights that have an exercise price or strike price greater than the current Fair Market Value in exchange for cash or other Stock
+Awards under the Plan, unless the stockholders of the Company have approved such an action within twelve (12) months prior to such an event.

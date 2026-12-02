@@ -1,0 +1,20 @@
+Place s009
+Page 8 of the document; page image: pages/p008.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Cash flows from operating activities:
+Net income
+$
+31,480 
+$
+8,232 
+Adjustments to reconcile net income to net cash provided by operating activities:
+Stock-based compensation expense
+2,164 
+1,576 
+Depreciation and amortization
+843 
+749 
+Gains on investments in non-affiliated entities and publicly-held equity securities, net

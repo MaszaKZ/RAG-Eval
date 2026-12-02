@@ -1,0 +1,20 @@
+Place s034
+Page 29 of the document; page image: pages/p029.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Customer E
+*
+10 %
+* Less than 10% of total revenue
+For the second quarter of fiscal year 2025, two indirect customers which primarily purchase our products through system integrators and distributors, including
+through Customer B and Customer E, are estimated to each represent 10% or more of total revenue attributable to the Compute & Networking segment.
+For the first half of fiscal year 2025, an indirect customer which primarily purchases our products from system integrators and distributors, including from
+Customer E, is estimated to represent 10% or more of total revenue, attributable to the Compute & Networking segment.
+Indirect customer revenue is an estimation based upon multiple factors including customer purchase order information, product specifications, internal sales data
+and other sources. Actual indirect customer revenue may differ from our estimates.
+We have experienced periods where we receive a significant amount of our revenue from a limited number of customers, and this trend may continue.
+Gross Profit and Gross Margin
+Gross profit consists of total net revenue less cost of revenue.
+Our overall gross margin increased to 75.1% and 76.6% for the second quarter and first half of fiscal year 2025, respectively, from 70.1% and 68.2% for the

@@ -1,0 +1,20 @@
+Place s052
+Page 48 of the document; page image: pages/p048.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+the Company’s securities to such Consultant because of the nature of the services that the Consultant is providing to the Company, because the
+Consultant is a natural person, or because of any other rule governing the use of Form S-8.
+5.
+Provisions Relating to Options and Stock Appreciation Rights.
+Each Option or SAR will be in such form and will contain such terms and conditions as the Board will deem appropriate. All Options will be
+separately designated Incentive Stock Options or Nonstatutory Stock Options at the time of grant, and, if certificates are issued, a separate
+certificate or certificates will be issued for shares of Common Stock purchased on exercise of each type of Option. If an Option is not specifically
+designated as an Incentive Stock Option, or if an Option is designated as an Incentive Stock Option but some portion or all of the Option fails to
+qualify as an Incentive Stock Option under the applicable rules, then the Option (or portion thereof) will be a Nonstatutory Stock Option. The
+provisions of separate Options or SARs need not be identical; provided, however, that each Award Agreement will include (through incorporation
+of provisions hereof by reference in the Award Agreement or otherwise) the substance of each of the following provisions:
+(a) Term. Subject to the provisions of Section 4(b) regarding Ten Percent Stockholders, no Option or SAR will be exercisable after the
+expiration of ten (10) years from the date of its grant or such shorter period specified in the Award Agreement (the “Expiration Date”).
+(b) Exercise Price. Subject to the provisions of Section 4(b) regarding Ten Percent Stockholders, and notwithstanding anything in the

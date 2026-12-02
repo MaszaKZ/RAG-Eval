@@ -1,0 +1,20 @@
+Place s063
+Page 60 of the document; page image: pages/p060.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+analogous term) in an individual written agreement between the Company or any Affiliate and the Participant will supersede the foregoing
+definition with respect to Awards subject to such agreement; provided, however, that if no definition of Change in Control or any analogous term
+is set forth in such an individual written agreement, the foregoing definition will apply; provided, further, that no Change in Control will be deemed
+to occur upon announcement or commencement of a tender offer or upon a potential takeover or upon stockholder approval of a merger or other
+transaction, in each case without a requirement that the Change in Control actually occur.
+If required for compliance with Section 409A of the Code, in no event will a Change in Control be deemed to have occurred if such
+transaction is not also a “change in the ownership or effective control of” the Company or “a change in the ownership of a substantial portion of
+the assets of” the Company as determined under Treasury Regulation Section 1.409A-3(i)(5) (without regard to any alternative definition
+thereunder). The Board may, in its sole discretion and without a Participant’s consent, amend the definition of “Change in Control” to conform to
+the definition of “Change in Control” under Section 409A of the Code and the regulations thereunder.
+(h) “Code” means the Internal Revenue Code of 1986, as amended, including any applicable regulations and guidance thereunder.
+(i)
+“Committee” means a committee of one (1) or more Directors to whom authority has been delegated by the Board in accordance with
+Section 2(c).

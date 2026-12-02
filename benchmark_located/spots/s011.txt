@@ -1,0 +1,20 @@
+Place s011
+Page 9 of the document; page image: pages/p009.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Commission, or SEC, Regulation S-X. The January  28, 2024 consolidated balance sheet was derived from our audited consolidated financial statements
+included in our Annual Report on Form 10-K for the fiscal year ended January 28, 2024, as filed with the SEC, but does not include all disclosures required by
+U.S. GAAP. In the opinion of management, all adjustments, consisting only of normal recurring adjustments considered necessary for a fair presentation of
+results of operations and financial position, have been included. The results for the interim periods presented are not necessarily indicative of the results
+expected for any future period. The following information should be read in conjunction with the audited consolidated financial statements and notes thereto
+included in our Annual Report on Form 10-K for the fiscal year ended January 28, 2024.
+In May 2024, we announced a ten-for-one stock split, or the Stock Split, of our issued common stock, which was effected through the filing of an amendment to
+the Company's Restated Certificate of Incorporation, or the Amendment, with the Secretary of the State of Delaware. In June 2024, the Company filed the
+Amendment to effect the Stock Split and proportionately increased the number of shares of the Company’s authorized common stock from 8.0  billion to
+80.0 billion. Shareholders of record at the close of market on June 6, 2024 received nine additional shares of common stock, distributed after the close of market
+on June 7, 2024. All share, equity award and per share amounts presented herein have been retrospectively adjusted to reflect the Stock Split.
+Significant Accounting Policies
+There have been no material changes to our significant accounting policies disclosed in Note 1 - Organization and Summary of Significant Accounting Policies,
+of the Notes to the Consolidated Financial Statements included in our Annual Report on Form 10-K for the fiscal year ended January 28, 2024.

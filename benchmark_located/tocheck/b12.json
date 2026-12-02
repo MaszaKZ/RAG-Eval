@@ -1,0 +1,103 @@
+[
+ {
+  "n": 110,
+  "page": 73,
+  "question": "Which state's law governs NVIDIA's employee stock purchase plan?",
+  "answer": "The laws of the State of California, without resort to that state's conflicts of laws rules.",
+  "points": [
+   "The employee stock purchase plan is governed by the laws of the State of California.",
+   "California's conflicts of laws rules are not applied."
+  ]
+ },
+ {
+  "n": 111,
+  "page": 74,
+  "question": "What kinds of deals count as a corporate transaction under NVIDIA's employee stock purchase plan?",
+  "answer": "Any one or more of the following, in a single transaction or a series of related transactions: (i) a sale or other disposition of all or substantially all of the consolidated assets of the company and its subsidiaries, as determined by the board; (ii) a sale or other disposition of at least 50% of the company's outstanding securities; (iii) a merger, consolidation or similar transaction after which the company is not the surviving corporation; or (iv) one in which the company survives but its outstanding common stock is converted or exchanged into other property.",
+  "points": [
+   "A sale or other disposition of all or substantially all of the consolidated assets of the company and its subsidiaries counts.",
+   "A sale or other disposition of at least 50% of the company's outstanding securities counts.",
+   "A merger, consolidation or similar transaction after which the company is not the surviving corporation counts.",
+   "A merger in which the company survives but its outstanding common stock is converted or exchanged into other property counts."
+  ]
+ },
+ {
+  "n": 112,
+  "page": 74,
+  "question": "Has NVIDIA ever gone through a corporate transaction that triggered an early purchase of shares under its employee stock purchase plan?",
+  "points": [],
+  "missing": "Any account of an actual corporate transaction having occurred; the plan only defines the term."
+ },
+ {
+  "n": 113,
+  "page": 74,
+  "question": "Since a sale of NVIDIA's securities only counts as a corporate transaction under the employee stock purchase plan when all of the outstanding securities are sold, how is a sale of 60% of them treated?",
+  "points": [
+   "A sale or other disposition of at least 50% of the outstanding securities of the company is a corporate transaction.",
+   "A sale of 60% of the outstanding securities would therefore qualify."
+  ],
+  "truth": "A sale need not cover all of the securities: a sale or other disposition of at least 50% of the company's outstanding securities is a corporate transaction, so a 60% sale qualifies."
+ },
+ {
+  "n": 114,
+  "page": 75,
+  "question": "How does NVIDIA's employee stock purchase plan work out the fair market value of a share while the stock is traded on an exchange?",
+  "answer": "It is the closing sales price of the stock as quoted on the exchange or market (or the one with the greatest trading volume in the stock) on the date of determination, as reported in a source the board deems reliable. If there is no closing sales price on that date, the closing sales price on the last preceding date with a quotation is used, unless the board provides otherwise.",
+  "points": [
+   "Fair market value is the closing sales price of the stock on the exchange or market on the date of determination.",
+   "If there is no closing sales price on that date, the closing sales price on the last preceding date for which a quotation exists is used.",
+   "The price is taken as reported in a source the board deems reliable.",
+   "Where the stock trades on more than one market, the one with the greatest volume of trading is used."
+  ]
+ },
+ {
+  "n": 115,
+  "page": 75,
+  "question": "In NVIDIA's employee stock purchase plan, what is a participant's offering date price?",
+  "answer": "The fair market value of a share of NVIDIA common stock on the offering date that applies to that participant, meaning the date on which the participant is granted a purchase right for the offering.",
+  "points": [
+   "The offering date price is the fair market value of a share of common stock on the offering date applicable to the participant.",
+   "The applicable offering date is the date on which the participant is granted a purchase right for that offering."
+  ]
+ },
+ {
+  "n": 116,
+  "page": 77,
+  "question": "In the chief executive's certification attached to NVIDIA's quarterly report, what does he say the certifying officers have disclosed to the auditors and the audit committee?",
+  "answer": "That, based on their most recent evaluation of internal control over financial reporting, they have disclosed (a) all significant deficiencies and material weaknesses in the design or operation of internal control over financial reporting that are reasonably likely to adversely affect the company's ability to record, process, summarize and report financial information, and (b) any fraud, whether or not material, involving management or other employees with a significant role in internal control over financial reporting.",
+  "points": [
+   "They disclosed all significant deficiencies and material weaknesses in the design or operation of internal control over financial reporting reasonably likely to adversely affect the ability to record, process, summarize and report financial information.",
+   "They disclosed any fraud, whether or not material, involving management or other employees with a significant role in internal control over financial reporting.",
+   "The disclosures were based on their most recent evaluation of internal control over financial reporting."
+  ]
+ },
+ {
+  "n": 117,
+  "page": 80,
+  "question": "Who gave the chief financial officer's Section 1350 certification for NVIDIA's quarterly report for the period ended July 28, 2024, and what did it certify?",
+  "answer": "Colette M. Kress, Executive Vice President and Chief Financial Officer, certified on August 28, 2024, to the best of her knowledge, that the Form 10-Q fully complies with Section 13(a) or 15(d) of the Exchange Act and that its information fairly presents, in all material respects, NVIDIA's financial condition and results of operations.",
+  "points": [
+   "The certification was given by Colette M. Kress, Executive Vice President and Chief Financial Officer.",
+   "It certifies that the quarterly report fully complies with the requirements of Section 13(a) or Section 15(d) of the Exchange Act.",
+   "It certifies that the information in the report fairly presents, in all material respects, the company's financial condition and results of operations.",
+   "The certification is dated August 28, 2024."
+  ]
+ },
+ {
+  "n": 118,
+  "page": 80,
+  "question": "Has the Securities and Exchange Commission ever asked NVIDIA to hand over the signed original of the chief financial officer's Section 1350 certification?",
+  "points": [],
+  "missing": "Whether the SEC or its staff has actually made such a request; the certification only says the original will be furnished upon request."
+ },
+ {
+  "n": 119,
+  "page": 80,
+  "question": "The signed original of the chief financial officer's Section 1350 certification was sent to the SEC together with the quarterly report, so does NVIDIA keep any copy of it?",
+  "points": [
+   "The signed original has been provided to NVIDIA Corporation and is retained by NVIDIA.",
+   "It will be furnished to the Securities and Exchange Commission or its staff only upon request."
+  ],
+  "truth": "The signed original was not sent to the SEC: it was provided to NVIDIA, which retains it and will furnish it to the SEC or its staff upon request."
+ }
+]

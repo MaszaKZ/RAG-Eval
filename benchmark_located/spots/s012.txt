@@ -1,0 +1,20 @@
+Place s012
+Page 9 of the document; page image: pages/p009.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+amounts of assets and liabilities and disclosures of contingent assets and liabilities at the date of the financial statements and the reported amounts of revenue
+and expenses during the reporting period. Actual results could differ materially from our estimates. On an on-going basis, we evaluate our estimates, including
+those related to accounts receivable, cash equivalents and marketable securities, goodwill, income taxes, inventories and product purchase commitments,
+investigation and settlement costs, litigation, other contingencies, property, plant, and equipment, revenue recognition, and stock-based compensation. These
+estimates are based on historical facts and other assumptions that we believe are reasonable.
+Recently Issued Accounting Pronouncements
+Recent Accounting Pronouncements Not Yet Adopted
+In November 2023, the Financial Accounting Standards Board, or FASB, issued a new accounting standard requiring disclosures of significant expenses in
+operating segments. We expect to adopt this standard in our annual reporting starting with fiscal year 2025. We are currently evaluating the impact of this
+standard on our Consolidated Financial Statements.
+In December 2023, the FASB issued a new accounting standard which includes new and updated income tax disclosures, including disaggregation of rate
+reconciliation and income taxes paid. We expect to adopt this standard in our annual reporting starting with fiscal year 2026. We are currently evaluating the
+impact of this standard on our Consolidated Financial Statements.
+9

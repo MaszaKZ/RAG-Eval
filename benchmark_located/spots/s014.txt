@@ -1,0 +1,20 @@
+Place s014
+Page 10 of the document; page image: pages/p010.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+280 
+2029
+247 
+2030 and thereafter
+486 
+Total
+1,772 
+Less imputed interest
+218 
+Present value of net future minimum lease payments
+1,554 
+Less short-term operating lease liabilities
+250 
+Long-term operating lease liabilities

@@ -1,0 +1,20 @@
+Place s061
+Page 58 of the document; page image: pages/p058.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+and outstanding shares of Common Stock not subject to the Company’s right of repurchase), upon advance written notice by the Company of at
+least five (5) business days to the holders of such Stock Awards, will terminate if not exercised (if applicable) prior to the effective time of the
+Change in Control; provided, however, that any reacquisition or repurchase rights held by the Company with respect to such Stock Awards will
+not terminate and may continue to be exercised notwithstanding the Change in Control.
+(iv)
+Additional Provisions. A Stock Award may be subject to additional acceleration of vesting and exercisability upon or after a
+Change in Control as may be provided in the Stock Award Agreement for such Stock Award or as may be provided in any other written
+agreement between the Company or any Affiliate and the Participant. A Stock Award may vest as to all or any portion of the shares subject to the
+Stock Award (i) immediately upon the occurrence of a Change in Control, whether or not such Stock Award is assumed, continued, or substituted
+by a surviving or acquiring entity in the Change in Control, and/or (ii) in the event a Participant’s Continuous Service is terminated, actually or
+constructively, within a designated period following the occurrence of a Change in Control, but in the absence of such provision, no such
+acceleration will occur.
+10. Termination or Suspension of the Plan.
+(a) Plan Term. Unless sooner terminated by the Board pursuant to Section 2, the Plan will automatically terminate on the day before the

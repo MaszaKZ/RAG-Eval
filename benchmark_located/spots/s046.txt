@@ -1,0 +1,20 @@
+Place s046
+Page 39 of the document; page image: pages/p039.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+position and future results may be further harmed, over the long-term, if there are further changes in the USG’s export controls, including further expansion of the
+geographic, customer, or product scope of the controls, if customers purchase product from competitors, if customers develop their own internal solution, if we
+are unable to provide contractual warranty or other extended service obligations, if the USG does not grant licenses in a timely manner or denies licenses to
+significant customers or if we incur significant transition costs. Even if the USG grants any requested licenses, the licenses may be temporary or impose
+burdensome conditions that we or our customers or end users cannot or choose not to fulfill. The licensing requirements may benefit certain of our competitors,
+as the licensing process will make our pre-sale and post-sale technical support efforts more cumbersome and less certain and encourage customers in China to
+pursue alternatives to our products, including semiconductor suppliers based in China, Europe, and Israel.
+Given the increasing strategic importance of AI and rising geopolitical tensions, the USG has changed and may again change the export control rules at any time
+and further subject a wider range of our products to export restrictions and licensing requirements, negatively impacting our business and financial results. In the
+event of such change, we may be unable to sell our inventory of such products and may be unable to develop replacement products not subject to the licensing
+requirements, effectively excluding us from all or part of the China market, as well as other impacted markets, including the Middle East. For example, the USG
+has already imposed conditions to limit the ability of foreign firms to create and offer as a service large-scale GPU clusters, for example by imposing license
+conditions on the use of products to be exported to certain countries, and may impose additional conditions such as requiring chip tracking and throttling
+mechanisms that could disable or impair GPUs if certain events, including unauthorized system configuration, use, or location, are detected. The USG has

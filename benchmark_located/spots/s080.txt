@@ -1,0 +1,20 @@
+Place s080
+Page 80 of the document; page image: pages/p080.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+CERTIFICATION
+Pursuant to the requirement set forth in Rule 13a-14(b) of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), and Section
+1350 of Chapter 63 of Title 18 of the United States Code (18 U.S.C. § 1350), Colette M. Kress, the Executive Vice President and Chief Financial
+Officer of NVIDIA Corporation (the “Company”), hereby certifies that, to the best of her knowledge:
+1. The Company’s Quarterly Report on Form 10-Q for the period ended July 28, 2024, to which this Certification is attached as Exhibit 32.2 (the
+“Periodic Report”), fully complies with the requirements of Section 13(a) or Section 15(d) of the Exchange Act; and
+2. The information contained in the Periodic Report fairly presents, in all material respects, the financial condition of the Company at the end of
+the period covered by the Periodic Report and results of operations of the Company for the period covered by the Periodic Report.
+Date: August 28, 2024
+/s/ COLETTE M. KRESS
+Colette M. Kress
+Executive Vice President and Chief Financial Officer
+A signed original of this written statement required by Section 906 of 18 U.S.C. § 1350 has been provided to NVIDIA Corporation and will be
+retained by NVIDIA Corporation and furnished to the Securities and Exchange Commission or its staff upon request.

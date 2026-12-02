@@ -231,3 +231,39 @@ def test_expanded_reads_the_sections_its_hits_fall_in(monkeypatch):
     assert [c for c, _ in sec.Expanded(Base([("c4", 0.2)]), max_chunks=6, ratio=0.8).search("q", 5)] == ["c3", "c4"]
     r = sec.Expanded(Base([("c4", 0.9), ("c10", 0.5)]), max_chunks=6, ratio=0.8)
     assert [c for c, _ in r.search("q", 5)] == ["c3", "c4"]
+
+
+def test_heading_chains_follow_type_size():
+    from rag_eval.ingest import Paragraph, build_document, heading_chains
+    paras = [Paragraph("Report", 1, heading=12.0), Paragraph("Plan A", 2, heading=10.0),
+             Paragraph("1. Scope", 2, heading=9.0), Paragraph("text", 2), Paragraph("2. Terms", 3, heading=9.0),
+             Paragraph("Plan B", 4, heading=10.0), Paragraph("1. Scope", 4, heading=9.0)]
+    paras += [Paragraph("Page header", n, heading=9.0) for n in (5, 6, 7)]
+    build_document(paras)
+    chains = [c for _, c in heading_chains(paras)]
+    assert chains == [["Report"], ["Report", "Plan A"], ["Report", "Plan A", "1. Scope"],
+                      ["Report", "Plan A", "2. Terms"], ["Report", "Plan B"], ["Report", "Plan B", "1. Scope"]]
+
+
+def test_layout_chunks_carry_their_heading_chain():
+    import tiktoken
+    from rag_eval.ingest import Paragraph, build_document, chunk_layout
+    paras = [Paragraph("Report", 1, heading=12.0), Paragraph("Plan A", 1, heading=10.0)]
+    paras += [Paragraph("Clause text. " * 20, 1) for _ in range(6)]
+    paras += [Paragraph("Plan B", 2, heading=10.0)] + [Paragraph("Other clause. " * 20, 2) for _ in range(6)]
+    doc = build_document(paras)
+    enc = tiktoken.get_encoding("cl100k_base")
+    chunks = chunk_layout(paras, doc, enc, 100, 200, context=True)
+    b_start = doc.index("Plan B")
+    # "Report" covers the whole document, so it is left out. A chunk that begins
+    # inside a plan names it; the chunk that begins at the top of the document
+    # has no heading above it yet.
+    for c in chunks:
+        first = c.text.splitlines()[0]
+        if c.start == 0:
+            assert not first.startswith("Context:")
+        else:
+            assert first == ("Context: Plan B" if c.start >= b_start else "Context: Plan A"), (c.start, first)
+    assert sum(c.text.startswith("Context: Plan B") for c in chunks) >= 2
+    assert all(c.n_tokens <= 200 for c in chunks)
+    assert not any(c.text.startswith("Context:") for c in chunk_layout(paras, doc, enc, 100, 200, context=False))

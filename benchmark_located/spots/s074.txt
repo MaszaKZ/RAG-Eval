@@ -1,0 +1,20 @@
+Place s074
+Page 72 of the document; page image: pages/p072.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(b) The Board may suspend or terminate the Plan at any time. No Purchase Rights may be granted under the Plan while the Plan is
+suspended or after it is terminated.
+(c) Any benefits, privileges, entitlements and obligations under any outstanding Purchase Rights granted before an amendment,
+suspension or termination of the Plan will not be materially impaired by any such amendment, suspension or termination except (i) with the
+consent of the person to whom such Purchase Rights were granted, (ii) as necessary to comply with any laws, listing requirements, or
+governmental regulations (including, without limitation, the provisions of Section 423 of the Code and the regulations and other interpretive
+guidance issued thereunder relating to Employee Stock Purchase Plans) including without limitation any such regulations or other guidance that
+may be issued or amended after the Effective Date, or (iii) as necessary to obtain or maintain favorable tax, listing, or regulatory treatment. To be
+clear, the Board may amend outstanding Purchase Rights without a Participant's consent if such amendment is necessary to ensure that the
+Purchase Right and/or the Plan comply with the requirements of Section 423 of the Code.
+13. Code Section 409A; Tax Qualification.
+(a) Purchase Rights granted under the 423 Component are intended to be exempt from the application of Section 409A of the Code under
+Treasury Regulation Section 1.409A-1(b)(5)(ii). Purchase Rights granted under the Non-423 Component to U.S. taxpayers are intended to be
+exempt from the application of Section 409A of the Code under the short-term deferral exception and any ambiguities will be construed and

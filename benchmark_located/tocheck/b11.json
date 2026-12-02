@@ -1,0 +1,105 @@
+[
+ {
+  "n": 100,
+  "page": 67,
+  "question": "Which specific NVIDIA subsidiaries has the board designated to participate in the employee stock purchase plan?",
+  "points": [],
+  "missing": "The names of the companies actually designated; the plan only gives the board the power to designate them."
+ },
+ {
+  "n": 101,
+  "page": 67,
+  "question": "Since every offering under NVIDIA's employee stock purchase plan must carry identical terms, where does the board set out those standard terms?",
+  "points": [
+   "The provisions of each offering need not be identical.",
+   "The board determines the provisions of each offering."
+  ],
+  "truth": "Offerings do not have to be identical: the board determines the provisions of each offering, which need not be identical."
+ },
+ {
+  "n": 102,
+  "page": 68,
+  "question": "What is the maximum number of shares NVIDIA may issue under its employee stock purchase plan?",
+  "answer": "No more than 3,737,293,320 shares of common stock (the Share Reserve), subject to capitalization adjustments.",
+  "points": [
+   "The maximum aggregate number of shares issuable under the plan is 3,737,293,320.",
+   "The limit is subject to capitalization adjustments.",
+   "The total includes 3,363,563,988 shares added to reflect the 10-for-1 stock split effective June 7, 2024."
+  ]
+ },
+ {
+  "n": 103,
+  "page": 69,
+  "question": "Can NVIDIA's board require a minimum length of service or minimum working hours before an employee may join the employee stock purchase plan?",
+  "answer": "Yes. The board may require a period of continuous employment before the offering date, but that period must be less than two years. It may also (unless prohibited by law) limit eligibility to employees whose customary employment is more than 20 hours per week and more than five months per calendar year, or set other criteria consistent with Section 423 of the Code.",
+  "points": [
+   "The board may require a period of continuous employment before the offering date, which may not be equal to or greater than two years.",
+   "The board may require customary employment of more than 20 hours per week.",
+   "The board may require customary employment of more than five months per calendar year.",
+   "The board may set other criteria consistent with Section 423 of the Code."
+  ]
+ },
+ {
+  "n": 104,
+  "page": 70,
+  "question": "How much of their pay can an employee put toward buying shares through NVIDIA's employee stock purchase plan?",
+  "answer": "Up to 15% of the employee's eligible earnings (as defined by the board in each offering); the board may set the limit as a percentage or as a maximum dollar amount, but in either case it cannot exceed 15%.",
+  "points": [
+   "The limit is no more than 15% of the employee's eligible earnings.",
+   "The board designates the limit as a percentage or a maximum dollar amount, and defines eligible earnings in each offering."
+  ]
+ },
+ {
+  "n": 105,
+  "page": 71,
+  "question": "Under NVIDIA's employee stock purchase plan, what happens to employees' contributions if the shares are not registered or the plan is not legally compliant when a purchase date arrives?",
+  "answer": "No purchase rights are exercised on that date and the purchase date is delayed until the shares are covered by an effective registration statement and the plan is in material compliance, but never more than 27 months from the offering date. If the conditions are still not met at the latest permissible date, no rights are exercised and all accumulated but unused contributions are returned to participants without interest (unless local law requires otherwise).",
+  "points": [
+   "The purchase date is delayed until the shares are registered and the plan is in material compliance.",
+   "The purchase date can in no event be more than 27 months from the offering date.",
+   "If the conditions are still unmet after the maximum delay, no purchase rights are exercised and accumulated unused contributions are distributed to participants.",
+   "The contributions are returned without interest unless applicable local law requires otherwise."
+  ]
+ },
+ {
+  "n": 106,
+  "page": 71,
+  "question": "Has NVIDIA ever actually had to delay a purchase date under its employee stock purchase plan because the shares were not registered?",
+  "points": [],
+  "missing": "Any record of a purchase date having been delayed in practice; the plan only states what would happen."
+ },
+ {
+  "n": 107,
+  "page": 71,
+  "question": "When a purchase under NVIDIA's employee stock purchase plan cannot go ahead for lack of registration and contributions are refunded, what interest rate does NVIDIA pay on the refunded amounts?",
+  "points": [
+   "Refunded contributions are distributed without interest.",
+   "Interest is paid only if required under applicable local law."
+  ],
+  "truth": "No interest is paid: the accumulated but unused contributions are distributed without interest, unless applicable local law requires otherwise."
+ },
+ {
+  "n": 108,
+  "page": 72,
+  "question": "What happens to employees' outstanding purchase rights under NVIDIA's employee stock purchase plan if the company is acquired or merged away?",
+  "answer": "The surviving or acquiring corporation (or its parent) may assume or continue the outstanding purchase rights or substitute similar rights. If it does not, participants' accumulated contributions are used to buy shares within ten business days before the corporate transaction, and the purchase rights terminate immediately after that purchase.",
+  "points": [
+   "The surviving or acquiring corporation (or its parent) may assume, continue or substitute similar rights for outstanding purchase rights.",
+   "If the rights are not assumed, continued or substituted, accumulated contributions are used to purchase shares within ten business days before the corporate transaction.",
+   "The purchase rights terminate immediately after that purchase."
+  ]
+ },
+ {
+  "n": 109,
+  "page": 72,
+  "question": "If NVIDIA's board amends, suspends or ends the employee stock purchase plan, can that take away from purchase rights employees already hold?",
+  "answer": "Generally not. The board may suspend or terminate the plan at any time, but rights under purchase rights granted beforehand will not be materially impaired except (i) with the holder's consent, (ii) as necessary to comply with laws, listing requirements or governmental regulations (including Section 423 of the Code), or (iii) as necessary to obtain or maintain favorable tax, listing or regulatory treatment. The board may amend outstanding purchase rights without consent where needed to comply with Section 423.",
+  "points": [
+   "Outstanding purchase rights granted before an amendment, suspension or termination will not be materially impaired by it, subject to exceptions.",
+   "Impairment is allowed with the consent of the person to whom the purchase rights were granted.",
+   "Impairment is allowed as necessary to comply with laws, listing requirements or governmental regulations, including Section 423 of the Code.",
+   "Impairment is allowed as necessary to obtain or maintain favorable tax, listing or regulatory treatment.",
+   "The board may suspend or terminate the plan at any time, and no purchase rights may be granted while it is suspended or after it is terminated."
+  ]
+ }
+]

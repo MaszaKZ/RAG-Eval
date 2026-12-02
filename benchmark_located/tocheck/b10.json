@@ -1,0 +1,109 @@
+[
+ {
+  "n": 90,
+  "page": 58,
+  "question": "Under NVIDIA's 2007 equity incentive plan, do stock awards automatically vest faster when the company goes through a change in control?",
+  "answer": "No. Extra acceleration of vesting and exercisability on or after a change in control applies only if the stock award agreement or another written agreement between the participant and the company or an affiliate provides for it; without such a provision, no acceleration occurs.",
+  "points": [
+   "Acceleration of vesting on or after a change in control is not automatic; absent a provision for it, no acceleration occurs.",
+   "Acceleration may be provided in the stock award agreement or in another written agreement between the company or an affiliate and the participant.",
+   "Such a provision may vest the award immediately on the change in control, or if the participant's service is terminated within a designated period after it."
+  ]
+ },
+ {
+  "n": 91,
+  "page": 59,
+  "question": "Under NVIDIA's equity incentive plan, how large a voting stake must a single holder acquire for it to count as a change in control, and does it count if the holder crosses that level only because NVIDIA bought back its own shares?",
+  "answer": "A holder becoming owner of securities representing more than 50% of the combined voting power of NVIDIA's outstanding securities (other than through a merger, consolidation or similar transaction) is a change in control. Crossing the threshold solely because a company repurchase reduced the shares outstanding does not count, unless the holder afterwards acquires additional voting securities that would have taken it over the threshold anyway. Acquisitions in equity financing transactions for the company also do not count.",
+  "points": [
+   "The threshold is ownership of more than 50% of the combined voting power of the company's outstanding securities.",
+   "Exceeding the threshold solely because the company repurchased or acquired its own voting securities is not a change in control.",
+   "A change in control is deemed to occur if, after the company's share acquisition, the holder acquires additional voting securities that would put it over the threshold had the repurchase not occurred.",
+   "Acquisitions of securities in a transaction whose primary purpose is to obtain financing for the company through issuing equity do not count."
+  ]
+ },
+ {
+  "n": 92,
+  "page": 60,
+  "question": "Does the mere announcement of a tender offer for NVIDIA, or shareholder approval of a merger, trigger a change in control under the company's equity incentive plan?",
+  "answer": "No. The plan says no change in control is deemed to occur on the announcement or commencement of a tender offer, on a potential takeover, or on stockholder approval of a merger or other transaction, unless the change in control actually occurs.",
+  "points": [
+   "Announcement or commencement of a tender offer does not by itself constitute a change in control.",
+   "Stockholder approval of a merger or other transaction does not by itself constitute a change in control.",
+   "The change in control must actually occur."
+  ]
+ },
+ {
+  "n": 93,
+  "page": 60,
+  "question": "If someone holding awards under NVIDIA's equity incentive plan moves from being an employee to being a consultant or director, is their service treated as having ended?",
+  "answer": "No. A change in the capacity in which the participant serves, or in the entity served, does not terminate continuous service as long as there is no interruption or termination of service with the company or an affiliate. Service is treated as terminated, however, on the date the entity the participant works for stops qualifying as an affiliate.",
+  "points": [
+   "A change in capacity among employee, consultant and director does not terminate continuous service.",
+   "This holds only if there is no interruption or termination of the participant's service with the company or an affiliate.",
+   "If the entity the participant serves ceases to qualify as an affiliate, continuous service is considered terminated on that date."
+  ]
+ },
+ {
+  "n": 94,
+  "page": 60,
+  "question": "How many holders of NVIDIA equity awards had their vesting paused during the quarter because they were on a leave of absence?",
+  "points": [],
+  "missing": "Any count of award holders on leave or of awards whose vesting was paused; the plan only states the rule."
+ },
+ {
+  "n": 95,
+  "page": 60,
+  "question": "Since only NVIDIA's board can decide whether an approved leave of absence interrupts a participant's service under the equity incentive plan, which kinds of leave does the board rule on?",
+  "points": [
+   "The board or the chief executive officer, in that party's sole discretion, may determine whether continuous service is interrupted.",
+   "The leaves covered include sick leave, military leave or any other personal leave."
+  ],
+  "truth": "The decision is not reserved to the board: either the board or the company's chief executive officer may determine whether service is considered interrupted."
+ },
+ {
+  "n": 96,
+  "page": 62,
+  "question": "What kinds of stock option does NVIDIA's 2007 equity incentive plan cover when it refers to an option?",
+  "answer": "An option under the plan is either an Incentive Stock Option or a Nonstatutory Stock Option to purchase shares of NVIDIA common stock granted under the plan.",
+  "points": [
+   "An option may be an Incentive Stock Option.",
+   "An option may be a Nonstatutory Stock Option.",
+   "The option is to purchase shares of common stock and is granted pursuant to the plan."
+  ]
+ },
+ {
+  "n": 97,
+  "page": 63,
+  "question": "For purposes of NVIDIA's equity incentive plan, when is a person or entity treated as owning the company's securities?",
+  "answer": "When the person or entity, directly or indirectly, through any contract, arrangement, understanding, relationship or otherwise, has or shares voting power over the securities, including the power to vote them or to direct how they are voted.",
+  "points": [
+   "Ownership means having or sharing voting power with respect to the securities.",
+   "Voting power includes the power to vote or to direct the voting.",
+   "The voting power may be held directly or indirectly, through any contract, arrangement, understanding, relationship or otherwise."
+  ]
+ },
+ {
+  "n": 98,
+  "page": 64,
+  "question": "Which earlier stock plans does NVIDIA's 2007 equity incentive plan treat as its predecessor plans?",
+  "answer": "Four plans: the NVIDIA Corporation 1998 Equity Incentive Plan, the NVIDIA Corporation 1998 Non-Employee Directors' Stock Option Plan, the NVIDIA Corporation 2000 Nonstatutory Equity Incentive Plan, and the PortalPlayer, Inc. 2004 Stock Incentive Plan, each as in effect immediately before the plan's effective date.",
+  "points": [
+   "The NVIDIA Corporation 1998 Equity Incentive Plan is one of the prior plans.",
+   "The NVIDIA Corporation 1998 Non-Employee Directors' Stock Option Plan is one of the prior plans.",
+   "The NVIDIA Corporation 2000 Nonstatutory Equity Incentive Plan is one of the prior plans.",
+   "The PortalPlayer, Inc. 2004 Stock Incentive Plan is one of the prior plans."
+  ]
+ },
+ {
+  "n": 99,
+  "page": 67,
+  "question": "Who runs NVIDIA's employee stock purchase plan, and who decides which group companies' employees may take part in it?",
+  "answer": "The Board of Directors administers the plan unless and until it delegates administration to a committee or committees. The Board decides how and when purchase rights are granted and the terms of each offering, and designates which related corporations and affiliates are eligible to participate (as Designated 423 or Designated Non-423 Corporations) and which designated companies take part in each offering.",
+  "points": [
+   "The Board administers the plan unless and until it delegates administration to a committee or committees.",
+   "The Board designates which related corporations and affiliates are eligible to participate in the plan.",
+   "The Board determines how and when purchase rights are granted and the provisions of each offering."
+  ]
+ }
+]

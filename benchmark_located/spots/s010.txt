@@ -1,0 +1,20 @@
+Place s010
+Page 8 of the document; page image: pages/p008.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Change in cash, cash equivalents, and restricted cash
+1,291 
+2,493 
+Cash, cash equivalents, and restricted cash at beginning of period
+7,280 
+3,389 
+Cash, cash equivalents, and restricted cash at end of period
+$
+8,571 
+$
+5,882 
+Reconciliation of cash, cash equivalents, and restricted cash to the Condensed Consolidated Balance Sheet:
+Cash and cash equivalents
+$

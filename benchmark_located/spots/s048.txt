@@ -1,0 +1,20 @@
+Place s048
+Page 41 of the document; page image: pages/p041.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+104
+Cover Page Interactive Data File - the cover page interactive data file does not appear in
+the Interactive Data File because its XBRL tags are embedded within the Inline XBRL
+document.
++ Management contract or compensatory plan or arrangement.
+* Filed herewith.
+# In accordance with Item 601(b)(32)(ii) of Regulation S-K and SEC Release Nos. 33-8238 and 34-47986, Final Rule: Management's Reports on Internal Control
+Over Financial Reporting and Certification of Disclosure in Exchange Act Periodic Reports, the certifications furnished in Exhibits 32.1 and 32.2 hereto are
+deemed to accompany this Quarterly Report on Form 10-Q and will not be deemed “filed” for purpose of Section 18 of the Exchange Act. Such certifications will
+not be deemed to be incorporated by reference into any filing under the Securities Act or the Exchange Act, except to the extent that the registrant specifically
+incorporates it by reference.
+Copies of above exhibits not contained herein are available to any shareholder upon written request to:
+Investor Relations: NVIDIA Corporation, 2788 San Tomas Expressway, Santa Clara, CA 95051.
+41

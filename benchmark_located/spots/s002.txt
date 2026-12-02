@@ -1,0 +1,20 @@
+Place s002
+Page 3 of the document; page image: pages/p003.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+18,642 
+6,800 
+35,551 
+8,941 
+Interest income
+444 
+187 
+803 
+338 
+Interest expense
+(61)
+(65)
+(125)
+(131)

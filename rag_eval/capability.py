@@ -290,6 +290,8 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
     parts = prompts + [retriever, str(k), config.CHAT_MODEL, config.EMBED_MODEL, config.PARSER,
                        str(config.CHUNK_MIN_TOKENS), str(config.CHUNK_MAX_TOKENS),
                        str(config.TRANSLATE_QUERIES)]
+    if config.CONTEXT:
+        parts.append("heading chains")
     return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:12]
 
 

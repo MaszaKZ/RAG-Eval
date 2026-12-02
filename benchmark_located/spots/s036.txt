@@ -1,0 +1,20 @@
+Place s036
+Page 31 of the document; page image: pages/p031.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Income Taxes
+We recognized income tax expense of $2.6 billion and $5.0 billion for the second quarter and first half of fiscal year 2025, respectively, and $793 million and
+$958 million for the second quarter and first half of fiscal year 2024, respectively. Income tax expense as a percentage of income before income tax was 13.6%
+and 13.7% for the second quarter and first half of fiscal year 2025, respectively, and 11.4% and 10.4% for the second quarter and first half of fiscal year 2024,
+respectively.
+The effective tax rate increased primarily due to a lower percentage of tax benefits from the foreign-derived intangible income deduction relative to the increase
+in income before income tax.
+Given our current and anticipated future earnings, we believe that we may release the valuation allowance associated with certain state deferred tax assets in
+the near term, which would decrease our income tax expense for the period the release is recorded. The timing and amount of the valuation allowance release
+could vary based on our assessment of all available evidence.
+Refer to Note 5 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for additional information.
+Liquidity and Capital Resources
+Jul 28, 2024
+Jan 28, 2024

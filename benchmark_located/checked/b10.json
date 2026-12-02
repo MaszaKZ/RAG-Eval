@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 90, "clear": true, "answer_ok": false, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "Section 9(d)(ii) on page 57 says that in a Change in Control where the acquirer does not assume, continue or substitute awards, vesting of awards held by Current Participants 'will ... be accelerated in full' automatically, so the flat 'No / no acceleration occurs' answer (page 58's 9(d)(iv) only concerns 'additional' acceleration) is not the only, or a complete, correct answer."},
+{"n": 91, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 92, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 93, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 94, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 95, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 96, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 97, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 98, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 99, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

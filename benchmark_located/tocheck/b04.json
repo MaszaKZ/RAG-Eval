@@ -1,0 +1,108 @@
+[
+ {
+  "n": 30,
+  "page": 19,
+  "question": "How much did NVIDIA add to its product warranty liability during the quarter ended July 28, 2024, and how does that compare with the same quarter a year earlier?",
+  "answer": "Additions to the product warranty liability were $237 million in the quarter ended July 28, 2024, compared with $42 million in the quarter ended July 30, 2023.",
+  "points": [
+   "Additions to the product warranty liability were $237 million in the three months ended July 28, 2024.",
+   "Additions were $42 million in the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 31,
+  "page": 19,
+  "question": "After the trial court threw out the shareholder class action accusing NVIDIA of misleading investors about cryptocurrency mining demand, what did the appeals court decide?",
+  "answer": "On August 25, 2023, a majority of a three-judge Ninth Circuit panel affirmed in part and reversed in part the district court's dismissal, with one judge dissenting; the Ninth Circuit then denied NVIDIA's petition for rehearing en banc on November 15, 2023.",
+  "points": [
+   "A majority of a three-judge Ninth Circuit panel affirmed in part and reversed in part the district court's dismissal of the case.",
+   "The panel decision was issued on August 25, 2023.",
+   "One judge dissented, taking the view that the district court did not err in dismissing the case.",
+   "The Ninth Circuit denied NVIDIA's petition for rehearing en banc on November 15, 2023."
+  ]
+ },
+ {
+  "n": 32,
+  "page": 20,
+  "question": "What is the current status of the shareholder derivative lawsuit against NVIDIA's officers and directors in the Northern District of California?",
+  "answer": "It is stayed pending resolution of the plaintiffs' appeal in the related securities class action; the court administratively closed the case on February 22, 2022, saying it would reopen it once that appeal is resolved, and the stay remains in place.",
+  "points": [
+   "The derivative lawsuit is stayed pending resolution of the plaintiffs' appeal in the In Re NVIDIA Corporation Securities Litigation action.",
+   "The court administratively closed the case on February 22, 2022.",
+   "The court said it would reopen the case once the appeal in the securities litigation is resolved.",
+   "The stay remains in place."
+  ]
+ },
+ {
+  "n": 33,
+  "page": 20,
+  "question": "How much did NVIDIA's board add to the stock buyback authorization in August 2024, and how much buyback capacity was available afterwards?",
+  "answer": "On August 26, 2024 the Board approved an additional $50.0 billion of share repurchase authorization, without expiration, leaving a total of $53.9 billion available for repurchase as of that date.",
+  "points": [
+   "The Board of Directors approved an additional $50.0 billion of share repurchase authorization on August 26, 2024.",
+   "A total of $53.9 billion was available for repurchase as of August 26, 2024.",
+   "The additional authorization has no expiration."
+  ]
+ },
+ {
+  "n": 34,
+  "page": 20,
+  "question": "Which brokerage firm executes the share purchases under NVIDIA's Rule 10b5-1 trading plan?",
+  "points": [],
+  "missing": "The identity of the broker or agent carrying out repurchases under the Rule 10b5-1 trading plan."
+ },
+ {
+  "n": 35,
+  "page": 20,
+  "question": "On what date does the additional $50.0 billion buyback authorization that NVIDIA's board approved in August 2024 expire?",
+  "points": [
+   "The additional $50.0 billion authorization has no expiration date.",
+   "The authorization was approved by the Board of Directors on August 26, 2024."
+  ],
+  "truth": "The additional $50.0 billion share repurchase authorization approved on August 26, 2024 was approved without expiration."
+ },
+ {
+  "n": 36,
+  "page": 21,
+  "question": "How was NVIDIA's revenue for the quarter ended July 28, 2024 divided between its two reportable segments?",
+  "answer": "Compute & Networking had revenue of $26,446 million and Graphics $3,594 million, for consolidated revenue of $30,040 million.",
+  "points": [
+   "Compute & Networking segment revenue was $26,446 million for the three months ended July 28, 2024.",
+   "Graphics segment revenue was $3,594 million for the three months ended July 28, 2024.",
+   "Consolidated revenue was $30,040 million, with no revenue in the All Other category."
+  ]
+ },
+ {
+  "n": 37,
+  "page": 22,
+  "question": "How much stock-based compensation expense did NVIDIA leave out of its segment results and report in the \"All Other\" category for the quarter ended July 28, 2024, compared with a year earlier?",
+  "answer": "Stock-based compensation expense in the \"All Other\" category was $1,154 million for the quarter ended July 28, 2024, up from $842 million for the quarter ended July 30, 2023.",
+  "points": [
+   "Stock-based compensation expense included in the All Other category was $1,154 million for the three months ended July 28, 2024.",
+   "The corresponding amount for the three months ended July 30, 2023 was $842 million."
+  ]
+ },
+ {
+  "n": 38,
+  "page": 23,
+  "question": "How much revenue did NVIDIA report from its OEM and Other market in the quarter ended July 28, 2024, and what was it in the same quarter of the prior year?",
+  "answer": "OEM and Other revenue was $88 million in the quarter ended July 28, 2024, compared with $66 million in the quarter ended July 30, 2023.",
+  "points": [
+   "OEM and Other revenue was $88 million for the three months ended July 28, 2024.",
+   "OEM and Other revenue was $66 million for the three months ended July 30, 2023.",
+   "Total revenue for the quarter ended July 28, 2024 was $30,040 million."
+  ]
+ },
+ {
+  "n": 39,
+  "page": 24,
+  "question": "Does NVIDIA commit to revising the forward-looking statements in this quarterly report if circumstances change after it is filed?",
+  "answer": "No. Except as required by law, NVIDIA assumes no obligation to update its forward-looking statements publicly, or to update the reasons actual results could differ, even if new information becomes available in the future.",
+  "points": [
+   "NVIDIA assumes no obligation to publicly update its forward-looking statements.",
+   "The disclaimer applies except as required by law.",
+   "The disclaimer holds even if new information becomes available in the future.",
+   "The forward-looking statements represent NVIDIA's estimates and assumptions only as of the date of the filing."
+  ]
+ }
+]

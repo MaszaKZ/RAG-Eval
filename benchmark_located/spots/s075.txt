@@ -1,0 +1,20 @@
+Place s075
+Page 73 of the document; page image: pages/p073.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+15. Miscellaneous Provisions.
+(a) Proceeds from the sale of shares of Common Stock pursuant to Purchase Rights will constitute general funds of the Company.
+(b) A Participant will not be deemed to be the holder of, or to have any of the rights of a holder with respect to, shares of Common Stock
+subject to Purchase Rights unless and until the Participant's shares of Common Stock acquired upon exercise of Purchase Rights are recorded
+in the books of the Company (or its transfer agent).
+(c) The Plan and Offering do not constitute an employment contract. Nothing in the Plan or in the Offering will in any way alter the at will
+nature of a Participant's employment, if applicable, or be deemed to create in any way whatsoever any obligation on the part of any Participant to
+continue in the employ of the Company or a Related Corporation or an Affiliate, or on the part of the Company or a Related Corporation or an
+Affiliate to continue the employment of a Participant.
+(d) The provisions of the Plan will be governed by the laws of the State of California without resort to that state's conflicts of laws rules.
+(e) If any particular provision of the Plan is found to be invalid or otherwise unenforceable, such provision will not affect the other provisions
+of the Plan, but the Plan will be construed in all respects as if such invalid provision were omitted.
+16. Definitions.
+As used in the Plan, the following definitions will apply to the capitalized terms indicated below:

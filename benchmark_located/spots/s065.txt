@@ -1,0 +1,20 @@
+Place s065
+Page 62 of the document; page image: pages/p062.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(cc) “Officer” means a person who is an officer of the Company within the meaning of Section 16 of the Exchange Act and the rules and
+regulations promulgated thereunder.
+(dd) “Option” means an Incentive Stock Option or a Nonstatutory Stock Option to purchase shares of Common Stock granted pursuant to
+the Plan.
+(ee) “Option Agreement” means a written agreement between the Company and an Optionholder evidencing the terms and conditions of an
+Option grant. Each Option Agreement will be subject to the terms and conditions of the Plan.
+(ff) “Optionholder” means a person to whom an Option is granted pursuant to the Plan or, if applicable, such other person who holds an
+outstanding Option.
+(gg) “Other Stock Award” means an award based in whole or in part by reference to the Common Stock which is granted pursuant to the
+terms and conditions of Section 6(d).
+(hh) “Other Stock Award Agreement” means a written agreement between the Company and a holder of an Other Stock Award evidencing
+the terms and conditions of an Other Stock Award grant. Each Other Stock Award Agreement will be subject to the terms and conditions of the
+Plan.
+(ii) “Outside Director” means a Director who either (i) is not a current employee of the Company or an “affiliated corporation” (within the

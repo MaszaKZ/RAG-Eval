@@ -1,0 +1,20 @@
+Place s016
+Page 11 of the document; page image: pages/p011.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Diluted (2)
+$
+0.67 
+$
+0.25 
+$
+1.27 
+$
+0.33 
+Equity awards excluded from diluted net income per share because their
+effect would have been anti-dilutive
+5 
+104 
+68 

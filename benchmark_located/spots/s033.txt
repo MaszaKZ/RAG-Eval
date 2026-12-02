@@ -1,0 +1,20 @@
+Place s033
+Page 29 of the document; page image: pages/p029.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Jul 28, 2024
+Jul 28, 2024
+Customer A
+14 %
+14 %
+Customer B
+11 %
+*
+Customer C
+11 %
+*
+Customer D
+10 %
+10 %

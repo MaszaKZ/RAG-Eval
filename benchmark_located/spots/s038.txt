@@ -1,0 +1,20 @@
+Place s038
+Page 34 of the document; page image: pages/p034.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Part II. Other Information
+Item 1. Legal Proceedings
+Refer to Part I, Item 1, Note 12  of the Notes to Condensed Consolidated Financial Statements for a discussion of significant developments in our legal
+proceedings since January 28, 2024. Also refer to Item 3, “Legal Proceedings” in our Annual Report on Form 10-K for the fiscal year ended January 28, 2024 for
+a prior discussion of our legal proceedings.
+Item 1A. Risk Factors
+Other than the risk factors listed below, there have been no material changes from the risk factors previously described under Item 1A of our Annual Report on
+Form 10-K for the fiscal year ended January 28, 2024 and Item 1A of our Quarterly Report on Form 10-Q for the fiscal quarter ended April 28, 2024.
+Purchasing or owning NVIDIA common stock involves investment risks including, but not limited to, the risks described in Item 1A of our Annual Report on Form
+10-K for the fiscal year ended January 28, 2024, and Item 1A of our Quarterly Report on Form 10-Q for the fiscal quarter ended April 28, 2024, and below. Any
+one of those risks could harm our business, financial condition and results of operations or reputation, which could cause our stock price to decline. Additional
+risks, trends and uncertainties not presently known to us or that we currently believe are immaterial may also harm our business, financial condition, results of
+operations or reputation.
+Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately,

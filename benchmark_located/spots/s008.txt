@@ -1,0 +1,20 @@
+Place s008
+Page 7 of the document; page image: pages/p007.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+— 
+— 
+(1,179)
+Shares repurchased
+(75)
+— 
+(1)
+— 
+(3,283)
+(3,284)
+Cash dividends declared and paid ($0.008 per common share)
+— 
+— 
+— 

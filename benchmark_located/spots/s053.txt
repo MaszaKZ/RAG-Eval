@@ -1,0 +1,20 @@
+Place s053
+Page 48 of the document; page image: pages/p048.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+price lower than the Fair Market Value subject to the Award if such Award is granted pursuant to an assumption or substitution for another option
+or stock appreciation right in a manner consistent with the provisions of Section 409A and, if applicable, Section 424(a) of the Code. Each SAR
+will be denominated in shares of Common Stock equivalents.
+(c) Consideration. The purchase price of Common Stock acquired pursuant to the exercise of an Option will be paid, to the extent
+permitted by applicable law and as determined by the Board in its sole discretion, by any combination of the methods of payment set forth below.
+The Board will have the authority to grant Options that do not permit all of the following methods of payment (or otherwise restrict the ability to
+use certain methods) and to grant Options that require the consent of the Company to utilize a particular method of payment. The methods of
+payment permitted by this Section 5(c) are:
+(i)
+by cash, check, bank draft, money order or electronic funds transfer payable to the Company;
+(ii)
+pursuant to a program developed under Regulation T as promulgated by the Federal Reserve Board that, prior to the issuance
+of the stock subject to the Option, results in either the receipt of cash (or check) by the Company or the receipt of irrevocable instructions to pay
+the aggregate exercise price to the Company from the sales proceeds;

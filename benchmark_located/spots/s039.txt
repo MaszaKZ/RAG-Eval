@@ -1,0 +1,20 @@
+Place s039
+Page 35 of the document; page image: pages/p035.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+exceed demand for our products or demand declines. Our customer orders and longer-term demand estimates may change or may not be correct, as we have
+experienced in the past.
+Product transitions are complex and we often ship both new and prior architecture products simultaneously as our channel partners prepare to ship and support
+new products. We may be in various stages of transitioning the architectures of our Data Center, Gaming, Professional Visualization and Automotive products.
+The computing industry is experiencing a broader and faster launch cadence of accelerated computing platforms to meet a growing and diverse set of AI
+opportunities. We have introduced a new cadence of our Data Center architectures where we seek to complete a new GPU computing architecture each year
+and we are providing a greater variety of Data Center offerings. The increased frequency of these transitions and the larger number of products and product
+configurations may magnify the challenges associated with managing our supply and demand. Qualification time for new products, customers anticipating
+product transitions and channel partners reducing channel inventory of prior architectures ahead of new product introductions can reduce or create volatility in
+our revenue. We have experienced and may in the future experience reduced demand for current generation architectures when customers anticipate
+transitions, and we may be unable to sell multiple product architectures at the same time for current and future architecture transitions. If we are unable to
+execute our architectural transitions as planned for any reason, our financial results may be negatively impacted. The increased frequency and complexity of
+newly introduced products could result in unanticipated quality or production issues that could increase the magnitude of inventory provisions, warranty, or other
+costs or result in product delays. For example, we executed a change to the Blackwell GPU mask to improve production yield. Our gross margins in the second

@@ -1,0 +1,105 @@
+[
+ {
+  "n": 40,
+  "page": 24,
+  "question": "How many times has NVIDIA voluntarily revised forward-looking statements made in earlier quarterly reports after new information came to light?",
+  "points": [],
+  "missing": "Any count or history of past voluntary revisions to forward-looking statements."
+ },
+ {
+  "n": 41,
+  "page": 24,
+  "question": "Given that NVIDIA undertakes to publicly update its forward-looking statements whenever new information becomes available, how soon after new information emerges will it issue the update?",
+  "points": [
+   "NVIDIA assumes no obligation to update its forward-looking statements publicly, except as required by law.",
+   "This holds even if new information becomes available in the future."
+  ],
+  "truth": "NVIDIA makes no such undertaking: except as required by law, it assumes no obligation to update its forward-looking statements, even if new information becomes available."
+ },
+ {
+  "n": 42,
+  "page": 24,
+  "question": "When does NVIDIA expect to begin ramping production of its Blackwell chips, and how much Blackwell revenue does it expect in that first quarter?",
+  "answer": "The Blackwell production ramp is scheduled to begin in the fourth quarter of fiscal year 2025 and continue into fiscal year 2026, and NVIDIA expects to ship several billion dollars in Blackwell revenue in that fourth quarter.",
+  "points": [
+   "The Blackwell production ramp is scheduled to begin in the fourth quarter of fiscal year 2025.",
+   "NVIDIA expects to ship several billion dollars in Blackwell revenue in the fourth quarter of fiscal year 2025.",
+   "The ramp is expected to continue into fiscal year 2026."
+  ]
+ },
+ {
+  "n": 43,
+  "page": 25,
+  "question": "Has NVIDIA been granted licenses to ship its export-restricted chips to China, and how has its data center business in China fared since the restrictions?",
+  "answer": "No, NVIDIA has not received licenses to ship the restricted products to China. It ramped new products designed for China that do not need an export license; Data Center revenue in China grew sequentially in the second quarter of fiscal year 2025 and is a significant contributor, but as a share of total Data Center revenue it remains below the levels seen before the October 2023 export controls.",
+  "points": [
+   "NVIDIA has not received licenses to ship the restricted products to China.",
+   "NVIDIA ramped new products designed specifically for China that do not require an export control license.",
+   "Data Center revenue in China grew sequentially in the second quarter of fiscal year 2025.",
+   "As a percentage of total Data Center revenue, China remains below the levels seen before export controls were imposed in October 2023."
+  ]
+ },
+ {
+  "n": 44,
+  "page": 26,
+  "question": "What were NVIDIA's operating expenses in the second quarter of fiscal year 2025, and how fast did they grow compared with the previous quarter and with the same quarter a year earlier?",
+  "answer": "Operating expenses were $3,932 million, up 12% from $3,497 million in the prior quarter and up 48% from $2,662 million a year earlier.",
+  "points": [
+   "Operating expenses were $3,932 million for the quarter ended July 28, 2024.",
+   "Operating expenses rose 12% from $3,497 million in the quarter ended April 28, 2024.",
+   "Operating expenses rose 48% from $2,662 million in the quarter ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 45,
+  "page": 28,
+  "question": "What share of NVIDIA's revenue went to total operating expenses in the quarter ended July 28, 2024, and how did that compare with the same quarter a year before?",
+  "answer": "Total operating expenses were 13.1% of revenue in the quarter ended July 28, 2024, down from 19.8% in the quarter ended July 30, 2023.",
+  "points": [
+   "Total operating expenses were 13.1% of revenue for the three months ended July 28, 2024.",
+   "Total operating expenses were 19.8% of revenue for the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 46,
+  "page": 28,
+  "question": "What percentage of NVIDIA's revenue was spent on advertising alone in the quarter ended July 28, 2024?",
+  "points": [],
+  "missing": "A separate figure for advertising spending; only combined sales, general and administrative expense is given."
+ },
+ {
+  "n": 47,
+  "page": 28,
+  "question": "What drove NVIDIA's sales, general and administrative expenses up to 4.7% of revenue in the quarter ended July 28, 2024?",
+  "points": [
+   "Sales, general and administrative expenses were 2.8% of revenue in the three months ended July 28, 2024.",
+   "The 4.7% figure belongs to the three months ended July 30, 2023."
+  ],
+  "truth": "Sales, general and administrative expenses were 2.8% of revenue in the quarter ended July 28, 2024; 4.7% was the figure for the quarter ended July 30, 2023, so the ratio fell rather than rose."
+ },
+ {
+  "n": 48,
+  "page": 29,
+  "question": "Which direct customers each made up at least a tenth of NVIDIA's total revenue in the quarter ended July 28, 2024, and what share did each represent?",
+  "answer": "Four direct customers: Customer A at 14%, Customer B at 11%, Customer C at 11% and Customer D at 10% of total revenue; Customer E was below 10% for the quarter.",
+  "points": [
+   "Customer A represented 14% of total revenue for the three months ended July 28, 2024.",
+   "Customer B represented 11% of total revenue for the quarter.",
+   "Customer C represented 11% of total revenue for the quarter.",
+   "Customer D represented 10% of total revenue for the quarter.",
+   "Customer E was less than 10% of total revenue for the quarter."
+  ]
+ },
+ {
+  "n": 49,
+  "page": 29,
+  "question": "Beyond its direct customers, did any end customers that buy NVIDIA products through intermediaries account for a tenth or more of revenue in the second quarter of fiscal year 2025?",
+  "answer": "Yes. Two indirect customers, which primarily buy through system integrators and distributors, including through Customer B and Customer E, are each estimated to represent 10% or more of total revenue, attributable to the Compute & Networking segment.",
+  "points": [
+   "Two indirect customers are each estimated to represent 10% or more of total revenue for the second quarter of fiscal year 2025.",
+   "These indirect customers primarily purchase through system integrators and distributors, including through Customer B and Customer E.",
+   "The revenue is attributable to the Compute & Networking segment.",
+   "Indirect customer revenue is an estimate and actual amounts may differ."
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+Place s028
+Page 24 of the document; page image: pages/p024.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+January 28, 2024 in greater detail under the heading “Risk Factors” of such reports. Given these risks, uncertainties, and other factors, you should not place
+undue reliance on these forward-looking statements. Also, these forward-looking statements represent our estimates and assumptions only as of the date of this
+filing. You should read this Quarterly Report on Form 10-Q completely and understand that our actual future results may be materially different from what we
+expect. We hereby qualify our forward-looking statements by these cautionary statements. Except as required by law, we assume no obligation to update these
+forward-looking statements publicly, or to update the reasons actual results could differ materially from those anticipated in these forward-looking statements,
+even if new information becomes available in the future.
+All references to “NVIDIA,” “we,” “us,” “our” or the “Company” mean NVIDIA Corporation and its subsidiaries.
+© 2024 NVIDIA Corporation. All rights reserved.
+The following discussion and analysis of our financial condition and results of operations should be read in conjunction with the risk factors set forth in Item 1A.
+“Risk Factors” of our Annual Report on Form 10-K for the fiscal year ended January 28, 2024 and Part II, Item 1A. “Risk Factors” of this Quarterly Report on
+Form 10-Q and our Condensed Consolidated Financial Statements and related Notes thereto, as well as other cautionary statements and risks described
+elsewhere in this Quarterly Report on Form 10-Q and our other filings with the SEC, before deciding to purchase, hold, or sell shares of our common stock.
+Overview
+Our Company and Our Businesses

@@ -1,0 +1,20 @@
+Place s077
+Page 75 of the document; page image: pages/p075.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(r)
+“Employee Stock Purchase Plan” means a plan that grants Purchase Rights intended to be options issued under an “employee stock
+purchase plan,” as that term is defined in Section 423(b) of the Code.
+(s) “Exchange Act” means the U.S. Securities Exchange Act of 1934, as amended.
+(t)
+“Fair Market Value” means, as of any date, the value of the Common Stock determined as follows:
+(i)
+If the Common Stock is listed on any established stock exchange or traded on any established market, the Fair Market Value of a
+share of Common Stock will be the closing sales price for such stock as quoted on such exchange or market (or the exchange or
+market with the greatest volume of trading in the Common Stock) on the date of determination, as reported in such source as
+the Board deems reliable. Unless otherwise provided by the Board, if there is no closing sales price for the Common Stock on the
+date of determination, then the Fair Market Value will be the closing sales price on the last preceding date for which such quotation
+exists.
+(ii)

@@ -1,0 +1,20 @@
+Place s044
+Page 38 of the document; page image: pages/p038.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Such restrictions could include additional unilateral or multilateral export controls on certain products or technology, including but not limited to AI technologies.
+As geopolitical tensions have increased, semiconductors associated with AI, including GPUs and associated products, are increasingly the focus of export
+control restrictions proposed by stakeholders in the U.S. and its allies. The United States has imposed unilateral controls restricting GPUs and associated
+products, and it is likely that additional unilateral or multilateral controls will be adopted. Such controls have been and may again be very broad in scope and
+application, prohibit us from exporting our products to any or all customers in one or more markets, including but not limited to China, and could negatively
+impact our manufacturing, testing and warehousing locations and options, or could impose other conditions that limit our ability to serve demand abroad and
+could negatively and materially impact our business, revenue and financial results. Export controls targeting GPUs and semiconductors associated with AI,
+which have been imposed and are increasingly likely to be further tightened, would further restrict our ability to export our technology, products, or services even
+though competitors may not be subject to similar restrictions, creating a competitive disadvantage for us and negatively impacting our business and financial
+results. Export controls targeting GPUs and semiconductors associated with AI have subjected and may in the future subject downstream users of our products
+to additional restrictions on the use, resale, repair, or transfer of our products, negatively impacting our business and financial results. Controls could negatively
+impact our cost and/or ability to provide services such as NVIDIA AI cloud services and could impact the cost and/or ability for our cloud service providers and
+customers to provide services to their end customers, even outside China.
+Export controls could disrupt our supply chain and distribution channels, negatively impacting our ability to serve demand, including in markets outside China

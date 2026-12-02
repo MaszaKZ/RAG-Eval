@@ -1,0 +1,20 @@
+Place s056
+Page 53 of the document; page image: pages/p053.png
+Probes: yes
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(b) Securities Law Compliance. The Company will seek to obtain from each regulatory commission or agency having jurisdiction over the
+Plan, or any offerings made under the Plan, such authority as may be required to grant Stock Awards and to issue and sell shares of Common
+Stock upon exercise of the Stock Awards; provided, however, that this undertaking will not require the Company to register under the Securities
+Act the Plan, any Stock Award or any Common Stock issued or issuable pursuant to any such Stock Award nor seek to obtain such approval if
+the cost or efforts to obtain the approval is unreasonable in relation to the value of the benefits to be provided under the Plan, as determined by
+the Company in its sole discretion. If, after reasonable efforts and at a reasonable cost, the Company is unable to obtain from any such
+regulatory commission or agency the authority that counsel for the Company deems necessary for the lawful issuance and sale of Common
+Stock under the Plan, the Company will be relieved from any liability for failure to issue and sell Common Stock upon exercise of such Stock
+Awards unless and until such authority is obtained. A Participant will not be eligible for the grant of an Award or the subsequent issuance of cash
+or Common Stock pursuant to the Award if such grant or issuance would be in violation of any applicable securities laws.
+(c) No Obligation to Notify or Minimize Taxes. The Company will have no duty or obligation to any Participant to advise such Participant
+as to the time or manner of exercising such Stock Award. Furthermore, the Company will have no duty or obligation to warn or otherwise advise
+such holder of a pending termination or expiration of an Award or a possible period in which the Award may not be exercised. Neither the
+Company nor any of its Affiliates has any duty or obligation to minimize the tax consequences of an Award to the holder of such Award.

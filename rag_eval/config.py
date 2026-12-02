@@ -23,6 +23,9 @@ TRANSLATE_QUERIES = os.environ.get("RAG_TRANSLATE", "") == "1"
 # while looking at the benchmark. "general": the same behaviour stated without
 # examples taken from the benchmark's questions.
 PROMPT_SET = os.environ.get("RAG_PROMPT_SET", "tuned")
+# Put the chain of headings a passage falls under in front of it, for embedding
+# and for reading (ingest.heading_chains). Layout parser only.
+CONTEXT = os.environ.get("RAG_CONTEXT", "") == "1"
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser), "tables" (PyMuPDF with table rows kept whole),
 # or "layout" (unstructured's Title and Table elements, with every table row's column

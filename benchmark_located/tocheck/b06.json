@@ -1,0 +1,104 @@
+[
+ {
+  "n": 50,
+  "page": 30,
+  "question": "How much interest expense did NVIDIA incur in the quarter ended July 28, 2024, and how did it change from the same quarter a year earlier?",
+  "answer": "Interest expense was $61 million in the quarter ended July 28, 2024, compared with $65 million in the quarter ended July 30, 2023, a $4 million decrease.",
+  "points": [
+   "Interest expense was $61 million for the three months ended July 28, 2024.",
+   "Interest expense was $65 million for the three months ended July 30, 2023.",
+   "Interest expense was $4 million lower than a year earlier."
+  ]
+ },
+ {
+  "n": 51,
+  "page": 31,
+  "question": "What was NVIDIA's effective tax rate in the second quarter of fiscal year 2025, how did it compare with a year earlier, and what explains the change?",
+  "answer": "Income tax expense was 13.6% of income before income tax in the second quarter of fiscal year 2025, up from 11.4% a year earlier, mainly because tax benefits from the foreign-derived intangible income deduction were a lower percentage relative to the increase in pre-tax income.",
+  "points": [
+   "Income tax expense was 13.6% of income before income tax in the second quarter of fiscal year 2025.",
+   "The rate was 11.4% in the second quarter of fiscal year 2024.",
+   "The increase was primarily due to a lower percentage of tax benefits from the foreign-derived intangible income deduction relative to the increase in income before income tax.",
+   "Income tax expense was $2.6 billion in the second quarter of fiscal year 2025."
+  ]
+ },
+ {
+  "n": 52,
+  "page": 31,
+  "question": "What dollar amount of the valuation allowance on state deferred tax assets does NVIDIA expect to release, and in which quarter?",
+  "points": [],
+  "missing": "The amount and timing of the valuation allowance release; the filing says only that it may happen in the near term and that timing and amount could vary."
+ },
+ {
+  "n": 53,
+  "page": 31,
+  "question": "What caused NVIDIA's effective tax rate to fall in the second quarter of fiscal year 2025 compared with the second quarter of fiscal year 2024?",
+  "points": [
+   "The effective tax rate increased, from 11.4% to 13.6%, between the second quarter of fiscal year 2024 and the second quarter of fiscal year 2025.",
+   "The increase was primarily due to a lower percentage of tax benefits from the foreign-derived intangible income deduction relative to the increase in income before income tax."
+  ],
+  "truth": "The effective tax rate did not fall; it increased from 11.4% in the second quarter of fiscal year 2024 to 13.6% in the second quarter of fiscal year 2025."
+ },
+ {
+  "n": 54,
+  "page": 32,
+  "question": "Did the federal excise tax on stock buybacks have a meaningful effect on the cost of NVIDIA's share repurchases in the first half of fiscal year 2025?",
+  "answer": "No. The 1% excise tax under the Inflation Reduction Act of 2022 is included in NVIDIA's share repurchase cost and was not material for the second quarter and first half of fiscal year 2025.",
+  "points": [
+   "The excise tax was not material for the second quarter and first half of fiscal year 2025.",
+   "The excise tax is included in NVIDIA's share repurchase cost.",
+   "The tax is a 1% excise tax under the U.S. Inflation Reduction Act of 2022 on certain share repurchases in excess of shares issued for employee compensation."
+  ]
+ },
+ {
+  "n": 55,
+  "page": 34,
+  "question": "Have NVIDIA's risk factors changed materially since its last annual report and its prior quarterly report?",
+  "answer": "Other than the risk factors listed in this report, there have been no material changes from the risk factors described in the Annual Report on Form 10-K for the fiscal year ended January 28, 2024 and the Quarterly Report on Form 10-Q for the quarter ended April 28, 2024.",
+  "points": [
+   "Apart from the risk factors listed in this quarterly report, there have been no material changes to the previously described risk factors.",
+   "The comparison is to the risk factors in the Form 10-K for the fiscal year ended January 28, 2024.",
+   "The comparison is also to the risk factors in the Form 10-Q for the fiscal quarter ended April 28, 2024."
+  ]
+ },
+ {
+  "n": 56,
+  "page": 35,
+  "question": "How often does NVIDIA now aim to bring out a new data center GPU architecture, and what difficulties does it say that pace could create?",
+  "answer": "NVIDIA has introduced a new cadence in which it seeks to complete a new GPU computing architecture each year. It says the increased frequency of transitions and the larger number of products may magnify the challenges of managing supply and demand, can reduce or create volatility in revenue, and could lead to unanticipated quality or production issues that raise inventory provisions, warranty or other costs or cause product delays.",
+  "points": [
+   "NVIDIA seeks to complete a new GPU computing architecture each year for its Data Center business.",
+   "The increased frequency of transitions and larger number of products may magnify the challenges of managing supply and demand.",
+   "Customers anticipating transitions can reduce demand for current generation architectures or create volatility in revenue.",
+   "More frequent and complex product introductions could cause unanticipated quality or production issues that increase inventory provisions, warranty or other costs or delay products."
+  ]
+ },
+ {
+  "n": 57,
+  "page": 36,
+  "question": "Can NVIDIA say how much of its revenue or expected demand is attributable to generative AI?",
+  "answer": "No. Because its products may be used in multiple use cases and applications, NVIDIA says it is difficult to estimate with any reasonable degree of precision the impact of generative AI models on its reported revenue or forecasted demand.",
+  "points": [
+   "NVIDIA says it is difficult to estimate with any reasonable degree of precision the impact of generative AI models on its reported revenue or forecasted demand.",
+   "The reason given is that its products may be used in multiple use cases and applications.",
+   "Generative AI has driven increased Data Center demand, but the long-term trajectory is unknown."
+  ]
+ },
+ {
+  "n": 58,
+  "page": 36,
+  "question": "What percentage of NVIDIA's Gaming GPU sales went to cryptocurrency miners at the height of Ethereum mining?",
+  "points": [],
+  "missing": "Any figure for the share of GPU sales that went to cryptocurrency mining; the filing says this impact is difficult to estimate with any reasonable degree of precision."
+ },
+ {
+  "n": 59,
+  "page": 36,
+  "question": "Since Taiwan and China account for only a negligible part of NVIDIA's revenue, why does the company list geopolitical tensions involving them as a risk to its business?",
+  "points": [
+   "Taiwan and China comprise a significant portion of NVIDIA's revenue.",
+   "NVIDIA also has suppliers, contract manufacturers and assembly partners there that are critical to its supply continuity."
+  ],
+  "truth": "Taiwan and China are not a negligible part of revenue: the filing says they comprise a significant portion of NVIDIA's revenue, as well as being where critical suppliers, contract manufacturers and assembly partners are located."
+ }
+]

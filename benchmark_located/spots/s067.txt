@@ -1,0 +1,20 @@
+Place s067
+Page 64 of the document; page image: pages/p064.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(rr) “Prior Plans” means the NVIDIA Corporation 1998 Equity Incentive Plan, the NVIDIA Corporation 1998 Non-Employee Directors’ Stock
+Option Plan, the NVIDIA Corporation 2000 Nonstatutory Equity Incentive Plan, and the PortalPlayer, Inc. 2004 Stock Incentive Plan, each as in
+effect immediately prior to the Effective Date.
+(ss) “Restricted Stock Award” means an award of shares of Common Stock which is granted pursuant to the terms and conditions of
+Section 6(a).
+(tt) “Restricted Stock Award Agreement” means a written agreement between the Company and a holder of a Restricted Stock Award
+evidencing the terms and conditions of a Restricted Stock Award grant. Each Restricted Stock Award Agreement will be subject to the terms and
+conditions of the Plan.
+(uu) “Restricted Stock Unit Award” means a right to receive shares of Common Stock (or cash equivalent) which is granted pursuant to the
+terms and conditions of Section 6(b).
+(vv) “Restricted Stock Unit Award Agreement” means a written agreement between the Company and a holder of a Restricted Stock Unit
+Award evidencing the terms and conditions of a Restricted Stock Unit Award grant. Each Restricted Stock Unit Award Agreement will be subject
+to the terms and conditions of the Plan.
+(ww) “Rule 16b-3” means Rule 16b-3 promulgated under the Exchange Act or any successor to Rule 16b-3, as in effect from time to time.

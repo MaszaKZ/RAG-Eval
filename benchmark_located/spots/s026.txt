@@ -1,0 +1,20 @@
+Place s026
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA Corporation and Subsidiaries
+Notes to Condensed Consolidated Financial Statements (Continued)
+(Unaudited)
+Three Months Ended
+Six Months Ended
+Jul 28, 2024
+Jul 30, 2023
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Reconciling items included in "All Other" category:
+Stock-based compensation expense
+$
+(1,154)
