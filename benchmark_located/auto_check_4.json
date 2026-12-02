@@ -1,0 +1,373 @@
+[
+ {
+  "id": "a001",
+  "page": 4,
+  "table_named_as": "Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Net change in unrealized gain\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "20"
+ },
+ {
+  "id": "a002",
+  "page": 4,
+  "table_named_as": "Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "6,187"
+ },
+ {
+  "id": "a003",
+  "page": 4,
+  "table_named_as": "Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "16,764"
+ },
+ {
+  "id": "a004",
+  "page": 4,
+  "table_named_as": "Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Other comprehensive income (loss), net of tax\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "165"
+ },
+ {
+  "id": "a005",
+  "page": 5,
+  "table_named_as": "Condensed Consolidated Balance Sheets",
+  "question": "In the table under \"Condensed Consolidated Balance Sheets\", what figure does the document report for \"Operating lease assets\" under \"Jan 28, 2024\"?",
+  "answer": "1,346"
+ },
+ {
+  "id": "a006",
+  "page": 5,
+  "table_named_as": "Condensed Consolidated Balance Sheets",
+  "question": "In the table under \"Condensed Consolidated Balance Sheets\", what figure does the document report for \"Deferred income tax assets\" under \"Jan 28, 2024\"?",
+  "answer": "6,081"
+ },
+ {
+  "id": "a007",
+  "page": 5,
+  "table_named_as": "Condensed Consolidated Balance Sheets",
+  "question": "In the table under \"Condensed Consolidated Balance Sheets\", what figure does the document report for \"Property and equipment, net\" under \"Jul 28, 2024\"?",
+  "answer": "4,885"
+ },
+ {
+  "id": "a008",
+  "page": 5,
+  "table_named_as": "Condensed Consolidated Balance Sheets",
+  "question": "In the table under \"Condensed Consolidated Balance Sheets\", what figure does the document report for \"Total assets\" under \"Jul 28, 2024\"?",
+  "answer": "85,227"
+ },
+ {
+  "id": "a009",
+  "page": 8,
+  "table_named_as": "Condensed Consolidated Statements of Cash Flows",
+  "question": "In the table under \"Condensed Consolidated Statements of Cash Flows\", what figure does the document report for \"Restricted cash, included in prepaid expenses and other current assets\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "99"
+ },
+ {
+  "id": "a010",
+  "page": 8,
+  "table_named_as": "Condensed Consolidated Statements of Cash Flows",
+  "question": "In the table under \"Condensed Consolidated Statements of Cash Flows\", what figure does the document report for \"Proceeds from maturities of marketable securities\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "5,111"
+ },
+ {
+  "id": "a011",
+  "page": 8,
+  "table_named_as": "Condensed Consolidated Statements of Cash Flows",
+  "question": "In the table under \"Condensed Consolidated Statements of Cash Flows\", what figure does the document report for \"Cash paid for income taxes, net\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "7,449"
+ },
+ {
+  "id": "a012",
+  "page": 8,
+  "table_named_as": "Condensed Consolidated Statements of Cash Flows",
+  "question": "In the table under \"Condensed Consolidated Statements of Cash Flows\", what figure does the document report for \"Purchases related to property and equipment and intangible assets\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(537)"
+ },
+ {
+  "id": "a013",
+  "page": 11,
+  "table_named_as": "reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:",
+  "question": "In the table under \"reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:\", what figure does the document report for \"Basic weighted average shares\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "24,578"
+ },
+ {
+  "id": "a014",
+  "page": 11,
+  "table_named_as": "reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:",
+  "question": "In the table under \"reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:\", what figure does the document report for \"Diluted weighted average shares\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "24,948"
+ },
+ {
+  "id": "a015",
+  "page": 11,
+  "table_named_as": "reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:",
+  "question": "In the table under \"reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:\", what figure does the document report for \"Dilutive impact of outstanding equity awards\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "265"
+ },
+ {
+  "id": "a016",
+  "page": 11,
+  "table_named_as": "reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:",
+  "question": "In the table under \"reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:\", what figure does the document report for \"Dilutive impact of outstanding equity awards\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "270"
+ },
+ {
+  "id": "a017",
+  "page": 15,
+  "table_named_as": "equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:",
+  "question": "In the table under \"equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:\", what figure does the document report for \"Net additions\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "294"
+ },
+ {
+  "id": "a018",
+  "page": 15,
+  "table_named_as": "equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:",
+  "question": "In the table under \"equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:\", what figure does the document report for \"Net additions\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "402"
+ },
+ {
+  "id": "a019",
+  "page": 15,
+  "table_named_as": "equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:",
+  "question": "In the table under \"equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:\", what figure does the document report for \"Net additions\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "421"
+ },
+ {
+  "id": "a020",
+  "page": 15,
+  "table_named_as": "equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:",
+  "question": "In the table under \"equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:\", what figure does the document report for \"Net additions\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "181"
+ },
+ {
+  "id": "a021",
+  "page": 16,
+  "table_named_as": "Certain balance sheet components are as follows:",
+  "question": "In the table under \"Certain balance sheet components are as follows:\", what figure does the document report for \"Work in process\" under \"Jul 28, 2024\"?",
+  "answer": "2,111"
+ },
+ {
+  "id": "a022",
+  "page": 16,
+  "table_named_as": "Certain balance sheet components are as follows:",
+  "question": "In the table under \"Certain balance sheet components are as follows:\", what figure does the document report for \"Work in process\" under \"Jan 28, 2024\"?",
+  "answer": "1,505"
+ },
+ {
+  "id": "a023",
+  "page": 16,
+  "table_named_as": "Certain balance sheet components are as follows:",
+  "question": "In the table under \"Certain balance sheet components are as follows:\", what figure does the document report for \"Finished goods\" under \"Jul 28, 2024\"?",
+  "answer": "2,669"
+ },
+ {
+  "id": "a024",
+  "page": 16,
+  "table_named_as": "Certain balance sheet components are as follows:",
+  "question": "In the table under \"Certain balance sheet components are as follows:\", what figure does the document report for \"Finished goods\" under \"Jan 28, 2024\"?",
+  "answer": "2,058"
+ },
+ {
+  "id": "a025",
+  "page": 17,
+  "table_named_as": "changes in short and long term deferred revenue during the first half of fiscal years 2025 and 2024:",
+  "question": "In the table under \"changes in short and long term deferred revenue during the first half of fiscal years 2025 and 2024:\", what figure does the document report for \"Deferred revenue additions\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "1,478"
+ },
+ {
+  "id": "a026",
+  "page": 17,
+  "table_named_as": "changes in short and long term deferred revenue during the first half of fiscal years 2025 and 2024:",
+  "question": "In the table under \"changes in short and long term deferred revenue during the first half of fiscal years 2025 and 2024:\", what figure does the document report for \"Deferred revenue additions\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "713"
+ },
+ {
+  "id": "a027",
+  "page": 17,
+  "table_named_as": "The table below presents the notional value of our foreign currency contracts outstanding:",
+  "question": "In the table under \"The table below presents the notional value of our foreign currency contracts outstanding:\", what figure does the document report for \"Non-designated hedges\" under \"Jul 28, 2024\"?",
+  "answer": "894"
+ },
+ {
+  "id": "a028",
+  "page": 17,
+  "table_named_as": "The table below presents the notional value of our foreign currency contracts outstanding:",
+  "question": "In the table under \"The table below presents the notional value of our foreign currency contracts outstanding:\", what figure does the document report for \"Designated as cash flow hedges\" under \"Jan 28, 2024\"?",
+  "answer": "1,168"
+ },
+ {
+  "id": "a029",
+  "page": 17,
+  "table_named_as": "The table below presents the notional value of our foreign currency contracts outstanding:",
+  "question": "In the table under \"The table below presents the notional value of our foreign currency contracts outstanding:\", what figure does the document report for \"Designated as cash flow hedges\" under \"Jul 28, 2024\"?",
+  "answer": "1,278"
+ },
+ {
+  "id": "a030",
+  "page": 19,
+  "table_named_as": "2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:",
+  "question": "In the table under \"2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:\", what figure does the document report for \"Utilization\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(36)"
+ },
+ {
+  "id": "a031",
+  "page": 19,
+  "table_named_as": "2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:",
+  "question": "In the table under \"2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:\", what figure does the document report for \"Additions\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "471"
+ },
+ {
+  "id": "a032",
+  "page": 19,
+  "table_named_as": "2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:",
+  "question": "In the table under \"2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:\", what figure does the document report for \"Additions\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "237"
+ },
+ {
+  "id": "a033",
+  "page": 19,
+  "table_named_as": "2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:",
+  "question": "In the table under \"2024 and January 28, 2024, respectively. The estimated product returns and product warranty activity consisted of the following:\", what figure does the document report for \"Additions\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "42"
+ },
+ {
+  "id": "a034",
+  "page": 22,
+  "table_named_as": "Reconciling items included in \"All Other\" category:",
+  "question": "In the table under \"Reconciling items included in \"All Other\" category:\", what figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "(163)"
+ },
+ {
+  "id": "a035",
+  "page": 22,
+  "table_named_as": "Reconciling items included in \"All Other\" category:",
+  "question": "In the table under \"Reconciling items included in \"All Other\" category:\", what figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "(280)"
+ },
+ {
+  "id": "a036",
+  "page": 22,
+  "table_named_as": "Reconciling items included in \"All Other\" category:",
+  "question": "In the table under \"Reconciling items included in \"All Other\" category:\", what figure does the document report for \"Acquisition-related and other costs\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(286)"
+ },
+ {
+  "id": "a037",
+  "page": 22,
+  "table_named_as": "Reconciling items included in \"All Other\" category:",
+  "question": "In the table under \"Reconciling items included in \"All Other\" category:\", what figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(317)"
+ },
+ {
+  "id": "a038",
+  "page": 22,
+  "table_named_as": "to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:",
+  "question": "In the table under \"to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:\", what figure does the document report for \"Taiwan\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "2,839"
+ },
+ {
+  "id": "a039",
+  "page": 22,
+  "table_named_as": "to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:",
+  "question": "In the table under \"to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:\", what figure does the document report for \"Singapore\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "5,622"
+ },
+ {
+  "id": "a040",
+  "page": 22,
+  "table_named_as": "to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:",
+  "question": "In the table under \"to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:\", what figure does the document report for \"Singapore\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "1,804"
+ },
+ {
+  "id": "a041",
+  "page": 22,
+  "table_named_as": "to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:",
+  "question": "In the table under \"to locations other than Singapore and shipments to Singapore were insignificant. Revenue by geographic areas was as follows:\", what figure does the document report for \"China (including Hong Kong)\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "4,330"
+ },
+ {
+  "id": "a042",
+  "page": 23,
+  "table_named_as": "The following table summarizes revenue by specialized markets:",
+  "question": "In the table under \"The following table summarizes revenue by specialized markets:\", what figure does the document report for \"Gaming\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "2,880"
+ },
+ {
+  "id": "a043",
+  "page": 23,
+  "table_named_as": "The following table summarizes revenue by specialized markets:",
+  "question": "In the table under \"The following table summarizes revenue by specialized markets:\", what figure does the document report for \"Gaming\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "4,726"
+ },
+ {
+  "id": "a044",
+  "page": 23,
+  "table_named_as": "The following table summarizes revenue by specialized markets:",
+  "question": "In the table under \"The following table summarizes revenue by specialized markets:\", what figure does the document report for \"Compute\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "22,604"
+ },
+ {
+  "id": "a045",
+  "page": 23,
+  "table_named_as": "The following table summarizes revenue by specialized markets:",
+  "question": "In the table under \"The following table summarizes revenue by specialized markets:\", what figure does the document report for \"Compute\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "8,612"
+ },
+ {
+  "id": "a046",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Operating expenses\" under \"Jul 28, 2024\"?",
+  "answer": "3,932"
+ },
+ {
+  "id": "a047",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Net income per diluted share\" under \"Jul 30, 2023\"?",
+  "answer": "0.25"
+ },
+ {
+  "id": "a048",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Operating expenses\" under \"Quarter-over-Quarter Change\"?",
+  "answer": "12"
+ },
+ {
+  "id": "a049",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Net income per diluted share\" under \"Year-over-Year Change\"?",
+  "answer": "168"
+ },
+ {
+  "id": "a050",
+  "page": 31,
+  "table_named_as": "Liquidity and Capital Resources",
+  "question": "In the table under \"Liquidity and Capital Resources\", what figure does the document report for \"Marketable securities\" under \"Jul 28, 2024\"?",
+  "answer": "26,237"
+ },
+ {
+  "id": "a051",
+  "page": 31,
+  "table_named_as": "Liquidity and Capital Resources",
+  "question": "In the table under \"Liquidity and Capital Resources\", what figure does the document report for \"Marketable securities\" under \"Jan 28, 2024\"?",
+  "answer": "18,704"
+ },
+ {
+  "id": "a052",
+  "page": 31,
+  "table_named_as": "Cash, cash equivalents and marketable securities",
+  "question": "In the table under \"Cash, cash equivalents and marketable securities\", what figure does the document report for \"Net cash used in financing activities\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(19,665)"
+ },
+ {
+  "id": "a053",
+  "page": 31,
+  "table_named_as": "Cash, cash equivalents and marketable securities",
+  "question": "In the table under \"Cash, cash equivalents and marketable securities\", what figure does the document report for \"Net cash used in financing activities\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(5,479)"
+ }
+]

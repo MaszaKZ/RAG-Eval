@@ -1,0 +1,22 @@
+[
+ {"id": "a001", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a002", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a003", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a004", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a005", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a006", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a007", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a008", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a009", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a010", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a011", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a012", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a034", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a035", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a036", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a037", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a046", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a047", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a052", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""},
+ {"id": "a053", "figure_ok": true, "label_ok": true, "header_ok": true, "name_ok": true, "unique": true, "note": ""}
+]

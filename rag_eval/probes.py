@@ -92,9 +92,10 @@ def tables(pdf_path=config.PDF_PATH):
                 same = b and len(b["ext"]) == len(figs) and y - b["y"] < 45 and \
                     all(abs(e[1] - f[1]) < 14 for e, f in zip(b["ext"], figs))  # right edges line up
                 if not same:
-                    b = {"first": n, "ext": [[f[0], f[1]] for f in figs], "rows": []}
+                    b = {"first": n, "ext": [[f[0], f[1]] for f in figs], "rows": [], "label_x": lines[n][1][0][0]}
                     blocks.append(b)
                 b["y"] = y
+                b["label_x"] = min(b["label_x"], lines[n][1][0][0])
                 b["ext"] = [[min(e[0], f[0]), max(e[1], f[1])] for e, f in zip(b["ext"], figs)]
                 b["rows"].append((label, [f[2] for f in figs]))
             for b in blocks:
@@ -107,10 +108,16 @@ def tables(pdf_path=config.PDF_PATH):
                 heads = [[] for _ in ext]   # per column: (line, phrase, columns it spans)
                 top = lines[b["first"]][0]
                 clear = True
-                left = min(lo for lo, _ in ext) - 20  # column headers sit over the value columns
-                for n in range(b["first"] - 1, max(-1, b["first"] - 7), -1):
+                # A column header sits over the value columns. It may be wider than a
+                # narrow column of figures and so start to the left of it, but by less
+                # than the distance between two columns; a table title or a line of
+                # prose starts far out over the row labels.
+                rights = [hi for _, hi in b["ext"]]
+                pitch = (rights[-1] - rights[0]) / (len(rights) - 1)
+                left = min(lo for lo, _ in b["ext"]) - pitch
+                for n in range(b["first"] - 1, max(-1, b["first"] - 9), -1):
                     y, ws = lines[n]
-                    if top - y > 70 or len(ws) > 14 or _row(ws):
+                    if top - y > 90 or len(ws) > 14 or _row(ws):
                         break
                     taken = set()
                     for a, z, text in _phrases(ws):
@@ -123,12 +130,32 @@ def tables(pdf_path=config.PDF_PATH):
                             clear = False  # two phrases of one line over the same column
                         taken |= set(over)
                         for k in over:
-                            heads[k].insert(0, (text, len(over)))
+                            heads[k].insert(0, (text, n, (a + z) / 2))
                         if len(over) == 1:
                             ext[over[0]] = [min(ext[over[0]][0], a), max(ext[over[0]][1], z)]
-                # A phrase over every column (a table title, a unit note) tells no
-                # column from another and is not part of any column's header.
-                names = [" ".join(dict.fromkeys(t for t, n in h if n < len(ext) or len(ext) == 1)) for h in heads]
+                # A phrase over every column is kept: in a two-column table the
+                # period ("Six Months Ended") spans both and is still part of the header.
+                # A phrase alone on its line and centred over one column is a spanner
+                # when the columns beside it have nothing above their own lowest
+                # header line: "Three Months Ended" printed once over three date
+                # columns heads all three. It is extended one column each way at a
+                # time, and stops at a column that has an upper header of its own.
+                for line_no in sorted({ln for h in heads for _, ln, _ in h}):
+                    on_line = [(k, t, xc) for k, h in enumerate(heads) for t, ln, xc in h if ln == line_no]
+                    if len(on_line) != 1:
+                        continue
+                    k, text, xc = on_line[0]
+                    lowest = max(ln for _, ln, _ in heads[k])
+                    # centred over the column's own header, not over its right-aligned figures
+                    centre = next(x for _, ln, x in heads[k] if ln == lowest)
+                    if line_no == lowest or abs(xc - centre) > 12:
+                        continue
+                    lo, hi = k - 1, k + 1
+                    while lo >= 0 and hi < len(heads) and all(len({ln for _, ln, _ in heads[c]}) == 1 for c in (lo, hi)):
+                        heads[lo].insert(0, (text, line_no, xc))
+                        heads[hi].insert(0, (text, line_no, xc))
+                        lo, hi = lo - 1, hi + 1
+                names = [" ".join(dict.fromkeys(t for t, _, _ in h)) for h in heads]
                 # Usable only if every column has a header, no two share one, and no
                 # header line was ambiguous about which column a phrase is over.
                 if clear and all(names) and len(set(names)) == len(names):
@@ -230,6 +257,39 @@ def _second_reader():
     return out
 
 
+def _captions(found):
+    """What the page says each table is: the nearest title or paragraph that
+    unstructured places before the table on its page, skipping other tables and
+    anything repeated on three or more pages (running headers). '' when the page
+    has nothing of the kind. Tables are matched to unstructured's by the row
+    labels they share."""
+    from .ingest import _unstructured_tables_elements
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+    els = _unstructured_tables_elements()
+    pages_of = collections.defaultdict(set)
+    for e in els:
+        pages_of[norm(e["text"])].add(e["page"])
+    out = []
+    for t in found:
+        labels = {norm(label) for label, _ in t["rows"]}
+        best, shared = None, 0
+        for n, e in enumerate(els):
+            if e["category"] == "Table" and e["page"] == t["page"]:
+                k = len(labels & {norm(r[0]) for r in e.get("rows") or [] if r})
+                if k > shared:
+                    best, shared = n, k
+        caption = ""
+        for e in reversed(els[:best] if best is not None else []):
+            if e["page"] != t["page"]:
+                break
+            if e["category"] in ("Title", "NarrativeText") and len(pages_of[norm(e["text"])]) < 3 \
+                    and re.search(r"[A-Za-z]{3}", e["text"]):
+                caption = " ".join(e["text"].split()[-18:])
+                break
+        out.append(caption)
+    return out
+
+
 SENTENCE = re.compile(r"(?<=[a-z0-9)%])\. (?=[A-Z])")
 FIGURE = re.compile(r"(?:\$\s?(\d[\d,]*(?:\.\d+)?)(?= (?:million|billion)\b))|(?:\b(\d[\d,]*(?:\.\d+)?)(?=%| ?(?:months|days|years|shares)\b))")
 
@@ -266,6 +326,8 @@ def auto(seed=21, per_table=4):
     norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
     rng = random.Random(seed)
     found, second = tables(), _second_reader()
+    for t, caption in zip(found, _captions(found)):
+        t["caption"] = caption
     values = collections.defaultdict(set)
     for t in found:
         for label, figs in t["rows"]:
@@ -291,12 +353,22 @@ def auto(seed=21, per_table=4):
                     n_agree += 1
                     cells.append((label, header, fig))
         for label, header, fig in rng.sample(cells, min(per_table, len(cells))):
+            # A label that is part of another row's label ("Additions" beside "Net
+            # additions") is exact but does not tell a reader which row is meant.
+            # The question therefore names the table, by the title or lead-in the
+            # page prints above it. Only a probe with neither a table name nor a
+            # label of its own is marked as not specific.
+            own = f" {norm(label)} "
+            alone = not any(lab != norm(label) and own in f" {lab} " for lab in rows_of)
+            where = f'In the table under "{t["caption"]}", what' if t["caption"] else "What"
             items.append({"capability": "cell", "page": t["page"], "table": ti, "answer": fig.strip("$"),
-                          "question": f'What figure does the document report for "{label}" under "{header}"?',
+                          "specific": bool(t["caption"]) or alone, "caption": t["caption"],
+                          "question": f'{where} figure does the document report for "{label}" under "{header}"?',
                           "anchors": [label if len(label.split()) <= 8 else " ".join(label.split()[-8:]), _digits(fig)]})
     with pymupdf.open(config.PDF_PATH) as doc:
         pages = [[b[4] for b in p.get_text("blocks")] for p in doc]
-    for pno, cue, fig, before, after in _cloze(pages, rng):
+    # its own random stream, so the sentences drawn do not depend on the table probes
+    for pno, cue, fig, before, after in _cloze(pages, random.Random(seed + 1)):
         # a run of words next to the figure, as printed, to recognise the passage by
         lead, tail = before.replace("$", " ").split(), after.split()
         phrase = " ".join(lead[-6:]) if len(lead) >= 6 else " ".join(tail[1:7])

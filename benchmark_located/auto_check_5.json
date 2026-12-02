@@ -1,0 +1,142 @@
+[
+ {
+  "id": "a001",
+  "page": 4,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Net change in unrealized gain\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "20"
+ },
+ {
+  "id": "a002",
+  "page": 4,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "6,187"
+ },
+ {
+  "id": "a003",
+  "page": 4,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Total comprehensive income\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "16,764"
+ },
+ {
+  "id": "a004",
+  "page": 4,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income\", what figure does the document report for \"Other comprehensive income (loss), net of tax\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "165"
+ },
+ {
+  "id": "a005",
+  "page": 5,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)\", what figure does the document report for \"Operating lease assets\" under \"Jan 28, 2024\"?",
+  "answer": "1,346"
+ },
+ {
+  "id": "a006",
+  "page": 5,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)\", what figure does the document report for \"Deferred income tax assets\" under \"Jan 28, 2024\"?",
+  "answer": "6,081"
+ },
+ {
+  "id": "a007",
+  "page": 5,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)\", what figure does the document report for \"Property and equipment, net\" under \"Jul 28, 2024\"?",
+  "answer": "4,885"
+ },
+ {
+  "id": "a008",
+  "page": 5,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)\", what figure does the document report for \"Total assets\" under \"Jul 28, 2024\"?",
+  "answer": "85,227"
+ },
+ {
+  "id": "a009",
+  "page": 8,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)\", what figure does the document report for \"Restricted cash, included in prepaid expenses and other current assets\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "99"
+ },
+ {
+  "id": "a010",
+  "page": 8,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)\", what figure does the document report for \"Proceeds from maturities of marketable securities\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "5,111"
+ },
+ {
+  "id": "a011",
+  "page": 8,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)\", what figure does the document report for \"Cash paid for income taxes, net\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "7,449"
+ },
+ {
+  "id": "a012",
+  "page": 8,
+  "table_named_as": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)",
+  "question": "In the table under \"NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)\", what figure does the document report for \"Purchases related to property and equipment and intangible assets\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(537)"
+ },
+ {
+  "id": "a034",
+  "page": 22,
+  "table_named_as": "",
+  "question": "What figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "(163)"
+ },
+ {
+  "id": "a035",
+  "page": 22,
+  "table_named_as": "",
+  "question": "What figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "(280)"
+ },
+ {
+  "id": "a036",
+  "page": 22,
+  "table_named_as": "",
+  "question": "What figure does the document report for \"Acquisition-related and other costs\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(286)"
+ },
+ {
+  "id": "a037",
+  "page": 22,
+  "table_named_as": "",
+  "question": "What figure does the document report for \"Unallocated cost of revenue and operating expenses\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(317)"
+ },
+ {
+  "id": "a046",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Operating expenses\" under \"Three Months Ended Jul 28, 2024\"?",
+  "answer": "3,932"
+ },
+ {
+  "id": "a047",
+  "page": 26,
+  "table_named_as": "Second Quarter of Fiscal Year 2025 Summary",
+  "question": "In the table under \"Second Quarter of Fiscal Year 2025 Summary\", what figure does the document report for \"Net income per diluted share\" under \"Three Months Ended Jul 30, 2023\"?",
+  "answer": "0.25"
+ },
+ {
+  "id": "a052",
+  "page": 31,
+  "table_named_as": "Liquidity and Capital Resources",
+  "question": "In the table under \"Liquidity and Capital Resources\", what figure does the document report for \"Net cash used in financing activities\" under \"Six Months Ended Jul 28, 2024\"?",
+  "answer": "(19,665)"
+ },
+ {
+  "id": "a053",
+  "page": 31,
+  "table_named_as": "Liquidity and Capital Resources",
+  "question": "In the table under \"Liquidity and Capital Resources\", what figure does the document report for \"Net cash used in financing activities\" under \"Six Months Ended Jul 30, 2023\"?",
+  "answer": "(5,479)"
+ }
+]
