@@ -1,0 +1,20 @@
+Place s304
+Page 8 of the document; page image: pages/p008.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(1,287)
+Cash flows from financing activities:
+Proceeds related to employee stock plans
+285 
+247 
+Payments related to repurchases of common stock
+(14,898)
+(3,067)
+Repayment of debt
+(1,250)
+(1,250)
+Payments related to tax on restricted stock units
+(3,389)
+(1,179)

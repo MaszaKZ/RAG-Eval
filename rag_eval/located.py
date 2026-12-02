@@ -163,10 +163,18 @@ Write one file per span, `written/<span id>.json`, in the same folder as the
 MORE = {"body": 120, "exhibits": 60}   # second round of places
 WIDE = {"body": 24, "exhibits": 16}    # runs of consecutive pages
 WIDE_PAGES = 3
+FRESH = {"places": {"body": 60, "exhibits": 25}, "wide": {"body": 8, "exhibits": 6}}  # third round, all test
 
 
-def more(seed=8):
+def fresh(seed=9):
+    """Third round: a test set drawn after the first one was opened up for diagnosis.
+    Every place is 'test2'; nothing in it may be looked at before the system is fixed."""
+    more(seed, FRESH["places"], FRESH["wide"], round_no=3, split="test2")
+
+
+def more(seed=8, places=None, wide_spans=None, round_no=2, split=None):
     """Second round. Places already drawn are left alone; new regions do not overlap them."""
+    places, wide_spans = places or MORE, wide_spans or WIDE
     import pymupdf
     pages = _pages()
     index = json.loads((DIR / "spots.json").read_text(encoding="utf-8"))
@@ -180,7 +188,7 @@ def more(seed=8):
             taken.append((info["page"], first, first + len(region)))
     rng = random.Random(seed)
     new, k = [], len(index)
-    for stratum, n in MORE.items():
+    for stratum, n in places.items():
         nos = [p for p in lines_of if (p >= EXHIBITS_FROM) == (stratum == "exhibits")]
         weights = [len(pages[p - 1]) for p in nos]
         got, tries = [], 0
@@ -196,16 +204,19 @@ def more(seed=8):
                 continue
             got.append((page, first, last))
         rng.shuffle(got)
-        new += [(stratum, p, a, b, "dev" if i < len(got) // 2 else "test") for i, (p, a, b) in enumerate(got)]
+        new += [(stratum, p, a, b, split or ("dev" if i < len(got) // 2 else "test")) for i, (p, a, b) in enumerate(got)]
     wide = []
-    for stratum, n in WIDE.items():
+    old_spans = {v["page"] for v in index.values() if v.get("wide")}
+    n_wide = sum(1 for v in index.values() if v.get("wide"))
+    for stratum, n in wide_spans.items():
         nos = [p for p in lines_of if (p >= EXHIBITS_FROM) == (stratum == "exhibits")]
         starts = [p for p in nos if p + WIDE_PAGES - 1 in nos]
         got = []
         for p in rng.sample(starts, len(starts)):
-            if len(got) < n and all(abs(p - q) >= 2 for q in got):  # spans may share at most one page
+            # spans of one round share at most one page; a span never repeats an earlier one
+            if len(got) < n and p not in old_spans and all(abs(p - q) >= 2 for q in got):
                 got.append(p)
-        wide += [(stratum, p, "dev" if i < len(got) // 2 else "test") for i, p in enumerate(got)]
+        wide += [(stratum, p, split or ("dev" if i < len(got) // 2 else "test")) for i, p in enumerate(got)]
     with pymupdf.open(config.PDF_PATH) as doc:
         def image(page):
             path = DIR / "pages" / f"p{page:03d}.png"
@@ -213,22 +224,22 @@ def more(seed=8):
                 doc[page - 1].get_pixmap(dpi=110).save(path)
 
         (DIR / "pages").mkdir(exist_ok=True)
-        for stratum, page, first, last, split in sorted(new, key=lambda x: (x[1], x[2])):
+        for stratum, page, first, last, split in sorted(new, key=lambda x: (x[1], x[2])):  # noqa: F402
             k += 1
             sid = f"s{k:03d}"
             image(page)
-            index[sid] = {"stratum": stratum, "page": page, "split": split, "probes": False, "round": 2}
+            index[sid] = {"stratum": stratum, "page": page, "split": split, "probes": False, "round": round_no}
             (DIR / "spots" / f"{sid}.txt").write_text(
                 f"Place {sid}\nPage {page} of the document; page image: pages/p{page:03d}.png\n"
                 f"Probes: no\n\nThe region (text as stored in the PDF; see the "
                 f"image for the layout):\n\n" + "\n".join(lines_of[page][first:last]) + "\n", encoding="utf-8")
-        for n, (stratum, page, split) in enumerate(sorted(wide, key=lambda x: x[1]), 1):
+        for n, (stratum, page, split) in enumerate(sorted(wide, key=lambda x: x[1]), n_wide + 1):
             wid = f"w{n:03d}"
             span = list(range(page, page + WIDE_PAGES))
             for q in span:
                 image(q)
             index[wid] = {"stratum": stratum, "page": page, "pages": span, "split": split, "probes": False,
-                          "round": 2, "wide": True}
+                          "round": round_no, "wide": True}
             (DIR / "spots" / f"{wid}.txt").write_text(
                 f"Span {wid}\nPages {span[0]} to {span[-1]} of the document; page images: "
                 + ", ".join(f"pages/p{q:03d}.png" for q in span) + "\n", encoding="utf-8")
@@ -236,14 +247,18 @@ def more(seed=8):
     (DIR / "spots.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
     protocol = json.loads((DIR / "protocol.json").read_text(encoding="utf-8"))
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=config.ROOT).stdout.strip()
-    protocol["round_2"] = {"written": time.strftime("%Y-%m-%d %H:%M:%S"), "seed": seed, "places": MORE,
-                           "wide_spans": WIDE, "wide_pages": WIDE_PAGES, "system_commit": commit,
+    files = ["rag_eval/ingest.py", "rag_eval/retrieve.py", "rag_eval/sections.py", "rag_eval/answer.py",
+             "rag_eval/config.py"]
+    protocol[f"round_{round_no}"] = {"written": time.strftime("%Y-%m-%d %H:%M:%S"), "seed": seed, "places": places,
+                           "wide_spans": wide_spans, "wide_pages": WIDE_PAGES, "system_commit": commit,
+                           "system_files": {f: hashlib.sha256((config.ROOT / f).read_bytes()).hexdigest()[:12]
+                                            for f in files},
                            "rule": "Drawn and split before any of these questions existed. No change is made "
                                    "to the system between scoring their dev half and their test half."}
     (DIR / "protocol.json").write_text(json.dumps(protocol, indent=1), encoding="utf-8")
-    count = lambda rows, part: {s: sum(r[0] == s and r[-1] == part for r in rows) for s in MORE}  # noqa: E731
-    print("new places  dev", count(new, "dev"), "test", count(new, "test"))
-    print("wide spans  dev", count(wide, "dev"), "test", count(wide, "test"))
+    for part in sorted({r[-1] for r in new + wide}):
+        print(part, "places", {s: sum(r[0] == s and r[-1] == part for r in new) for s in places},
+              "wide spans", {s: sum(r[0] == s and r[-1] == part for r in wide) for s in wide_spans})
 
 
 def _norm(s):
@@ -516,6 +531,8 @@ if __name__ == "__main__":
         spots()
     elif cmd == "more":
         more()
+    elif cmd == "fresh":
+        fresh()
     elif cmd == "retrieve":
         retrieve_only(args[0], args[1], int(args[2]) if len(args) > 2 else config.DEFAULT_K,
                       args[3] if len(args) > 3 else "")

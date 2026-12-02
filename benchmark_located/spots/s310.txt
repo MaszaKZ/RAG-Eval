@@ -1,0 +1,20 @@
+Place s310
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+0.25 
+$
+1.27 
+$
+0.33 
+Equity awards excluded from diluted net income per share because their
+effect would have been anti-dilutive
+5 
+104 
+68 
+136 
+(1)    Calculated as net income divided by basic weighted average shares.
+(2)    Calculated as net income divided by diluted weighted average shares.
+11

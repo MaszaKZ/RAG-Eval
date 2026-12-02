@@ -1,0 +1,20 @@
+Place s308
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+8,232 
+Denominator:
+Basic weighted average shares
+24,578 
+24,729 
+24,599 
+24,716 
+Dilutive impact of outstanding equity awards
+270 
+265 
+270 
+232 
+Diluted weighted average shares

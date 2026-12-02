@@ -1,0 +1,20 @@
+Place s286
+Page 3 of the document; page image: pages/p003.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+0.33 
+Diluted
+$
+0.67 
+$
+0.25 
+$
+1.27 
+$
+0.33 
+Weighted average shares used in per share computation:
+Basic
+24,578 

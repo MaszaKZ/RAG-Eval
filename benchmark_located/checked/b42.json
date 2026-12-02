@@ -1,0 +1,12 @@
+{"reviews": [
+ {"n": 402, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 403, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 404, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 405, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 406, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 407, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 408, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 409, "clear": true, "answer_ok": false, "single": true, "absent_ok": true, "premise_ok": true, "valid": false, "note": "The answer and second point say violating a law or regulation applicable to the business counts as Cause, but clause (A) of the definition, which begins at the foot of page 58 and continues onto page 59, requires a \"willful, material violation\"; the qualifier is lost because the item covers only page 59, where the sentence resumes mid-clause."},
+ {"n": 410, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+ {"n": 411, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

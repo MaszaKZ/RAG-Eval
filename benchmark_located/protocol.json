@@ -34,5 +34,36 @@
   "wide_pages": 3,
   "system_commit": "628c5da21a3fe4611e291898ea5d04496fb0ab14",
   "rule": "Drawn and split before any of these questions existed. No change is made to the system between scoring their dev half and their test half."
- }
+ },
+ "round_3": {
+  "written": "2026-12-02 06:21:02",
+  "seed": 9,
+  "places": {
+   "body": 60,
+   "exhibits": 25
+  },
+  "wide_spans": {
+   "body": 8,
+   "exhibits": 6
+  },
+  "wide_pages": 3,
+  "system_commit": "fcdc7606d22e6ff9bbe18197d854e0afedb22344",
+  "system_files": {
+   "rag_eval/ingest.py": "469a68656955",
+   "rag_eval/retrieve.py": "3eb684312571",
+   "rag_eval/sections.py": "5f48d6b1bf2a",
+   "rag_eval/answer.py": "04de3330a8f8",
+   "rag_eval/config.py": "69f39afbe028"
+  },
+  "rule": "All of this round is test2: drawn after the first test half was opened for diagnosis, with the system files fixed at system_files. Scored once.",
+  "exhibit_places": {
+   "seed": 10,
+   "places": {
+    "exhibits": 22
+   },
+   "region_lines": 7,
+   "note": "The exhibits had no room left for 14-line regions that do not overlap earlier ones, so these were drawn with 7-line regions."
+  }
+ },
+ "test_half_opened": "The first test half (split test) was used for diagnosis from 2026-12-02 after it had been scored once; from then on it counts as dev."
 }

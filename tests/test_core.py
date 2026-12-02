@@ -254,16 +254,20 @@ def test_layout_chunks_carry_their_heading_chain():
     doc = build_document(paras)
     enc = tiktoken.get_encoding("cl100k_base")
     chunks = chunk_layout(paras, doc, enc, 100, 200, context=True)
-    b_start = doc.index("Plan B")
-    # "Report" covers the whole document, so it is left out. A chunk that begins
-    # inside a plan names it; the chunk that begins at the top of the document
-    # has no heading above it yet.
+    from rag_eval import config
+    a_start, b_start = doc.index("Plan A"), doc.index("Plan B")
+    # Every chunk names the document. "Report" covers the whole document, so it
+    # is left out. A chunk names each plan it covers: the one it starts in and
+    # any whose heading begins inside it.
     for c in chunks:
         first = c.text.splitlines()[0]
-        if c.start == 0:
-            assert not first.startswith("Context:")
-        else:
-            assert first == ("Context: Plan B" if c.start >= b_start else "Context: Plan A"), (c.start, first)
-    assert sum(c.text.startswith("Context: Plan B") for c in chunks) >= 2
+        assert first.startswith("Context: " + config.DOC_DESCRIPTION)
+        parts = first.split(" | ")[1:]
+        want = [p for p in ("Plan A", "Plan B")
+                if (p == "Plan A" and c.start < b_start and c.end > a_start) or (p == "Plan B" and c.end > b_start)]
+        assert parts == want, (c.start, c.end, first)
     assert all(c.n_tokens <= 200 for c in chunks)
-    assert not any(c.text.startswith("Context:") for c in chunk_layout(paras, doc, enc, 100, 200, context=False))
+    # The context line is a label on top: the chunks are cut in the same places without it.
+    plain = chunk_layout(paras, doc, enc, 100, 200, context=False)
+    assert not any(c.text.startswith("Context:") for c in plain)
+    assert [(c.start, c.end, c.n_tokens) for c in plain] == [(c.start, c.end, c.n_tokens) for c in chunks]

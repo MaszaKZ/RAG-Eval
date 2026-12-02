@@ -1,0 +1,20 @@
+Place s325
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1,173 
+296 
+Deferred revenue (2)
+948 
+764 
+Accrued payroll and related expenses
+941 
+675 
+Product warranty and return provisions
+868 
+415 
+Operating leases
+250 
+228 

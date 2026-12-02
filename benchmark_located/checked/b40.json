@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 382, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 383, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": "Kept valid, with a caveat: the $33,966 million is labelled debt securities in the maturity table on page 14, but the page 12 table shows that total includes $5,252 million of money market funds (the four debt categories alone sum to $28,714 million), while the answer separately calls money market funds Level 1 and lists only four debt types."},
+{"n": 384, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 385, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 386, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 387, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 388, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 389, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 390, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 391, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

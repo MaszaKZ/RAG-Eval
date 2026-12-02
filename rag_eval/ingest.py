@@ -600,21 +600,41 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
             counts[title] = counts.get(title, 0) + end - start
     common = {t for t, n in counts.items() if n >= 0.9 * len(doc)}
 
-    def where(start):
-        """The chain of headings in force where a chunk begins, as a first line.
+    def where(start, end=None):
+        """A first line saying where a chunk is: the document, then the chain of
+        headings it falls under.
+
         A passage inside a long part never repeats the part's name, but a
         question about it usually does; without this line the search matches
-        the name and returns the part's title page."""
-        chain = []
+        the name and returns the part's title page. Two things follow from
+        that reason, and both were wrong in the first version:
+        - the line must be true of the whole chunk. A chunk that runs on past a
+          heading lists the chain of each part it covers, not only the one it
+          starts in;
+        - every chunk names the document. Questions name it too, and if only
+          the chunks whose headings happen to contain the company's name carry
+          it, those chunks are pulled up for every question."""
+        end = start + 1 if end is None else end
+        found, current = [], []
         for pos, titles in chains:
-            if pos > start:
+            if pos >= end:
                 break
-            chain = titles
-        chain = [t for t in chain if t not in common]
-        return ("Context: " + " > ".join(chain) + "\n") if chain else ""
+            if pos <= start:
+                current = titles
+            else:
+                found.append(titles)
+        lines = []
+        for titles in [current] + found:
+            text = " > ".join(t for t in titles if t not in common)
+            if text and text not in lines:
+                lines.append(text)
+        return "Context: " + " | ".join([config.DOC_DESCRIPTION] + lines) + "\n"
 
     # Room left for text once the longest heading chain is in front of it.
-    room = max_tokens - max((len(enc.encode(where(pos))) for pos, _ in chains), default=0)
+    # The 300-500 tokens are counted on the document's own text. The context line
+    # is a label added on top, so the chunks are cut in the same places whether
+    # or not it is there, and the two variants differ in nothing else.
+    room = max_tokens
     pieces = []  # (start, end, page, table, is header)
     for p in paras:
         toks = enc.encode(p.text)
@@ -628,8 +648,8 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
             pieces.append((offset, end, p.page, -1, False))
             offset = end
 
-    def render(group):
-        out, pos, seen = [where(group[0][0])], group[0][0], set()
+    def render(group, label=True):
+        out, pos, seen = [where(group[0][0], group[-1][1]) if chains and label else ""], group[0][0], set()
         for start, _, _, table, is_header in group:
             if table >= 0 and table not in seen:
                 seen.add(table)
@@ -640,7 +660,7 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
         return "".join(out)
 
     def size(group):
-        return len(enc.encode(render(group)))
+        return len(enc.encode(render(group, label=False)))
 
     groups, g = [], []
 
@@ -681,7 +701,7 @@ def chunk_layout(paras, doc, enc, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens
     chunks = []
     for group in groups:
         text = render(group)
-        chunks.append(Chunk(f"c{len(chunks):04d}", text, len(enc.encode(text)),
+        chunks.append(Chunk(f"c{len(chunks):04d}", text, size(group),
                             group[0][0], group[-1][1], group[0][2], group[-1][2]))
     return chunks
 
@@ -752,12 +772,19 @@ def load_chunks(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
         return [Chunk(**json.loads(line)) for line in f]
 
 
-def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, plain=False):
+    """plain=True: the second index kept when RAG_CONTEXT=1, of the same chunks
+    without their context line (see Dense)."""
     import chromadb
     db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
     # Chroma defaults to L2 distance; the assignment asks for cosine.
-    return db.get_or_create_collection(collection_name(min_tokens, max_tokens),
+    return db.get_or_create_collection(collection_name(min_tokens, max_tokens) + ("_plain" if plain else ""),
                                        metadata={"hnsw:space": "cosine"})
+
+
+def strip_context(text):
+    """A chunk's text without the context line RAG_CONTEXT=1 puts in front of it."""
+    return text.split("\n", 1)[-1] if text.startswith("Context: ") else text
 
 
 def chunks_by_title(enc, max_characters=2000, new_after=1600, combine_under=600):
@@ -870,4 +897,14 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
                     "page_start": c.page_start, "page_end": c.page_end} for c in chunks],
     )
     print(f"stored {col.count()} vectors in collection {col.name}")
+    if config.CONTEXT:
+        # The same chunks again, as written. A passage is then found either by
+        # what it says or by where it sits; with only the labelled form, a terse
+        # look-up of a table row loses to passages whose heading has its words.
+        if name + "_plain" in [c.name if hasattr(c, "name") else c for c in db.list_collections()]:
+            db.delete_collection(name + "_plain")
+        plain = get_collection(min_tokens, max_tokens, plain=True)
+        plain.upsert(ids=[c.id for c in chunks], documents=[strip_context(c.text) for c in chunks],
+                     embeddings=llm.embed([strip_context(c.text) for c in chunks]))
+        print(f"stored {plain.count()} vectors in collection {plain.name}")
     return chunks

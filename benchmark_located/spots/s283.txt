@@ -1,0 +1,20 @@
+Place s283
+Page 3 of the document; page image: pages/p003.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+13,507 
+$
+56,084 
+$
+20,699 
+Cost of revenue
+7,466 
+4,045 
+13,105 
+6,589 
+Gross profit
+22,574 
+9,462 
+42,979 

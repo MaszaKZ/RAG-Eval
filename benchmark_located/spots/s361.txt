@@ -1,0 +1,13 @@
+Place s361
+Page 48 of the document; page image: pages/p048.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+its legal counsel, has determined that such Stock Awards are otherwise exempt from Section 409A of the Code, or (iii) the Company, in
+connection with its legal counsel, has determined that such Stock Awards comply with the distribution requirements of Section 409A of the Code.
+(b) Ten Percent Stockholders. A Ten Percent Stockholder will not be granted an Incentive Stock Option unless the exercise price of such
+Option is at least one hundred ten percent (110%) of the Fair Market Value on the date of grant and the Option is not exercisable after the
+expiration of five (5) years from the date of grant.
+(c) Consultants. A Consultant will be eligible for the grant of an Award only if, at the time of grant, a Form S-8 Registration Statement
+under the Securities Act or a successor or similar form under the Securities Act (“Form S-8”) is available to register either the offer or the sale of

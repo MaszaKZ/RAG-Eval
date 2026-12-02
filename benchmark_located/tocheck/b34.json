@@ -1,0 +1,129 @@
+[
+ {
+  "n": 322,
+  "pages": [
+   3
+  ],
+  "question": "How much gross profit did NVIDIA report for the three months ended July 28, 2024, and what was its cost of revenue for that quarter?",
+  "answer": "Gross profit was $22,574 million, after cost of revenue of $7,466 million.",
+  "points": [
+   "Gross profit for the three months ended July 28, 2024 was $22,574 million.",
+   "Cost of revenue for the three months ended July 28, 2024 was $7,466 million."
+  ]
+ },
+ {
+  "n": 323,
+  "pages": [
+   3
+  ],
+  "question": "What did NVIDIA spend on research and development and on selling, general and administrative costs in the quarter ended July 28, 2024, and what did its operating expenses total?",
+  "answer": "Research and development was $3,090 million and sales, general and administrative was $842 million, for total operating expenses of $3,932 million.",
+  "points": [
+   "Research and development expense for the three months ended July 28, 2024 was $3,090 million.",
+   "Sales, general and administrative expense for the three months ended July 28, 2024 was $842 million.",
+   "Total operating expenses for the three months ended July 28, 2024 were $3,932 million."
+  ]
+ },
+ {
+  "n": 324,
+  "pages": [
+   3
+  ],
+  "question": "What was NVIDIA's net income for the quarter ended July 28, 2024, and what did that come to per basic share?",
+  "answer": "Net income was $16,599 million, or $0.68 per basic share.",
+  "points": [
+   "Net income for the three months ended July 28, 2024 was $16,599 million.",
+   "Basic net income per share for the three months ended July 28, 2024 was $0.68."
+  ]
+ },
+ {
+  "n": 325,
+  "pages": [
+   3
+  ],
+  "question": "What were NVIDIA's diluted earnings per share for the three months and for the six months ended July 28, 2024?",
+  "answer": "Diluted net income per share was $0.67 for the three months and $1.27 for the six months ended July 28, 2024.",
+  "points": [
+   "Diluted net income per share for the three months ended July 28, 2024 was $0.67.",
+   "Diluted net income per share for the six months ended July 28, 2024 was $1.27."
+  ]
+ },
+ {
+  "n": 326,
+  "pages": [
+   4
+  ],
+  "question": "For the quarter ended July 28, 2024, how did NVIDIA's cash flow hedges affect other comprehensive income: what was the unrealized gain, what was reclassified for realized losses already in net income, and what was the net change?",
+  "answer": "Cash flow hedges showed a $23 million net change in unrealized gain and a $(8) million reclassification adjustment for net realized loss included in net income, for a net change of $15 million.",
+  "points": [
+   "The net change in unrealized gain on cash flow hedges for the three months ended July 28, 2024 was $23 million.",
+   "The reclassification adjustment for net realized loss included in net income was $(8) million for the three months ended July 28, 2024.",
+   "The net change in unrealized gain (loss) on cash flow hedges for the three months ended July 28, 2024 was $15 million."
+  ]
+ },
+ {
+  "n": 327,
+  "pages": [
+   5
+  ],
+  "question": "How much did NVIDIA hold in cash and cash equivalents and in marketable securities at July 28, 2024, and how did each compare with January 28, 2024?",
+  "answer": "At July 28, 2024 cash and cash equivalents were $8,563 million (up from $7,280 million) and marketable securities were $26,237 million (up from $18,704 million).",
+  "points": [
+   "Cash and cash equivalents were $8,563 million at July 28, 2024.",
+   "Marketable securities were $26,237 million at July 28, 2024.",
+   "Cash and cash equivalents were $7,280 million at January 28, 2024.",
+   "Marketable securities were $18,704 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 328,
+  "pages": [
+   5
+  ],
+  "question": "What were NVIDIA's net property and equipment and its goodwill on the balance sheet at July 28, 2024, compared with January 28, 2024?",
+  "answer": "Property and equipment, net was $4,885 million (vs. $3,914 million) and goodwill was $4,622 million (vs. $4,430 million).",
+  "points": [
+   "Property and equipment, net was $4,885 million at July 28, 2024.",
+   "Goodwill was $4,622 million at July 28, 2024.",
+   "Property and equipment, net was $3,914 million at January 28, 2024.",
+   "Goodwill was $4,430 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 329,
+  "pages": [
+   5
+  ],
+  "question": "How large was NVIDIA's balance sheet in total assets at July 28, 2024, and how much had it grown since January 28, 2024?",
+  "answer": "Total assets were $85,227 million at July 28, 2024, up from $65,728 million at January 28, 2024 (an increase of $19,499 million).",
+  "points": [
+   "Total assets were $85,227 million at July 28, 2024.",
+   "Total assets were $65,728 million at January 28, 2024.",
+   "Total assets increased by about $19.5 billion over the period."
+  ]
+ },
+ {
+  "n": 330,
+  "pages": [
+   5
+  ],
+  "question": "How much long-term debt was on NVIDIA's balance sheet at July 28, 2024, and what were its total liabilities at that date?",
+  "answer": "Long-term debt was $8,461 million and total liabilities were $27,070 million at July 28, 2024.",
+  "points": [
+   "Long-term debt was $8,461 million at July 28, 2024.",
+   "Total liabilities were $27,070 million at July 28, 2024."
+  ]
+ },
+ {
+  "n": 331,
+  "pages": [
+   6
+  ],
+  "question": "In the statement of shareholders' equity for the quarter ended July 28, 2024, how much other comprehensive income was added to equity, and how many shares were issued under stock plans?",
+  "answer": "Other comprehensive income added $165 million to equity, and 38 million shares were issued from stock plans.",
+  "points": [
+   "Other comprehensive income for the three months ended July 28, 2024 was $165 million.",
+   "38 million shares of common stock were issued from stock plans in the three months ended July 28, 2024."
+  ]
+ }
+]

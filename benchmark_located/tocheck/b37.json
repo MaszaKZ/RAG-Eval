@@ -1,0 +1,135 @@
+[
+ {
+  "n": 352,
+  "pages": [
+   13
+  ],
+  "question": "At the end of fiscal 2024 (January 28, 2024), how much did NVIDIA hold in debt issued by U.S. government agencies, and how much of it sat in cash equivalents versus marketable securities?",
+  "answer": "Estimated fair value of $2,333 million (amortized cost $2,326 million), with $89 million reported as cash equivalents and $2,244 million as marketable securities.",
+  "points": [
+   "Debt securities issued by U.S. government agencies had an estimated fair value of $2,333 million at January 28, 2024.",
+   "$89 million was reported as cash equivalents.",
+   "$2,244 million was reported as marketable securities.",
+   "The amortized cost was $2,326 million."
+  ]
+ },
+ {
+  "n": 353,
+  "pages": [
+   13
+  ],
+  "question": "Did NVIDIA own any bonds issued by foreign governments at its January 28, 2024 year-end, and if so how much and how were they classified?",
+  "answer": "Yes: $174 million of foreign government bonds (cost equal to fair value), of which $60 million was reported as cash equivalents and $114 million as marketable securities.",
+  "points": [
+   "Foreign government bonds totalled $174 million at January 28, 2024.",
+   "$60 million was reported as cash equivalents.",
+   "$114 million was reported as marketable securities.",
+   "There was no unrealized gain or loss on them."
+  ]
+ },
+ {
+  "n": 354,
+  "pages": [
+   13
+  ],
+  "question": "As of January 28, 2024, what was the total fair value of NVIDIA's investment securities whose value changes go through other comprehensive income, and how much of that was shown as cash equivalents versus marketable securities?",
+  "answer": "Total estimated fair value was $25,724 million, of which $7,020 million was reported as cash equivalents and $18,704 million as marketable securities.",
+  "points": [
+   "The total estimated fair value at January 28, 2024 was $25,724 million.",
+   "$7,020 million was reported as cash equivalents.",
+   "$18,704 million was reported as marketable securities."
+  ]
+ },
+ {
+  "n": 355,
+  "pages": [
+   13
+  ],
+  "question": "At July 28, 2024, how much of NVIDIA's U.S. government agency debt was worth less than it cost, how big was the paper loss, and how much of it had been underwater for under a year versus a year or more?",
+  "answer": "Agency debt in a loss position had a fair value of $4,888 million with a gross unrealized loss of $10 million: $4,031 million (loss $8 million) for less than 12 months and $857 million (loss $2 million) for 12 months or greater.",
+  "points": [
+   "U.S. government agency debt in an unrealized loss position had a total fair value of $4,888 million at July 28, 2024.",
+   "The total gross unrealized loss on it was $10 million.",
+   "$4,031 million of fair value, with an $8 million loss, had been in a loss position for less than 12 months.",
+   "$857 million of fair value, with a $2 million loss, had been in a loss position for 12 months or greater."
+  ]
+ },
+ {
+  "n": 356,
+  "pages": [
+   14
+  ],
+  "question": "Under which level of the fair value hierarchy does NVIDIA price its certificates of deposit, and what were they worth at July 28, 2024 compared with January 28, 2024?",
+  "answer": "Level 2; $141 million at July 28, 2024 versus $510 million at January 28, 2024.",
+  "points": [
+   "Certificates of deposit are in the Level 2 pricing category.",
+   "Their fair value was $141 million at July 28, 2024.",
+   "Their fair value was $510 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 357,
+  "pages": [
+   14
+  ],
+  "question": "What was the market (fair) value of NVIDIA's notes that mature in 2028 at the end of July 2024, and how had it changed since the January 2024 year-end?",
+  "answer": "The 1.55% Notes Due 2028 had a fair value of $1,126 million at July 28, 2024, up from $1,115 million at January 28, 2024 (Level 2).",
+  "points": [
+   "The fair value of the 1.55% Notes Due 2028 was $1,126 million at July 28, 2024.",
+   "Their fair value was $1,115 million at January 28, 2024.",
+   "They are priced as Level 2."
+  ]
+ },
+ {
+  "n": 358,
+  "pages": [
+   15
+  ],
+  "question": "What was the carrying value of NVIDIA's equity stakes that are not publicly traded at the start of the second quarter of fiscal 2025, and what was it at the start of the same quarter a year earlier?",
+  "answer": "$1,463 million at the beginning of the three months ended July 28, 2024, versus $496 million at the beginning of the three months ended July 30, 2023.",
+  "points": [
+   "The beginning-of-period balance of non-marketable equity securities for the three months ended July 28, 2024 was $1,463 million.",
+   "The beginning-of-period balance for the three months ended July 30, 2023 was $496 million."
+  ]
+ },
+ {
+  "n": 359,
+  "pages": [
+   15
+  ],
+  "question": "How much were the intangible assets NVIDIA picked up through acquisitions carried at, after amortization, at July 28, 2024, and how does that compare with January 28, 2024?",
+  "answer": "Net carrying amount of $776 million at July 28, 2024 (gross $2,752 million less $1,976 million accumulated amortization), down from $922 million at January 28, 2024 (gross $2,642 million less $1,720 million).",
+  "points": [
+   "The net carrying amount of acquisition-related intangible assets was $776 million at July 28, 2024.",
+   "The net carrying amount was $922 million at January 28, 2024.",
+   "At July 28, 2024 the gross carrying amount was $2,752 million and accumulated amortization was $1,976 million.",
+   "At January 28, 2024 the gross carrying amount was $2,642 million and accumulated amortization was $1,720 million."
+  ]
+ },
+ {
+  "n": 360,
+  "pages": [
+   15
+  ],
+  "question": "How much amortization did NVIDIA expense on its intangible assets in the second quarter and first half of fiscal 2025, and what were the comparable amounts in fiscal 2024?",
+  "answer": "$146 million for the second quarter and $289 million for the first half of fiscal 2025; $146 million and $327 million for the same periods of fiscal 2024.",
+  "points": [
+   "Amortization expense on intangible assets was $146 million for the second quarter of fiscal 2025.",
+   "Amortization expense on intangible assets was $289 million for the first half of fiscal 2025.",
+   "For fiscal 2024 it was $146 million for the second quarter and $327 million for the first half."
+  ]
+ },
+ {
+  "n": 361,
+  "pages": [
+   15
+  ],
+  "question": "How much amortization of its existing intangible assets does NVIDIA expect to book in the remainder of fiscal 2025 and in each of fiscal 2026 and 2027?",
+  "answer": "$295 million in the remainder of fiscal 2025 (excluding the first half), $304 million in fiscal 2026 and $192 million in fiscal 2027.",
+  "points": [
+   "Estimated amortization expense for fiscal 2025, excluding the first half, is $295 million.",
+   "Estimated amortization expense for fiscal 2026 is $304 million.",
+   "Estimated amortization expense for fiscal 2027 is $192 million."
+  ]
+ }
+]

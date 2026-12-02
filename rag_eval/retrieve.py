@@ -30,6 +30,18 @@ class Dense:
                           "scale, so the same number keeps a different share of passages. Set "
                           "RAG_THRESHOLD for this model.")
         self.dims = int(os.environ.get("RAG_EMBED_DIMS", "0"))
+        self.two = None
+        if config.CONTEXT and not self.dims:
+            # Two indexes of the same chunks, with and without the context line.
+            # A chunk scores the better of the two (searched exactly, in memory).
+            mats = []
+            for plain in (False, True):
+                got = get_collection(min_tokens, max_tokens, plain=plain).get(include=["embeddings"])
+                order = np.argsort(got["ids"])
+                m = np.array(got["embeddings"])[order]
+                mats.append(m / np.linalg.norm(m, axis=1, keepdims=True))
+                self.ids = [got["ids"][i] for i in order]
+            self.two = mats
         if self.dims:
             # Shortened embeddings (OpenAI text-embedding-3): keep the first
             # `dims` values and renormalize; search exactly with numpy.
@@ -40,6 +52,12 @@ class Dense:
 
     def search(self, query, k):
         vec = llm.embed([translate(query)])[0]
+        if self.two:
+            q = np.array(vec)
+            q = q / np.linalg.norm(q)
+            sims = np.maximum(self.two[0] @ q, self.two[1] @ q)
+            order = np.argsort(-sims)[:k]
+            return [(self.ids[i], float(sims[i])) for i in order]
         if self.dims:
             q = np.array(vec[: self.dims])
             sims = self.mat @ (q / np.linalg.norm(q))

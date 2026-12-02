@@ -1,0 +1,20 @@
+Place s291
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Total current liabilities
+13,969 
+10,631 
+Long-term debt
+8,461 
+8,459 
+Long-term operating lease liabilities
+1,304 
+1,119 
+Other long-term liabilities
+3,336 
+2,541 
+Total liabilities
+27,070 

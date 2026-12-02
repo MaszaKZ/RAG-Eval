@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 332, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 333, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 334, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 335, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 336, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 337, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 338, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 339, "clear": true, "answer_ok": true, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "The buyback figure of $15,063 million matches the equity statement on page 7, but the cash flow statement on page 8 gives payments related to repurchases of common stock of $14,898 million for the same six months, an equally defensible answer to 'how much did NVIDIA return to shareholders through share buybacks'."},
+{"n": 340, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 341, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

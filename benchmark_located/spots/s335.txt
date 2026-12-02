@@ -1,0 +1,20 @@
+Place s335
+Page 23 of the document; page image: pages/p023.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA Corporation and Subsidiaries
+Notes to Condensed Consolidated Financial Statements (Continued)
+(Unaudited)
+The following table summarizes revenue by specialized markets:
+Three Months Ended
+Six Months Ended
+Jul 28, 2024
+Jul 30, 2023
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Revenue:
+Data Center
+$

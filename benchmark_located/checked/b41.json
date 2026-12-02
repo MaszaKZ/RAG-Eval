@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 392, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 393, "clear": true, "answer_ok": false, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "The answer says vesting accelerates on a change in control only if an award or other written agreement provides for it, but Section 9(d)(i)-(ii) on pages 56-57 (outside the item's pages) says awards may be assumed, continued or substituted and that unassumed awards held by current participants are accelerated in full by the plan itself; the five-business-day notice and termination without acceleration on page 58 apply only to unassumed awards held by persons other than current participants."},
+{"n": 394, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 395, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 396, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 397, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 398, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 399, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 400, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 401, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

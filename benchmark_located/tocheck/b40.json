@@ -1,0 +1,196 @@
+[
+ {
+  "n": 382,
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "question": "In the first half of fiscal 2025, how much cash did NVIDIA's operations bring in, how much of it went to buying back shares, paying dividends and covering tax on employee stock awards, and what did all this do to shareholders' equity and the share count?",
+  "answer": "Operations provided $29,833 million of cash in the six months ended July 28, 2024 (net income $31,480 million). Financing activities used $19,665 million: $14,898 million paid for share repurchases, $3,389 million paid for tax withholding on vesting restricted stock units, $344 million of dividends ($0.014 per share) and $1,250 million of debt repaid, partly offset by $285 million from employee stock plans. In the equity statement the repurchases took 162 million shares and $15,063 million out of equity, yet total shareholders' equity still rose from $42,978 million to $58,157 million because of net income, and shares outstanding fell from 24,643 million to 24,562 million. All share and per-share figures are restated for the ten-for-one stock split effected in June 2024.",
+  "points": [
+   "Net cash provided by operating activities in the first half of fiscal 2025 was $29,833 million.",
+   "Payments for repurchases of common stock were $14,898 million in cash, with repurchases reducing equity by $15,063 million for 162 million shares.",
+   "Dividends paid were $344 million, or $0.014 per share.",
+   "Payments for tax withholding on vesting restricted stock units were $3,389 million.",
+   "Net cash used in financing activities was $19,665 million, which also included $1,250 million of debt repayment.",
+   "Total shareholders' equity rose from $42,978 million to $58,157 million, driven by net income of $31,480 million.",
+   "Share and per-share amounts are retrospectively adjusted for the ten-for-one stock split."
+  ]
+ },
+ {
+  "n": 383,
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "question": "How does NVIDIA value the debt securities and the stakes in other companies that it holds, how large were those holdings at the end of the second quarter of fiscal 2025, and how exposed are they to losses?",
+  "answer": "Fair values come from quoted market prices of identical assets or market prices of similar assets in active markets: money market funds and publicly-held equity securities are Level 1, and debt securities (Treasuries, corporate debt, agency debt, certificates of deposit) are Level 2. Debt securities had a fair value of $33,966 million at July 28, 2024 (up from $25,724 million at January 28, 2024), all maturing within five years: $15,532 million in under one year and $18,434 million in one to five years. Gross unrealized losses on them were only $19 million, on securities with a fair value of $9,781 million, driven mainly by changes in interest rates. Stakes in privately held companies (non-marketable equity securities) sit in long-term other assets under the measurement alternative, with gains and losses going to other income and expense; they grew from $1,321 million to $1,819 million in the first half, through $421 million of net additions, $92 million of unrealized gains and $15 million of impairments and unrealized losses. Publicly-held equity securities of $419 million were moved into marketable securities in the second quarter.",
+  "points": [
+   "Fair value is determined from quoted market prices of identical assets or market prices of similar assets from active markets.",
+   "Money market funds and publicly-held equity securities are Level 1, while debt securities are Level 2.",
+   "Debt securities had an estimated fair value of $33,966 million at July 28, 2024, all due within five years ($15,532 million within one year and $18,434 million in one to five years).",
+   "Gross unrealized losses on debt securities were $19 million at July 28, 2024, driven primarily by changes in interest rates.",
+   "Non-marketable equity securities, mainly investments in privately held companies, are recorded in long-term other assets and valued under the measurement alternative.",
+   "The non-marketable equity securities balance rose from $1,321 million to $1,819 million in the first half of fiscal 2025, including $421 million of net additions.",
+   "Publicly-held equity securities of $419 million were classified in marketable securities in the second quarter of fiscal 2025."
+  ]
+ },
+ {
+  "n": 384,
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "question": "What debt, purchase commitments and other obligations such as deferred revenue and product warranties was NVIDIA carrying at July 28, 2024, and when do the commitments fall due?",
+  "answer": "Long-term debt had a net carrying amount of $8,461 million, made up of unsecured senior notes maturing from 2026 to 2060; the $1,250 million of 0.584% Notes Due 2024 was repaid in the second quarter of fiscal 2025, and nothing was outstanding under the $575 million commercial paper program. Purchase commitments totaled $39,781 million: $27.8 billion of inventory purchase and long-term supply and capacity obligations (up on Hopper and Blackwell commitments) and $12.0 billion of other obligations, including $9.8 billion of multi-year cloud service agreements. Most falls due soon: $21,934 million in the rest of fiscal 2025 and $10,671 million in fiscal 2026. Deferred revenue stood at $1,721 million (up from $1,337 million at the start of the year) and the product warranty liability was $741 million, up from $306 million at January 28, 2024. No liability is recorded for indemnities.",
+  "points": [
+   "Long-term debt had a net carrying amount of $8,461 million at July 28, 2024, in notes due between 2026 and 2060.",
+   "The 0.584% Notes Due 2024 ($1,250 million) were repaid in the second quarter of fiscal 2025.",
+   "No commercial paper was outstanding under the $575 million program.",
+   "Inventory purchase and long-term supply and capacity obligations were $27.8 billion, and other non-inventory purchase obligations were $12.0 billion including $9.8 billion of multi-year cloud service agreements.",
+   "Total future purchase commitments were $39,781 million, of which $21,934 million falls in the remainder of fiscal 2025 and $10,671 million in fiscal 2026.",
+   "The product warranty liability was $741 million, up from $306 million at January 28, 2024.",
+   "Deferred revenue was $1,721 million at the end of the period."
+  ]
+ },
+ {
+  "n": 385,
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "question": "Where did NVIDIA's revenue come from in the second quarter of fiscal 2025, looked at by business segment, end market, country and major customer, and how did that compare with the same quarter a year earlier?",
+  "answer": "Of $30,040 million of revenue (up from $13,507 million), the Compute & Networking segment brought in $26,446 million (up from $10,402 million) and Graphics $3,594 million (up from $3,105 million); segment operating income was $18,848 million and $1,369 million. By market, Data Center was $26,272 million (Compute $22,604 million, Networking $3,668 million) against $10,323 million a year earlier, Gaming $2,880 million, Professional Visualization $454 million, Automotive $346 million and OEM and Other $88 million. By customer billing location, the United States accounted for $13,022 million, Taiwan $5,740 million, Singapore $5,622 million, China including Hong Kong $3,667 million and other countries $1,989 million; billing location can differ from where the end customer is, and most Singapore-billed shipments went elsewhere. Four direct customers each made up 10% or more of revenue (14%, 11%, 11% and 10%), all mainly in Compute & Networking.",
+  "points": [
+   "Total revenue was $30,040 million, up from $13,507 million in the second quarter of fiscal 2024.",
+   "Compute & Networking revenue was $26,446 million and Graphics revenue was $3,594 million.",
+   "Data Center revenue was $26,272 million, up from $10,323 million, made up of $22,604 million of Compute and $3,668 million of Networking.",
+   "Gaming revenue was $2,880 million, Professional Visualization $454 million, Automotive $346 million and OEM and Other $88 million.",
+   "By billing location the United States was the largest at $13,022 million, followed by Taiwan at $5,740 million, Singapore at $5,622 million and China including Hong Kong at $3,667 million.",
+   "Geographic revenue is based on the customer's billing location, which may differ from the end customer and shipping location, as with Singapore.",
+   "Four direct customers each represented 10% or more of quarterly revenue (14%, 11%, 11% and 10%), primarily attributable to Compute & Networking."
+  ]
+ },
+ {
+  "n": 386,
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "question": "What does NVIDIA say is driving its growth going into the second half of fiscal 2025, and what challenges does it flag around supply, new product launches and export restrictions?",
+  "answer": "Growth is being driven by data center compute and networking platforms for accelerated computing and AI: Data Center revenue was $26,272 million in the second quarter against $10,323 million a year earlier. Hopper demand is strong and its shipments are expected to rise in the second half; Blackwell samples shipped in the second quarter, production ramps in the fourth quarter after a GPU mask change to improve yield, and several billion dollars of Blackwell revenue is expected in the fourth quarter. The challenges are: demand estimates may be wrong while NVIDIA keeps adding supply and capacity, including prepaid manufacturing and capacity agreements, which adds supply-chain complexity and risks inventory provisions or impairments; a faster cadence of a new Data Center GPU architecture each year makes transitions harder, and second-quarter gross margin was already hurt by inventory provisions for low-yielding Blackwell material; and U.S. export licensing requirements, in place since August 2022 and widened in October 2023 to China and Country Groups D1, D4 and D5, mean no licenses have been received to ship restricted products to China. NVIDIA has ramped products designed specifically for China that need no license, and China Data Center revenue grew sequentially but remains below pre-October 2023 levels as a share of Data Center revenue; further rule changes could shut it out of all or part of the China market.",
+  "points": [
+   "Revenue growth was driven by data center compute and networking platforms for accelerated computing and AI, with Data Center revenue of $26,272 million in the second quarter of fiscal 2025.",
+   "Hopper demand is strong and its shipments are expected to increase in the second half of fiscal 2025.",
+   "Blackwell production ramp is scheduled to begin in the fourth quarter of fiscal 2025, when several billion dollars of Blackwell revenue is expected, after a mask change to improve production yield.",
+   "NVIDIA is increasing supply and capacity purchases, including prepaid manufacturing and capacity agreements, which may lead to inventory provisions or impairments if commitments exceed demand.",
+   "NVIDIA has moved to a cadence of a new Data Center GPU computing architecture each year, which increases transition complexity.",
+   "Second-quarter gross margins were negatively impacted by inventory provisions for low-yielding Blackwell material.",
+   "U.S. government export licensing requirements restrict sales of certain products to China and other countries, and NVIDIA has not received licenses to ship the restricted products to China.",
+   "NVIDIA ramped products designed for China that need no export license, and China Data Center revenue grew sequentially but remains below pre-October 2023 levels as a percentage of Data Center revenue."
+  ]
+ },
+ {
+  "n": 387,
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "question": "Why did NVIDIA's revenue, gross margin, operating expenses and operating income change in the second quarter of fiscal 2025 compared with the same quarter a year earlier?",
+  "answer": "Revenue rose 122%, by $16,533 million to $30,040 million. Compute & Networking grew 154% to $26,446 million on Data Center computing and networking for accelerated computing and AI: GPU computing revenue grew 166% on demand for the Hopper platform and networking 114% on InfiniBand and Ethernet for AI. Graphics grew 16% to $3,594 million on GeForce RTX 40 Series GPUs. Gross margin rose to 75.1% from 70.1% mainly because of Data Center revenue growth, despite $908 million of inventory provisions, mostly for low-yielding Blackwell material, which net of releases cost 2.7 points. Operating expenses rose 48% to $3,932 million but fell to 13.1% of revenue from 19.8%: research and development rose 51% to $3,090 million on compensation (employee growth and pay increases) and compute and infrastructure, and sales, general and administrative rose 35% to $842 million on compensation. Operating income rose 174% to $18,642 million, and other income, net rose to $572 million on higher interest income and equity investment gains.",
+  "points": [
+   "Total revenue rose 122% to $30,040 million, an increase of $16,533 million.",
+   "Compute & Networking revenue grew 154% to $26,446 million, driven by Data Center computing and networking, with GPU computing up 166% on Hopper demand and networking up 114%.",
+   "Graphics revenue grew 16% to $3,594 million, led by GeForce RTX 40 Series GPUs.",
+   "Gross margin increased to 75.1% from 70.1%, primarily due to strong Data Center revenue growth.",
+   "Inventory provisions of $908 million, primarily for low-yielding Blackwell material, had a net unfavorable gross margin impact of 2.7%.",
+   "Operating expenses rose 48% to $3,932 million, with research and development up 51% to $3,090 million on compensation and compute and infrastructure investments.",
+   "Operating expenses fell as a share of revenue to 13.1% from 19.8%.",
+   "Operating income rose 174% to $18,642 million."
+  ]
+ },
+ {
+  "n": 388,
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "question": "Why does NVIDIA say it could end up with too little or too much product compared with what customers want, and what does it say the consequences are in each case?",
+  "answer": "NVIDIA relies on third parties to manufacture and assemble its products, has long manufacturing lead times (which have exceeded 12 months) and is not given guaranteed wafer, component or capacity supply, so it must build inventory and commit to supply ahead of demand it has to estimate. It has paid premiums and deposits and entered prepaid manufacturing and capacity agreements to secure supply, and may be unable to cut those commitments if revenue falls. Demand is hard to forecast because of many factors: product cycles and transitions (a new Data Center architecture each year), competitors, economic conditions, data center capacity or energy availability, government actions such as export controls, the unknown trajectory of generative AI demand, unexpected uses such as cryptocurrency mining, sales through many indirect channel partners, and geopolitical tension involving Taiwan and China. If it underestimates demand, foundry partners and contract manufacturers may not be able to raise output, so it cannot fill orders and could lose revenue, market share, customer relationships and reputation. If it overestimates, it may be unable to reduce inventory or purchase commitments, and has had lower average selling prices, inventory write-downs, cancellation penalties and impairments, which hurt gross margins, and this risk grows as purchase obligations and prepaids grow.",
+  "points": [
+   "NVIDIA uses third parties to manufacture its products, has long manufacturing lead times and is not provided guaranteed wafer, component or capacity supply.",
+   "It builds inventory and makes supply and capacity commitments in advance of demand, including paying premiums, deposits and prepaid manufacturing and capacity agreements, and may be unable to reduce them if demand falls.",
+   "Demand is hard to estimate because of factors such as product transitions, competitors, economic conditions, government actions such as export controls, and uncertain demand for AI.",
+   "If demand is underestimated, NVIDIA may not get enough supply to fill orders and could lose revenue, market share and customer relationships.",
+   "If demand is overestimated, NVIDIA may be unable to reduce inventory or purchase commitments and has incurred inventory write-downs, cancellation penalties, impairments and lower selling prices.",
+   "Unexpected uses of GPUs such as cryptocurrency mining have caused spikes and drops in demand that are hard to forecast.",
+   "Geopolitical tensions involving Taiwan and China, where suppliers and much revenue are located, could disrupt supply.",
+   "Lead times for certain supply have extended to more than 12 months."
+  ]
+ },
+ {
+  "n": 389,
+  "pages": [
+   36,
+   37,
+   38
+  ],
+  "question": "What does NVIDIA say could stop it from selling to its customers, from its reliance on a small number of buyers to regulation and export controls, and what effects of these has it already seen?",
+  "answer": "NVIDIA gets a significant amount of revenue from a limited number of partners and distributors: four direct customers made up 14%, 11%, 11% and 10% of second-quarter fiscal 2025 revenue, and two indirect customers buying through system integrators and distributors are each estimated at 10% or more, all in Compute & Networking. Because sales are mostly on purchase orders, customers can cancel or delay with little notice, and losing a large customer or being barred from selling to one by trade restrictions would hurt results. It is also subject to a wide range of laws, and its position in AI has drawn regulators' attention worldwide, including information requests from the French Competition Authority and regulators in the EU, U.S., U.K., China and South Korea, and AI rules such as the EU AI Act adopted in June 2024. U.S. export controls on AI chips have been tightened repeatedly: licensing requirements from the third quarter of fiscal 2023 covering A100 and H100 for China and Russia, extended in October 2023 to China and Country Groups D1, D4 and D5 for products including A100, A800, H100, H800, L4, L40, L40S and RTX 4090. NVIDIA has not received licenses to ship these restricted products to China, has moved some testing, validation, supply and distribution operations out of China and Hong Kong, and has added products that do not require a license; further controls could reduce demand, leave excess inventory and put it at a competitive disadvantage.",
+  "points": [
+   "NVIDIA receives a significant amount of its revenue from a limited number of customers, with four direct customers at 14%, 11%, 11% and 10% of second-quarter fiscal 2025 revenue.",
+   "Two indirect customers buying through system integrators and distributors are each estimated to represent 10% or more of second-quarter revenue.",
+   "Customers buy mostly on purchase orders and can cancel, change or delay with little notice, so losing or being prevented from selling to a large customer would harm results.",
+   "NVIDIA's position in AI has brought regulatory scrutiny worldwide, including information requests from the French Competition Authority and regulators in the EU, U.S., U.K., China and South Korea, and AI regulation such as the EU AI Act.",
+   "U.S. export licensing requirements restrict exports of products such as A100 and H100 to China and Russia and, since October 2023, exports of products above performance thresholds to China and Country Groups D1, D4 and D5.",
+   "NVIDIA has not received licenses to ship the restricted products to China.",
+   "In response NVIDIA moved some testing, validation, supply and distribution operations out of China and Hong Kong and expanded its Data Center portfolio with products not requiring a license."
+  ]
+ },
+ {
+  "n": 390,
+  "pages": [
+   46,
+   47,
+   48
+  ],
+  "question": "Under NVIDIA's equity incentive plan, how many shares can be issued, which shares return to the pool, what caps apply to awards and to any one person in a year, and who is allowed to receive which kinds of award?",
+  "answer": "The plan reserve is capped at 10,289,710,640 shares of common stock, built up from the 152,767,766 shares approved in 2007 plus later stockholder-approved additions and stock-split adjustments, the largest being 9,260,739,576 shares added for the 10-for-1 split effective June 7, 2024. Shares under awards that expire, are forfeited or repurchased, or are settled in cash revert to the reserve, but shares withheld to pay an exercise price or taxes, tendered for those purposes, or bought back on the market with exercise proceeds do not. At most 10,000,000,000 shares may be issued through incentive stock options. In any fiscal year one participant may not receive options, stock appreciation rights and similar awards covering more than 80,000,000 shares, performance stock awards covering more than 80,000,000 shares, or performance cash awards worth more than $6,000,000. Incentive stock options may go only to employees of the company or its parent or subsidiary corporations, and a ten percent stockholder may get one only at an exercise price of at least 110% of fair market value with a five-year limit; other awards may go to employees, directors and consultants, with consultants eligible only if a Form S-8 is available.",
+  "points": [
+   "The aggregate number of shares that may be issued under the plan will not exceed 10,289,710,640.",
+   "The reserve includes 9,260,739,576 shares added to reflect the 10-for-1 stock split effective June 7, 2024.",
+   "Shares from awards that expire, are forfeited or repurchased, or are settled in cash return to the reserve, while shares withheld or tendered for exercise price or taxes, or repurchased with exercise proceeds, do not.",
+   "No more than 10,000,000,000 shares may be issued on exercise of incentive stock options.",
+   "In a fiscal year no participant may be granted options or SARs covering more than 80,000,000 shares, performance stock awards covering more than 80,000,000 shares, or performance cash awards of more than $6,000,000.",
+   "Incentive stock options may be granted only to employees, while other stock awards may be granted to employees, directors and consultants.",
+   "A ten percent stockholder may receive an incentive stock option only with an exercise price of at least 110% of fair market value and a term of no more than five years."
+  ]
+ },
+ {
+  "n": 391,
+  "pages": [
+   48,
+   49,
+   50
+  ],
+  "question": "What terms govern stock options and stock appreciation rights under NVIDIA's equity incentive plan, including how long they last, their exercise price, how they can be paid for and transferred, and what happens to them when the holder leaves the company, becomes disabled, dies or is dismissed for cause?",
+  "answer": "An option or SAR cannot be exercised more than ten years after grant, and its exercise or strike price cannot be below fair market value on the grant date (for an incentive stock option held by a ten percent stockholder, at least 110% of fair market value and a five-year limit). Options may be paid for in cash, check or similar transfer, through a Regulation T broker program, by net exercise for nonstatutory options, or by other legal consideration the board accepts. They are generally not transferable except by will or the laws of descent and distribution, though the board may allow transfers, and transfers under domestic relations orders and beneficiary designations are permitted with approval. Vesting may be in periodic installments, and death in service makes the award fully vested and exercisable. Unless an award agreement says otherwise, after service ends for reasons other than cause, death or disability the vested award can be exercised for 90 days; after disability, for 12 months; after death, for 18 months; in each case never beyond the award's term. On termination for cause the award terminates immediately.",
+  "points": [
+   "No option or SAR is exercisable after ten years from its grant date.",
+   "The exercise or strike price may not be less than fair market value on the date of grant.",
+   "Options may be paid for by cash or check, a Regulation T broker program, net exercise for nonstatutory options, or other legal consideration acceptable to the board.",
+   "Options and SARs are generally not transferable except by will or the laws of descent and distribution, with exceptions for domestic relations orders and beneficiary designations.",
+   "If service ends for reasons other than cause, death or disability, the award may be exercised only within 90 days, or until its term expires if earlier.",
+   "After termination due to disability the exercise period is 12 months, and after death it is 18 months.",
+   "If service terminates because of death, the option or SAR becomes fully vested and exercisable.",
+   "On termination for cause the option or SAR terminates immediately."
+  ]
+ }
+]

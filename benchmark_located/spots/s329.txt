@@ -1,0 +1,20 @@
+Place s329
+Page 18 of the document; page image: pages/p018.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA Corporation and Subsidiaries
+Notes to Condensed Consolidated Financial Statements (Continued)
+(Unaudited)
+Note 11 - Debt
+Long-Term Debt
+Expected
+Remaining Term
+(years)
+Effective
+Interest Rate
+Carrying Value at
+Jul 28, 2024
+Jan 28, 2024
+(In millions)

@@ -1,0 +1,20 @@
+Place s327
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+697 
+462 
+Other
+196 
+145 
+Total other long-term liabilities
+$
+3,336 
+$
+2,541 
+(1)    Income tax payable is comprised of the long-term portion of the one-time transition tax payable, unrecognized tax benefits, and related interest and penalties.
+(2)    Deferred revenue includes unearned revenue related to hardware support and software support.
+Deferred Revenue
+The following table shows the changes in short and long term deferred revenue during the first half of fiscal years 2025 and 2024:

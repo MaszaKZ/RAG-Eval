@@ -1,0 +1,20 @@
+Place s287
+Page 4 of the document; page image: pages/p004.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Net change in unrealized gain
+23 
+22 
+20 
+8 
+Reclassification adjustments for net realized loss included in net
+income
+(8)
+(12)
+(13)
+(23)
+Net change in unrealized gain (loss)
+15 
+10 

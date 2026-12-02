@@ -1,0 +1,13 @@
+Place s378
+Page 72 of the document; page image: pages/p072.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Section 11(a) relating to Capitalization Adjustments, stockholder approval will be required for any amendment of the Plan for which stockholder
+approval is required by applicable law or listing requirements, including any amendment that either (i) materially increases the number of shares
+of Common Stock available for issuance under the Plan, (ii) materially expands the class of individuals eligible to become Participants and
+receive Purchase Rights, (iii) materially increases the benefits accruing to Participants under the Plan or materially reduces the price at which
+shares of Common Stock may be purchased under the Plan, (iv) materially extends the term of the Plan, or (v) expands the types of awards
+available for issuance under the Plan, but in each of (i) through (v) above only to the extent stockholder approval is required by applicable law or
+listing requirements.

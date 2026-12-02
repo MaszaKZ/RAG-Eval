@@ -1,0 +1,130 @@
+[
+ {
+  "n": 332,
+  "pages": [
+   6
+  ],
+  "question": "How much did NVIDIA pay out in cash dividends during the quarter ended July 28, 2024, and what was the dividend per share?",
+  "answer": "It declared and paid $246 million in cash dividends, $0.01 per common share.",
+  "points": [
+   "Cash dividends declared and paid in the three months ended July 28, 2024 totaled $246 million.",
+   "The dividend was $0.01 per common share."
+  ]
+ },
+ {
+  "n": 333,
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at April 30, 2023, the start of its second quarter of fiscal 2024, and how much of that was retained earnings?",
+  "answer": "Total shareholders' equity was $24,520 million at April 30, 2023, of which retained earnings were $12,115 million.",
+  "points": [
+   "Total shareholders' equity was $24,520 million at April 30, 2023.",
+   "Retained earnings were $12,115 million at April 30, 2023."
+  ]
+ },
+ {
+  "n": 334,
+  "pages": [
+   6
+  ],
+  "question": "In the quarter ended July 30, 2023, did other comprehensive income add to or reduce NVIDIA's shareholders' equity, by how much, and how many shares were issued from stock plans in that quarter?",
+  "answer": "There was an other comprehensive loss of $1 million, reducing equity, and 52 million shares were issued from stock plans (adding $1 million).",
+  "points": [
+   "NVIDIA recorded an other comprehensive loss of $1 million in the three months ended July 30, 2023.",
+   "52 million shares of common stock were issued from stock plans in the three months ended July 30, 2023.",
+   "The stock plan issuances added $1 million to equity."
+  ]
+ },
+ {
+  "n": 335,
+  "pages": [
+   6
+  ],
+  "question": "For the quarter ended July 30, 2023, how much did NVIDIA pay in cash dividends and at what rate per share, and how much stock-based compensation was added to equity?",
+  "answer": "Cash dividends were $99 million ($0.004 per common share), and stock-based compensation added $848 million to equity.",
+  "points": [
+   "Cash dividends declared and paid in the three months ended July 30, 2023 were $99 million.",
+   "The dividend was $0.004 per common share.",
+   "Stock-based compensation recorded in equity for the three months ended July 30, 2023 was $848 million."
+  ]
+ },
+ {
+  "n": 336,
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at July 30, 2023, and how many common shares were outstanding then?",
+  "answer": "Total shareholders' equity was $27,501 million, with 24,692 million common shares outstanding.",
+  "points": [
+   "Total shareholders' equity was $27,501 million at July 30, 2023.",
+   "24,692 million shares of common stock were outstanding at July 30, 2023."
+  ]
+ },
+ {
+  "n": 337,
+  "pages": [
+   7
+  ],
+  "question": "Which components of equity does NVIDIA's year-to-date (six-month) statement of changes in shareholders' equity break out, and which two periods does it cover?",
+  "answer": "It covers the six months ended July 28, 2024 and July 30, 2023 and breaks equity into common stock outstanding (shares and amount), additional paid-in capital, accumulated other comprehensive income (loss), retained earnings and total shareholders' equity.",
+  "points": [
+   "The statement covers the six months ended July 28, 2024 and July 30, 2023.",
+   "It has columns for common stock outstanding and additional paid-in capital.",
+   "It has columns for accumulated other comprehensive income (loss) and retained earnings.",
+   "It has a column for total shareholders' equity.",
+   "The statement is unaudited."
+  ]
+ },
+ {
+  "n": 338,
+  "pages": [
+   7
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at the start of fiscal 2025 (January 28, 2024), and how much net income and other comprehensive income were added to it over the following six months?",
+  "answer": "Equity started at $42,978 million; net income added $31,480 million and other comprehensive income added $29 million in the six months ended July 28, 2024.",
+  "points": [
+   "Total shareholders' equity was $42,978 million at January 28, 2024.",
+   "Net income for the six months ended July 28, 2024 was $31,480 million.",
+   "Other comprehensive income for the six months ended July 28, 2024 was $29 million."
+  ]
+ },
+ {
+  "n": 339,
+  "pages": [
+   7
+  ],
+  "question": "How much did NVIDIA return to shareholders through share buybacks and cash dividends in the six months ended July 28, 2024?",
+  "answer": "It repurchased 162 million shares for $15,063 million and paid $344 million in cash dividends ($0.014 per common share).",
+  "points": [
+   "Share repurchases in the six months ended July 28, 2024 totaled $15,063 million.",
+   "Cash dividends declared and paid in the six months ended July 28, 2024 were $344 million.",
+   "162 million shares were repurchased.",
+   "The dividends amounted to $0.014 per common share."
+  ]
+ },
+ {
+  "n": 340,
+  "pages": [
+   7
+  ],
+  "question": "How much stock-based compensation was credited to NVIDIA's equity over the six months ended July 28, 2024, and where did additional paid-in capital stand at the end of that period?",
+  "answer": "Stock-based compensation added $2,181 million, and additional paid-in capital was $12,115 million at July 28, 2024.",
+  "points": [
+   "Stock-based compensation recorded in equity for the six months ended July 28, 2024 was $2,181 million.",
+   "Additional paid-in capital was $12,115 million at July 28, 2024."
+  ]
+ },
+ {
+  "n": 341,
+  "pages": [
+   7
+  ],
+  "question": "How many shares did NVIDIA issue under its stock plans in the six months ended July 30, 2023, and how much did those issuances add to shareholders' equity?",
+  "answer": "It issued 143 million shares from stock plans, adding $247 million to equity (additional paid-in capital).",
+  "points": [
+   "143 million shares of common stock were issued from stock plans in the six months ended July 30, 2023.",
+   "The issuances added $247 million to shareholders' equity."
+  ]
+ }
+]

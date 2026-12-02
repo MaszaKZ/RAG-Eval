@@ -1,0 +1,131 @@
+[
+ {
+  "n": 372,
+  "pages": [
+   20
+  ],
+  "question": "Has NVIDIA booked any reserve for the shareholder and derivative lawsuits it describes, and can it estimate what they might cost?",
+  "answer": "No. As of July 28, 2024 NVIDIA had no accrued contingent liabilities for those legal proceedings, because it believes liabilities, while possible, are not probable, and it says any possible loss or range of loss cannot be reasonably estimated at this time.",
+  "points": [
+   "NVIDIA had no accrued contingent liabilities for the described legal proceedings as of July 28, 2024.",
+   "NVIDIA believes that liabilities from these proceedings, while possible, are not probable.",
+   "NVIDIA says any possible loss or range of loss cannot be reasonably estimated at this time."
+  ]
+ },
+ {
+  "n": 373,
+  "pages": [
+   22
+  ],
+  "question": "What kinds of buyers does NVIDIA count as its direct customers, and who are its indirect customers?",
+  "answer": "Direct customers buy products directly from NVIDIA, such as add-in board manufacturers, distributors, original device manufacturers (ODMs), original equipment manufacturers (OEMs) and system integrators. Indirect customers buy through those direct customers and include cloud service providers, consumer internet companies, enterprises and public sector entities.",
+  "points": [
+   "Direct customers are those who purchase products directly from NVIDIA.",
+   "Direct customers include add-in board manufacturers, distributors, ODMs, OEMs and system integrators.",
+   "Indirect customers purchase products through NVIDIA's direct customers.",
+   "Indirect customers include cloud service providers, consumer internet companies, enterprises and public sector entities."
+  ]
+ },
+ {
+  "n": 374,
+  "pages": [
+   23
+  ],
+  "question": "How much revenue did NVIDIA earn from the data center market in the second quarter of fiscal 2025, and how much in the same quarter a year before?",
+  "answer": "Data Center revenue was $26,272 million in the three months ended July 28, 2024, compared with $10,323 million in the three months ended July 30, 2023.",
+  "points": [
+   "Data Center revenue was $26,272 million in the three months ended July 28, 2024.",
+   "Data Center revenue was $10,323 million in the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 375,
+  "pages": [
+   23
+  ],
+  "question": "Within NVIDIA's data center business, how much revenue came from networking products in the July 2024 quarter, and what was it in the year-ago quarter?",
+  "answer": "Data Center networking revenue was $3,668 million in the three months ended July 28, 2024, versus $1,711 million in the three months ended July 30, 2023.",
+  "points": [
+   "Networking revenue within Data Center was $3,668 million in the three months ended July 28, 2024.",
+   "Networking revenue within Data Center was $1,711 million in the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 376,
+  "pages": [
+   28
+  ],
+  "question": "By how much did revenue in NVIDIA's Compute & Networking segment rise in the second quarter of fiscal 2025 compared with the same quarter a year earlier?",
+  "answer": "Compute & Networking revenue rose by $16,044 million, or 154%, from $10,402 million to $26,446 million.",
+  "points": [
+   "Compute & Networking revenue was $26,446 million in the three months ended July 28, 2024.",
+   "Compute & Networking revenue was $10,402 million in the three months ended July 30, 2023.",
+   "The increase was $16,044 million, or 154%."
+  ]
+ },
+ {
+  "n": 377,
+  "pages": [
+   28
+  ],
+  "question": "How did NVIDIA's Graphics segment revenue for the first six months of fiscal 2025 compare with the first six months of fiscal 2024?",
+  "answer": "Graphics revenue was $6,963 million in the six months ended July 28, 2024, up $1,126 million, or 19%, from $5,837 million in the six months ended July 30, 2023.",
+  "points": [
+   "Graphics segment revenue was $6,963 million in the six months ended July 28, 2024.",
+   "Graphics segment revenue was $5,837 million in the six months ended July 30, 2023.",
+   "The increase was $1,126 million, or 19%."
+  ]
+ },
+ {
+  "n": 378,
+  "pages": [
+   30
+  ],
+  "question": "How much did NVIDIA spend on research and development in the first half of fiscal 2025, and how much more was that than in the first half of the prior year?",
+  "answer": "Research and development expenses were $5,810 million in the six months ended July 28, 2024, up $1,894 million, or 48%, from $3,916 million in the six months ended July 30, 2023.",
+  "points": [
+   "Research and development expenses were $5,810 million in the six months ended July 28, 2024.",
+   "Research and development expenses were $3,916 million in the six months ended July 30, 2023.",
+   "The increase was $1,894 million, or 48%."
+  ]
+ },
+ {
+  "n": 379,
+  "pages": [
+   31
+  ],
+  "question": "How much did NVIDIA hold in cash and marketable securities combined at July 28, 2024, and how was that split between cash and securities?",
+  "answer": "$34,800 million in total: $8,563 million of cash and cash equivalents and $26,237 million of marketable securities (up from a total of $25,984 million at January 28, 2024).",
+  "points": [
+   "Cash, cash equivalents and marketable securities totaled $34,800 million at July 28, 2024.",
+   "Marketable securities were $26,237 million at July 28, 2024.",
+   "Cash and cash equivalents were $8,563 million at July 28, 2024.",
+   "The combined total was $25,984 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 380,
+  "pages": [
+   40
+  ],
+  "question": "In the first monthly period of NVIDIA's second fiscal quarter of 2025 (late April to late May 2024), how many shares did it buy back and at what average price?",
+  "answer": "From April 29, 2024 to May 26, 2024 NVIDIA purchased 23.0 million shares at an average price of $91.50 per share.",
+  "points": [
+   "NVIDIA purchased 23.0 million shares in the period April 29, 2024 to May 26, 2024.",
+   "The average price paid in that period was $91.50 per share."
+  ]
+ },
+ {
+  "n": 381,
+  "pages": [
+   40
+  ],
+  "question": "What average price per share did NVIDIA pay for the stock it repurchased between late May and late June 2024, and how many shares did it buy in that period?",
+  "answer": "From May 27, 2024 to June 23, 2024 NVIDIA purchased 14.7 million shares at an average price of $121.36 per share.",
+  "points": [
+   "The average price paid in the period May 27, 2024 to June 23, 2024 was $121.36 per share.",
+   "NVIDIA purchased 14.7 million shares in that period.",
+   "About $10.6 billion remained available for purchase under the program after that period."
+  ]
+ }
+]

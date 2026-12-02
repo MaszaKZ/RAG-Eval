@@ -1,0 +1,20 @@
+Place s319
+Page 15 of the document; page image: pages/p015.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA Corporation and Subsidiaries
+Notes to Condensed Consolidated Financial Statements (Continued)
+(Unaudited)
+Adjustments to the carrying value of our non-marketable equity securities during the second quarter and first half of fiscal years 2025 and 2024 were as follows:
+Three Months Ended
+Six Months Ended
+Jul 28, 2024
+Jul 30, 2023
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Balance at beginning of period
+$
+1,463 

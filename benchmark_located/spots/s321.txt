@@ -1,0 +1,20 @@
+Place s321
+Page 15 of the document; page image: pages/p015.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+(2,242)
+$
+952 
+$
+3,091 
+$
+(1,979)
+$
+1,112 
+For the second quarter and first half of fiscal year 2025, amortization expense associated with intangible assets was $146 million and $289 million, respectively.
+For the second quarter and first half of fiscal year 2024, amortization expense was $146 million and $327 million, respectively.
+The following table outlines the estimated amortization expense related to the net carrying amount of intangible assets as of July 28, 2024:
+Future Amortization Expense

@@ -1,0 +1,83 @@
+[
+ {
+  "n": 412,
+  "pages": [
+   64
+  ],
+  "question": "In NVIDIA's equity incentive plan, what is the time span over which performance targets are assessed, and who chooses it?",
+  "answer": "It is the \"Performance Period\": the period of time selected by the Committee (or by the Board, for awards not intended to qualify as performance-based compensation under Section 162(m)) over which attainment of one or more performance goals is measured to determine a participant's right to, and the payment of, a stock award or performance cash award.",
+  "points": [
+   "The Performance Period is the period over which attainment of one or more performance goals is measured.",
+   "It is selected by the Committee, or by the Board where the award is not intended to qualify as performance-based compensation under Section 162(m).",
+   "The measurement determines the participant's right to and payment of a stock award or a performance cash award."
+  ]
+ },
+ {
+  "n": 413,
+  "pages": [
+   66
+  ],
+  "question": "When was NVIDIA's current employee stock purchase plan originally adopted, and when did shareholders first approve it?",
+  "answer": "The Compensation Committee adopted it on March 22, 2012, and the stockholders approved it on May 17, 2012.",
+  "points": [
+   "The plan was adopted by the Compensation Committee on March 22, 2012.",
+   "The stockholders approved it on May 17, 2012."
+  ]
+ },
+ {
+  "n": 414,
+  "pages": [
+   68
+  ],
+  "question": "Can NVIDIA's board hand over the running of the employee stock purchase plan to someone else, and if it does, what authority does the board keep?",
+  "answer": "Yes. The Board may delegate some or all of the plan's administration to a Committee or Committees, which then hold the delegated powers (including the power to delegate to a subcommittee), subject to Board resolutions consistent with the plan. The Board may keep authority to administer the plan concurrently, may at any time take back some or all delegated powers, and always has the final power to decide questions of policy and expediency.",
+  "points": [
+   "The Board may delegate some or all of the administration of the plan to a Committee or Committees.",
+   "The Committee has the delegated powers, including the power to delegate administrative powers to a subcommittee.",
+   "The Board may retain authority to administer the plan concurrently and may revest in itself some or all of the delegated powers at any time.",
+   "The Board keeps the final power to determine all questions of policy and expediency."
+  ]
+ },
+ {
+  "n": 415,
+  "pages": [
+   69
+  ],
+  "question": "In NVIDIA's employee stock purchase plan, what can happen to an employee's enrollment if the share price at the start of a later purchase period has fallen to or below the price when their offering began?",
+  "answer": "The Board may structure an offering so that, if the fair market value on the first trading day of a new purchase period is less than or equal to the participant's offering date price, the offering ends immediately for that participant as of that day and the participant is automatically enrolled in a new offering beginning that same day.",
+  "points": [
+   "The trigger is the fair market value on the first trading day of a new purchase period being less than or equal to the participant's offering date price.",
+   "The offering terminates immediately for that participant as of that first trading day.",
+   "The participant is automatically enrolled in a new offering beginning on that first trading day.",
+   "This is a feature the Board has discretion to build into an offering, not an automatic rule."
+  ]
+ },
+ {
+  "n": 416,
+  "pages": [
+   71
+  ],
+  "question": "If an employee in NVIDIA's employee stock purchase plan dies before their shares or payroll contributions have been handed over, who receives them?",
+  "answer": "A beneficiary the participant designated, if the Company permitted a designation on a form it approved (it may, but is not obligated to). Without a valid designation, the Company delivers the shares and/or contributions to the executor or administrator of the participant's estate.",
+  "points": [
+   "A designated beneficiary receives the shares and/or contributions if the participant filed a valid designation.",
+   "The Company may, but is not obligated to, permit a beneficiary designation, which must be on a form approved by the Company.",
+   "Absent a valid beneficiary designation, the Company delivers them to the executor or administrator of the participant's estate."
+  ]
+ },
+ {
+  "n": 417,
+  "pages": [
+   72
+  ],
+  "question": "Which kinds of changes to NVIDIA's employee stock purchase plan need a shareholder vote?",
+  "answer": "Any amendment for which stockholder approval is required by applicable law or listing requirements, including one that materially increases the shares available under the plan, materially expands the class of eligible participants, materially increases participants' benefits or materially reduces the purchase price, materially extends the plan's term, or expands the types of awards available, in each case only to the extent law or listing requirements require approval.",
+  "points": [
+   "Stockholder approval is required for amendments where applicable law or listing requirements require it.",
+   "These include a material increase in the number of shares available for issuance under the plan.",
+   "These include a material expansion of the class of individuals eligible to participate.",
+   "These include a material increase in participants' benefits or a material reduction in the purchase price.",
+   "These include a material extension of the plan's term or an expansion of the types of awards available."
+  ]
+ }
+]

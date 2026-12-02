@@ -1,0 +1,13 @@
+Place s367
+Page 55 of the document; page image: pages/p055.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Notwithstanding anything to the contrary in this Plan (and unless the Award Agreement specifically provides otherwise), if the shares of Common
+Stock are publicly traded, and if a Participant holding an Award that constitutes “deferred compensation” under Section 409A of the Code is a
+“specified employee” for purposes of Section 409A of the Code, no distribution or payment of any amount that is due because of a “separation
+from service” (as defined in Section 409A of the Code without regard to alternative definitions thereunder) will be issued or paid before the date
+that is six (6) months following the date of such Participant’s “separation from service” or, if earlier, the date of the Participant’s death, unless
+such distribution or payment can be made in a manner that complies with Section 409A of the Code, and any amounts so deferred will be paid in
+a lump sum on the day after such six (6) month period elapses, with the balance paid thereafter on the original schedule.

@@ -176,7 +176,11 @@ def retrieve(split, retriever, k=config.DEFAULT_K, tag=""):
         text = "\n".join(located._body(by_id[c].text) for c, _ in hits)
         return {"id": it["id"], "found": located.anchors_found(it, text), "passages": len(hits)}
 
-    rows = _parallel(one, load(split))
+    items = load(split)
+    if not items:
+        print(f"{tag or retriever:12s} cell probes, {split}: none (every usable table was used in dev and test)")
+        return []
+    rows = _parallel(one, items)
     out = config.ROOT / "results_located"
     out.mkdir(exist_ok=True)
     with open(out / f"probes_{split}{tag}.jsonl", "w", encoding="utf-8") as f:

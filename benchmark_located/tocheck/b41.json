@@ -1,0 +1,160 @@
+[
+ {
+  "n": 392,
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "question": "Once an award has been granted under NVIDIA's equity incentive plan, what does the company owe the holder and what can it require of or do to the holder, for example on keeping shares available, shareholder rights, job security, reduced working hours and taxes?",
+  "answer": "The company must keep available at all times the shares needed to satisfy outstanding stock awards and seek the regulatory authority needed to issue them, but it need not register the plan or shares under the Securities Act and is relieved of liability if it cannot obtain that authority at reasonable cost. It has no duty to advise a holder about when or how to exercise, to warn of an expiring award, or to minimize the holder's taxes. A participant has no stockholder rights in award shares until all requirements for exercise or issuance are met and the issuance has been entered into the company's books, and the plan gives no right to continue in service or limits the company's right to terminate. If a participant's time commitment is reduced, such as moving from full-time to part-time, the board may reduce the unvested shares or cash or extend the vesting schedule. Incentive stock options first exercisable in a calendar year above $100,000 of fair market value are treated as nonstatutory stock options. The company may require investment assurances, may satisfy tax withholding by a cash payment, withholding shares (not above the maximum tax required by law), withholding cash or withholding from other amounts payable, and under Section 409A must delay payments due on separation to a specified employee for six months. Other stock awards vest fully if service ends because of death.",
+  "points": [
+   "The company will keep available at all times the number of shares reasonably required to satisfy outstanding stock awards.",
+   "The company has no duty to advise holders about exercising awards or to minimize the tax consequences of an award.",
+   "A participant has no stockholder rights in shares under an award until the requirements for exercise or issuance are satisfied and the issuance is entered into the company's books and records.",
+   "The plan confers no right to continue serving the company and does not affect the company's right to terminate employment or service.",
+   "If a participant's regular time commitment is reduced, for example from full-time to part-time, the board may reduce the shares or cash still to vest or extend the vesting or payment schedule.",
+   "Incentive stock options first exercisable in a calendar year in excess of $100,000 of fair market value are treated as nonstatutory stock options.",
+   "Tax withholding may be satisfied by the participant tendering cash, by withholding shares up to the maximum tax required by law, by withholding cash from a cash-settled award, or by withholding from other amounts payable.",
+   "For a specified employee under Section 409A, payments due on separation from service are delayed until six months after separation or earlier death."
+  ]
+ },
+ {
+  "n": 393,
+  "pages": [
+   58,
+   59,
+   60
+  ],
+  "question": "Under NVIDIA's equity incentive plan, what counts as a change in control and as termination for cause, what happens to awards when control changes, how long does the plan itself last, and when is a participant's service treated as unbroken?",
+  "answer": "A change in control occurs when a person comes to own securities representing more than 50% of the company's combined voting power (other than through a merger, a financing transaction or a company buyback shrinking the share count); when a merger or similar transaction leaves the prior stockholders with not more than 50% of the voting power of the surviving entity or its parent; when all or substantially all of the consolidated assets are sold, leased or exclusively licensed to an entity not more than 50% owned by the stockholders; or when the members of the Incumbent Board cease to be a majority of the board. A transaction done only to change the company's domicile does not count, nor does a mere tender offer announcement or stockholder approval, and a definition in an individual agreement supersedes this one. When control changes, certain stock awards terminate if not exercised beforehand after at least five business days' written notice, and vesting accelerates only if the award agreement or another written agreement provides for it. Cause is defined by the participant's own agreement if it has a definition; otherwise it covers willful material violation of law, conviction of or guilty plea to a felony or crime involving moral turpitude, fraud, dishonesty for personal profit, material breach of service terms including willful failure to perform duties, disregard of company policies causing loss, and other materially injurious misconduct. The plan terminates automatically on the day before the tenth anniversary of the earlier of board adoption or stockholder approval, and the board may suspend it at any time. Continuous service is not broken by a change in capacity among employee, director and consultant; a leave of absence counts toward vesting only for company-paid vacation and floating holidays and the first 90 days of other leave.",
+  "points": [
+   "A change in control includes a person becoming owner of securities representing more than 50% of the company's combined voting power, other than by merger or similar transaction.",
+   "A change in control also includes a merger after which the company's stockholders do not own more than 50% of the voting power of the surviving entity, a sale or other disposition of all or substantially all consolidated assets, and the Incumbent Board ceasing to be a majority of the board.",
+   "A transaction solely to change the company's domicile is not a change in control.",
+   "On a change in control certain stock awards terminate if not exercised before it, after at least five business days' advance written notice, and extra vesting acceleration occurs only if an award agreement or other written agreement provides for it.",
+   "Cause is defined by the participant's own agreement if it has one, and otherwise includes willful material violation of law, a felony or crime involving moral turpitude, fraud, dishonesty for personal profit, material breach and materially injurious misconduct.",
+   "The plan automatically terminates on the day before the tenth anniversary of the earlier of its adoption by the board or approval by stockholders.",
+   "Continuous service is not terminated by a change in capacity, and leave counts toward vesting only for company-paid vacation and floating holidays and the first 90 days of other leave."
+  ]
+ },
+ {
+  "n": 394,
+  "pages": [
+   64,
+   65,
+   66
+  ],
+  "question": "How do NVIDIA's equity incentive plan and its employee stock purchase plan relate to the older plans they replaced, what kinds of award or purchase right does each offer, and how is the stock purchase plan structured?",
+  "answer": "The equity plan is the NVIDIA Corporation Amended and Restated 2007 Equity Incentive Plan; the prior plans it followed are the 1998 Equity Incentive Plan, the 1998 Non-Employee Directors' Stock Option Plan, the 2000 Nonstatutory Equity Incentive Plan and the PortalPlayer, Inc. 2004 Stock Incentive Plan. A stock award under it can be an option, a restricted stock award, a restricted stock unit award, a stock appreciation right, a performance stock award or any other stock award, and performance goals are measured over a performance period chosen by the committee, with permitted adjustments such as excluding restructuring charges, exchange rate effects and acquisition costs. The Amended and Restated 2012 Employee Stock Purchase Plan, most recently amended and restated by the board on June 7, 2024, is the successor to and continuation of the 1998 Employee Stock Purchase Plan: no new rights are granted under the 1998 plan, and its remaining available shares and returning shares are added to the new plan's share reserve. It gives eligible employees of the company and designated companies an opportunity to buy common stock through a series of purchase rights, to retain and motivate employees. It has two components: a 423 Component intended to qualify as an employee stock purchase plan under Section 423 of the Code, and a Non-423 Component that need not qualify, for employees who are foreign nationals or located outside the United States.",
+  "points": [
+   "The equity plan is the Amended and Restated 2007 Equity Incentive Plan, and its prior plans are the 1998 Equity Incentive Plan, the 1998 Non-Employee Directors' Stock Option Plan, the 2000 Nonstatutory Equity Incentive Plan and the PortalPlayer, Inc. 2004 Stock Incentive Plan.",
+   "A stock award under the equity plan may be an option, restricted stock award, restricted stock unit award, stock appreciation right, performance stock award or other stock award.",
+   "Performance goals are measured over a performance period selected by the committee and may be adjusted, for example to exclude restructuring charges or exchange rate effects.",
+   "The 2012 Employee Stock Purchase Plan is the successor to and continuation of the 1998 Employee Stock Purchase Plan, under which no further purchase rights are granted.",
+   "Shares remaining available under the 1998 purchase plan and returning shares are added to the 2012 plan's share reserve.",
+   "The purchase plan lets eligible employees of the company and designated companies buy common stock through purchase rights.",
+   "The purchase plan has a 423 Component intended to qualify under Section 423 of the Code and a Non-423 Component for employees who are foreign nationals or outside the United States.",
+   "The purchase plan was most recently amended and restated by the board on June 7, 2024."
+  ]
+ },
+ {
+  "n": 395,
+  "pages": [
+   67,
+   68,
+   69
+  ],
+  "question": "Under NVIDIA's employee stock purchase plan, who runs the plan, how many shares can be issued under it, how are offerings set up, and which employees may take part and subject to what limits?",
+  "answer": "The board administers the plan and may delegate administration to a committee; it decides how and when purchase rights are granted, designates which related corporations and affiliates participate, may adopt sub-plans for employees outside the United States, and its good-faith determinations are final, binding and conclusive. At most 3,737,293,320 shares of common stock may be issued, a total that includes 3,363,563,988 shares added for the 10-for-1 stock split effective June 7, 2024, and shares under purchase rights that terminate unexercised become available again. The board grants purchase rights under offerings whose period will not exceed 27 months, with all employees in the 423 Component having the same rights and privileges, and it may structure an offering to restart automatically if the share price on the first trading day of a new purchase period is at or below the offering date price. Purchase rights may be granted only to employees of the company or of designated related corporations or affiliates. The board may require a period of continuous employment, which must be less than two years, and customary employment of more than 20 hours per week and more than five months per calendar year. No employee who would own five percent or more of the voting power or value of the stock may be granted rights, and rights may not accrue at more than $25,000 of fair market value of stock per calendar year. Officers may participate if otherwise eligible, though the board may exclude highly compensated employees.",
+  "points": [
+   "The board administers the plan, may delegate administration to a committee, and its good-faith determinations are final, binding and conclusive.",
+   "The maximum number of shares that may be issued under the plan is 3,737,293,320.",
+   "The share reserve includes 3,363,563,988 shares added to reflect the 10-for-1 stock split effective June 7, 2024.",
+   "An offering period may not exceed 27 months from the offering date.",
+   "Purchase rights may be granted only to employees of the company or designated related corporations or affiliates, and any required period of continuous employment must be less than two years.",
+   "The board may limit eligibility to employees customarily working more than 20 hours per week and more than five months per calendar year.",
+   "An employee who would own five percent or more of the total combined voting power or value of the company's stock is not eligible.",
+   "Purchase rights may not accrue at a rate exceeding $25,000 of fair market value of stock per calendar year."
+  ]
+ },
+ {
+  "n": 396,
+  "pages": [
+   43
+  ],
+  "question": "When is NVIDIA's 2007 Equity Incentive Plan set to end, and when did the board most recently amend and restate it?",
+  "answer": "The plan's termination date is April 26, 2030, and it was most recently amended and restated by the Board of Directors on June 7, 2024.",
+  "points": [
+   "The plan's termination date is April 26, 2030.",
+   "The plan was most recently amended and restated by the Board of Directors on June 7, 2024."
+  ]
+ },
+ {
+  "n": 397,
+  "pages": [
+   44
+  ],
+  "question": "Which kinds of changes to NVIDIA's equity incentive plan can the board not make on its own without a vote of the stockholders?",
+  "answer": "Apart from capitalization adjustments, stockholder approval is required (to the extent required by applicable law or listing requirements) for any amendment that materially increases the number of shares available for issuance under the plan, materially expands the class of individuals eligible for awards, materially increases participants' benefits or materially reduces the price at which shares may be issued or purchased, materially extends the plan's term, or materially expands the types of awards available.",
+  "points": [
+   "Stockholder approval is required for an amendment that materially increases the number of shares of common stock available for issuance under the plan.",
+   "Stockholder approval is required for an amendment that materially expands the class of individuals eligible to receive awards.",
+   "Stockholder approval is also required for amendments that materially increase participant benefits or reduce the share price, materially extend the plan's term, or materially expand the types of awards.",
+   "Capitalization adjustments under Section 9(a) are excepted from this requirement.",
+   "The requirement applies only to the extent required by applicable law or listing requirements."
+  ]
+ },
+ {
+  "n": 398,
+  "pages": [
+   46
+  ],
+  "question": "How many shares did NVIDIA's stockholders originally approve for the equity incentive plan in June 2007, and why does the plan now state a larger number for that approval?",
+  "answer": "The initial 101,845,177 shares approved in June 2007 were adjusted to 152,767,766 because of a 3-for-2 stock split effective September 10, 2007.",
+  "points": [
+   "The initial number of shares approved in June 2007 was 101,845,177.",
+   "That number was adjusted to 152,767,766 shares.",
+   "The adjustment was due to a 3-for-2 stock split effective September 10, 2007."
+  ]
+ },
+ {
+  "n": 399,
+  "pages": [
+   47
+  ],
+  "question": "Under NVIDIA's equity incentive plan, who is allowed to receive incentive stock options?",
+  "answer": "Only employees of the Company or of a parent corporation or subsidiary corporation of the Company (as those terms are defined in Sections 424(e) and 424(f) of the Internal Revenue Code).",
+  "points": [
+   "Incentive stock options may be granted only to employees.",
+   "The employees may be those of the Company or of its parent corporation or subsidiary corporation.",
+   "Parent and subsidiary corporation are as defined in Sections 424(e) and 424(f) of the Code."
+  ]
+ },
+ {
+  "n": 400,
+  "pages": [
+   48
+  ],
+  "question": "What special conditions does NVIDIA's equity incentive plan place on granting an incentive stock option to a person who holds more than ten percent of the company's stock?",
+  "answer": "The option's exercise price must be at least 110% of the fair market value on the grant date, and the option must not be exercisable more than five years after the grant date.",
+  "points": [
+   "The exercise price must be at least 110% of fair market value on the date of grant.",
+   "The option may not be exercisable after five years from the date of grant."
+  ]
+ },
+ {
+  "n": 401,
+  "pages": [
+   49
+  ],
+  "question": "How does paying an option's exercise price by giving up some of the option shares work under NVIDIA's equity incentive plan, and which kind of option can be paid for that way?",
+  "answer": "It is available only for nonstatutory stock options. The Company reduces the shares issuable on exercise by the largest whole number of shares whose fair market value does not exceed the aggregate exercise price, and the participant pays any remaining balance in cash or another payment. Shares used to pay the exercise price, delivered on exercise, or withheld for taxes are no longer outstanding under the option.",
+  "points": [
+   "This method of payment is allowed only if the option is a nonstatutory stock option.",
+   "The Company reduces the number of shares issued on exercise by the largest whole number of shares whose fair market value does not exceed the aggregate exercise price.",
+   "The participant pays any remaining balance of the exercise price in cash or other payment.",
+   "Shares withheld to pay the exercise price or taxes, or delivered on exercise, cease to be outstanding under the option."
+  ]
+ }
+]

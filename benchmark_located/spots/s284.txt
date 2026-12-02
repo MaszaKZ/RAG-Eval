@@ -1,0 +1,20 @@
+Place s284
+Page 3 of the document; page image: pages/p003.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+3,090 
+2,040 
+5,810 
+3,916 
+Sales, general and administrative
+842 
+622 
+1,618 
+1,253 
+Total operating expenses
+3,932 
+2,662 
+7,428 
+5,169 

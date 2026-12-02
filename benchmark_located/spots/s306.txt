@@ -1,0 +1,20 @@
+Place s306
+Page 10 of the document; page image: pages/p010.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Supplemental cash flows information
+Operating cash flow used for operating leases
+$
+146 
+$
+135 
+Operating lease assets obtained in exchange for lease obligations
+$
+405 
+$
+299 
+As of July 28, 2024, our operating leases had a weighted average remaining lease term of 6.4 years and a weighted average discount rate of 4.03%. As of
+January 28, 2024, our operating leases had a weighted average remaining lease term of 6.1 years and a weighted average discount rate of 3.76%.
+10

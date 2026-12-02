@@ -1,0 +1,13 @@
+Place s373
+Page 64 of the document; page image: pages/p064.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+charitable donations; (16) to assume that any business divested by the Company achieved performance objectives at targeted levels during the
+balance of a Performance Period following such divestiture; (17) to include non-operational credits (i.e., situations when directly related amounts
+have not been previously charged to the Company’s results of operations); and (18) to the extent that an Award is not intended to qualify as
+“performance-based compensation” under Section 162(m) of the Code, to appropriately make any other adjustments selected by the Board.
+(oo) “Performance Period” means the period of time selected by the Committee (or, to the extent that an Award is not intended to qualify as
+“performance-based compensation” under Section 162(m) of the Code, the Board) over which the attainment of one or more Performance Goals
+will be measured for the purpose of determining a Participant’s right to and the payment of a Stock Award or a Performance Cash Award.

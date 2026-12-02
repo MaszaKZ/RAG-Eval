@@ -1,0 +1,20 @@
+Place s334
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+30,040 
+$
+13,507 
+$
+56,084 
+$
+20,699 
+We refer to customers who purchase products directly from NVIDIA as direct customers, such as add-in board manufacturers, distributors, original device
+manufacturers, or ODMs, original equipment manufacturers, or OEMs, and system integrators. We have certain customers that may purchase products directly
+from NVIDIA and may use either internal resources or third-party system integrators to complete their build. We also have indirect customers, who purchase
+products through our direct customers; indirect customers include cloud service providers, consumer internet companies, enterprises, and public sector entities.
+Sales to direct customers which represented 10% or more of total revenue, all of which were primarily attributable to the Compute & Networking segment, are
+presented in the following table:

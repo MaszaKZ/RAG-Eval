@@ -1,0 +1,20 @@
+Place s326
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA Corporation and Subsidiaries
+Notes to Condensed Consolidated Financial Statements (Continued)
+(Unaudited)
+Jul 28, 2024
+Jan 28, 2024
+Other Long-Term Liabilities:
+(In millions)
+Income tax payable (1)
+$
+1,670 
+$
+1,361 
+Deferred revenue (2)
+773 

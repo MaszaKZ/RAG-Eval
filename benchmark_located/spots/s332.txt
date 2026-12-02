@@ -1,0 +1,20 @@
+Place s332
+Page 19 of the document; page image: pages/p019.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+39,781 
+Accrual for Product Warranty Liabilities
+The estimated amount of product warranty liabilities was $741 million and $306 million as of July 28, 2024 and January 28, 2024, respectively. The estimated
+product returns and product warranty activity consisted of the following:
+Three Months Ended
+Six Months Ended
+Jul 28, 2024
+Jul 30, 2023
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Balance at beginning of period
+$
+532 

@@ -1,0 +1,20 @@
+Place s288
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+8,563 
+$
+7,280 
+Marketable securities
+26,237 
+18,704 
+Accounts receivable, net
+14,132 
+9,999 
+Inventories
+6,675 
+5,282 
+Prepaid expenses and other current assets

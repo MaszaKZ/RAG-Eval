@@ -1,0 +1,140 @@
+[
+ {
+  "n": 402,
+  "pages": [
+   50
+  ],
+  "question": "If someone holding stock options under NVIDIA's equity incentive plan has to stop working because they become disabled, how long do they have to exercise the options?",
+  "answer": "Unless an agreement provides otherwise, they may exercise the option or SAR (to the extent exercisable at termination) until the earlier of 12 months after the termination of service or the expiration of the award's term; if not exercised in that time, it terminates.",
+  "points": [
+   "The exercise period ends 12 months after the termination of service, or at the expiration of the award's term if that is earlier.",
+   "Only the portion that was exercisable at the date of termination may be exercised.",
+   "An option or SAR not exercised within that period terminates.",
+   "The rule applies unless the award agreement or another agreement with the Company provides otherwise."
+  ]
+ },
+ {
+  "n": 403,
+  "pages": [
+   51
+  ],
+  "question": "How soon after the grant date can an overtime-eligible (non-exempt) employee exercise a stock option under NVIDIA's equity incentive plan, and are there exceptions?",
+  "answer": "Not until at least six months after the grant date, even if the award vests sooner. The vested portion may be exercised earlier if the employee dies or becomes disabled, on a corporate transaction in which the award is not assumed, continued or substituted, on a change in control, or on the employee's retirement.",
+  "points": [
+   "An option or SAR granted to a non-exempt employee is not exercisable until at least six months after the date of grant.",
+   "The award may vest before that date.",
+   "Earlier exercise of the vested portion is allowed on death or disability, a corporate transaction in which the award is not assumed, continued or substituted, a change in control, or retirement.",
+   "The rule is tied to the Fair Labor Standards Act and the Worker Economic Opportunity Act."
+  ]
+ },
+ {
+  "n": 404,
+  "pages": [
+   52
+  ],
+  "question": "Under NVIDIA's equity incentive plan, can the payout of a performance-based cash award be postponed, and does it have to be paid in cash?",
+  "answer": "Yes, it can be postponed: the Board or the Committee may provide for, or let the participant elect, deferral of payment to a specified date or event. It need not be paid in cash: the Board or Committee may specify the form of payment, which may be cash or other property.",
+  "points": [
+   "Payment of a Performance Cash Award may be deferred to a specified date or event.",
+   "The Board or the Committee may provide for the deferral or permit the participant to elect it.",
+   "The form of payment may be cash or other property, as the Board or Committee specifies."
+  ]
+ },
+ {
+  "n": 405,
+  "pages": [
+   54
+  ],
+  "question": "Under NVIDIA's equity incentive plan, is an award treated as granted on the day the company approves it or on the day the recipient actually receives or accepts the award paperwork?",
+  "answer": "On the date of the corporate action approving the grant, unless the Board determines otherwise, regardless of when the instrument, certificate or letter evidencing the award is communicated to, received or accepted by the participant.",
+  "points": [
+   "The grant is deemed completed as of the date of the corporate action constituting the grant.",
+   "This holds regardless of when the award document is communicated to, received by or accepted by the participant.",
+   "The Board may determine otherwise."
+  ]
+ },
+ {
+  "n": 406,
+  "pages": [
+   55
+  ],
+  "question": "Under NVIDIA's equity incentive plan, how long must a key employee covered by the tax rules on deferred compensation wait after leaving the company before receiving payment on an award?",
+  "answer": "If the stock is publicly traded and the participant is a \"specified employee\" under Section 409A holding an award that is deferred compensation, nothing due because of separation from service is paid until six months after the separation or, if earlier, the participant's death, unless payment can otherwise comply with Section 409A. The deferred amounts are paid in a lump sum the day after the six-month period ends, with the balance paid on the original schedule.",
+  "points": [
+   "Payment due because of separation from service is delayed until six months after the separation.",
+   "The delay ends earlier if the participant dies.",
+   "The delay applies to a specified employee under Section 409A whose award is deferred compensation, when the Company's stock is publicly traded.",
+   "Deferred amounts are paid in a lump sum on the day after the six-month period ends, with the balance paid on the original schedule."
+  ]
+ },
+ {
+  "n": 407,
+  "pages": [
+   56
+  ],
+  "question": "What happens to outstanding stock awards under NVIDIA's equity incentive plan if the company is wound up?",
+  "answer": "Unless the award agreement says otherwise, outstanding stock awards (other than vested, outstanding shares not subject to repurchase or forfeiture) terminate immediately before the dissolution or liquidation is completed, and shares subject to repurchase rights or forfeiture may be repurchased or reacquired by the Company. The Board may, in its sole discretion, make some or all awards fully vested, exercisable or free of repurchase or forfeiture before, but contingent on, completion.",
+  "points": [
+   "Outstanding stock awards terminate immediately prior to completion of the dissolution or liquidation.",
+   "Shares subject to the Company's repurchase rights or a forfeiture condition may be repurchased or reacquired by the Company even if the holder is still providing service.",
+   "The Board may in its sole discretion cause some or all stock awards to become fully vested, exercisable or no longer subject to repurchase or forfeiture before the dissolution or liquidation is completed, contingent on its completion.",
+   "Awards consisting of vested, outstanding shares not subject to repurchase or forfeiture are excepted from termination."
+  ]
+ },
+ {
+  "n": 408,
+  "pages": [
+   58
+  ],
+  "question": "Which jurisdiction's law governs the interpretation of NVIDIA's equity incentive plan, and can awards be made while the plan is suspended?",
+  "answer": "Delaware law governs all questions of the plan's construction, validity and interpretation, without regard to that state's conflict of laws rules. No awards may be granted while the plan is suspended or after it is terminated.",
+  "points": [
+   "The law of the State of Delaware governs the plan's construction, validity and interpretation.",
+   "Delaware's conflict of laws rules are disregarded.",
+   "No awards may be granted while the plan is suspended or after it is terminated."
+  ]
+ },
+ {
+  "n": 409,
+  "pages": [
+   59
+  ],
+  "question": "What sorts of misconduct by an award holder count as grounds for a for-cause termination under NVIDIA's equity incentive plan?",
+  "answer": "Violating a law or regulation applicable to the business, being convicted of or pleading guilty to a felony or a crime involving moral turpitude, or willfully committing common law fraud; committing an act of personal dishonesty involving personal profit in connection with the Company or an entity doing business with it; and materially breaching an agreement about the terms of the participant's service, including willful and continued failure or refusal to perform material duties (other than because of disability) or breaching an invention assignment and confidentiality agreement. It also covers disregard of company policies causing loss, damage or injury, and other misconduct materially injurious to the Company or an affiliate.",
+  "points": [
+   "A conviction for, or guilty plea to, a felony or a crime involving moral turpitude counts.",
+   "Willful perpetration of a common law fraud, or violation of a law or regulation applicable to the business, counts.",
+   "An act of personal dishonesty that involves personal profit in connection with the Company or an entity having a business relationship with it counts.",
+   "A material breach of an agreement regarding the terms of the participant's service counts, including willful and continued failure or refusal to perform material duties other than because of disability.",
+   "Disregard of company policies causing loss, damage or injury, and other materially injurious misconduct, also count."
+  ]
+ },
+ {
+  "n": 410,
+  "pages": [
+   62
+  ],
+  "question": "How does NVIDIA's equity incentive plan work out what a share is worth on a given day when the stock trades on an exchange?",
+  "answer": "Unless the Board determines otherwise, fair market value is the closing sales price of the stock as quoted on the exchange or market (or the one with the greatest trading volume in the stock) on the date of determination, as reported in a source the Board deems reliable.",
+  "points": [
+   "Fair market value is the closing sales price of the stock on the exchange or market.",
+   "The price used is that on the date of determination.",
+   "If there is more than one, the exchange or market with the greatest volume of trading in the stock is used.",
+   "The Board may determine otherwise, and the price is as reported in a source the Board deems reliable."
+  ]
+ },
+ {
+  "n": 411,
+  "pages": [
+   63
+  ],
+  "question": "When NVIDIA decides whether the targets attached to a performance award under its equity incentive plan were met, who may adjust how achievement is calculated, and what limit applies to those adjustments?",
+  "answer": "The Committee (or the Board, for awards not intended to qualify as performance-based compensation under Section 162(m)) may adjust the method of calculating attainment of performance goals, for example to exclude the effects of stock-based compensation or the portion of a legal settlement assigned as past infringement. For awards intended to qualify under Section 162(m), the adjustments must be objectively determinable.",
+  "points": [
+   "The Committee is authorized to adjust the method of calculating attainment of performance goals, or the Board where the award is not intended to qualify as performance-based compensation under Section 162(m).",
+   "Adjustments must be objectively determinable to the extent the award is intended to qualify as performance-based compensation under Section 162(m).",
+   "Permitted adjustments include excluding the effects of stock-based compensation.",
+   "Permitted adjustments include excluding the portion of a legal settlement assigned as past infringement."
+  ]
+ }
+]

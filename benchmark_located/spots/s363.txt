@@ -1,0 +1,13 @@
+Place s363
+Page 50 of the document; page image: pages/p050.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Disability of Participant. Except as otherwise provided in the applicable Award Agreement or other agreement between the Participant
+and the Company, in the event that a Participant’s Continuous Service terminates as a result of the Participant’s Disability, the Participant may
+exercise his or her Option or SAR (to the extent that the Participant was entitled to exercise such Option or SAR as of the date of termination of
+Continuous Service), but only within such period of time ending on the earlier of (i) the date 12 months following such termination of Continuous
+Service, or (ii) the expiration of the term of the Option or SAR as set forth in the Award Agreement. If, after termination of Continuous Service,
+the Participant does not exercise his or her Option or SAR within the time specified herein or in the Award Agreement (as applicable), the Option
+or SAR will terminate.

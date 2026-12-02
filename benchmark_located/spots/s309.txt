@@ -1,0 +1,20 @@
+Place s309
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+24,994 
+24,869 
+24,948 
+Net income per share:
+Basic (1)
+$
+0.68 
+$
+0.25 
+$
+1.28 
+$
+0.33 
+Diluted (2)
