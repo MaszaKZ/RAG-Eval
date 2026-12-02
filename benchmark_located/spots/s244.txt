@@ -1,0 +1,20 @@
+Place s244
+Page 77 of the document; page image: pages/p077.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+EXHIBIT 31.1
+CERTIFICATION
+I, Jen-Hsun Huang, certify that:
+1.  I have reviewed this Quarterly Report on Form 10-Q of NVIDIA Corporation;
+2.  Based on my knowledge, this report does not contain any untrue statement of a material fact or omit to state a material fact necessary to
+make the statements made, in light of the circumstances under which such statements were made, not misleading with respect to the period
+covered by this report;
+3.  Based on my knowledge, the financial statements, and other financial information included in this report, fairly present in all material respects
+the financial condition, results of operations and cash flows of the registrant as of, and for, the periods presented in this report;
+4.    The registrant's other certifying officer(s) and I are responsible for establishing and maintaining disclosure controls and procedures (as
+defined in Exchange Act Rules 13a-15(e) and 15d-15(e)) and internal control over financial reporting (as defined in Exchange Act Rules 13a-
+15(f) and 15d-15(f)) for the registrant and have:  
+(a) designed such disclosure controls and procedures, or caused such disclosure controls and procedures to be designed under our supervision,
+to ensure that material information relating to the registrant, including its consolidated subsidiaries, is made known to us by others within those

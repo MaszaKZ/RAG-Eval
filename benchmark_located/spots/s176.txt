@@ -1,0 +1,20 @@
+Place s176
+Page 29 of the document; page image: pages/p029.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Graphics revenue – The increase in the second quarter and first half of fiscal year 2025 compared to the second quarter and first half of fiscal year 2024 was led
+by higher sales of our GeForce RTX 40 Series GPUs.
+Reportable segment operating income – The increase in the second quarter and first half of fiscal year 2025 compared to the second quarter and first half of
+fiscal year 2024 in Compute & Networking and Graphics operating income was driven by higher revenue.
+All Other operating loss – The increase in the second quarter and first half of fiscal year 2025 compared to the second quarter and first half of fiscal year 2024
+was due to an increase in stock-based compensation expense reflecting employee growth and compensation increases.
+Concentration of Revenue
+Revenue by geographic region is designated based on the billing location even if the revenue may be attributable to end customers, such as enterprises and
+gamers in a different location. Revenue from sales to customers outside of the United States accounted for 57% and 53% of total revenue for the second quarter
+and first half of fiscal year 2025, respectively, and 55% and 59% of total revenue for the second quarter and first half of fiscal year 2024, respectively.
+We refer to customers who purchase products directly from NVIDIA as direct customers, such as add-in board manufacturers, distributors, ODMs, OEMs, and
+system integrators. We have certain customers that may purchase products directly from NVIDIA and may use either internal resources or third-party system
+integrators to complete their build. We also have indirect customers, who purchase products through our direct customers; indirect customers include cloud
+service providers, consumer internet companies, enterprises, and public sector entities.

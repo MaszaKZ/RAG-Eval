@@ -1,0 +1,20 @@
+Place s137
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(In millions)
+Customer program accruals
+$
+3,584 
+$
+2,081 
+Excess inventory purchase obligations (1)
+2,051 
+1,655 
+Taxes payable
+1,173 
+296 
+Deferred revenue (2)
+948 

@@ -1,0 +1,16 @@
+Place s200
+Page 42 of the document; page image: pages/p042.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Signature
+Pursuant to the requirements of the Securities Exchange Act of 1934, the registrant has duly caused this report to be signed on its behalf by the undersigned
+thereunto duly authorized.
+Date: August 28, 2024
+NVIDIA Corporation 
+By:    /s/ Colette M. Kress
+Colette M. Kress
+Executive Vice President and Chief Financial Officer (Duly Authorized Officer and Principal
+Financial Officer)
+42

@@ -1,0 +1,20 @@
+Place s141
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Balance at beginning of period
+$
+1,337 
+$
+572 
+Deferred revenue additions
+1,478 
+713 
+Revenue recognized
+(1,094)
+(556)

@@ -1,0 +1,20 @@
+Place s207
+Page 47 of the document; page image: pages/p047.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(b) Reversion of Shares to the Share Reserve.
+(i)
+Shares Available For Subsequent Issuance. If any (x) Stock Award shall for any reason expire or otherwise terminate, in
+whole or in part, without having been exercised in full, (y) shares of Common Stock issued to a Participant pursuant to a Stock Award are
+forfeited to or repurchased by the Company at their original exercise or purchase price pursuant to the Company’s reacquisition or repurchase
+rights under the Plan, including any forfeiture or repurchase caused by the failure to meet a contingency or condition required for the vesting of
+such shares, or (z) Stock Award is settled in cash, then the shares of Common Stock not issued under such Stock Award, or forfeited to or
+repurchased by the Company, shall revert to and again become available for issuance under the Plan.
+(ii)
+Shares Not Available for Subsequent Issuance. If any shares subject to a Stock Award are not delivered to a Participant
+because such shares are withheld by the Company to satisfy the exercise or purchase price of a Stock Award (including any shares subject to a
+Stock Award that are not delivered to a Participant because the Stock Award is exercised through a reduction of shares subject to the Stock
+Award (i.e., “net exercised”)) or an appreciation distribution in respect of a Stock Appreciation Right is paid in shares of Common Stock, the
+number of shares subject to the Stock Award that are not delivered to the Participant shall not remain available for subsequent issuance under

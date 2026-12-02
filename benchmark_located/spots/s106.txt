@@ -1,0 +1,20 @@
+Place s106
+Page 10 of the document; page image: pages/p010.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Our lease obligations primarily consist of operating leases for our headquarters complex, domestic and international office facilities, and data center space, with
+lease periods expiring between fiscal years 2025 and 2035.
+Future minimum lease payments under our non-cancelable operating leases as of July 28, 2024 were as follows:
+Operating Lease
+Obligations
+(In millions)
+Fiscal Year:
+2025 (excluding first half of fiscal year 2025)
+$
+144 
+2026
+316 
+2027
+299 

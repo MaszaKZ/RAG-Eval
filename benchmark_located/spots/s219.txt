@@ -1,0 +1,20 @@
+Place s219
+Page 56 of the document; page image: pages/p056.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(l)
+Clawback/Recovery. All Awards granted under the Plan will be subject to recoupment in accordance with any clawback policy that the
+Company is required to adopt pursuant to the listing standards of any national securities exchange or association on which the Company’s
+securities are listed or as is otherwise required by the Dodd-Frank Wall Street Reform and Consumer Protection Act or other applicable law. In
+addition, the Board may impose such other clawback, recovery or recoupment provisions in an Award Agreement as the Board determines
+necessary or appropriate, including but not limited to a reacquisition right in respect of previously acquired shares of Common Stock or other
+cash or property upon the occurrence of Cause.
+9.
+Adjustments upon Changes in Common Stock; Other Corporate Events.
+(a) Capitalization Adjustments. In the event of a Capitalization Adjustment, the Board will appropriately and proportionately adjust: (i) the
+class(es) and maximum number of securities subject to the Plan pursuant to Section 3(a); (ii) the class(es) and maximum number of securities
+that may be issued pursuant to the exercise of Incentive Stock Options pursuant to Section 3(c); (iii) the class(es) and maximum number of
+securities that may be awarded to any person pursuant to Section 3(d); and (iv) the class(es) and number of securities and price per share of
+stock subject to outstanding Stock Awards. The Board will make such adjustments, and its determination will be final, binding and conclusive.

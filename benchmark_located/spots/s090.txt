@@ -1,0 +1,20 @@
+Place s090
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+4,026 
+3,080 
+Total current assets
+59,633 
+44,345 
+Property and equipment, net
+4,885 
+3,914 
+Operating lease assets
+1,556 
+1,346 
+Goodwill
+4,622 
+4,430 

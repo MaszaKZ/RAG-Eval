@@ -1,0 +1,14 @@
+{
+  "question": "What makes up NVIDIA's cash equivalents and marketable securities at July 28, 2024, how has the portfolio changed since the start of the fiscal year, and how much risk of loss does it carry?",
+  "answer": "At July 28, 2024 the portfolio had an estimated fair value of $34,385 million, of which $8,148 million was reported as cash equivalents and $26,237 million as marketable securities. The largest holdings were U.S. Treasury debt ($14,083 million), corporate debt ($12,024 million), money market funds ($5,252 million) and U.S. government agency debt ($2,466 million), plus $419 million of publicly-held equity securities newly classified in marketable securities. The debt and money market portfolio grew from $25,724 million at January 28, 2024 to $33,966 million. Risk of loss is small: gross unrealized losses were only $19 million against $86 million of unrealized gains, and are attributed to changes in interest rates; all the debt securities mature within five years ($15,532 million in less than one year and $18,434 million in one to five years). Money market funds and public equities are valued at Level 1 and the debt securities at Level 2.",
+  "points": [
+    {"text": "Total cash equivalents and marketable securities had an estimated fair value of $34,385 million at July 28, 2024.", "required": true},
+    {"text": "Of this, $8,148 million was reported as cash equivalents and $26,237 million as marketable securities.", "required": false},
+    {"text": "The largest holdings were U.S. Treasury debt securities at $14,083 million and corporate debt securities at $12,024 million.", "required": true},
+    {"text": "The comparable portfolio was $25,724 million at January 28, 2024, so it grew substantially over the half.", "required": true},
+    {"text": "Gross unrealized losses were only $19 million, and are driven primarily by changes in interest rates.", "required": true},
+    {"text": "All debt securities mature within five years, with $18,434 million due in one to five years and the rest in less than one year.", "required": false},
+    {"text": "Money market funds and publicly-held equity securities are Level 1 fair values, while the debt securities are Level 2.", "required": false}
+  ],
+  "anchors": ["34,385", "8,148", "14,083", "25,724", "(19)", "changes in interest rates", "18,434", "Level 1"]
+}

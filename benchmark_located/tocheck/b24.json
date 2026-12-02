@@ -1,0 +1,134 @@
+[
+ {
+  "n": 230,
+  "pages": [
+   34
+  ],
+  "question": "Does NVIDIA say that customers' access to data center space or power could throw off its estimates of demand for its products?",
+  "answer": "Yes. Among the factors that could cause it to underestimate or overestimate customer demand, NVIDIA lists the availability of sufficient data center capacity or energy for customers to procure.",
+  "points": [
+   "NVIDIA names the availability of sufficient data center capacity or energy for customers to procure as a factor.",
+   "The factor is one that could cause a mismatch between supply and demand or a misestimate of customer demand."
+  ]
+ },
+ {
+  "n": 231,
+  "pages": [
+   35
+  ],
+  "question": "What consequences has NVIDIA already suffered from overestimating demand for its products?",
+  "answer": "It has experienced reductions in average selling prices, including from channel pricing programs, and it has written down inventory, incurred cancellation penalties and recorded impairments.",
+  "points": [
+   "NVIDIA has experienced a reduction in average selling prices as a result of overestimating demand.",
+   "NVIDIA has written down its inventory.",
+   "NVIDIA has incurred cancellation penalties.",
+   "NVIDIA has recorded impairments.",
+   "The price reductions included channel pricing programs."
+  ]
+ },
+ {
+  "n": 232,
+  "pages": [
+   36
+  ],
+  "question": "How much of NVIDIA's total revenue in the July 2024 quarter came from each of its largest direct customers?",
+  "answer": "Four direct customers, A, B, C and D, accounted for 14%, 11%, 11% and 10% of total revenue, respectively, in the second quarter of fiscal year 2025.",
+  "points": [
+   "Direct Customer A represented 14% of total revenue.",
+   "Direct Customers B and C each represented 11% of total revenue.",
+   "Direct Customer D represented 10% of total revenue.",
+   "The figures are for the second quarter of fiscal year 2025."
+  ]
+ },
+ {
+  "n": 233,
+  "pages": [
+   38
+  ],
+  "question": "Which NVIDIA products were named as falling under the U.S. export licensing rules announced in October 2023, and has NVIDIA obtained licenses to ship them to China?",
+  "answer": "The rules cover products exceeding certain performance thresholds, including the A100, A800, H100, H800, L4, L40, L40S and RTX 4090, for exports to China and Country Groups D1, D4 and D5. NVIDIA has not received licenses to ship these restricted products to China.",
+  "points": [
+   "The named products are the A100, A800, H100, H800, L4, L40, L40S and RTX 4090.",
+   "NVIDIA has not received licenses to ship these restricted products to China.",
+   "The requirements apply to exports to China and Country Groups D1, D4 and D5.",
+   "The requirements became effective in NVIDIA's fourth quarter of fiscal year 2024."
+  ]
+ },
+ {
+  "n": 234,
+  "pages": [
+   40
+  ],
+  "question": "By what means can NVIDIA carry out its share buybacks, and is it committed to buying back any set amount of stock?",
+  "answer": "Repurchases can be made in the open market, in privately negotiated transactions, under a Rule 10b5-1 trading plan or in structured share repurchase programs. The program does not obligate NVIDIA to acquire any particular amount of stock and may be suspended at any time at its discretion.",
+  "points": [
+   "Repurchases can be made in the open market, in privately negotiated transactions, under a Rule 10b5-1 trading plan or in structured share repurchase programs.",
+   "The program does not obligate NVIDIA to acquire any particular amount of common stock.",
+   "The program may be suspended at any time at NVIDIA's discretion."
+  ]
+ },
+ {
+  "n": 235,
+  "pages": [
+   40
+  ],
+  "question": "In the first two monthly periods of the July 2024 quarter, how many shares did NVIDIA buy back and at what average price per share?",
+  "answer": "From April 29 to May 26, 2024 it bought 23.0 million shares at an average of $91.50 per share, and from May 27 to June 23, 2024 it bought 14.7 million shares at an average of $121.36 per share.",
+  "points": [
+   "From April 29 to May 26, 2024 NVIDIA purchased 23.0 million shares at an average price of $91.50.",
+   "From May 27 to June 23, 2024 NVIDIA purchased 14.7 million shares at an average price of $121.36.",
+   "The value of shares that could still be purchased under the program was $12.4 billion after the first period and $10.6 billion after the second."
+  ]
+ },
+ {
+  "n": 236,
+  "pages": [
+   40
+  ],
+  "question": "How many shares did NVIDIA hold back to cover employees' taxes on vesting stock units in the July 2024 quarter and the first half of the fiscal year, and what were they worth?",
+  "answer": "NVIDIA withheld approximately 11 million shares worth $1.6 billion in the second quarter of fiscal year 2025 and approximately 32 million shares worth $3.4 billion in the first half, through net share settlements.",
+  "points": [
+   "In the second quarter of fiscal year 2025 NVIDIA withheld approximately 11 million shares with a total value of $1.6 billion.",
+   "In the first half of fiscal year 2025 NVIDIA withheld approximately 32 million shares with a total value of $3.4 billion.",
+   "The shares were withheld through net share settlements to cover tax withholding on vesting RSU awards."
+  ]
+ },
+ {
+  "n": 237,
+  "pages": [
+   41
+  ],
+  "question": "Which employee compensation plans are attached as exhibits to this quarterly report?",
+  "answer": "Exhibit 10.1 is the Amended and Restated 2007 Equity Incentive Plan and Exhibit 10.2 is the Amended and Restated 2012 Employee Stock Purchase Plan, both filed with the report.",
+  "points": [
+   "The Amended and Restated 2007 Equity Incentive Plan is an exhibit (10.1).",
+   "The Amended and Restated 2012 Employee Stock Purchase Plan is an exhibit (10.2).",
+   "Both are filed herewith and marked as management contracts or compensatory plans."
+  ]
+ },
+ {
+  "n": 238,
+  "pages": [
+   41
+  ],
+  "question": "Why does the XBRL instance document listed among the report's exhibits not appear in the Interactive Data File?",
+  "answer": "Because its XBRL tags are embedded within the Inline XBRL document.",
+  "points": [
+   "The instance document does not appear in the Interactive Data File because its XBRL tags are embedded within the Inline XBRL document.",
+   "The instance document is Exhibit 101.INS."
+  ]
+ },
+ {
+  "n": 239,
+  "pages": [
+   42
+  ],
+  "question": "Who signed this quarterly report on NVIDIA's behalf, in what capacity, and on what date?",
+  "answer": "Colette M. Kress, Executive Vice President and Chief Financial Officer (Duly Authorized Officer and Principal Financial Officer), signed it, dated August 28, 2024.",
+  "points": [
+   "The report was signed by Colette M. Kress.",
+   "She signed as Executive Vice President and Chief Financial Officer.",
+   "The signature is dated August 28, 2024."
+  ]
+ }
+]

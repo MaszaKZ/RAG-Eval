@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 240, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 241, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 242, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 243, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 244, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 245, "clear": true, "answer_ok": true, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "The question asks what limits apply, but Section 2(d) runs on to page 46, which adds limits the answer and points omit (the delegation's terms must be fixed in accordance with Delaware General Corporation Law Sections 152 and 157, and the authority to determine Fair Market Value under Section 13(x)(iii) may not be delegated to non-Directors), so a different correct answer exists off the listed page 45."},
+{"n": 246, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 247, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 248, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 249, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

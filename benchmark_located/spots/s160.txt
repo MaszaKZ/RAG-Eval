@@ -1,0 +1,20 @@
+Place s160
+Page 23 of the document; page image: pages/p023.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Compute
+22,604 
+8,612 
+41,996 
+11,969 
+Networking
+3,668 
+1,711 
+6,839 
+2,638 
+Gaming
+2,880 
+2,486 
+5,527 

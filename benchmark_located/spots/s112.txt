@@ -1,0 +1,20 @@
+Place s112
+Page 12 of the document; page image: pages/p012.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+in income before income tax.
+Effective tax rates for the first half of fiscal years 2025 and 2024 were lower than the U.S. federal statutory rate of 21% due to tax benefits from stock-based
+compensation, the foreign-derived intangible income deduction, income earned in jurisdictions that are subject to taxes lower than the U.S. federal statutory tax
+rate, and the U.S. federal research tax credit.
+Given our current and anticipated future earnings, we believe that we may release the valuation allowance associated with certain state deferred tax assets in
+the near term, which would decrease our income tax expense for the period the release is recorded. The timing and amount of the valuation allowance release
+could vary based on our assessment of all available evidence.
+While we believe that we have adequately provided for all uncertain tax positions, or tax positions where we believe it is not more-likely-than-not that the position
+will be sustained upon review, amounts asserted by tax authorities could be greater or less than our accrued position. Accordingly, our provisions on federal,
+state and foreign tax related matters to be recorded in the future may change as revised estimates are made or the underlying matters are settled or otherwise
+resolved with the respective tax authorities. As of July 28, 2024, we do not believe that our estimates, as otherwise provided for, on such tax positions will
+significantly increase or decrease within the next 12 months.
+Note 6 - Cash Equivalents and Marketable Securities 
+The following is a summary of cash equivalents and marketable securities:

@@ -1,0 +1,129 @@
+[
+ {
+  "n": 260,
+  "pages": [
+   57
+  ],
+  "question": "In a corporate transaction where the acquirer does not take over NVIDIA's stock awards, what happens to awards held by people who are no longer in service with the company?",
+  "answer": "Unless the award agreement says otherwise, their vesting (and exercisability) is not accelerated, and the awards, other than vested outstanding shares not subject to the company's repurchase right, terminate if not exercised before the effective time of the corporate transaction, after the company gives holders at least five business days' advance written notice. The company's reacquisition or repurchase rights over such awards do not terminate and may still be exercised.",
+  "points": [
+   "Vesting of awards held by persons other than current participants is not accelerated.",
+   "Those awards terminate if not exercised before the effective time of the corporate transaction.",
+   "The company must give holders at least five business days' advance written notice.",
+   "The company's reacquisition or repurchase rights over those awards do not terminate and may continue to be exercised."
+  ]
+ },
+ {
+  "n": 261,
+  "pages": [
+   58
+  ],
+  "question": "What kinds of events count as a capitalization adjustment under NVIDIA's equity incentive plan, and is the conversion of convertible securities one of them?",
+  "answer": "A capitalization adjustment is any change in, or event affecting, the common stock subject to the plan or to a stock award after the effective date without the company receiving consideration, through a merger, consolidation, reorganization, recapitalization, reincorporation, stock dividend, non-cash property dividend, stock split, liquidating dividend, combination or exchange of shares, change in corporate structure or similar equity restructuring transaction as used in FASB ASC Topic 718. The conversion of the company's convertible securities is not treated as a capitalization adjustment.",
+  "points": [
+   "It is a change in or event affecting the common stock subject to the plan or an award, after the effective date, without the company receiving consideration.",
+   "Examples include a merger, reorganization, recapitalization, stock dividend, stock split, combination or exchange of shares or similar equity restructuring.",
+   "Conversion of the company's convertible securities is not treated as a capitalization adjustment.",
+   "The term equity restructuring is used as in FASB Accounting Standards Codification Topic 718."
+  ]
+ },
+ {
+  "n": 262,
+  "pages": [
+   59
+  ],
+  "question": "Does selling off NVIDIA's assets count as a change in control under its equity incentive plan, and is there an exception?",
+  "answer": "Yes: a completed sale, lease, exclusive license or other disposition of all or substantially all of the consolidated assets of the company and its subsidiaries is a change in control. The exception is a disposition to an entity more than 50% of whose combined voting power is owned by NVIDIA's stockholders in substantially the same proportions as their ownership of NVIDIA's voting securities immediately before the disposition.",
+  "points": [
+   "A consummated sale, lease, exclusive license or other disposition of all or substantially all of the consolidated assets of the company and its subsidiaries is a change in control.",
+   "It is not a change in control if the assets go to an entity more than 50% of whose voting power is owned by the company's stockholders.",
+   "The stockholders must own that entity in substantially the same proportions as their ownership of the company's voting securities immediately before the disposition."
+  ]
+ },
+ {
+  "n": 263,
+  "pages": [
+   61
+  ],
+  "question": "What share of NVIDIA's outstanding securities has to be sold for the sale to count as a corporate transaction under the equity incentive plan?",
+  "answer": "At least 50% of the company's outstanding securities for awards granted on or after the date of the 2012 Annual Meeting of Stockholders, and at least 90% for awards granted before that date.",
+  "points": [
+   "For awards granted on or after the date of the 2012 Annual Meeting of Stockholders, the threshold is a sale or other disposition of at least 50% of the outstanding securities.",
+   "For awards granted before the date of the 2012 Annual Meeting of Stockholders, the threshold is at least 90% of the outstanding securities."
+  ]
+ },
+ {
+  "n": 264,
+  "pages": [
+   61
+  ],
+  "question": "How does NVIDIA's equity incentive plan define a participant's disability?",
+  "answer": "Disability is the participant's inability to engage in any substantial gainful activity because of a medically determinable physical or mental impairment that can be expected to result in death or that has lasted or can be expected to last for a continuous period of at least twelve months, as provided in Sections 22(e)(3) and 409A(a)(2)(c)(i) of the Code, as determined by the Board on the medical evidence it considers warranted.",
+  "points": [
+   "Disability means the participant's inability to engage in any substantial gainful activity because of a medically determinable physical or mental impairment.",
+   "The impairment must be expected to result in death or have lasted or be expected to last for a continuous period of not less than twelve months.",
+   "The Board determines disability on the basis of medical evidence it deems warranted."
+  ]
+ },
+ {
+  "n": 265,
+  "pages": [
+   61
+  ],
+  "question": "When did NVIDIA's 2007 equity incentive plan take effect?",
+  "answer": "June 21, 2007, the date of the company's 2007 Annual Meeting of Stockholders, at which stockholders approved the plan.",
+  "points": [
+   "The plan's effective date is June 21, 2007.",
+   "That was the date of the 2007 Annual Meeting of Stockholders at which stockholders approved the plan."
+  ]
+ },
+ {
+  "n": 266,
+  "pages": [
+   62
+  ],
+  "question": "What does NVIDIA's equity incentive plan mean by a full value award?",
+  "answer": "A full value award is any stock award other than an option or a stock appreciation right whose exercise or strike price is at least 100% of the fair market value of the stock on the date of grant.",
+  "points": [
+   "A full value award is a stock award that is neither an option nor a stock appreciation right priced at or above fair market value.",
+   "The excluded options and stock appreciation rights are those with an exercise or strike price of at least 100% of fair market value on the date of grant."
+  ]
+ },
+ {
+  "n": 267,
+  "pages": [
+   63
+  ],
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, what happens to a performance-based award if the performance targets are only partly met?",
+  "answer": "Partial achievement of the specified criteria may result in payment or vesting corresponding to the degree of achievement, as specified in the Stock Award Agreement or the written terms of a Performance Cash Award.",
+  "points": [
+   "Partly meeting the performance criteria may still result in payment or vesting in proportion to the degree of achievement.",
+   "The extent of payment or vesting is as specified in the Stock Award Agreement or the written terms of the Performance Cash Award."
+  ]
+ },
+ {
+  "n": 268,
+  "pages": [
+   64
+  ],
+  "question": "When judging whether performance goals were met under NVIDIA's equity incentive plan, how can changes in the share count from things like stock splits or buybacks be treated?",
+  "answer": "The method of calculating attainment may be adjusted to exclude the effect of any change in the outstanding shares of common stock caused by a stock dividend or split, stock repurchase, reorganization, recapitalization, merger, consolidation, spin-off, combination or exchange of shares or similar corporate change, or by any distributions to common stockholders other than regular cash dividends.",
+  "points": [
+   "The effect of changes in outstanding common shares from events such as stock dividends or splits and stock repurchases may be excluded when calculating whether performance goals were attained.",
+   "The exclusion also covers reorganizations, recapitalizations, mergers, consolidations, spin-offs and combinations or exchanges of shares or similar corporate changes.",
+   "Distributions to common stockholders other than regular cash dividends may also be excluded."
+  ]
+ },
+ {
+  "n": 269,
+  "pages": [
+   65
+  ],
+  "question": "What kinds of awards count as a stock award under NVIDIA's 2007 Equity Incentive Plan?",
+  "answer": "A stock award is any right to receive common stock granted under the plan, including an option, a restricted stock award, a restricted stock unit award, a stock appreciation right, a performance stock award, or any other stock award.",
+  "points": [
+   "A stock award is any right to receive common stock granted under the plan.",
+   "It includes options, restricted stock awards, restricted stock unit awards, stock appreciation rights, performance stock awards and any other stock award."
+  ]
+ }
+]

@@ -1,0 +1,132 @@
+[
+ {
+  "n": 220,
+  "pages": [
+   30
+  ],
+  "question": "How much interest income did NVIDIA earn in the second quarter and first half of fiscal 2025, and how much more was that than in the same periods a year earlier?",
+  "answer": "Interest income was $444 million in the quarter, up $257 million from $187 million, and $803 million in the first half, up $465 million from $338 million.",
+  "points": [
+   "Interest income was $444 million in the three months ended July 28, 2024.",
+   "That was $257 million more than the $187 million of the three months ended July 30, 2023.",
+   "Interest income was $803 million in the six months ended July 28, 2024.",
+   "That was $465 million more than the $338 million of the six months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 221,
+  "pages": [
+   30
+  ],
+  "question": "What goes into the \"Other, net\" line of NVIDIA's non-operating income, and why did it change from fiscal 2024?",
+  "answer": "Other, net consists of realized or unrealized gains and losses on investments in privately-held and publicly-held equity securities and the impact of foreign currency rate changes; the change from fiscal 2024 was primarily driven by an increase in the fair value of those equity securities.",
+  "points": [
+   "Other, net includes realized or unrealized gains and losses from investments in privately-held and publicly-held equity securities.",
+   "Other, net includes the impact of changes in foreign currency rates.",
+   "The change versus the second quarter and first half of fiscal year 2024 was primarily driven by an increase in fair value of privately-held and publicly-held equity securities."
+  ]
+ },
+ {
+  "n": 222,
+  "pages": [
+   31
+  ],
+  "question": "How much cash and marketable securities did NVIDIA hold on July 28, 2024, how was it split between the two, and what was the total at the start of the fiscal year?",
+  "answer": "$34,800 million in total at July 28, 2024 ($8,563 million of cash and cash equivalents plus $26,237 million of marketable securities), up from $25,984 million at January 28, 2024.",
+  "points": [
+   "Cash, cash equivalents and marketable securities totaled $34,800 million at July 28, 2024.",
+   "Cash and cash equivalents were $8,563 million at July 28, 2024.",
+   "Marketable securities were $26,237 million at July 28, 2024.",
+   "The total was $25,984 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 223,
+  "pages": [
+   31
+  ],
+  "question": "How much cash did NVIDIA's operations generate in the six months ended July 28, 2024, compared with the same six months a year earlier?",
+  "answer": "Net cash provided by operating activities was $29,833 million, compared with $9,259 million in the six months ended July 30, 2023.",
+  "points": [
+   "Net cash provided by operating activities was $29,833 million for the six months ended July 28, 2024.",
+   "Net cash provided by operating activities was $9,259 million for the six months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 224,
+  "pages": [
+   31
+  ],
+  "question": "Why did NVIDIA use more cash for financing activities in the first half of fiscal 2025 than in the first half of fiscal 2024?",
+  "answer": "Mainly because of higher share repurchases and higher tax payments related to RSUs.",
+  "points": [
+   "Higher share repurchases increased cash used in financing activities.",
+   "Higher tax payments related to RSUs increased cash used in financing activities."
+  ]
+ },
+ {
+  "n": 225,
+  "pages": [
+   32
+  ],
+  "question": "What quarterly cash dividend per share did NVIDIA move to after its stock split, and when was that dividend paid?",
+  "answer": "On June 7, 2024 NVIDIA increased its quarterly cash dividend to $0.01 per share on a post-split basis, for shareholders of record on June 11, 2024; it was paid on June 28, 2024.",
+  "points": [
+   "The quarterly cash dividend was increased to $0.01 per share on a post-Stock Split basis.",
+   "The dividend was paid on June 28, 2024.",
+   "The increase was made on June 7, 2024 for shareholders of record on June 11, 2024."
+  ]
+ },
+ {
+  "n": 226,
+  "pages": [
+   32
+  ],
+  "question": "How large is NVIDIA's commercial paper program, and how much had it borrowed under it at the end of the July 2024 quarter?",
+  "answer": "NVIDIA has a $575 million commercial paper program for general corporate purposes, and no commercial paper was outstanding as of July 28, 2024.",
+  "points": [
+   "The commercial paper program is $575 million.",
+   "No commercial paper was outstanding as of July 28, 2024.",
+   "The program supports general corporate purposes."
+  ]
+ },
+ {
+  "n": 227,
+  "pages": [
+   33
+  ],
+  "question": "Have climate-related rules, renewable energy costs or climate trends had a meaningful effect on NVIDIA's financial results so far?",
+  "answer": "No. NVIDIA says that to date there has been no material impact on its results of operations from global sustainability regulations, compliance, costs of sourcing renewable energy or climate-related business trends.",
+  "points": [
+   "To date there has been no material impact on NVIDIA's results of operations from these climate-related matters.",
+   "The matters covered are global sustainability regulations, compliance, costs from sourcing renewable energy and climate-related business trends."
+  ]
+ },
+ {
+  "n": 228,
+  "pages": [
+   33
+  ],
+  "question": "Did NVIDIA's management judge the company's disclosure controls to be working properly at the end of the July 2024 quarter?",
+  "answer": "Yes. Based on an evaluation as of July 28, 2024, management, including the Chief Executive Officer and Chief Financial Officer, concluded that the disclosure controls and procedures were effective to provide reasonable assurance.",
+  "points": [
+   "Management concluded that the disclosure controls and procedures were effective.",
+   "The conclusion was based on an evaluation as of July 28, 2024.",
+   "The conclusion was reached by management including the Chief Executive Officer and Chief Financial Officer.",
+   "The controls were found effective at a reasonable assurance level."
+  ]
+ },
+ {
+  "n": 229,
+  "pages": [
+   34
+  ],
+  "question": "How long have NVIDIA's supply lead times stretched, and what has it paid to lock in future supply and capacity?",
+  "answer": "NVIDIA has experienced extended lead times of more than 12 months, and it has paid premiums and provided deposits to secure future supply and capacity, which have increased its product costs.",
+  "points": [
+   "NVIDIA has experienced extended lead times of more than 12 months.",
+   "NVIDIA has paid premiums and provided deposits to secure future supply and capacity.",
+   "These premiums and deposits have increased its product costs and may continue to do so."
+  ]
+ }
+]

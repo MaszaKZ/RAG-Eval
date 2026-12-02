@@ -1,0 +1,20 @@
+Place s241
+Page 74 of the document; page image: pages/p074.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(d) “Capitalization Adjustment” means any change that is made in, or other events that occur with respect to, the Common Stock subject
+to the Plan or subject to any Purchase Right after the Effective Date without the receipt of consideration by the Company through merger,
+consolidation, reorganization, recapitalization, reincorporation, stock dividend, dividend in property other than cash, large nonrecurring cash
+dividend, stock split, liquidating dividend, combination of shares, exchange of shares, change in corporate structure or other similar equity
+restructuring transaction, as that term is used in Financial Accounting Standards Board Accounting Standards Codification Topic 718 (or any
+successor thereto). Notwithstanding the foregoing, the conversion of any convertible securities of the Company will not be treated as a
+Capitalization Adjustment.
+(e) “Code” means the U.S. Internal Revenue Code of 1986, as amended.
+(f)
+“Committee” means a committee of one or more members of the Board to whom authority has been delegated by the Board.
+(g) “Common Stock” means the common stock of the Company.
+(h) “Company” means NVIDIA Corporation, a Delaware corporation.
+(i)
+“Contributions” means the payroll deductions and other additional payments specifically provided for in the Offering that a Participant

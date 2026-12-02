@@ -1,0 +1,138 @@
+[
+ {
+  "n": 240,
+  "pages": [
+   43
+  ],
+  "question": "When was NVIDIA's 2007 Equity Incentive Plan originally approved by the Compensation Committee and by the stockholders?",
+  "answer": "The Compensation Committee approved it on April 24, 2007 and the stockholders approved it on June 21, 2007.",
+  "points": [
+   "The Compensation Committee approved the plan on April 24, 2007.",
+   "The stockholders approved the plan on June 21, 2007."
+  ]
+ },
+ {
+  "n": 241,
+  "pages": [
+   43
+  ],
+  "question": "After NVIDIA's 2007 equity plan took effect, how many shares could still be granted under the older 1998 plan, and to whom?",
+  "answer": "Up to an aggregate of 100,000 shares of Common Stock (the Foreign Transition Reserve) could be granted under the terms of the 1998 Plan to newly hired employees of the Company and its Affiliates who are foreign nationals or employed outside the United States.",
+  "points": [
+   "Stock awards covering up to an aggregate of 100,000 shares could be granted subject to the terms of the 1998 Plan.",
+   "The grants could go to newly hired employees who are foreign nationals or are employed outside the United States.",
+   "This 100,000 share reserve is called the Foreign Transition Reserve."
+  ]
+ },
+ {
+  "n": 242,
+  "pages": [
+   44
+  ],
+  "question": "Under NVIDIA's equity incentive plan, which awards can still be treated as performance-based compensation for the tax deduction limit on executive pay?",
+  "answer": "Only awards that are intended and eligible to qualify under the Tax Cuts and Jobs Act transition relief, meaning remuneration provided by a written binding contract in effect on November 2, 2017 that was not subsequently materially modified, as determined by the Board.",
+  "points": [
+   "References to performance-based compensation under Section 162(m) apply only to awards intended and eligible to qualify under the Tax Cuts and Jobs Act transition relief.",
+   "The transition relief covers remuneration under a written binding contract in effect on November 2, 2017.",
+   "The contract must not have been subsequently materially modified.",
+   "The Board determines this in its sole discretion."
+  ]
+ },
+ {
+  "n": 243,
+  "pages": [
+   44
+  ],
+  "question": "Under NVIDIA's equity incentive plan, in what circumstances may the board speed up the vesting or exercisability of a participant's award?",
+  "answer": "Only in the event of the participant's death or Disability, or in the event of a Corporate Transaction or Change in Control.",
+  "points": [
+   "Vesting or exercisability may be accelerated in the event of the participant's death or Disability.",
+   "Vesting or exercisability may be accelerated in the event of a Corporate Transaction or Change in Control.",
+   "Acceleration is permitted only in those events."
+  ]
+ },
+ {
+  "n": 244,
+  "pages": [
+   45
+  ],
+  "question": "Can NVIDIA's board hand over the running of the equity incentive plan to a committee, and can that committee pass the work on further?",
+  "answer": "Yes. The Board may delegate some or all of the plan's administration to a Committee or Committees, which then has the delegated powers of the Board, including the power to delegate to a subcommittee any of the administrative powers the Committee is authorized to exercise.",
+  "points": [
+   "The Board may delegate some or all of the administration of the Plan to a Committee or Committees.",
+   "The Committee may delegate to a subcommittee any of the administrative powers it is authorized to exercise.",
+   "The Committee has the powers of the Board that were delegated to it, subject to Board resolutions not inconsistent with the Plan."
+  ]
+ },
+ {
+  "n": 245,
+  "pages": [
+   45
+  ],
+  "question": "Under NVIDIA's equity incentive plan, can someone other than the board or a committee be allowed to choose who receives stock awards, and what limits apply?",
+  "answer": "Yes. To the extent the law permits, the Board or any Committee may delegate to one or more persons or bodies the authority to designate recipients of Stock Awards other than Officers and to determine the number of shares, but no person or body may be given authority to grant a Stock Award to themself.",
+  "points": [
+   "The Board or any Committee may delegate to one or more persons or bodies the authority to designate recipients of Stock Awards.",
+   "The delegated authority does not extend to designating Officers as recipients.",
+   "No person or body may be delegated authority to grant a Stock Award to themself.",
+   "The delegate may also determine the number of shares of Common Stock subject to the awards.",
+   "The delegation is allowed only to the extent permitted by applicable law."
+  ]
+ },
+ {
+  "n": 246,
+  "pages": [
+   47
+  ],
+  "question": "Under NVIDIA's equity incentive plan, what happens to the shares behind a stock award that expires unexercised, is forfeited or bought back by the company, or is paid out in cash - can they be granted again?",
+  "answer": "Yes. Shares not issued under an award that expires or terminates without being exercised in full, shares forfeited to or repurchased by the company at their original exercise or purchase price, and shares under an award settled in cash revert to the plan and again become available for issuance.",
+  "points": [
+   "Such shares revert to the plan and become available for issuance again.",
+   "This applies when an award expires or terminates without being exercised in full.",
+   "This applies when issued shares are forfeited to or repurchased by the company at their original exercise or purchase price.",
+   "This applies when an award is settled in cash."
+  ]
+ },
+ {
+  "n": 247,
+  "pages": [
+   47
+  ],
+  "question": "What is the most that a single participant can be granted in one fiscal year under NVIDIA's equity incentive plan?",
+  "answer": "In any fiscal year a participant cannot be granted options, stock appreciation rights and other appreciation-based stock awards (exercise or strike price at least 100% of fair market value at grant) covering more than 80,000,000 shares, performance stock awards covering more than 80,000,000 shares, or performance cash awards worth more than $6,000,000, subject to capitalization adjustments.",
+  "points": [
+   "Options, stock appreciation rights and other appreciation-based stock awards are limited to 80,000,000 shares per participant per fiscal year.",
+   "Performance stock awards are limited to 80,000,000 shares per participant per fiscal year.",
+   "Performance cash awards are limited to a value of $6,000,000 per participant per fiscal year.",
+   "The share limits are subject to capitalization adjustments."
+  ]
+ },
+ {
+  "n": 248,
+  "pages": [
+   49
+  ],
+  "question": "When someone exercises a stock appreciation right under NVIDIA's equity incentive plan, how much can they receive and in what form is it paid?",
+  "answer": "The payout cannot exceed the excess of the aggregate fair market value, on the exercise date, of the vested share equivalents being exercised over the strike price. It may be paid in common stock, cash, a combination of the two or any other form of consideration, as the Board determines and the award agreement states. The participant must give the company written notice of exercise.",
+  "points": [
+   "The payout is capped at the excess of the fair market value on the exercise date of the vested shares being exercised over the strike price.",
+   "It may be paid in common stock, in cash, in a combination of the two or in another form of consideration.",
+   "The form of payment is determined by the Board and set out in the award agreement.",
+   "The participant must give written notice of exercise to the company."
+  ]
+ },
+ {
+  "n": 249,
+  "pages": [
+   50
+  ],
+  "question": "If a holder of NVIDIA stock options or stock appreciation rights dies, who can exercise them and how long do they have?",
+  "answer": "Unless an agreement provides otherwise, the participant's estate, a person who acquired the right by bequest or inheritance, or a person designated to exercise it on the participant's death may exercise the option or SAR, to the extent the participant was entitled to exercise it at death, until the earlier of 18 months after the date of death or the expiration of the award's term; after that it terminates.",
+  "points": [
+   "The exercise period ends on the earlier of 18 months after the date of death or the expiration of the option or SAR term.",
+   "The award may be exercised by the participant's estate, a person who inherited the right, or a person designated to exercise it on death.",
+   "It can be exercised only to the extent the participant was entitled to exercise it as of the date of death.",
+   "If not exercised in that time, the option or SAR terminates."
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+Place s082
+Page 1 of the document; page image: pages/p001.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(Address of principal executive offices)
+(Zip Code)
+(408) 486-2000
+(Registrant's telephone number, including area code)
+N/A
+(Former name, former address and former fiscal year if changed since last report)
+Securities registered pursuant to Section 12(b) of the Act:
+Title of each class
+Trading Symbol(s)
+Name of each exchange on which registered
+Common Stock, $0.001 par value per share
+NVDA
+The Nasdaq Global Select Market
+Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12

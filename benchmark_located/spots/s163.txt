@@ -1,0 +1,20 @@
+Place s163
+Page 26 of the document; page image: pages/p026.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Year-over-Year
+Change
+Jul 28, 2024
+Apr 28, 2024
+Jul 30, 2023
+($ in millions, except per share data)
+Revenue
+$
+30,040 
+$
+26,044 
+$
+13,507 
+15 %

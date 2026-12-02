@@ -1,0 +1,136 @@
+[
+ {
+  "n": 150,
+  "pages": [
+   11
+  ],
+  "question": "What were NVIDIA's basic and diluted earnings per share for the second quarter of fiscal 2025, and what were they in the same quarter a year earlier?",
+  "answer": "For the three months ended July 28, 2024, basic net income per share was $0.68 and diluted was $0.67; for the three months ended July 30, 2023, both were $0.25.",
+  "points": [
+   "Basic net income per share for the three months ended July 28, 2024 was $0.68.",
+   "Diluted net income per share for the three months ended July 28, 2024 was $0.67.",
+   "Basic and diluted net income per share for the three months ended July 30, 2023 were both $0.25."
+  ]
+ },
+ {
+  "n": 151,
+  "pages": [
+   12
+  ],
+  "question": "Why did NVIDIA pay an effective tax rate below the standard U.S. corporate rate in the first half of fiscal 2025?",
+  "answer": "Its effective tax rate was below the 21% U.S. federal statutory rate because of tax benefits from stock-based compensation, the foreign-derived intangible income deduction, income earned in jurisdictions taxed at rates lower than the U.S. federal statutory rate, and the U.S. federal research tax credit.",
+  "points": [
+   "The U.S. federal statutory rate the effective rate is compared against is 21%.",
+   "Tax benefits from stock-based compensation lowered the effective tax rate.",
+   "The foreign-derived intangible income deduction lowered the effective tax rate.",
+   "Income earned in jurisdictions subject to taxes lower than the U.S. federal statutory rate lowered the effective tax rate.",
+   "The U.S. federal research tax credit lowered the effective tax rate."
+  ]
+ },
+ {
+  "n": 152,
+  "pages": [
+   12
+  ],
+  "question": "What was the fair value of NVIDIA's holdings of U.S. Treasury debt at July 28, 2024, and how was it divided between cash equivalents and marketable securities?",
+  "answer": "U.S. Treasury debt securities had an estimated fair value of $14,083 million (amortized cost $14,051 million), of which $2,132 million was reported as cash equivalents and $11,951 million as marketable securities.",
+  "points": [
+   "The estimated fair value of debt securities issued by the U.S. Treasury at July 28, 2024 was $14,083 million.",
+   "$2,132 million of that was reported as cash equivalents.",
+   "$11,951 million of that was reported as marketable securities.",
+   "The amortized cost was $14,051 million."
+  ]
+ },
+ {
+  "n": 153,
+  "pages": [
+   12
+  ],
+  "question": "How much did NVIDIA have in money market funds at July 28, 2024, and was any of it counted as marketable securities rather than cash equivalents?",
+  "answer": "It held $5,252 million in money market funds, all of it reported as cash equivalents and none as marketable securities.",
+  "points": [
+   "Money market funds totaled $5,252 million at July 28, 2024.",
+   "The entire amount was reported as cash equivalents, with none reported as marketable securities."
+  ]
+ },
+ {
+  "n": 154,
+  "pages": [
+   12
+  ],
+  "question": "At July 28, 2024, what were the total cost and fair value of NVIDIA's cash-equivalent and marketable debt investments whose value changes go through other comprehensive income, and how large were the unrealized gains and losses on them?",
+  "answer": "Amortized cost was $33,899 million and estimated fair value $33,966 million, with unrealized gains of $86 million and unrealized losses of $19 million.",
+  "points": [
+   "Total amortized cost was $33,899 million at July 28, 2024.",
+   "Total estimated fair value was $33,966 million.",
+   "Unrealized gains were $86 million.",
+   "Unrealized losses were $19 million."
+  ]
+ },
+ {
+  "n": 155,
+  "pages": [
+   12
+  ],
+  "question": "How much did NVIDIA gain on paper from its stakes in publicly traded companies in the second quarter and first half of fiscal 2025?",
+  "answer": "Net unrealized gains on investments in publicly-held equity securities were $132 million for the second quarter and $181 million for the first half of fiscal year 2025; the comparable fiscal 2024 amounts were not significant.",
+  "points": [
+   "Net unrealized gains on publicly-held equity securities were $132 million for the second quarter of fiscal year 2025.",
+   "Net unrealized gains on publicly-held equity securities were $181 million for the first half of fiscal year 2025.",
+   "The corresponding gains in the second quarter and first half of fiscal year 2024 were not significant."
+  ]
+ },
+ {
+  "n": 156,
+  "pages": [
+   13
+  ],
+  "question": "For which earlier balance sheet date does the filing give a comparison table of cash equivalents and marketable securities, and what measures does that table report for each type of security?",
+  "answer": "The comparison table is as of January 28, 2024, and for each type of security it shows amortized cost, unrealized gain, unrealized loss and estimated fair value, plus how the fair value is reported between cash equivalents and marketable securities.",
+  "points": [
+   "The comparative table is as of January 28, 2024.",
+   "It reports amortized cost, unrealized gain, unrealized loss and estimated fair value.",
+   "It shows the amount reported as cash equivalents and the amount reported as marketable securities."
+  ]
+ },
+ {
+  "n": 157,
+  "pages": [
+   13
+  ],
+  "question": "At the end of fiscal 2024 (January 28, 2024), what was the fair value of NVIDIA's corporate debt securities, and how much of it sat in cash equivalents versus marketable securities?",
+  "answer": "Corporate debt securities had an estimated fair value of $10,152 million at January 28, 2024, with $2,231 million reported as cash equivalents and $7,921 million as marketable securities.",
+  "points": [
+   "The estimated fair value of corporate debt securities at January 28, 2024 was $10,152 million.",
+   "$2,231 million was reported as cash equivalents.",
+   "$7,921 million was reported as marketable securities."
+  ]
+ },
+ {
+  "n": 158,
+  "pages": [
+   13
+  ],
+  "question": "How much did NVIDIA hold in certificates of deposit at January 28, 2024, and how was that split between cash equivalents and marketable securities?",
+  "answer": "Certificates of deposit were $510 million at January 28, 2024, of which $294 million was reported as cash equivalents and $216 million as marketable securities.",
+  "points": [
+   "Certificates of deposit had an estimated fair value of $510 million at January 28, 2024.",
+   "$294 million was reported as cash equivalents.",
+   "$216 million was reported as marketable securities."
+  ]
+ },
+ {
+  "n": 159,
+  "pages": [
+   13
+  ],
+  "question": "As of January 28, 2024, what were the total amortized cost and fair value of NVIDIA's investments carried at fair value through other comprehensive income, and how much of the total was classified as cash equivalents?",
+  "answer": "Total amortized cost was $25,684 million and estimated fair value was $25,724 million (unrealized gains of $56 million and losses of $16 million), of which $7,020 million was reported as cash equivalents.",
+  "points": [
+   "Total amortized cost at January 28, 2024 was $25,684 million.",
+   "Total estimated fair value at January 28, 2024 was $25,724 million.",
+   "$7,020 million of the total was reported as cash equivalents.",
+   "Unrealized gains were $56 million and unrealized losses were $16 million."
+  ]
+ }
+]

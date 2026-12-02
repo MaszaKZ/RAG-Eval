@@ -1,0 +1,14 @@
+{
+  "question": "Beyond its debt, what future commitments and contingent exposures does NVIDIA disclose as of July 28, 2024, such as purchase commitments, warranty obligations and lawsuits, and has it set aside anything for them?",
+  "answer": "NVIDIA had $27.8 billion of outstanding inventory purchase and long-term supply and capacity obligations, higher than the prior year because of Hopper and Blackwell capacity and components, plus $12.0 billion of other non-inventory obligations (including $9.8 billion of multi-year cloud service agreements). Total future purchase commitments were $39,781 million, of which $21,934 million falls in the remainder of fiscal 2025 and $10,671 million in fiscal 2026. It has accrued product warranty liabilities of $741 million, up from $306 million at January 28, 2024. On litigation, the securities class action over statements about channel inventory and cryptocurrency mining demand is before the U.S. Supreme Court, which granted NVIDIA's petition for certiorari, with oral arguments scheduled for November 13, 2024; the related derivative lawsuits remain stayed. NVIDIA has accrued nothing for these legal proceedings because it believes liabilities, while possible, are not probable, and it has recorded no liability for its indemnities.",
+  "points": [
+    {"text": "Outstanding inventory purchase and long-term supply and capacity obligations totaled $27.8 billion, up from the prior year due to Hopper and Blackwell commitments.", "required": true},
+    {"text": "Total future purchase commitments were $39,781 million.", "required": true},
+    {"text": "$21,934 million of the purchase commitments fall due in the remainder of fiscal 2025.", "required": false},
+    {"text": "Product warranty liabilities were $741 million at July 28, 2024, up from $306 million at January 28, 2024.", "required": true},
+    {"text": "The Supreme Court granted NVIDIA's petition for certiorari in the securities class action and oral arguments are scheduled for November 13, 2024.", "required": false},
+    {"text": "The related derivative lawsuits are stayed pending the outcome of the securities class action.", "required": false},
+    {"text": "No contingent liabilities have been accrued for the legal proceedings because losses, while possible, are not considered probable.", "required": true}
+  ],
+  "anchors": ["$27.8 billion", "39,781", "21,934", "$741 million", "November 13, 2024", "stay remains in place", "are not probable"]
+}

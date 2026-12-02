@@ -1,0 +1,20 @@
+Place s231
+Page 66 of the document; page image: pages/p066.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Approved by the Stockholders: May 16, 2018
+Amended and Restated by the Compensation Committee: April 27, 2020
+Approved by the Stockholders: June 9, 2020
+Amended and Restated by the Board of Directors: July 19, 2021
+Amended and Restated by the Board of Directors: June 7, 2024
+1.
+General; Purpose.
+(a) The Plan is intended as the successor to and continuation of the NVIDIA Corporation 1998 Employee Stock Purchase Plan (the “1998
+Plan”). From and after 12:01 a.m. Pacific Standard Time on the Effective Date, no additional rights to purchase shares of Common Stock will be
+granted under the 1998 Plan. All rights to purchase shares granted on or after 12:01 a.m. Pacific Standard Time on the Effective Date will be
+granted under this Plan. Any rights to purchase shares of Common Stock granted under the 1998 Plan will remain subject to the terms of the
+1998 Plan and any offering document or other agreements or governing documents describing the terms and conditions of offerings made
+pursuant to the 1998 Plan.
+(i)

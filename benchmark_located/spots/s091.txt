@@ -1,0 +1,20 @@
+Place s091
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+65,728 
+Liabilities and Shareholders' Equity
+Current liabilities:
+Accounts payable
+$
+3,680 
+$
+2,699 
+Accrued and other current liabilities
+10,289 
+6,682 
+Short-term debt
+— 
+1,250 

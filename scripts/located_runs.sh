@@ -8,8 +8,10 @@ export RAG_RECALL_MODEL=0 RAG_ITEMS=benchmark_located/items.jsonl RAG_RUN_DIR=re
 PY=.venv/Scripts/python
 HAIKU=anthropic/claude-haiku-5.5
 mkdir -p results_located/logs
-IDS="[it['id'] for it in __import__('rag_eval.located', fromlist=['x']).load('$SPLIT')]"
-MAIN="[it['id'] for it in __import__('rag_eval.located', fromlist=['x']).load('$SPLIT', probes=False)]"
+# First-round items only (single-place questions and the behaviour probes). The second round is
+# scored on retrieval (located_retrieval.sh); its wide questions get answers in located_answers.sh.
+IDS="[it['id'] for it in __import__('rag_eval.located', fromlist=['x']).load('$SPLIT') if it.get('round', 1) == 1]"
+MAIN="[it['id'] for it in __import__('rag_eval.located', fromlist=['x']).load('$SPLIT', probes=False) if it.get('round', 1) == 1]"
 run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results_located/logs/$2.log" 2>&1 && echo "done: $2" || { echo "FAILED: $2 (see results_located/logs/$2.log)"; exit 1; }; }
 
 # 1. The assignment's system: unstructured, text-embedding-3-small, top 5, cutoff 0.5.

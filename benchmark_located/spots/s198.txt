@@ -1,0 +1,20 @@
+Place s198
+Page 41 of the document; page image: pages/p041.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+3.1
+6/7/2024
+10.1+*
+Amended and Restated 2007 Equity Incentive Plan
+10.2+*
+Amended and Restated 2012 Employee Stock Purchase Plan
+31.1*
+Certification of Chief Executive Officer as required by Rule 13a-14(a) of the Securities
+Exchange Act of 1934
+31.2*
+Certification of Chief Financial Officer as required by Rule 13a-14(a) of the Securities
+Exchange Act of 1934
+32.1#*
+Certification of Chief Executive Officer as required by Rule 13a-14(b) of the Securities

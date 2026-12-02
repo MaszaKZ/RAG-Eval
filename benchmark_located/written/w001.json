@@ -1,0 +1,13 @@
+{
+  "question": "How did NVIDIA's revenue, costs and profit for the quarter ended July 28, 2024 compare with the same quarter a year earlier, and what did that mean for earnings per share?",
+  "answer": "Revenue more than doubled to $30,040 million from $13,507 million. Gross profit rose to $22,574 million from $9,462 million, while total operating expenses grew far more slowly, to $3,932 million from $2,662 million (research and development $3,090 million; sales, general and administrative $842 million). Operating income therefore rose to $18,642 million from $6,800 million. After $572 million of net other income and $2,615 million of income tax, net income was $16,599 million against $6,188 million a year earlier, and diluted net income per share was $0.67 against $0.25 (basic $0.68 against $0.25).",
+  "points": [
+    {"text": "Quarterly revenue was $30,040 million, up from $13,507 million in the same quarter a year earlier.", "required": true},
+    {"text": "Gross profit was $22,574 million, up from $9,462 million.", "required": false},
+    {"text": "Total operating expenses were $3,932 million, up from $2,662 million, a much smaller rise than revenue.", "required": true},
+    {"text": "Operating income was $18,642 million, up from $6,800 million.", "required": false},
+    {"text": "Net income was $16,599 million, up from $6,188 million.", "required": true},
+    {"text": "Diluted net income per share was $0.67, up from $0.25.", "required": true}
+  ],
+  "anchors": ["30,040", "13,507", "22,574", "3,932", "18,642", "16,599", "6,188", "0.67"]
+}

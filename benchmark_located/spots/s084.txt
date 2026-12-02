@@ -1,0 +1,20 @@
+Place s084
+Page 2 of the document; page image: pages/p002.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Item 1.
+Financial Statements (Unaudited)
+a) Condensed Consolidated Statements of Income for the three and six months ended July 28, 2024 and July 30, 2023
+3
+b) Condensed Consolidated Statements of Comprehensive Income for the three and six months ended July 28, 2024 and July 30,
+2023
+4
+c) Condensed Consolidated Balance Sheets as of July 28, 2024 and January 28, 2024
+5
+d) Condensed Consolidated Statements of Shareholders' Equity for the three and six months ended July 28, 2024 and July 30, 2023
+6
+e) Condensed Consolidated Statements of Cash Flows for the six months ended July 28, 2024 and July 30, 2023
+8
+f) Notes to Condensed Consolidated Financial Statements

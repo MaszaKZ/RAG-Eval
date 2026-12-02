@@ -1,0 +1,20 @@
+Place s183
+Page 31 of the document; page image: pages/p031.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(In millions)
+Cash and cash equivalents
+$
+8,563 
+$
+7,280 
+Marketable securities
+26,237 
+18,704 
+Cash, cash equivalents and marketable securities
+$
+34,800 
+$
+25,984 

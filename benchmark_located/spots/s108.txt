@@ -1,0 +1,20 @@
+Place s108
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+75 
+$
+58 
+Research and development
+832 
+600 
+1,559 
+1,124 
+Sales, general and administrative
+282 
+211 
+530 
+394 
+Total

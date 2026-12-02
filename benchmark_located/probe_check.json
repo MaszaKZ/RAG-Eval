@@ -1,0 +1,604 @@
+[
+ {
+  "id": "c001",
+  "page": 17,
+  "row": "Income tax payable",
+  "column": "Jul 28, 2024",
+  "value": "1,670"
+ },
+ {
+  "id": "c002",
+  "page": 17,
+  "row": "Deferred revenue",
+  "column": "Jul 28, 2024",
+  "value": "773"
+ },
+ {
+  "id": "c003",
+  "page": 17,
+  "row": "Deferred revenue",
+  "column": "Jan 28, 2024",
+  "value": "573"
+ },
+ {
+  "id": "c004",
+  "page": 17,
+  "row": "Income tax payable",
+  "column": "Jan 28, 2024",
+  "value": "1,361"
+ },
+ {
+  "id": "c005",
+  "page": 23,
+  "row": "Data Center",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "10,323"
+ },
+ {
+  "id": "c006",
+  "page": 23,
+  "row": "Compute",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "41,996"
+ },
+ {
+  "id": "c007",
+  "page": 23,
+  "row": "Compute",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "11,969"
+ },
+ {
+  "id": "c008",
+  "page": 23,
+  "row": "Professional Visualization",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "674"
+ },
+ {
+  "id": "c009",
+  "page": 26,
+  "row": "Revenue",
+  "column": "Jul 28, 2024",
+  "value": "30,040"
+ },
+ {
+  "id": "c010",
+  "page": 26,
+  "row": "Net income per diluted share",
+  "column": "Year-over-Year Change",
+  "value": "168"
+ },
+ {
+  "id": "c011",
+  "page": 26,
+  "row": "Operating income",
+  "column": "Year-over-Year Change",
+  "value": "174"
+ },
+ {
+  "id": "c012",
+  "page": 26,
+  "row": "Operating income",
+  "column": "Jul 28, 2024",
+  "value": "18,642"
+ },
+ {
+  "id": "c013",
+  "page": 8,
+  "row": "Purchases related to property and equipment and intangible assets (Six Months Ended Jul 28, 2024):",
+  "column": "1,346)",
+  "value": "(1,346)"
+ },
+ {
+  "id": "c014",
+  "page": 8,
+  "row": "Proceeds related to employee stock plans",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "247"
+ },
+ {
+  "id": "c015",
+  "page": 8,
+  "row": "Cash, cash equivalents, and restricted cash at beginning of period",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "3,389"
+ },
+ {
+  "id": "c016",
+  "page": 8,
+  "row": "Inventories (Six Months Ended Jul 28, 2024):",
+  "column": "1,380)",
+  "value": "(1,380)"
+ },
+ {
+  "id": "c017",
+  "page": 31,
+  "row": "Cash and cash equivalents",
+  "column": "Jan 28, 2024",
+  "value": "7,280"
+ },
+ {
+  "id": "c018",
+  "page": 31,
+  "row": "Marketable securities",
+  "column": "Jul 28, 2024",
+  "value": "26,237"
+ },
+ {
+  "id": "c019",
+  "page": 31,
+  "row": "Marketable securities",
+  "column": "Jan 28, 2024",
+  "value": "18,704"
+ },
+ {
+  "id": "c020",
+  "page": 31,
+  "row": "Cash and cash equivalents",
+  "column": "Jul 28, 2024",
+  "value": "8,563"
+ },
+ {
+  "id": "c021",
+  "page": 13,
+  "row": "Corporate debt securities",
+  "column": "Estimated Fair Value",
+  "value": "10,152"
+ },
+ {
+  "id": "c022",
+  "page": 13,
+  "row": "Treasury",
+  "column": "Reported as Cash Equivalents",
+  "value": "1,315"
+ },
+ {
+  "id": "c023",
+  "page": 13,
+  "row": "Treasury",
+  "column": "Reported as Marketable Securities",
+  "value": "8,209"
+ },
+ {
+  "id": "c024",
+  "page": 13,
+  "row": "Treasury (Unrealized Loss):",
+  "column": "10)",
+  "value": "(10)"
+ },
+ {
+  "id": "c025",
+  "page": 3,
+  "row": "Interest income",
+  "column": "Condensed Consolidated Statements of Income Three Months Ended Jul 30, 2023",
+  "value": "187"
+ },
+ {
+  "id": "c026",
+  "page": 3,
+  "row": "Income tax expense",
+  "column": "Condensed Consolidated Statements of Income Three Months Ended Jul 28, 2024",
+  "value": "2,615"
+ },
+ {
+  "id": "c027",
+  "page": 3,
+  "row": "Gross profit",
+  "column": "Condensed Consolidated Statements of Income Three Months Ended Jul 30, 2023",
+  "value": "9,462"
+ },
+ {
+  "id": "c028",
+  "page": 3,
+  "row": "Interest income",
+  "column": "Condensed Consolidated Statements of Income Three Months Ended Jul 28, 2024",
+  "value": "444"
+ },
+ {
+  "id": "c029",
+  "page": 15,
+  "row": "Net additions",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "181"
+ },
+ {
+  "id": "c030",
+  "page": 15,
+  "row": "Net additions",
+  "column": "Three Months Ended Jul 28, 2024",
+  "value": "294"
+ },
+ {
+  "id": "c031",
+  "page": 15,
+  "row": "Net additions",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "402"
+ },
+ {
+  "id": "c032",
+  "page": 15,
+  "row": "Net additions",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "421"
+ },
+ {
+  "id": "c033",
+  "page": 10,
+  "row": "Operating cash flow used for operating leases",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "146"
+ },
+ {
+  "id": "c034",
+  "page": 10,
+  "row": "Operating lease assets obtained in exchange for lease obligations",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "299"
+ },
+ {
+  "id": "c035",
+  "page": 10,
+  "row": "Operating lease assets obtained in exchange for lease obligations",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "405"
+ },
+ {
+  "id": "c036",
+  "page": 10,
+  "row": "Operating cash flow used for operating leases",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "135"
+ },
+ {
+  "id": "c037",
+  "page": 12,
+  "row": "Debt securities issued by the U.S. Treasury",
+  "column": "Amortized Cost",
+  "value": "14,051"
+ },
+ {
+  "id": "c038",
+  "page": 12,
+  "row": "Debt securities issued by the U.S. Treasury (Unrealized Loss):",
+  "column": "10)",
+  "value": "(10)"
+ },
+ {
+  "id": "c039",
+  "page": 12,
+  "row": "Debt securities issued by the U.S. Treasury",
+  "column": "Estimated Cash Equivalents Fair Value",
+  "value": "14,083"
+ },
+ {
+  "id": "c040",
+  "page": 12,
+  "row": "Corporate debt securities",
+  "column": "Estimated Cash Equivalents Fair Value",
+  "value": "12,024"
+ },
+ {
+  "id": "c041",
+  "page": 4,
+  "row": "Net income",
+  "column": "Condensed Consolidated Statements of Comprehensive Income Three Months Ended Jul 28, 2024",
+  "value": "16,599"
+ },
+ {
+  "id": "c042",
+  "page": 4,
+  "row": "Total comprehensive income",
+  "column": "Condensed Consolidated Statements of Comprehensive Income Three Months Ended Jul 30, 2023",
+  "value": "6,187"
+ },
+ {
+  "id": "c043",
+  "page": 4,
+  "row": "Other comprehensive income (loss), net of tax",
+  "column": "Condensed Consolidated Statements of Comprehensive Income Three Months Ended Jul 28, 2024",
+  "value": "165"
+ },
+ {
+  "id": "c044",
+  "page": 4,
+  "row": "Total comprehensive income",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "8,224"
+ },
+ {
+  "id": "c045",
+  "page": 5,
+  "row": "Inventories",
+  "column": "Jul 28, 2024",
+  "value": "6,675"
+ },
+ {
+  "id": "c046",
+  "page": 5,
+  "row": "Cash and cash equivalents",
+  "column": "Jan 28, 2024",
+  "value": "7,280"
+ },
+ {
+  "id": "c047",
+  "page": 5,
+  "row": "Goodwill",
+  "column": "Jan 28, 2024",
+  "value": "4,430"
+ },
+ {
+  "id": "c048",
+  "page": 5,
+  "row": "Operating lease assets",
+  "column": "Jul 28, 2024",
+  "value": "1,556"
+ },
+ {
+  "id": "c049",
+  "page": 16,
+  "row": "Finished goods",
+  "column": "Jan 28, 2024",
+  "value": "2,058"
+ },
+ {
+  "id": "c050",
+  "page": 16,
+  "row": "Work in process",
+  "column": "Jan 28, 2024",
+  "value": "1,505"
+ },
+ {
+  "id": "c051",
+  "page": 16,
+  "row": "Finished goods",
+  "column": "Jul 28, 2024",
+  "value": "2,669"
+ },
+ {
+  "id": "c052",
+  "page": 16,
+  "row": "Raw materials",
+  "column": "Jul 28, 2024",
+  "value": "1,895"
+ },
+ {
+  "id": "c053",
+  "page": 13,
+  "row": "government agencies",
+  "column": "12 Months or Greater Estimated Fair Value",
+  "value": "857"
+ },
+ {
+  "id": "c054",
+  "page": 13,
+  "row": "government agencies",
+  "column": "Total Estimated Fair Unrealized Loss Value",
+  "value": "4,888"
+ },
+ {
+  "id": "c055",
+  "page": 13,
+  "row": "government agencies (Gross Unrealized Loss):",
+  "column": "10)",
+  "value": "(10)"
+ },
+ {
+  "id": "c056",
+  "page": 13,
+  "row": "government agencies",
+  "column": "Less than 12 Months Estimated Fair Value",
+  "value": "4,031"
+ },
+ {
+  "id": "c057",
+  "page": 17,
+  "row": "Designated as cash flow hedges",
+  "column": "Jul 28, 2024",
+  "value": "1,278"
+ },
+ {
+  "id": "c058",
+  "page": 17,
+  "row": "Designated as cash flow hedges",
+  "column": "Jan 28, 2024",
+  "value": "1,168"
+ },
+ {
+  "id": "c059",
+  "page": 17,
+  "row": "Non-designated hedges",
+  "column": "Jul 28, 2024",
+  "value": "894"
+ },
+ {
+  "id": "c060",
+  "page": 17,
+  "row": "Non-designated hedges",
+  "column": "Jan 28, 2024",
+  "value": "597"
+ },
+ {
+  "id": "c061",
+  "page": 11,
+  "row": "Diluted weighted average shares",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "24,994"
+ },
+ {
+  "id": "c062",
+  "page": 11,
+  "row": "Diluted weighted average shares",
+  "column": "Three Months Ended Jul 28, 2024",
+  "value": "24,848"
+ },
+ {
+  "id": "c063",
+  "page": 11,
+  "row": "Net income",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "6,188"
+ },
+ {
+  "id": "c064",
+  "page": 11,
+  "row": "Net income",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "31,480"
+ },
+ {
+  "id": "c065",
+  "page": 22,
+  "row": "Taiwan",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "4,635"
+ },
+ {
+  "id": "c066",
+  "page": 22,
+  "row": "Singapore",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "1,804"
+ },
+ {
+  "id": "c067",
+  "page": 22,
+  "row": "United States",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "6,043"
+ },
+ {
+  "id": "c068",
+  "page": 22,
+  "row": "United States",
+  "column": "Three Months Ended Jul 28, 2024",
+  "value": "13,022"
+ },
+ {
+  "id": "c069",
+  "page": 19,
+  "row": "Balance at beginning of period",
+  "column": "product returns and product warranty activity consisted of the following: Three Months Ended Jul 28, 2024",
+  "value": "532"
+ },
+ {
+  "id": "c070",
+  "page": 19,
+  "row": "Utilization (Six Months Ended Jul 30, 2023):",
+  "column": "22)",
+  "value": "(22)"
+ },
+ {
+  "id": "c071",
+  "page": 19,
+  "row": "Balance at end of period",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "741"
+ },
+ {
+  "id": "c072",
+  "page": 19,
+  "row": "Additions",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "42"
+ },
+ {
+  "id": "c073",
+  "page": 28,
+  "row": "Income tax expense",
+  "column": "Three Months Ended Jul 30, 2023",
+  "value": "5.9"
+ },
+ {
+  "id": "c074",
+  "page": 28,
+  "row": "Interest income",
+  "column": "Three Months Ended Jul 28, 2024",
+  "value": "1.5"
+ },
+ {
+  "id": "c075",
+  "page": 28,
+  "row": "Income before income tax",
+  "column": "Three Months Ended Jul 28, 2024",
+  "value": "63.9"
+ },
+ {
+  "id": "c076",
+  "page": 28,
+  "row": "Interest expense (Three Months Ended Jul 28, 2024):",
+  "column": "0.2)",
+  "value": "(0.2)"
+ },
+ {
+  "id": "c077",
+  "page": 31,
+  "row": "Net cash provided by operating activities",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "9,259"
+ },
+ {
+  "id": "c078",
+  "page": 31,
+  "row": "Net cash used in financing activities (Six Months Ended Jul 30, 2023):",
+  "column": "5,479)",
+  "value": "(5,479)"
+ },
+ {
+  "id": "c079",
+  "page": 31,
+  "row": "Net cash used in investing activities (Six Months Ended Jul 30, 2023):",
+  "column": "1,287)",
+  "value": "(1,287)"
+ },
+ {
+  "id": "c080",
+  "page": 31,
+  "row": "Net cash used in investing activities (Six Months Ended Jul 28, 2024):",
+  "column": "8,877)",
+  "value": "(8,877)"
+ },
+ {
+  "id": "c081",
+  "page": 22,
+  "row": "Unallocated cost of revenue and operating expenses (Six Months Ended Jul 28, 2024):",
+  "column": "508)",
+  "value": "(508)"
+ },
+ {
+  "id": "c082",
+  "page": 22,
+  "row": "Stock-based compensation expense (Three Months Ended Jul 30, 2023):",
+  "column": "842)",
+  "value": "(842)"
+ },
+ {
+  "id": "c083",
+  "page": 22,
+  "row": "Acquisition-related and other costs (Six Months Ended Jul 30, 2023):",
+  "column": "311)",
+  "value": "(311)"
+ },
+ {
+  "id": "c084",
+  "page": 22,
+  "row": "Acquisition-related and other costs (Three Months Ended Jul 30, 2023):",
+  "column": "137)",
+  "value": "(137)"
+ },
+ {
+  "id": "c085",
+  "page": 17,
+  "row": "Deferred revenue additions",
+  "column": "Six Months Ended Jul 28, 2024",
+  "value": "1,478"
+ },
+ {
+  "id": "c086",
+  "page": 17,
+  "row": "Deferred revenue additions",
+  "column": "Six Months Ended Jul 30, 2023",
+  "value": "713"
+ }
+]

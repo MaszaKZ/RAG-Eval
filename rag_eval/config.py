@@ -3,10 +3,12 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"
-PDF_PATH = DATA / "source.pdf"
+# RAG_PDF and RAG_DATA_DIR point the whole pipeline at another document, with its
+# parse, chunks and index kept apart from the assignment's (scripts/checks.py).
+DATA = ROOT / os.environ.get("RAG_DATA_DIR", "data")
+PDF_PATH = Path(os.environ["RAG_PDF"]) if os.environ.get("RAG_PDF") else DATA / "source.pdf"
 CHROMA_DIR = DATA / "chroma"
-CACHE_PATH = DATA / "llm_cache.sqlite"
+CACHE_PATH = ROOT / "data" / "llm_cache.sqlite"
 BENCH_DIR = ROOT / os.environ.get("RAG_BENCH_DIR", "benchmark")
 RESULTS_DIR = ROOT / os.environ.get("RAG_RESULTS_DIR", "results")
 

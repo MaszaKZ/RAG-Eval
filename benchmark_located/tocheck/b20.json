@@ -1,0 +1,132 @@
+[
+ {
+  "n": 190,
+  "pages": [
+   21
+  ],
+  "question": "In the quarter ended July 30, 2023, how much revenue did each of NVIDIA's two segments bring in?",
+  "answer": "Compute & Networking had revenue of $10,402 million and Graphics $3,105 million, for consolidated revenue of $13,507 million.",
+  "points": [
+   "Compute & Networking revenue for the three months ended July 30, 2023 was $10,402 million.",
+   "Graphics revenue for the three months ended July 30, 2023 was $3,105 million.",
+   "Consolidated revenue for that quarter was $13,507 million."
+  ]
+ },
+ {
+  "n": 191,
+  "pages": [
+   21
+  ],
+  "question": "How was NVIDIA's revenue for the first six months of fiscal year 2025 divided between its Compute & Networking and Graphics segments?",
+  "answer": "For the six months ended July 28, 2024, Compute & Networking revenue was $49,121 million and Graphics revenue was $6,963 million, out of consolidated revenue of $56,084 million.",
+  "points": [
+   "Compute & Networking revenue for the six months ended July 28, 2024 was $49,121 million.",
+   "Graphics revenue for the six months ended July 28, 2024 was $6,963 million.",
+   "Consolidated revenue for the six months was $56,084 million."
+  ]
+ },
+ {
+  "n": 192,
+  "pages": [
+   21
+  ],
+  "question": "What operating income did each NVIDIA segment earn in the six months ended July 28, 2024, and how much did the unassigned \"All Other\" category subtract?",
+  "answer": "Compute & Networking earned operating income of $35,896 million and Graphics $2,609 million; All Other was a loss of $2,954 million, giving consolidated operating income of $35,551 million.",
+  "points": [
+   "Compute & Networking operating income for the six months ended July 28, 2024 was $35,896 million.",
+   "Graphics operating income for the six months ended July 28, 2024 was $2,609 million.",
+   "The All Other category was an operating loss of $2,954 million for the six months.",
+   "Consolidated operating income for the six months was $35,551 million."
+  ]
+ },
+ {
+  "n": 193,
+  "pages": [
+   22
+  ],
+  "question": "How much unallocated cost of revenue and operating expense did NVIDIA keep outside its two segments in the quarter ended July 28, 2024, and how does that compare with the same quarter a year earlier?",
+  "answer": "Unallocated cost of revenue and operating expenses in the \"All Other\" category were $280 million in the quarter ended July 28, 2024, up from $163 million in the quarter ended July 30, 2023.",
+  "points": [
+   "Unallocated cost of revenue and operating expenses were $280 million for the three months ended July 28, 2024.",
+   "Unallocated cost of revenue and operating expenses were $163 million for the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 194,
+  "pages": [
+   22
+  ],
+  "question": "How does NVIDIA decide which country a sale counts toward, and does revenue reported for Singapore mean the products were shipped there?",
+  "answer": "Revenue by geographic area is based on the customer's billing location, which may differ from the end customer and shipping location. Most shipments associated with Singapore revenue went to locations other than Singapore, and shipments to Singapore were insignificant.",
+  "points": [
+   "Revenue by geographic area is based on the billing location of the customer.",
+   "Most shipments associated with Singapore revenue were to locations other than Singapore, and shipments to Singapore were insignificant.",
+   "The end customer and shipping location may be different from the customer's billing location."
+  ]
+ },
+ {
+  "n": 195,
+  "pages": [
+   22
+  ],
+  "question": "How much of NVIDIA's revenue was billed to customers in the United States in the quarter ended July 28, 2024, compared with the same quarter of the prior year?",
+  "answer": "United States revenue was $13,022 million in the quarter ended July 28, 2024, compared with $6,043 million in the quarter ended July 30, 2023.",
+  "points": [
+   "United States revenue for the three months ended July 28, 2024 was $13,022 million.",
+   "United States revenue for the three months ended July 30, 2023 was $6,043 million.",
+   "United States revenue for the six months ended July 28, 2024 was $26,518 million."
+  ]
+ },
+ {
+  "n": 196,
+  "pages": [
+   22
+  ],
+  "question": "How much revenue did NVIDIA bill to customers in China, including Hong Kong, in the quarter ended July 28, 2024, and what was it a year earlier?",
+  "answer": "Revenue from China (including Hong Kong) was $3,667 million in the quarter ended July 28, 2024, up from $2,740 million in the quarter ended July 30, 2023.",
+  "points": [
+   "China (including Hong Kong) revenue for the three months ended July 28, 2024 was $3,667 million.",
+   "China (including Hong Kong) revenue for the three months ended July 30, 2023 was $2,740 million.",
+   "For the six-month periods, China (including Hong Kong) revenue was $6,158 million in fiscal 2025 and $4,330 million in fiscal 2024."
+  ]
+ },
+ {
+  "n": 197,
+  "pages": [
+   22
+  ],
+  "question": "What share of NVIDIA's total revenue came from its single largest direct customer in the quarter and in the six months ended July 28, 2024?",
+  "answer": "The largest direct customer, Customer A, accounted for 14% of total revenue in both the three months and the six months ended July 28, 2024.",
+  "points": [
+   "Customer A represented 14% of total revenue for the three months ended July 28, 2024.",
+   "Customer A represented 14% of total revenue for the six months ended July 28, 2024.",
+   "Customers B and C each represented 11% of revenue in the quarter but less than 10% for the six months."
+  ]
+ },
+ {
+  "n": 198,
+  "pages": [
+   23
+  ],
+  "question": "What was NVIDIA's Data Center revenue in the quarter ended July 28, 2024, and how much was it in the same quarter a year before?",
+  "answer": "Data Center revenue was $26,272 million in the quarter ended July 28, 2024, compared with $10,323 million in the quarter ended July 30, 2023.",
+  "points": [
+   "Data Center revenue for the three months ended July 28, 2024 was $26,272 million.",
+   "Data Center revenue for the three months ended July 30, 2023 was $10,323 million.",
+   "Data Center revenue for the six months ended July 28, 2024 was $48,835 million, against $14,607 million a year earlier."
+  ]
+ },
+ {
+  "n": 199,
+  "pages": [
+   23
+  ],
+  "question": "Within NVIDIA's Data Center revenue for the quarter ended July 28, 2024, how much came from compute and how much from networking?",
+  "answer": "Compute revenue was $22,604 million and Networking revenue was $3,668 million in the quarter ended July 28, 2024.",
+  "points": [
+   "Data Center compute revenue for the three months ended July 28, 2024 was $22,604 million.",
+   "Data Center networking revenue for the three months ended July 28, 2024 was $3,668 million.",
+   "A year earlier, compute revenue was $8,612 million and networking revenue was $1,711 million."
+  ]
+ }
+]

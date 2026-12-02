@@ -1,0 +1,124 @@
+[
+ {
+  "n": 120,
+  "pages": [
+   1
+  ],
+  "question": "In which U.S. state is NVIDIA incorporated, and what SEC commission file number does it file its quarterly report under?",
+  "answer": "NVIDIA Corporation is incorporated in Delaware, and its commission file number is 0-23985.",
+  "points": [
+   "NVIDIA is incorporated in Delaware.",
+   "The commission file number is 0-23985."
+  ]
+ },
+ {
+  "n": 121,
+  "pages": [
+   1
+  ],
+  "question": "On which stock exchange is NVIDIA's common stock listed, and what is its ticker symbol?",
+  "answer": "NVIDIA's common stock ($0.001 par value per share) is registered on The Nasdaq Global Select Market under the symbol NVDA.",
+  "points": [
+   "The common stock is listed on The Nasdaq Global Select Market.",
+   "The trading symbol is NVDA.",
+   "The common stock has a par value of $0.001 per share."
+  ]
+ },
+ {
+  "n": 122,
+  "pages": [
+   1
+  ],
+  "question": "How many NVIDIA common shares were outstanding around the time the quarterly report for the period ended July 28, 2024 was filed, and as of what date was that count taken?",
+  "answer": "24.53 billion shares of common stock were outstanding as of August 23, 2024.",
+  "points": [
+   "24.53 billion shares of common stock were outstanding.",
+   "The share count is as of August 23, 2024."
+  ]
+ },
+ {
+  "n": 123,
+  "pages": [
+   2
+  ],
+  "question": "According to the table of contents of NVIDIA's 10-Q for the quarter ended July 28, 2024, on which page does the cash flow statement start, and what periods does it cover?",
+  "answer": "The Condensed Consolidated Statements of Cash Flows start on page 8 and cover the six months ended July 28, 2024 and July 30, 2023.",
+  "points": [
+   "The cash flow statement starts on page 8.",
+   "It covers the six months ended July 28, 2024 and July 30, 2023."
+  ]
+ },
+ {
+  "n": 124,
+  "pages": [
+   2
+  ],
+  "question": "Where in NVIDIA's 10-Q for the quarter ended July 28, 2024 are the risk factors found: which part and item, and on what page?",
+  "answer": "Risk Factors are Item 1A of Part II (Other Information), starting on page 34.",
+  "points": [
+   "Risk Factors are Item 1A.",
+   "The item is in Part II, Other Information.",
+   "The risk factors start on page 34."
+  ]
+ },
+ {
+  "n": 125,
+  "pages": [
+   3
+  ],
+  "question": "What was NVIDIA's revenue for the three months ended July 28, 2024, and how did it compare with the same quarter a year earlier?",
+  "answer": "Revenue was $30,040 million for the three months ended July 28, 2024, up from $13,507 million for the three months ended July 30, 2023.",
+  "points": [
+   "Revenue for the three months ended July 28, 2024 was $30,040 million.",
+   "Revenue for the three months ended July 30, 2023 was $13,507 million."
+  ]
+ },
+ {
+  "n": 126,
+  "pages": [
+   3
+  ],
+  "question": "How much gross profit did NVIDIA report for the quarter ended July 28, 2024, and what was its cost of revenue in that quarter?",
+  "answer": "Gross profit was $22,574 million and cost of revenue was $7,466 million for the three months ended July 28, 2024.",
+  "points": [
+   "Gross profit for the three months ended July 28, 2024 was $22,574 million.",
+   "Cost of revenue for the three months ended July 28, 2024 was $7,466 million."
+  ]
+ },
+ {
+  "n": 127,
+  "pages": [
+   3
+  ],
+  "question": "What was NVIDIA's pre-tax income for the three months ended July 28, 2024, and how much income tax expense did it record on it?",
+  "answer": "Income before income tax was $19,214 million and income tax expense was $2,615 million for the three months ended July 28, 2024.",
+  "points": [
+   "Income before income tax for the three months ended July 28, 2024 was $19,214 million.",
+   "Income tax expense for the three months ended July 28, 2024 was $2,615 million."
+  ]
+ },
+ {
+  "n": 128,
+  "pages": [
+   5
+  ],
+  "question": "How much did NVIDIA hold in cash and cash equivalents and in marketable securities on its balance sheet at July 28, 2024?",
+  "answer": "At July 28, 2024 NVIDIA held $8,563 million of cash and cash equivalents and $26,237 million of marketable securities.",
+  "points": [
+   "Cash and cash equivalents were $8,563 million at July 28, 2024.",
+   "Marketable securities were $26,237 million at July 28, 2024."
+  ]
+ },
+ {
+  "n": 129,
+  "pages": [
+   5
+  ],
+  "question": "What were NVIDIA's total current assets at July 28, 2024, and what were they at the end of the prior fiscal year?",
+  "answer": "Total current assets were $59,633 million at July 28, 2024, compared with $44,345 million at January 28, 2024.",
+  "points": [
+   "Total current assets were $59,633 million at July 28, 2024.",
+   "Total current assets were $44,345 million at January 28, 2024."
+  ]
+ }
+]

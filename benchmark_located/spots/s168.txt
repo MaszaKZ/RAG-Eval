@@ -1,0 +1,20 @@
+Place s168
+Page 27 of the document; page image: pages/p027.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+NVIDIA ACE generative AI microservices are in early access for RTX AI PCs. We announced new RTX and DLSS titles bringing the total number of RTX games
+and apps to over 600. We surpassed 2,000 games on GeForce NOW and expanded the service into Japan.
+Professional Visualization revenue for the second quarter of fiscal year 2025 was $454 million, up 6% from the previous quarter and up 20% from a year ago.
+We introduced generative AI models and NIM microservices for OpenUSD; and announced major Taiwanese electronics makers are creating more autonomous
+factories with a new reference workflow that combines NVIDIA Metropolis vision AI, NVIDIA Omniverse simulation and NVIDIA Isaac AI robot development.
+Automotive revenue for the second quarter of fiscal year 2025 was $346 million, up 5% from the previous quarter and up 37% from a year ago. At the Computer
+Vision and Pattern Recognition conference, NVIDIA won the Autonomous Grand Challenge in the ‘End-to-End Driving at Scale’ category, highlighting the
+importance of generative AI in building applications for physical AI deployments in autonomous vehicle development.
+Financial Information by Business Segment and Geographic Data
+Refer to Note 14 of the Notes to the Condensed Consolidated Financial Statements for disclosure regarding segment information.
+Critical Accounting Policies and Estimates
+Refer to Part II, Item 7, "Critical Accounting Policies and Estimates" of our Annual Report on Form 10-K for the fiscal year ended January 28, 2024. There have
+been no material changes to our Critical Accounting Policies and Estimates.
+27

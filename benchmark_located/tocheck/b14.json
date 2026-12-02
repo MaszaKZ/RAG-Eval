@@ -1,0 +1,129 @@
+[
+ {
+  "n": 130,
+  "pages": [
+   5
+  ],
+  "question": "Did NVIDIA carry any debt due within a year on its balance sheet at July 28, 2024, and how does that compare with the start of the fiscal year?",
+  "answer": "No. Short-term debt was nil at July 28, 2024, compared with $1,250 million at January 28, 2024.",
+  "points": [
+   "NVIDIA had no short-term debt at July 28, 2024.",
+   "Short-term debt was $1,250 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 131,
+  "pages": [
+   5
+  ],
+  "question": "How much did NVIDIA owe in total liabilities at July 28, 2024, and what was the figure six months earlier?",
+  "answer": "Total liabilities were $27,070 million at July 28, 2024, compared with $22,750 million at January 28, 2024.",
+  "points": [
+   "Total liabilities were $27,070 million at July 28, 2024.",
+   "Total liabilities were $22,750 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 132,
+  "pages": [
+   5
+  ],
+  "question": "What was NVIDIA's total shareholders' equity on its balance sheet at July 28, 2024, and how much of it was retained earnings?",
+  "answer": "Total shareholders' equity was $58,157 million at July 28, 2024, of which retained earnings were $45,961 million.",
+  "points": [
+   "Total shareholders' equity was $58,157 million at July 28, 2024.",
+   "Retained earnings were $45,961 million at July 28, 2024."
+  ]
+ },
+ {
+  "n": 133,
+  "pages": [
+   6
+  ],
+  "question": "Into which components does NVIDIA's quarterly statement of changes in shareholders' equity (three months ended July 28, 2024 and July 30, 2023) break down equity?",
+  "answer": "Common stock outstanding, additional paid-in capital, accumulated other comprehensive income (loss), retained earnings, and total shareholders' equity.",
+  "points": [
+   "One component is common stock outstanding.",
+   "One component is additional paid-in capital.",
+   "One component is accumulated other comprehensive income (loss).",
+   "One component is retained earnings.",
+   "The statement also gives total shareholders' equity."
+  ]
+ },
+ {
+  "n": 134,
+  "pages": [
+   6
+  ],
+  "question": "By how much did share buybacks reduce NVIDIA's shareholders' equity in the three months ended July 28, 2024, and how many shares were repurchased?",
+  "answer": "Share repurchases reduced shareholders' equity by $7,028 million in the three months ended July 28, 2024 ($6,990 million charged to retained earnings and $38 million to additional paid-in capital), for 63 million shares.",
+  "points": [
+   "Shares repurchased reduced total shareholders' equity by $7,028 million in the three months ended July 28, 2024.",
+   "63 million shares were repurchased.",
+   "$6,990 million of the reduction was charged to retained earnings.",
+   "$38 million of the reduction was charged to additional paid-in capital."
+  ]
+ },
+ {
+  "n": 135,
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity at April 30, 2023, the start of the comparable prior-year quarter, and how many shares were outstanding then?",
+  "answer": "At April 30, 2023 total shareholders' equity was $24,520 million, with 24,731 million shares of common stock outstanding.",
+  "points": [
+   "Total shareholders' equity was $24,520 million at April 30, 2023.",
+   "24,731 million shares of common stock were outstanding at April 30, 2023."
+  ]
+ },
+ {
+  "n": 136,
+  "pages": [
+   6
+  ],
+  "question": "How much did NVIDIA's equity fall because of tax withholding on vesting restricted stock units in the three months ended July 30, 2023, and how many shares were withheld?",
+  "answer": "Tax withholding related to vesting of restricted stock units reduced equity (additional paid-in capital) by $672 million in the three months ended July 30, 2023, with 16 million shares withheld.",
+  "points": [
+   "Tax withholding on vesting restricted stock units reduced equity by $672 million in the three months ended July 30, 2023.",
+   "16 million shares were withheld.",
+   "The reduction was recorded in additional paid-in capital."
+  ]
+ },
+ {
+  "n": 137,
+  "pages": [
+   7
+  ],
+  "question": "How many NVIDIA common shares were outstanding at January 28, 2024, the start of the six-month period covered by the 10-Q for the quarter ended July 28, 2024?",
+  "answer": "24,643 million shares of common stock were outstanding at January 28, 2024, carried at $25 million.",
+  "points": [
+   "24,643 million shares of common stock were outstanding at January 28, 2024.",
+   "The common stock amount was $25 million."
+  ]
+ },
+ {
+  "n": 138,
+  "pages": [
+   7
+  ],
+  "question": "How many shares did NVIDIA issue under its stock plans in the six months ended July 28, 2024, and how much did that add to shareholders' equity?",
+  "answer": "NVIDIA issued 113 million shares from stock plans in the six months ended July 28, 2024, adding $285 million to additional paid-in capital.",
+  "points": [
+   "113 million shares were issued from stock plans in the six months ended July 28, 2024.",
+   "The issuance added $285 million to shareholders' equity.",
+   "The $285 million was recorded in additional paid-in capital."
+  ]
+ },
+ {
+  "n": 139,
+  "pages": [
+   7
+  ],
+  "question": "At July 28, 2024, how many NVIDIA common shares were outstanding and what was the balance of additional paid-in capital, according to the statement of shareholders' equity?",
+  "answer": "At July 28, 2024 there were 24,562 million shares outstanding and additional paid-in capital was $12,115 million.",
+  "points": [
+   "24,562 million shares of common stock were outstanding at July 28, 2024.",
+   "Additional paid-in capital was $12,115 million at July 28, 2024."
+  ]
+ }
+]

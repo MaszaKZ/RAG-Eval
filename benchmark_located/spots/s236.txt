@@ -1,0 +1,20 @@
+Place s236
+Page 69 of the document; page image: pages/p069.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Employee owns stock possessing five percent or more of the total combined voting power or value of all classes of stock of the Company or of
+any Related Corporation (unless otherwise required by law). For purposes of this Section 5(c), the rules of Section 424(d) of the Code will apply
+in determining the stock ownership of any Employee, and stock which such Employee may purchase under all outstanding Purchase Rights and
+options will be treated as stock owned by such Employee.
+(d) As specified by Section 423(b)(8) of the Code, an Eligible Employee may be granted Purchase Rights only if such Purchase Rights,
+together with any other rights granted under all Employee Stock Purchase Plans of the Company and any Related Corporations, do not permit
+such Eligible Employee's rights to purchase stock of the Company or any Related Corporation to accrue at a rate which exceeds $25,000 of Fair
+Market Value of such stock (determined at the time such rights are granted, and which, with respect to the Plan, will be determined as of their
+respective Offering Dates) for each calendar year in which such rights are outstanding at any time.
+(e) Officers of the Company and any Designated Company, if they are otherwise Eligible Employees, will be eligible to participate in
+Offerings under the Plan. Notwithstanding the foregoing, the Board may (unless prohibited by law) provide in an Offering that Employees who
+are highly compensated Employees within the meaning of Section 423(b)(4)(D) of the Code will not be eligible to participate.
+6.
+Purchase Rights; Purchase Price.

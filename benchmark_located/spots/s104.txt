@@ -1,0 +1,20 @@
+Place s104
+Page 8 of the document; page image: pages/p008.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+164 
+— 
+Purchases of marketable securities
+(15,047)
+(5,343)
+Purchases related to property and equipment and intangible assets
+(1,346)
+(537)
+Acquisitions, net of cash acquired
+(317)
+(83)
+Purchases of investments in non-affiliated entities
+(534)
+(456)

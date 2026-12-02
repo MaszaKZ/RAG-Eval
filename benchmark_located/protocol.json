@@ -19,5 +19,20 @@
    "when": "after the dev half was scored and its exhibit misses diagnosed; the test half had not been scored",
    "note": "Developed on the dev questions, so its dev score is optimistic. The test half is to be scored once, on the commit that adds this."
   }
- ]
+ ],
+ "round_2": {
+  "written": "2026-12-02 04:53:43",
+  "seed": 8,
+  "places": {
+   "body": 120,
+   "exhibits": 60
+  },
+  "wide_spans": {
+   "body": 24,
+   "exhibits": 16
+  },
+  "wide_pages": 3,
+  "system_commit": "628c5da21a3fe4611e291898ea5d04496fb0ab14",
+  "rule": "Drawn and split before any of these questions existed. No change is made to the system between scoring their dev half and their test half."
+ }
 }

@@ -1,0 +1,15 @@
+{
+  "question": "What liabilities, debt and purchase commitments was NVIDIA carrying at July 28, 2024, and how had they changed since January 28, 2024?",
+  "answer": "Accrued and other current liabilities rose to $10,289 million from $6,682 million, led by customer program accruals of $3,584 million, excess inventory purchase obligations of $2,051 million and taxes payable of $1,173 million. Other long-term liabilities rose to $3,336 million from $2,541 million, mostly long-term income tax payable of $1,670 million. Deferred revenue, short and long term together, grew from $1,337 million to $1,721 million over the half. Debt fell: NVIDIA repaid the $1,250 million 0.584% Notes Due 2024 in the second quarter, leaving long-term notes with a net carrying amount of $8,461 million, and it had nothing outstanding under its $575 million commercial paper program. Off the balance sheet, outstanding inventory purchase and long-term supply and capacity obligations were $27.8 billion, up from the prior year because of Hopper and Blackwell commitments, and other non-inventory purchase obligations were $12.0 billion, including $9.8 billion of multi-year cloud service agreements.",
+  "points": [
+    {"text": "Accrued and other current liabilities were $10,289 million at July 28, 2024, up from $6,682 million at January 28, 2024.", "required": true},
+    {"text": "Customer program accruals of $3,584 million were the largest accrued current liability.", "required": false},
+    {"text": "Other long-term liabilities were $3,336 million, up from $2,541 million.", "required": false},
+    {"text": "Total deferred revenue rose from $1,337 million to $1,721 million over the first half.", "required": false},
+    {"text": "Long-term debt had a net carrying amount of $8,461 million after the $1,250 million 0.584% Notes Due 2024 were repaid in the second quarter.", "required": true},
+    {"text": "No commercial paper was outstanding under the $575 million program.", "required": false},
+    {"text": "Outstanding inventory purchase and long-term supply and capacity obligations totaled $27.8 billion.", "required": true},
+    {"text": "Other non-inventory purchase obligations were $12.0 billion, including $9.8 billion of multi-year cloud service agreements.", "required": true}
+  ],
+  "anchors": ["10,289", "3,584", "3,336", "1,721", "8,461", "$575 million", "$27.8 billion", "$12.0 billion"]
+}

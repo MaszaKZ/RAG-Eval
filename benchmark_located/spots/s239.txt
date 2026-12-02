@@ -1,0 +1,20 @@
+Place s239
+Page 71 of the document; page image: pages/p071.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Exercise of Purchase Rights.
+(a) On each Purchase Date, each Participant's accumulated Contributions will be applied to the purchase of shares of Common Stock, up
+to the maximum number of shares of Common Stock permitted by the Plan and the applicable Offering, at the purchase price specified in the
+Offering. No fractional shares will be issued unless specifically provided for in the Offering.
+(b) If any amount of accumulated Contributions remains in a Participant's account after the purchase of shares of Common Stock on the
+final Purchase Date of an Offering and such remaining amount is less than the amount required to purchase one share of Common Stock, then
+such remaining amount will be held in such Participant's account for the purchase of shares of Common Stock under the next Offering under the
+Plan, unless such Participant withdraws from or is not eligible to participate in such Offering, in which case such amount will be distributed to
+such Participant after the final Purchase Date, without interest (unless otherwise required by applicable law). If the amount of Contributions
+remaining in a Participant's account after the purchase of shares of Common Stock on the final Purchase Date of an Offering is at least equal to
+the amount required to purchase one whole share of Common Stock, then such remaining amount will not roll over to the next Offering and will
+instead be distributed in full to such Participant after the final Purchase Date, without interest (unless otherwise required by applicable law).
+(c) No Purchase Rights may be exercised to any extent unless the shares of Common Stock to be issued upon such exercise under the
+Plan are covered by an effective registration statement pursuant to the Securities Act and the Plan is in material compliance with all applicable

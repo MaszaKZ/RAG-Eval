@@ -1,0 +1,20 @@
+Place s134
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Note 9 - Balance Sheet Components 
+Three customers accounted for 23%, 15%, and 11% of our accounts receivable balance as of July 28, 2024. Two customers accounted for 24% and 11% of our
+accounts receivable balance as of January 28, 2024.
+Certain balance sheet components are as follows:
+Jul 28, 2024
+Jan 28, 2024
+Inventories:
+(In millions)
+Raw materials
+$
+1,895 
+$
+1,719 
+Work in process

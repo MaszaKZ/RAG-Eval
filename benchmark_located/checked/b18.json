@@ -1,0 +1,12 @@
+{"reviews": [
+{"n": 170, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 171, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 172, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 173, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 174, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 175, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 176, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 177, "clear": true, "answer_ok": true, "single": false, "absent_ok": true, "premise_ok": true, "valid": false, "note": "The page 16 figures ($868 million and $415 million) are correct, but the 'Accrual for Product Warranty Liabilities' section elsewhere in the notes (textlayer.txt line 2129) gives a product returns and product warranty activity table with balances of $741 million at July 28, 2024 and $306 million at January 28, 2024, a different answer to the question as worded."},
+{"n": 178, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""},
+{"n": 179, "clear": true, "answer_ok": true, "single": true, "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}
+]}

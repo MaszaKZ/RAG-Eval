@@ -1,0 +1,20 @@
+Place s157
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+2,839 
+10,113 
+4,635 
+Singapore
+5,622 
+1,042 
+9,659 
+1,804 
+China (including Hong Kong)
+3,667 
+2,740 
+6,158 
+4,330 
+Other countries

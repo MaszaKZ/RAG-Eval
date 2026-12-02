@@ -1,0 +1,20 @@
+Place s107
+Page 10 of the document; page image: pages/p010.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Jul 28, 2024
+Jul 30, 2023
+(In millions)
+Supplemental cash flows information
+Operating cash flow used for operating leases
+$
+146 
+$
+135 
+Operating lease assets obtained in exchange for lease obligations
+$
+405 
+$
+299 

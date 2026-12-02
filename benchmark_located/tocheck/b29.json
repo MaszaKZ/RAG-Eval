@@ -1,0 +1,151 @@
+[
+ {
+  "n": 280,
+  "pages": [
+   74
+  ],
+  "question": "Under NVIDIA's employee stock purchase plan, what kinds of events count as a capitalization adjustment, and does converting the company's convertible securities count as one?",
+  "answer": "A capitalization adjustment is any change in, or other event affecting, the common stock subject to the plan or to any purchase right after the Effective Date without the company receiving consideration, through merger, consolidation, reorganization, recapitalization, reincorporation, stock dividend, dividend in property other than cash, large nonrecurring cash dividend, stock split, liquidating dividend, combination or exchange of shares, change in corporate structure or similar equity restructuring transaction (as used in FASB ASC Topic 718). Conversion of the company's convertible securities is not treated as a capitalization adjustment.",
+  "points": [
+   "It is a change in or event affecting the common stock subject to the plan or a purchase right, occurring after the Effective Date without the company receiving consideration.",
+   "Covered events include mergers, reorganizations, recapitalizations, stock dividends, stock splits, large nonrecurring cash dividends, combinations or exchanges of shares and similar equity restructuring transactions.",
+   "The conversion of any convertible securities of the company is not treated as a capitalization adjustment.",
+   "Equity restructuring transaction is used as in FASB Accounting Standards Codification Topic 718."
+  ]
+ },
+ {
+  "n": 281,
+  "pages": [
+   74
+  ],
+  "question": "In NVIDIA's employee stock purchase plan, which entities can be chosen to take part in the Section 423 part of the plan versus the non-423 part?",
+  "answer": "A Designated 423 Corporation is any Related Corporation selected by the Board as eligible to participate in the 423 Component. A Designated Non-423 Corporation is any Related Corporation or Affiliate selected by the Board as eligible to participate in the Non-423 Component. A Designated Company is either of these.",
+  "points": [
+   "Only a Related Corporation selected by the Board can be a Designated 423 Corporation participating in the 423 Component.",
+   "A Related Corporation or an Affiliate selected by the Board can be a Designated Non-423 Corporation participating in the Non-423 Component.",
+   "A Designated Company means a Designated Non-423 Corporation or a Designated 423 Corporation."
+  ]
+ },
+ {
+  "n": 282,
+  "pages": [
+   76
+  ],
+  "question": "What counts as a trading day for purposes of NVIDIA's employee stock purchase plan?",
+  "answer": "Any day on which the exchange(s) or market(s) on which shares of common stock are listed is open for trading, including but not limited to the NYSE, Nasdaq Global Select Market, Nasdaq Global Market, Nasdaq Capital Market or any successors.",
+  "points": [
+   "A trading day is any day on which the exchange or market on which the common stock is listed is open for trading.",
+   "The exchanges named include the NYSE, the Nasdaq Global Select Market, the Nasdaq Global Market and the Nasdaq Capital Market, or their successors."
+  ]
+ },
+ {
+  "n": 283,
+  "pages": [
+   77
+  ],
+  "question": "In the chief executive's certification attached to NVIDIA's quarterly report, who signs and what does he say about the accuracy of the report and its financial statements?",
+  "answer": "Jen-Hsun Huang (Exhibit 31.1) certifies that he has reviewed the Form 10-Q; that, based on his knowledge, it contains no untrue statement of a material fact and omits no material fact needed to make the statements not misleading; and that, based on his knowledge, the financial statements and other financial information fairly present in all material respects the financial condition, results of operations and cash flows of the registrant for the periods presented.",
+  "points": [
+   "The certification is made by Jen-Hsun Huang.",
+   "He certifies that, based on his knowledge, the report contains no untrue statement of a material fact and does not omit a material fact necessary to make the statements not misleading.",
+   "He certifies that, based on his knowledge, the financial statements and other financial information fairly present in all material respects the financial condition, results of operations and cash flows.",
+   "He certifies that he has reviewed the quarterly report on Form 10-Q."
+  ]
+ },
+ {
+  "n": 284,
+  "pages": [
+   78
+  ],
+  "question": "In the chief financial officer's certification attached to NVIDIA's quarterly report, who is certifying and what responsibility for the company's controls does she acknowledge?",
+  "answer": "Colette M. Kress (Exhibit 31.2) certifies that she and the registrant's other certifying officer(s) are responsible for establishing and maintaining disclosure controls and procedures and internal control over financial reporting for the registrant, and have designed the disclosure controls (or had them designed under their supervision) to ensure that material information about the registrant, including its consolidated subsidiaries, is made known to them.",
+  "points": [
+   "The certification is made by Colette M. Kress.",
+   "She and the other certifying officer(s) are responsible for establishing and maintaining disclosure controls and procedures and internal control over financial reporting.",
+   "They designed the disclosure controls and procedures, or had them designed under their supervision, to ensure material information about the registrant and its consolidated subsidiaries is made known to them."
+  ]
+ },
+ {
+  "n": 285,
+  "pages": [
+   78
+  ],
+  "question": "In the officer certifications attached to NVIDIA's quarterly report, what do the certifying officers say they have told the auditors and the audit committee about internal control problems?",
+  "answer": "Based on their most recent evaluation of internal control over financial reporting, they have disclosed to the auditors and the audit committee (a) all significant deficiencies and material weaknesses in the design or operation of internal control over financial reporting that are reasonably likely to adversely affect the registrant's ability to record, process, summarize and report financial information, and (b) any fraud, whether or not material, involving management or other employees with a significant role in internal control over financial reporting.",
+  "points": [
+   "They disclosed all significant deficiencies and material weaknesses in the design or operation of internal control over financial reporting that are reasonably likely to adversely affect the ability to record, process, summarize and report financial information.",
+   "They disclosed any fraud, whether or not material, involving management or other employees with a significant role in internal control over financial reporting.",
+   "The disclosures were made to the registrant's auditors and the audit committee of its board of directors, based on the officers' most recent evaluation of internal control over financial reporting."
+  ]
+ },
+ {
+  "n": 286,
+  "pages": [
+   79
+  ],
+  "question": "What does NVIDIA's chief executive certify about the quarterly report in the certification given under 18 U.S.C. Section 1350, and is that certification treated as filed with the SEC?",
+  "answer": "Jen-Hsun Huang, President and Chief Executive Officer, certifies (Exhibit 32.1, dated August 28, 2024) that to the best of his knowledge the Form 10-Q for the period ended July 28, 2024 fully complies with the requirements of Section 13(a) or 15(d) of the Exchange Act, and that the information in it fairly presents, in all material respects, the company's financial condition and results of operations. The certification accompanies the Form 10-Q, is not deemed filed with the SEC and is not incorporated by reference into other filings.",
+  "points": [
+   "He certifies that the quarterly report fully complies with the requirements of Section 13(a) or Section 15(d) of the Exchange Act.",
+   "He certifies that the information in the report fairly presents, in all material respects, the company's financial condition and results of operations.",
+   "The certification is not deemed filed with the SEC and is not to be incorporated by reference into other company filings.",
+   "The certification is given by Jen-Hsun Huang, President and Chief Executive Officer, and dated August 28, 2024."
+  ]
+ },
+ {
+  "n": 287,
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "question": "How did NVIDIA's revenue, costs and profit for the quarter ended July 28, 2024 compare with the same quarter a year earlier, and what did that mean for earnings per share?",
+  "answer": "Revenue more than doubled to $30,040 million from $13,507 million. Gross profit rose to $22,574 million from $9,462 million, while total operating expenses grew far more slowly, to $3,932 million from $2,662 million (research and development $3,090 million; sales, general and administrative $842 million). Operating income therefore rose to $18,642 million from $6,800 million. After $572 million of net other income and $2,615 million of income tax, net income was $16,599 million against $6,188 million a year earlier, and diluted net income per share was $0.67 against $0.25 (basic $0.68 against $0.25).",
+  "points": [
+   "Quarterly revenue was $30,040 million, up from $13,507 million in the same quarter a year earlier.",
+   "Gross profit was $22,574 million, up from $9,462 million.",
+   "Total operating expenses were $3,932 million, up from $2,662 million, a much smaller rise than revenue.",
+   "Operating income was $18,642 million, up from $6,800 million.",
+   "Net income was $16,599 million, up from $6,188 million.",
+   "Diluted net income per share was $0.67, up from $0.25."
+  ]
+ },
+ {
+  "n": 288,
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "question": "How much did NVIDIA earn in the first six months of fiscal 2025, and how did its assets, liabilities and shareholders' equity change between January 28, 2024 and July 28, 2024?",
+  "answer": "For the six months ended July 28, 2024 NVIDIA had revenue of $56,084 million (against $20,699 million a year earlier) and net income of $31,480 million (against $8,232 million). Other comprehensive income added only $29 million, so total comprehensive income was $31,509 million. Over the same six months total assets grew from $65,728 million to $85,227 million, with marketable securities rising from $18,704 million to $26,237 million and cash and cash equivalents from $7,280 million to $8,563 million. Total liabilities rose from $22,750 million to $27,070 million, and total shareholders' equity rose from $42,978 million to $58,157 million.",
+  "points": [
+   "Six-month revenue was $56,084 million, compared with $20,699 million a year earlier.",
+   "Six-month net income was $31,480 million, compared with $8,232 million a year earlier.",
+   "Total comprehensive income for the six months was $31,509 million, only $29 million more than net income.",
+   "Total assets rose from $65,728 million at January 28, 2024 to $85,227 million at July 28, 2024.",
+   "Marketable securities rose from $18,704 million to $26,237 million.",
+   "Total liabilities rose from $22,750 million to $27,070 million.",
+   "Total shareholders' equity rose from $42,978 million to $58,157 million."
+  ]
+ },
+ {
+  "n": 289,
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "question": "What accounts for the change in NVIDIA's shareholders' equity over the six months ended July 28, 2024, including what was returned to shareholders through buybacks and dividends?",
+  "answer": "Total shareholders' equity rose from $42,978 million at January 28, 2024 to $58,157 million at July 28, 2024. The increase came from net income of $31,480 million, plus stock-based compensation of $2,181 million, $285 million from stock issued under stock plans and $29 million of other comprehensive income. Against that, NVIDIA repurchased 162 million shares for $15,063 million, paid $3,389 million of tax withholding on vesting restricted stock units, and paid cash dividends of $344 million ($0.014 per share). Retained earnings rose from $29,817 million to $45,961 million, while additional paid-in capital fell from $13,109 million to $12,115 million.",
+  "points": [
+   "Total shareholders' equity rose from $42,978 million to $58,157 million over the six months.",
+   "Net income of $31,480 million was the main source of the increase.",
+   "Share repurchases reduced equity by $15,063 million (162 million shares).",
+   "Cash dividends declared and paid were $344 million, or $0.014 per share.",
+   "Tax withholding related to vesting of restricted stock units reduced equity by $3,389 million.",
+   "Stock-based compensation added $2,181 million.",
+   "Retained earnings rose from $29,817 million to $45,961 million."
+  ]
+ }
+]

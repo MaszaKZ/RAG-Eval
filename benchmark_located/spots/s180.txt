@@ -1,0 +1,20 @@
+Place s180
+Page 30 of the document; page image: pages/p030.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+% of net revenue
+13.1 %
+19.8 %
+13.3 %
+25.0 %
+The increases in research and development expenses for the second quarter and first half of fiscal year 2025 were driven by 35% and 34% increase in
+compensation and benefits, including stock-based compensation, reflecting employee growth and compensation increases, and 118% and 117% increase in
+compute and infrastructure investments, respectively.
+The increases in sales, general and administrative expenses for the second quarter and first half of fiscal year 2025 was primarily driven by compensation and
+benefits, including stock-based compensation, reflecting employee growth and compensation increases.
+For fiscal year 2025, we expect operating expenses to grow in the mid to upper 40% range as we work on developing our next generation of products.
+Other Income (Expense), Net
+Three Months Ended
+Six Months Ended

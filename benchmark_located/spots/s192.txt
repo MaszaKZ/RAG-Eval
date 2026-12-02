@@ -1,0 +1,20 @@
+Place s192
+Page 35 of the document; page image: pages/p035.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+If we underestimate our customers' future demand for our products, our foundry partners may not have adequate lead-time or capacity to increase production
+and we may not be able to obtain sufficient inventory to fill orders on a timely basis. If our contract manufacturers experience supply constraints, we may not be
+able to increase supply to meet customer demand in a timely manner, or at all. If we cannot procure sufficient supply to meet demand or otherwise fail to fulfill
+our customers’ orders on a timely basis, or at all, our customer relationships could be damaged, we could lose revenue and market share and our reputation
+could be harmed. Additionally, since some of our products are part of a complex data center buildout, supply constraints or availability issues with respect to any
+one component have had and may have a broader revenue impact.
+If we overestimate our customers’ future demand for our products, or if customers cancel or defer orders or choose to purchase from our competitors, we may
+not be able to reduce our inventory or other contractual purchase commitments. In the past, we have experienced a reduction in average selling prices, including
+due to channel pricing programs that we have implemented and may continue to implement, as a result of our overestimation of future demand, and we may
+need to continue these reductions. We have had to increase prices for certain of our products as a result of our suppliers’ increase in prices, and we may need to
+continue to do so for other products in the future. We have also written down our inventory, incurred cancellation penalties, and recorded impairments and may
+have to do so in the future. These impacts would be amplified by our placement of any non-cancellable and non-returnable purchase orders placed in advance of
+our historical lead times and could be exacerbated if we need to make changes to the design of future products. The risk of
+35

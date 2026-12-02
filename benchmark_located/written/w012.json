@@ -1,0 +1,15 @@
+{
+  "question": "How does NVIDIA's management explain its second quarter of fiscal 2025 results, and what challenges does it flag around its new products and export restrictions?",
+  "answer": "Revenue was $30.0 billion, up 122% from a year ago and 15% sequentially, and net income was $16,599 million, up 168% from a year ago. Data Center revenue was $26.3 billion, up 154% from a year ago, driven by demand for the Hopper GPU computing platform for training and inferencing of large language models, recommendation engines and generative AI; Gaming, Professional Visualization and Automotive also grew. Gross margin was 75.1%, up from 70.1% a year ago on Data Center growth but down from 78.4% in the prior quarter, mainly because of inventory provisions for low-yielding Blackwell material and a higher mix of new Data Center products. Operating expenses rose 48% from a year ago, largely compensation and benefits. On challenges, NVIDIA changed the Blackwell GPU mask to improve production yield; the production ramp is scheduled to begin in the fourth quarter, when it expects to ship several billion dollars of Blackwell revenue, and faster, more complex product transitions could cause more inventory provisions and revenue volatility. On trade, U.S. export licensing requirements restrict sales of its high-performance products to China and other regions and NVIDIA has not received licenses to ship the restricted products to China; Data Center revenue in China grew sequentially on products designed not to need a license, but as a share of Data Center revenue it remains below levels seen before the October 2023 controls.",
+  "points": [
+    {"text": "Revenue was $30.0 billion, up 122% from a year ago and 15% sequentially.", "required": true},
+    {"text": "Net income was $16,599 million, up 168% from a year ago.", "required": false},
+    {"text": "Data Center revenue was $26.3 billion, up 154% from a year ago, driven by demand for the Hopper GPU computing platform.", "required": true},
+    {"text": "Gross margin fell sequentially mainly because of inventory provisions for low-yielding Blackwell material and a higher mix of new Data Center products.", "required": true},
+    {"text": "Operating expenses rose 48% from a year ago, largely driven by compensation and benefits.", "required": false},
+    {"text": "Blackwell's production ramp is scheduled to begin in the fourth quarter, when several billion dollars of Blackwell revenue is expected.", "required": true},
+    {"text": "NVIDIA has not received licenses to ship its export-restricted products to China.", "required": true},
+    {"text": "China's share of Data Center revenue remains below levels seen before the October 2023 export controls, despite sequential growth.", "required": false}
+  ],
+  "anchors": ["$30.0 billion", "16,599", "$26.3 billion", "low-yielding Blackwell material", "compensation and benefits", "several billion dollars", "have not received licenses", "remains below levels seen prior"]
+}

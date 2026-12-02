@@ -1,0 +1,194 @@
+[
+ {
+  "n": 290,
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "question": "How much cash did NVIDIA's operations generate in the first half of fiscal 2025, where did that cash go, and what future lease payments is the company committed to?",
+  "answer": "Operating activities provided $29,833 million in the six months ended July 28, 2024, up from $9,259 million a year earlier. Investing activities used $8,877 million, mainly $15,047 million of marketable securities purchases partly offset by $8,098 million of maturities, plus $1,346 million of property, equipment and intangible asset purchases. Financing activities used $19,665 million: $14,898 million for share repurchases, $3,389 million of tax payments on restricted stock units, $1,250 million of debt repayment and $344 million of dividends. Cash, cash equivalents and restricted cash rose by $1,291 million to $8,571 million. Separately, future minimum payments under non-cancelable operating leases total $1,772 million ($1,554 million at present value), and a further $1.0 billion of operating leases, mainly for data centers, are expected to commence during fiscal 2025.",
+  "points": [
+   "Net cash provided by operating activities was $29,833 million for the six months, against $9,259 million a year earlier.",
+   "Net cash used in investing activities was $8,877 million, driven mainly by purchases of marketable securities.",
+   "Net cash used in financing activities was $19,665 million.",
+   "Payments for repurchases of common stock were $14,898 million, the largest financing use.",
+   "Cash, cash equivalents and restricted cash ended the period at $8,571 million, an increase of $1,291 million.",
+   "Future minimum payments under non-cancelable operating leases total $1,772 million.",
+   "A further $1.0 billion of operating leases, primarily for data centers, are expected to commence during fiscal 2025."
+  ]
+ },
+ {
+  "n": 291,
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "question": "How do NVIDIA's employee equity awards affect its results for the quarter ended July 28, 2024, in terms of expense, dilution of earnings per share and its tax rate?",
+  "answer": "Stock-based compensation expense was $1,154 million in the quarter (up from $842 million a year earlier) and $2,164 million for the first half, with most of it, $832 million in the quarter, charged to research and development. At July 28, 2024 there were 348 million RSUs, PSUs and market-based PSUs outstanding, and $12.8 billion of unearned stock-based compensation expense remained to be recognized over a weighted average 2.5 years (0.8 years for the ESPP). Outstanding equity awards added 270 million dilutive shares to the 24,578 million basic weighted average shares, giving diluted net income per share of $0.67 against basic $0.68. Tax benefits from stock-based compensation are one of the reasons the effective tax rate, 13.6% for the quarter, was below the 21% U.S. federal statutory rate.",
+  "points": [
+   "Stock-based compensation expense was $1,154 million for the quarter, up from $842 million a year earlier.",
+   "Most of the quarter's stock-based compensation, $832 million, was in research and development.",
+   "348 million RSUs, PSUs and market-based PSUs were outstanding at July 28, 2024.",
+   "Unearned stock-based compensation expense was $12.8 billion, to be recognized over a weighted average of 2.5 years for RSUs and PSUs.",
+   "Outstanding equity awards had a dilutive impact of 270 million shares in the quarter.",
+   "Diluted net income per share for the quarter was $0.67, against basic of $0.68.",
+   "The effective tax rate was 13.6% for the quarter, below the 21% statutory rate partly because of tax benefits from stock-based compensation."
+  ]
+ },
+ {
+  "n": 292,
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "question": "What makes up NVIDIA's cash equivalents and marketable securities at July 28, 2024, how has the portfolio changed since the start of the fiscal year, and how much risk of loss does it carry?",
+  "answer": "At July 28, 2024 the portfolio had an estimated fair value of $34,385 million, of which $8,148 million was reported as cash equivalents and $26,237 million as marketable securities. The largest holdings were U.S. Treasury debt ($14,083 million), corporate debt ($12,024 million), money market funds ($5,252 million) and U.S. government agency debt ($2,466 million), plus $419 million of publicly-held equity securities newly classified in marketable securities. The debt and money market portfolio grew from $25,724 million at January 28, 2024 to $33,966 million. Risk of loss is small: gross unrealized losses were only $19 million against $86 million of unrealized gains, and are attributed to changes in interest rates; all the debt securities mature within five years ($15,532 million in less than one year and $18,434 million in one to five years). Money market funds and public equities are valued at Level 1 and the debt securities at Level 2.",
+  "points": [
+   "Total cash equivalents and marketable securities had an estimated fair value of $34,385 million at July 28, 2024.",
+   "Of this, $8,148 million was reported as cash equivalents and $26,237 million as marketable securities.",
+   "The largest holdings were U.S. Treasury debt securities at $14,083 million and corporate debt securities at $12,024 million.",
+   "The comparable portfolio was $25,724 million at January 28, 2024, so it grew substantially over the half.",
+   "Gross unrealized losses were only $19 million, and are driven primarily by changes in interest rates.",
+   "All debt securities mature within five years, with $18,434 million due in one to five years and the rest in less than one year.",
+   "Money market funds and publicly-held equity securities are Level 1 fair values, while the debt securities are Level 2."
+  ]
+ },
+ {
+  "n": 293,
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "question": "What investments does NVIDIA hold in other companies, how are they valued and shown in its accounts, and how did they change during the first half of fiscal 2025?",
+  "answer": "NVIDIA's investments in non-affiliated entities are mainly non-marketable equity securities in privately held companies. They sit in long-term other assets, are valued under the measurement alternative, and their realized and unrealized gains and losses go through other income and expense, net. Their carrying value rose from $1,321 million at the start of the fiscal year to $1,819 million at July 28, 2024, reflecting $421 million of net additions, $92 million of unrealized gains and $15 million of impairments and unrealized losses; cumulative gross unrealized gains stand at $362 million and cumulative losses and impairments at $60 million. Publicly-held equity securities are measured at Level 1 fair value; they were $225 million within other assets at January 28, 2024 (making total investments in non-affiliated entities $1,546 million then), and in the second quarter of fiscal 2025 they were reclassified to marketable securities, where they were worth $419 million at July 28, 2024.",
+  "points": [
+   "The investments are mainly non-marketable equity securities in privately held companies, recorded in long-term other assets and valued under the measurement alternative.",
+   "Gains and losses on these investments are recognized in other income and expense, net.",
+   "The carrying value of non-marketable equity securities rose from $1,321 million to $1,819 million over the first half of fiscal 2025.",
+   "Net additions over the six months were $421 million, with $92 million of unrealized gains and $15 million of impairments and unrealized losses.",
+   "Cumulative gross unrealized gains were $362 million and cumulative gross losses and impairments $60 million at July 28, 2024.",
+   "Publicly-held equity securities were reclassified to marketable securities in the second quarter of fiscal 2025 and had a fair value of $419 million at July 28, 2024.",
+   "At January 28, 2024 publicly-held equity securities of $225 million were in other assets, where investments in non-affiliated entities totaled $1,546 million."
+  ]
+ },
+ {
+  "n": 294,
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "question": "What liabilities, debt and purchase commitments was NVIDIA carrying at July 28, 2024, and how had they changed since January 28, 2024?",
+  "answer": "Accrued and other current liabilities rose to $10,289 million from $6,682 million, led by customer program accruals of $3,584 million, excess inventory purchase obligations of $2,051 million and taxes payable of $1,173 million. Other long-term liabilities rose to $3,336 million from $2,541 million, mostly long-term income tax payable of $1,670 million. Deferred revenue, short and long term together, grew from $1,337 million to $1,721 million over the half. Debt fell: NVIDIA repaid the $1,250 million 0.584% Notes Due 2024 in the second quarter, leaving long-term notes with a net carrying amount of $8,461 million, and it had nothing outstanding under its $575 million commercial paper program. Off the balance sheet, outstanding inventory purchase and long-term supply and capacity obligations were $27.8 billion, up from the prior year because of Hopper and Blackwell commitments, and other non-inventory purchase obligations were $12.0 billion, including $9.8 billion of multi-year cloud service agreements.",
+  "points": [
+   "Accrued and other current liabilities were $10,289 million at July 28, 2024, up from $6,682 million at January 28, 2024.",
+   "Customer program accruals of $3,584 million were the largest accrued current liability.",
+   "Other long-term liabilities were $3,336 million, up from $2,541 million.",
+   "Total deferred revenue rose from $1,337 million to $1,721 million over the first half.",
+   "Long-term debt had a net carrying amount of $8,461 million after the $1,250 million 0.584% Notes Due 2024 were repaid in the second quarter.",
+   "No commercial paper was outstanding under the $575 million program.",
+   "Outstanding inventory purchase and long-term supply and capacity obligations totaled $27.8 billion.",
+   "Other non-inventory purchase obligations were $12.0 billion, including $9.8 billion of multi-year cloud service agreements."
+  ]
+ },
+ {
+  "n": 295,
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "question": "Beyond its debt, what future commitments and contingent exposures does NVIDIA disclose as of July 28, 2024, such as purchase commitments, warranty obligations and lawsuits, and has it set aside anything for them?",
+  "answer": "NVIDIA had $27.8 billion of outstanding inventory purchase and long-term supply and capacity obligations, higher than the prior year because of Hopper and Blackwell capacity and components, plus $12.0 billion of other non-inventory obligations (including $9.8 billion of multi-year cloud service agreements). Total future purchase commitments were $39,781 million, of which $21,934 million falls in the remainder of fiscal 2025 and $10,671 million in fiscal 2026. It has accrued product warranty liabilities of $741 million, up from $306 million at January 28, 2024. On litigation, the securities class action over statements about channel inventory and cryptocurrency mining demand is before the U.S. Supreme Court, which granted NVIDIA's petition for certiorari, with oral arguments scheduled for November 13, 2024; the related derivative lawsuits remain stayed. NVIDIA has accrued nothing for these legal proceedings because it believes liabilities, while possible, are not probable, and it has recorded no liability for its indemnities.",
+  "points": [
+   "Outstanding inventory purchase and long-term supply and capacity obligations totaled $27.8 billion, up from the prior year due to Hopper and Blackwell commitments.",
+   "Total future purchase commitments were $39,781 million.",
+   "$21,934 million of the purchase commitments fall due in the remainder of fiscal 2025.",
+   "Product warranty liabilities were $741 million at July 28, 2024, up from $306 million at January 28, 2024.",
+   "The Supreme Court granted NVIDIA's petition for certiorari in the securities class action and oral arguments are scheduled for November 13, 2024.",
+   "The related derivative lawsuits are stayed pending the outcome of the securities class action.",
+   "No contingent liabilities have been accrued for the legal proceedings because losses, while possible, are not considered probable."
+  ]
+ },
+ {
+  "n": 296,
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "question": "Where did NVIDIA's revenue and operating income for the quarter ended July 28, 2024 come from, by business segment, by geography and by major customer?",
+  "answer": "By segment, Compute & Networking produced $26,446 million of the $30,040 million revenue and $18,848 million of operating income, while Graphics produced $3,594 million of revenue and $1,369 million of operating income. The \"All Other\" category, which carries no revenue, was a $1,575 million operating loss, mostly stock-based compensation of $1,154 million, bringing consolidated operating income to $18,642 million. By geography, measured by the billing location of the customer, the United States was largest at $13,022 million, followed by Taiwan ($5,740 million), Singapore ($5,622 million, though most of those shipments went elsewhere), China including Hong Kong ($3,667 million) and other countries ($1,989 million). Four direct customers each represented 10% or more of quarterly revenue (Customer A 14%, Customers B and C 11% each, Customer D 10%), all primarily attributable to Compute & Networking.",
+  "points": [
+   "Compute & Networking generated $26,446 million of the quarter's $30,040 million revenue.",
+   "Compute & Networking operating income was $18,848 million.",
+   "Graphics generated $3,594 million of revenue and $1,369 million of operating income.",
+   "The \"All Other\" category was an operating loss of $1,575 million, mainly stock-based compensation expense.",
+   "The United States was the largest geography at $13,022 million of revenue.",
+   "Singapore revenue was $5,622 million, but geography is based on the customer's billing location and most of those shipments went elsewhere.",
+   "Four direct customers each accounted for 10% or more of quarterly revenue, the largest (Customer A) at 14%, all primarily in Compute & Networking."
+  ]
+ },
+ {
+  "n": 297,
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "question": "What drove NVIDIA's revenue growth in the quarter ended July 28, 2024, and how concentrated was that revenue by market, region and customer?",
+  "answer": "Revenue grew to $30,040 million from $13,507 million, and management attributes the growth to data center compute platforms and networking for accelerated computing and AI, with Hopper architecture demand strong and Blackwell production due to ramp from the fourth quarter. Data Center revenue was $26,272 million, up from $10,323 million, made up of $22,604 million of Compute and $3,668 million of Networking; the other markets were much smaller: Gaming $2,880 million, Professional Visualization $454 million, Automotive $346 million and OEM and Other $88 million. By billing location the United States accounted for $13,022 million (up from $6,043 million), then Taiwan $5,740 million, Singapore $5,622 million and China including Hong Kong $3,667 million. Revenue was also concentrated in a few direct customers: Customer A was 14% of the quarter's revenue, Customers B and C 11% each and Customer D 10%, all primarily in Compute & Networking.",
+  "points": [
+   "Data Center revenue was $26,272 million, the great majority of the quarter's $30,040 million total.",
+   "Data Center revenue rose from $10,323 million a year earlier, accounting for most of the growth.",
+   "Within Data Center, Compute was $22,604 million and Networking $3,668 million.",
+   "Gaming was the next largest market at $2,880 million.",
+   "The United States was the largest region by billing location at $13,022 million.",
+   "Four direct customers each made up 10% or more of quarterly revenue, led by Customer A at 14%.",
+   "Management says growth was driven by data center compute and networking for accelerated computing and AI, with strong Hopper demand."
+  ]
+ },
+ {
+  "n": 298,
+  "pages": [
+   25,
+   26,
+   27
+  ],
+  "question": "How does NVIDIA's management explain its second quarter of fiscal 2025 results, and what challenges does it flag around its new products and export restrictions?",
+  "answer": "Revenue was $30.0 billion, up 122% from a year ago and 15% sequentially, and net income was $16,599 million, up 168% from a year ago. Data Center revenue was $26.3 billion, up 154% from a year ago, driven by demand for the Hopper GPU computing platform for training and inferencing of large language models, recommendation engines and generative AI; Gaming, Professional Visualization and Automotive also grew. Gross margin was 75.1%, up from 70.1% a year ago on Data Center growth but down from 78.4% in the prior quarter, mainly because of inventory provisions for low-yielding Blackwell material and a higher mix of new Data Center products. Operating expenses rose 48% from a year ago, largely compensation and benefits. On challenges, NVIDIA changed the Blackwell GPU mask to improve production yield; the production ramp is scheduled to begin in the fourth quarter, when it expects to ship several billion dollars of Blackwell revenue, and faster, more complex product transitions could cause more inventory provisions and revenue volatility. On trade, U.S. export licensing requirements restrict sales of its high-performance products to China and other regions and NVIDIA has not received licenses to ship the restricted products to China; Data Center revenue in China grew sequentially on products designed not to need a license, but as a share of Data Center revenue it remains below levels seen before the October 2023 controls.",
+  "points": [
+   "Revenue was $30.0 billion, up 122% from a year ago and 15% sequentially.",
+   "Net income was $16,599 million, up 168% from a year ago.",
+   "Data Center revenue was $26.3 billion, up 154% from a year ago, driven by demand for the Hopper GPU computing platform.",
+   "Gross margin fell sequentially mainly because of inventory provisions for low-yielding Blackwell material and a higher mix of new Data Center products.",
+   "Operating expenses rose 48% from a year ago, largely driven by compensation and benefits.",
+   "Blackwell's production ramp is scheduled to begin in the fourth quarter, when several billion dollars of Blackwell revenue is expected.",
+   "NVIDIA has not received licenses to ship its export-restricted products to China.",
+   "China's share of Data Center revenue remains below levels seen before the October 2023 export controls, despite sequential growth."
+  ]
+ },
+ {
+  "n": 299,
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "question": "Which parts of NVIDIA's business drove its revenue growth in the second quarter of fiscal 2025, and how much did that revenue depend on a small number of customers and on sales outside the United States?",
+  "answer": "Revenue was $30,040 million, up 122% from a year earlier, and almost all of the increase came from the Compute & Networking segment, which rose 154% to $26,446 million; Data Center revenue was $26.3 billion, up 154% year on year and 16% sequentially. Within it, GPU computing revenue grew 166% on demand for the Hopper platform for training and inferencing of large language models, recommendation engines and generative AI, and networking grew 114% on InfiniBand and Ethernet for AI. The Graphics segment grew 16% to $3,594 million, led by GeForce RTX 40 Series GPUs. Revenue was concentrated: four direct customers (A, B, C and D) accounted for 14%, 11%, 11% and 10% of quarterly revenue, all mainly in Compute & Networking, two indirect customers were each estimated at 10% or more, and 57% of revenue was billed to customers outside the United States.",
+  "points": [
+   "Total revenue for the quarter was $30,040 million, up 122% from a year earlier.",
+   "Compute & Networking segment revenue rose 154% to $26,446 million and accounted for almost all of the growth, with Data Center revenue of $26.3 billion.",
+   "GPU computing revenue grew 166% year on year, driven by demand for the Hopper platform for large language models, recommendation engines and generative AI.",
+   "Networking revenue grew 114% year on year, driven by InfiniBand and Ethernet for AI.",
+   "Graphics segment revenue grew 16% to $3,594 million, led by higher sales of GeForce RTX 40 Series GPUs.",
+   "Four direct customers each represented 10% or more of quarterly revenue (14%, 11%, 11% and 10%), all primarily in Compute & Networking.",
+   "Sales to customers outside the United States were 57% of quarterly revenue, based on billing location."
+  ]
+ }
+]

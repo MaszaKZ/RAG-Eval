@@ -1,0 +1,20 @@
+Place s218
+Page 55 of the document; page image: pages/p055.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(j)
+Deferrals. To the extent permitted by applicable law, the Board, in its sole discretion, may determine that the delivery of Common Stock
+or the payment of cash, upon the exercise, vesting or settlement of all or a portion of any Award may be deferred and may establish programs
+and procedures for deferral elections to be made by Participants. Deferrals by Participants will be made in accordance with Section 409A of the
+Code. Consistent with Section 409A of the Code, the Board may provide for distributions while a Participant is still an employee or otherwise
+providing services to the Company or an Affiliate. The Board is authorized to make deferrals of Awards and determine when, and in what annual
+percentages, Participants may receive payments, including lump sum payments, following the Participant’s termination of Continuous Service,
+and implement such other terms and conditions consistent with the provisions of the Plan and in accordance with applicable law.
+(k) Compliance with Section 409A. Unless otherwise expressly provided for in an Award Agreement, the Plan and Award Agreements will
+be interpreted to the greatest extent possible in a manner that makes the Plan and the Awards granted hereunder exempt from Section 409A of
+the Code, and, to the extent not so exempt, in compliance with Section 409A of the Code. If the Board determines that any Award granted
+hereunder is not exempt from and is therefore subject to Section 409A of the Code, the Award Agreement evidencing such Award will
+incorporate the terms and conditions necessary to avoid the consequences specified in Section 409A(a)(1) of the Code, and to the extent an
+Award Agreement is silent on terms necessary for compliance, such terms are hereby incorporated by reference into the Award Agreement.

@@ -1,0 +1,20 @@
+Place s111
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Basic (1)
+$
+0.68 
+$
+0.25 
+$
+1.28 
+$
+0.33 
+Diluted (2)
+$
+0.67 
+$
+0.25 

@@ -1,0 +1,4 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| expanded | cell | 33 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |

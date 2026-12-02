@@ -1,0 +1,20 @@
+Place s210
+Page 50 of the document; page image: pages/p050.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Death of Participant. Except as otherwise provided in the applicable Award Agreement or other agreement between the Participant and
+the Company, in the event that (i) a Participant’s Continuous Service terminates as a result of the Participant’s death (which termination event
+will give rise to acceleration of vesting as described in Section 5(f) above), or (ii) the Participant dies within the period (if any) specified in the
+Award Agreement after the termination of the Participant’s Continuous Service for a reason other than death (which event will not give rise to
+acceleration of vesting as described in Section 5(f) above), then the Option or SAR may be exercised (to the extent the Participant was entitled
+to exercise such Option or SAR as of the date of death) by the Participant’s estate, by a person who acquired the right to exercise the Option or
+SAR by bequest or inheritance or by a person designated to exercise the Option or SAR upon the Participant’s death, but only within the period
+ending on the earlier of (A) the date 18 months following the date of death, or (B) the expiration of the term of such Option or SAR as set forth in
+the Award Agreement. If, after the Participant’s death, the Option or SAR is not exercised within the time specified herein or in the Award
+Agreement (as applicable), the Option or SAR will terminate.
+(k) Termination for Cause. Except as explicitly provided otherwise in a Participant’s Award Agreement, or other individual written
+agreement between the Company or any Affiliate and the Participant, if a Participant’s Continuous Service is terminated for Cause, the Option or
+SAR will terminate immediately upon such Participant’s termination of Continuous Service, and the Participant will be prohibited from exercising
+his or her Option or SAR from and after the time of such termination of Continuous Service.

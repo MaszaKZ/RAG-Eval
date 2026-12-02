@@ -1,0 +1,20 @@
+Place s116
+Page 12 of the document; page image: pages/p012.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+86 
+$
+(19)
+$
+34,385 
+$
+8,148 
+$
+26,237 
+(1)    Fair value adjustments on publicly-held equity securities are recorded in net income. In the second quarter of fiscal year 2025, publicly-held equity securities from investments in non-affiliated entities
+were classified in marketable securities on our Condensed Consolidated Balance Sheets.
+For the second quarter and first half of fiscal year 2025, net unrealized gains on investments in publicly-held equity securities were $132 million and $181 million,
+respectively. For the second quarter and first half of fiscal year 2024, net unrealized gains on investments in publicly-held equity securities were not significant.
+12

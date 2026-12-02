@@ -1,0 +1,20 @@
+Place s208
+Page 47 of the document; page image: pages/p047.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+then the number of shares so repurchased shall not remain available for subsequent issuance under the Plan.
+(c) Incentive Stock Option Limit. Subject to the 2007 Plan Reserve and the provisions of Section 9(a) relating to Capitalization
+Adjustments, the aggregate maximum number of shares of Common Stock that may be issued pursuant to the exercise of Incentive Stock
+Options under the Plan (including Incentive Stock Options granted under the Prior Plans) will be 10,000,000,000 shares of Common Stock.
+(d) Individual Award Limitations. Subject to the provisions of Section 9(a) relating to Capitalization Adjustments, no Participant will be
+eligible to be granted during any fiscal year:
+(i)
+Options, Stock Appreciation Rights and Other Stock Awards whose value is determined by reference to an increase over an
+exercise or strike price of at least one hundred percent (100%) of the Fair Market Value on the date the Stock Award is granted covering more
+than 80,000,000 shares of Common Stock;
+(ii)
+Performance Stock Awards covering more than 80,000,000 shares of Common Stock; and
+(iii)
+Performance Cash Awards with a value of more than $6,000,000.

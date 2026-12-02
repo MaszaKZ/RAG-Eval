@@ -1,0 +1,14 @@
+{
+  "question": "What accounts for the change in NVIDIA's shareholders' equity over the six months ended July 28, 2024, including what was returned to shareholders through buybacks and dividends?",
+  "answer": "Total shareholders' equity rose from $42,978 million at January 28, 2024 to $58,157 million at July 28, 2024. The increase came from net income of $31,480 million, plus stock-based compensation of $2,181 million, $285 million from stock issued under stock plans and $29 million of other comprehensive income. Against that, NVIDIA repurchased 162 million shares for $15,063 million, paid $3,389 million of tax withholding on vesting restricted stock units, and paid cash dividends of $344 million ($0.014 per share). Retained earnings rose from $29,817 million to $45,961 million, while additional paid-in capital fell from $13,109 million to $12,115 million.",
+  "points": [
+    {"text": "Total shareholders' equity rose from $42,978 million to $58,157 million over the six months.", "required": true},
+    {"text": "Net income of $31,480 million was the main source of the increase.", "required": true},
+    {"text": "Share repurchases reduced equity by $15,063 million (162 million shares).", "required": true},
+    {"text": "Cash dividends declared and paid were $344 million, or $0.014 per share.", "required": true},
+    {"text": "Tax withholding related to vesting of restricted stock units reduced equity by $3,389 million.", "required": false},
+    {"text": "Stock-based compensation added $2,181 million.", "required": false},
+    {"text": "Retained earnings rose from $29,817 million to $45,961 million.", "required": false}
+  ],
+  "anchors": ["42,978", "58,157", "31,480", "(15,063)", "(344)", "(3,389)", "2,181", "45,961"]
+}

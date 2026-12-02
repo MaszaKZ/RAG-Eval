@@ -1,0 +1,20 @@
+Place s195
+Page 40 of the document; page image: pages/p040.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+negatively impact our ability to receive supply of components, parts, or services from Taiwan, would negatively impact our business and financial results.
+Item 2. Unregistered Sales of Equity Securities and Use of Proceeds
+Issuer Purchases of Equity Securities
+During the second quarter and first half of fiscal year 2025, we repurchased 62.8 million and 162.1 million shares of our common stock for $7.0 billion and $15.1
+billion, respectively. As of July 28, 2024, we were authorized, subject to certain specifications, to repurchase up to $7.5 billion of our common stock.
+The repurchases can be made in the open market, in privately negotiated transactions, pursuant to a Rule 10b5-1 trading plan or in structured share repurchase
+programs, and can be made in one or more larger repurchases, in compliance with Rule 10b-18 of the Exchange Act, subject to market conditions, applicable
+legal requirements, and other factors. The program does not obligate NVIDIA to acquire any particular amount of common stock and the program may be
+suspended at any time at our discretion.
+In the second quarter and first half of fiscal year 2025, we paid $246 million and $344 million, respectively, in cash dividends. Our cash dividend program and the
+payment of future cash dividends under that program are subject to our Board of Directors' continuing determination that the dividend program and the
+declaration of dividends thereunder are in the best interests of our shareholders.
+The following table presents details of our share repurchase transactions during the second quarter of fiscal year 2025:
+Period

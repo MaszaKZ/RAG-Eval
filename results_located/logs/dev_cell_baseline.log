@@ -1,0 +1,4 @@
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | cell | 33 | 0.61 | 0.21 | 0.21 | 0.61 | 0.45 | 0.45 |

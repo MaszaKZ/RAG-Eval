@@ -1,0 +1,20 @@
+Place s083
+Page 1 of the document; page image: pages/p001.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Large accelerated filer
+☒
+Accelerated filer
+☐
+Non-accelerated filer
+☐
+Smaller reporting company
+☐
+Emerging growth company
+☐
+If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial
+accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐
+Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒
+The number of shares of common stock, $0.001 par value, outstanding as of August 23, 2024, was 24.53 billion.

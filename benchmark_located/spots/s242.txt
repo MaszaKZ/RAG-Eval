@@ -1,0 +1,20 @@
+Place s242
+Page 74 of the document; page image: pages/p074.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+the consummation of a merger, consolidation or similar transaction following which the Company is the surviving corporation but
+the shares of Common Stock outstanding immediately preceding the merger, consolidation or similar transaction are converted or
+exchanged by virtue of the merger, consolidation or similar transaction into other property, whether in the form of securities, cash
+or otherwise.
+To the extent required for compliance with Section 409A of the Code, in no event will an event be deemed a Corporate Transaction if such
+transaction is not also a “change in the ownership or effective control of” the Company or “a change in the ownership of a substantial portion of
+the asset of” the Company as determined under Treasury Regulation Section 1.409A-3(i)(5) (without regard to any alternative definition
+thereunder).
+(k) “Designated Non-423 Corporation” means any Related Corporation or Affiliate selected by the Board as eligible to participate in the
+Non-423 Component.
+(l)
+“Designated Company” means a Designated Non-423 Corporation or Designated 423 Corporation.
+(m) “Designated 423 Corporation” means any Related Corporation selected by the Board as eligible to participate in the 423 Component.
+(n) “Director” means a member of the Board.

@@ -1,0 +1,14 @@
+{
+  "question": "How much cash did NVIDIA's operations generate in the first half of fiscal 2025, where did that cash go, and what future lease payments is the company committed to?",
+  "answer": "Operating activities provided $29,833 million in the six months ended July 28, 2024, up from $9,259 million a year earlier. Investing activities used $8,877 million, mainly $15,047 million of marketable securities purchases partly offset by $8,098 million of maturities, plus $1,346 million of property, equipment and intangible asset purchases. Financing activities used $19,665 million: $14,898 million for share repurchases, $3,389 million of tax payments on restricted stock units, $1,250 million of debt repayment and $344 million of dividends. Cash, cash equivalents and restricted cash rose by $1,291 million to $8,571 million. Separately, future minimum payments under non-cancelable operating leases total $1,772 million ($1,554 million at present value), and a further $1.0 billion of operating leases, mainly for data centers, are expected to commence during fiscal 2025.",
+  "points": [
+    {"text": "Net cash provided by operating activities was $29,833 million for the six months, against $9,259 million a year earlier.", "required": true},
+    {"text": "Net cash used in investing activities was $8,877 million, driven mainly by purchases of marketable securities.", "required": true},
+    {"text": "Net cash used in financing activities was $19,665 million.", "required": true},
+    {"text": "Payments for repurchases of common stock were $14,898 million, the largest financing use.", "required": true},
+    {"text": "Cash, cash equivalents and restricted cash ended the period at $8,571 million, an increase of $1,291 million.", "required": false},
+    {"text": "Future minimum payments under non-cancelable operating leases total $1,772 million.", "required": true},
+    {"text": "A further $1.0 billion of operating leases, primarily for data centers, are expected to commence during fiscal 2025.", "required": false}
+  ],
+  "anchors": ["29,833", "(8,877)", "(19,665)", "(14,898)", "8,571", "1,772", "$1.0 billion"]
+}

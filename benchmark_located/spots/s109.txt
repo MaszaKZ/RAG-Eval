@@ -1,0 +1,20 @@
+Place s109
+Page 11 of the document; page image: pages/p011.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+19.23 
+Canceled and forfeited
+(5)
+$
+28.82 
+Balances, Jul 28, 2024
+348 
+$
+39.16 
+As of July 28, 2024, aggregate unearned stock-based compensation expense was $12.8 billion, which is expected to be recognized over a weighted average
+period of 2.5 years for RSUs, PSUs, and market-based PSUs, and 0.8 years for ESPP.
+Note 4 - Net Income Per Share
+The following is a reconciliation of the denominator of the basic and diluted net income per share computations for the periods presented:
+Three Months Ended

@@ -1,0 +1,20 @@
+Place s193
+Page 36 of the document; page image: pages/p036.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+merge in 2022, have reduced and may in the future decrease the usage of GPUs for Ethereum mining. This has created and may in the future create increased
+aftermarket sales of our GPUs, which could negatively impact retail prices for our GPUs and reduce demand for our new GPUs. In general, our new products or
+previously sold products may be resold online or on the unauthorized “gray market,” which also makes demand forecasting difficult. Gray market products and
+reseller marketplaces compete with our new products and distribution channels.
+Additionally, we depend on developers, customers and other third parties to build, enhance, and maintain accelerated computing applications that leverage our
+platforms. We also rely on third-party content providers and publishers to make their content available on our platforms, such as GeForce NOW. Failure by
+developers, customers, and other third parties to build, enhance, and maintain applications that leverage our platforms, or failure by third-party content providers
+or publishers to make their content available on reasonable terms or at all for use by our customers or end users on our platforms, could adversely affect
+customer demand.
+We receive a significant amount of our revenue from a limited number of partners and distributors and we have a concentration of sales to
+customers who purchase directly or indirectly from us, and our revenue could be adversely affected if we lose or are prevented from selling to any of
+these customers.
+We receive a significant amount of our revenue from a limited number of customers within our distribution and partner network. Sales to direct Customers, A, B,
+C and D represented 14%,11%, 11% and 10% of total revenue, respectively, for the second quarter of fiscal year 2025, all of which were primarily attributable to

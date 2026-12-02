@@ -1,0 +1,1610 @@
+[
+ {
+  "start": 116,
+  "page": 1,
+  "size": 11.7,
+  "text": "FORM 10-K"
+ },
+ {
+  "start": 126,
+  "page": 1,
+  "size": 8.1,
+  "text": "ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934"
+ },
+ {
+  "start": 254,
+  "page": 1,
+  "size": 0.1,
+  "text": "OR"
+ },
+ {
+  "start": 386,
+  "page": 1,
+  "size": 11.7,
+  "text": "NVIDIA CORPORATION"
+ },
+ {
+  "start": 974,
+  "page": 1,
+  "size": 6.3,
+  "text": "Securities registered pursuant to Section 12(g) of the Act:"
+ },
+ {
+  "start": 2330,
+  "page": 1,
+  "size": 6.3,
+  "text": "Large accelerated filer ☒"
+ },
+ {
+  "start": 4451,
+  "page": 1,
+  "size": 6.3,
+  "text": "DOCUMENTS INCORPORATED BY REFERENCE"
+ },
+ {
+  "start": 4852,
+  "page": 2,
+  "size": 8.1,
+  "text": "NVIDIA Corporation Table of Contents"
+ },
+ {
+  "start": 6260,
+  "page": 3,
+  "size": 9.0,
+  "text": "Where You Can Find More Information"
+ },
+ {
+  "start": 7666,
+  "page": 3,
+  "size": 9.0,
+  "text": "Forward-Looking Statements"
+ },
+ {
+  "start": 10209,
+  "page": 4,
+  "size": 9.0,
+  "text": "Part I"
+ },
+ {
+  "start": 10216,
+  "page": 4,
+  "size": 9.0,
+  "text": "Item 1. Business"
+ },
+ {
+  "start": 10233,
+  "page": 4,
+  "size": 8.1,
+  "text": "Our Company"
+ },
+ {
+  "start": 17467,
+  "page": 5,
+  "size": 8.1,
+  "text": "Our Businesses"
+ },
+ {
+  "start": 18345,
+  "page": 5,
+  "size": 8.1,
+  "text": "Our Markets"
+ },
+ {
+  "start": 18729,
+  "page": 5,
+  "size": 8.1,
+  "text": "Data Center"
+ },
+ {
+  "start": 22271,
+  "page": 6,
+  "size": 8.1,
+  "text": "Gaming"
+ },
+ {
+  "start": 23820,
+  "page": 6,
+  "size": 8.1,
+  "text": "Professional Visualization"
+ },
+ {
+  "start": 25472,
+  "page": 6,
+  "size": 8.1,
+  "text": "Automotive"
+ },
+ {
+  "start": 27319,
+  "page": 7,
+  "size": 8.1,
+  "text": "Business Strategies"
+ },
+ {
+  "start": 33478,
+  "page": 8,
+  "size": 8.1,
+  "text": "Sales and Marketing"
+ },
+ {
+  "start": 35958,
+  "page": 8,
+  "size": 8.1,
+  "text": "Seasonality"
+ },
+ {
+  "start": 36243,
+  "page": 8,
+  "size": 8.1,
+  "text": "Manufacturing"
+ },
+ {
+  "start": 38204,
+  "page": 9,
+  "size": 8.1,
+  "text": "Competition"
+ },
+ {
+  "start": 41494,
+  "page": 9,
+  "size": 8.1,
+  "text": "Patents and Proprietary Rights"
+ },
+ {
+  "start": 43050,
+  "page": 10,
+  "size": 8.1,
+  "text": "Government Regulations"
+ },
+ {
+  "start": 46869,
+  "page": 10,
+  "size": 8.1,
+  "text": "Sustainability and Governance"
+ },
+ {
+  "start": 48118,
+  "page": 10,
+  "size": 8.1,
+  "text": "Climate Change"
+ },
+ {
+  "start": 50178,
+  "page": 11,
+  "size": 8.1,
+  "text": "Human Capital Management"
+ },
+ {
+  "start": 50917,
+  "page": 11,
+  "size": 8.1,
+  "text": "Recruitment"
+ },
+ {
+  "start": 51574,
+  "page": 11,
+  "size": 8.1,
+  "text": "Development and Retention"
+ },
+ {
+  "start": 53294,
+  "page": 11,
+  "size": 8.1,
+  "text": "Compensation, Benefits, and Well-Being"
+ },
+ {
+  "start": 54556,
+  "page": 12,
+  "size": 8.1,
+  "text": "Diversity, Inclusion, and Belonging"
+ },
+ {
+  "start": 56003,
+  "page": 12,
+  "size": 8.1,
+  "text": "Flexible Working Environment"
+ },
+ {
+  "start": 56463,
+  "page": 12,
+  "size": 8.1,
+  "text": "Information About Our Executive Officers"
+ },
+ {
+  "start": 60859,
+  "page": 13,
+  "size": 8.1,
+  "text": "Available Information"
+ },
+ {
+  "start": 61660,
+  "page": 13,
+  "size": 9.0,
+  "text": "Item 1A. Risk Factors"
+ },
+ {
+  "start": 62151,
+  "page": 13,
+  "size": 8.1,
+  "text": "Risk Factors Summary"
+ },
+ {
+  "start": 65841,
+  "page": 14,
+  "size": 8.1,
+  "text": "Risk Factors"
+ },
+ {
+  "start": 65854,
+  "page": 14,
+  "size": 8.1,
+  "text": "Risks Related to Our Industry and Markets"
+ },
+ {
+  "start": 65896,
+  "page": 14,
+  "size": 8.1,
+  "text": "Failure to meet the evolving needs of our industry and markets may adversely impact our financial results."
+ },
+ {
+  "start": 69523,
+  "page": 15,
+  "size": 8.1,
+  "text": "Competition could adversely impact our market share and financial results."
+ },
+ {
+  "start": 71343,
+  "page": 15,
+  "size": 8.1,
+  "text": "Risks Related to Demand, Supply and Manufacturing"
+ },
+ {
+  "start": 71393,
+  "page": 15,
+  "size": 8.1,
+  "text": "Failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand."
+ },
+ {
+  "start": 85008,
+  "page": 18,
+  "size": 8.1,
+  "text": "Dependency on third-party suppliers and their technology to manufacture, assemble, test, or package our products reduces our control over product quantity and quality, manufacturing yields, and product delivery schedules and could harm our business."
+ },
+ {
+  "start": 87925,
+  "page": 18,
+  "size": 8.1,
+  "text": "Defects in our products have caused and could cause us to incur significant expenses to remediate, which can damage our reputation and cause us to lose market share."
+ },
+ {
+  "start": 92132,
+  "page": 19,
+  "size": 8.1,
+  "text": "Risks Related to Our Global Operating Business"
+ },
+ {
+  "start": 92179,
+  "page": 19,
+  "size": 8.1,
+  "text": "Adverse economic conditions may harm our business."
+ },
+ {
+  "start": 95601,
+  "page": 20,
+  "size": 8.1,
+  "text": "International sales and operations are a significant part of our business, which exposes us to risks that could harm our business."
+ },
+ {
+  "start": 97414,
+  "page": 20,
+  "size": 8.1,
+  "text": "Product, system security, and data protection breaches, as well as cyber-attacks, could disrupt our operations, reduce our expected revenue, increase our expenses, and significantly harm our business and reputation."
+ },
+ {
+  "start": 105147,
+  "page": 21,
+  "size": 8.1,
+  "text": "Business disruptions could harm our operations, lead to a decline in revenue and increase our costs."
+ },
+ {
+  "start": 110224,
+  "page": 22,
+  "size": 8.1,
+  "text": "Climate change may have a long-term impact on our business."
+ },
+ {
+  "start": 113409,
+  "page": 22,
+  "size": 8.1,
+  "text": "We may not be able to realize the potential benefits of business investments or acquisitions, and we may not be able to successfully integrate acquired companies, which could hurt our ability to grow our business, develop new products or sell our products."
+ },
+ {
+  "start": 120942,
+  "page": 24,
+  "size": 8.1,
+  "text": "If we are unable to attract, retain and motivate our executives and key employees, our business may be harmed."
+ },
+ {
+  "start": 122181,
+  "page": 24,
+  "size": 8.1,
+  "text": "Our business is dependent upon the proper functioning of our business processes and information systems and modification or interruption of such systems may disrupt our business, and internal controls."
+ },
+ {
+  "start": 124094,
+  "page": 24,
+  "size": 8.1,
+  "text": "Our operating results have in the past fluctuated and may in the future fluctuate, and if our operating results are below the expectations of securities analysts or investors, our stock price could decline."
+ },
+ {
+  "start": 126131,
+  "page": 25,
+  "size": 8.1,
+  "text": "Risks Related to Regulatory, Legal, Our Stock and Other Matters"
+ },
+ {
+  "start": 126195,
+  "page": 25,
+  "size": 8.1,
+  "text": "Our operations could be affected by the complex laws, rules and regulations to which our business is subject, and political and other actions may adversely impact our business."
+ },
+ {
+  "start": 145629,
+  "page": 27,
+  "size": 8.1,
+  "text": "Increased scrutiny from shareholders, regulators and others regarding our corporate sustainability practices could result in additional costs or risks and adversely impact our reputation and willingness of customers and suppliers to do business with us."
+ },
+ {
+  "start": 147128,
+  "page": 28,
+  "size": 8.1,
+  "text": "Issues relating to the responsible use of our technologies, including AI in our offerings, may result in reputational or financial harm and liability."
+ },
+ {
+  "start": 149690,
+  "page": 28,
+  "size": 8.1,
+  "text": "Actions to adequately protect our IP rights could result in substantial costs to us and our ability to compete could be harmed if we are unsuccessful or if we are prohibited from making or selling our products."
+ },
+ {
+  "start": 152476,
+  "page": 28,
+  "size": 8.1,
+  "text": "We are subject to stringent and changing data privacy and security laws, rules, regulations and other obligations. These areas could damage our reputation, deter current and potential customers, affect our product design, or result in legal or regulatory proceedings and liability."
+ },
+ {
+  "start": 161071,
+  "page": 30,
+  "size": 8.1,
+  "text": "We may have exposure to additional tax liabilities and our operating results may be adversely impacted by changes in tax laws, higher than expected tax rates and other tax-related factors."
+ },
+ {
+  "start": 164058,
+  "page": 30,
+  "size": 8.1,
+  "text": "Our business is exposed to the risks associated with litigation, investigations and regulatory proceedings."
+ },
+ {
+  "start": 165178,
+  "page": 30,
+  "size": 8.1,
+  "text": "Our indebtedness could adversely affect our financial position and cash flows from operations, and prevent us from implementing our strategy or fulfilling our contractual obligations."
+ },
+ {
+  "start": 166816,
+  "page": 31,
+  "size": 8.1,
+  "text": "Delaware law and our certificate of incorporation, bylaws and agreement with Microsoft could delay or prevent a change in control."
+ },
+ {
+  "start": 168159,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 1B. Unresolved Staff Comments"
+ },
+ {
+  "start": 168210,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 1C. Cybersecurity"
+ },
+ {
+  "start": 168233,
+  "page": 31,
+  "size": 8.1,
+  "text": "Risk management and strategy"
+ },
+ {
+  "start": 170152,
+  "page": 31,
+  "size": 8.1,
+  "text": "Governance"
+ },
+ {
+  "start": 171918,
+  "page": 32,
+  "size": 9.0,
+  "text": "Item 2. Properties"
+ },
+ {
+  "start": 172823,
+  "page": 32,
+  "size": 9.0,
+  "text": "Item 3. Legal Proceedings"
+ },
+ {
+  "start": 173020,
+  "page": 32,
+  "size": 9.0,
+  "text": "Item 4. Mine Safety Disclosures"
+ },
+ {
+  "start": 173068,
+  "page": 32,
+  "size": 9.0,
+  "text": "Part II"
+ },
+ {
+  "start": 173076,
+  "page": 32,
+  "size": 9.0,
+  "text": "Item 5. Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities"
+ },
+ {
+  "start": 173538,
+  "page": 32,
+  "size": 8.1,
+  "text": "Issuer Purchases of Equity Securities"
+ },
+ {
+  "start": 175542,
+  "page": 32,
+  "size": 8.1,
+  "text": "Restricted Stock Unit Share Withholding"
+ },
+ {
+  "start": 176084,
+  "page": 33,
+  "size": 8.1,
+  "text": "Stock Performance Graphs"
+ },
+ {
+  "start": 177277,
+  "page": 33,
+  "size": 9.0,
+  "text": "Item 6. [Reserved]"
+ },
+ {
+  "start": 177319,
+  "page": 34,
+  "size": 9.0,
+  "text": "Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations"
+ },
+ {
+  "start": 177804,
+  "page": 34,
+  "size": 8.1,
+  "text": "Overview"
+ },
+ {
+  "start": 177813,
+  "page": 34,
+  "size": 8.1,
+  "text": "Our Company and Our Businesses"
+ },
+ {
+  "start": 178628,
+  "page": 34,
+  "size": 8.1,
+  "text": "Recent Developments, Future Objectives and Challenges"
+ },
+ {
+  "start": 178682,
+  "page": 34,
+  "size": 8.1,
+  "text": "Demand and Supply, Product Transitions, and New Products and Business Models"
+ },
+ {
+  "start": 182603,
+  "page": 35,
+  "size": 8.1,
+  "text": "Global Trade"
+ },
+ {
+  "start": 186144,
+  "page": 35,
+  "size": 8.1,
+  "text": "Macroeconomic Factors"
+ },
+ {
+  "start": 186849,
+  "page": 35,
+  "size": 8.1,
+  "text": "Israel and Hamas Conflict"
+ },
+ {
+  "start": 187991,
+  "page": 36,
+  "size": 8.1,
+  "text": "Fiscal Year 2024 Summary"
+ },
+ {
+  "start": 190006,
+  "page": 36,
+  "size": 8.1,
+  "text": "Market Platform Highlights"
+ },
+ {
+  "start": 192481,
+  "page": 37,
+  "size": 9.0,
+  "text": "Critical Accounting Estimates"
+ },
+ {
+  "start": 193357,
+  "page": 37,
+  "size": 8.1,
+  "text": "Inventories"
+ },
+ {
+  "start": 195616,
+  "page": 37,
+  "size": 8.1,
+  "text": "Income Taxes"
+ },
+ {
+  "start": 197439,
+  "page": 38,
+  "size": 8.1,
+  "text": "Revenue Recognition"
+ },
+ {
+  "start": 197459,
+  "page": 38,
+  "size": 8.1,
+  "text": "Revenue Allowances"
+ },
+ {
+  "start": 198818,
+  "page": 38,
+  "size": 8.1,
+  "text": "License and Development Arrangements"
+ },
+ {
+  "start": 199326,
+  "page": 38,
+  "size": 8.1,
+  "text": "Contracts with Multiple Performance Obligations"
+ },
+ {
+  "start": 200462,
+  "page": 38,
+  "size": 8.1,
+  "text": "Change in Accounting Estimate"
+ },
+ {
+  "start": 201152,
+  "page": 38,
+  "size": 9.0,
+  "text": "Results of Operations"
+ },
+ {
+  "start": 202462,
+  "page": 39,
+  "size": 8.1,
+  "text": "Reportable Segments"
+ },
+ {
+  "start": 202482,
+  "page": 39,
+  "size": 8.1,
+  "text": "Revenue by Reportable Segments"
+ },
+ {
+  "start": 202727,
+  "page": 39,
+  "size": 8.1,
+  "text": "Operating Income by Reportable Segments"
+ },
+ {
+  "start": 203918,
+  "page": 40,
+  "size": 8.1,
+  "text": "Concentration of Revenue"
+ },
+ {
+  "start": 205061,
+  "page": 40,
+  "size": 8.1,
+  "text": "Gross Profit and Gross Margin"
+ },
+ {
+  "start": 206459,
+  "page": 40,
+  "size": 8.1,
+  "text": "Operating Expenses"
+ },
+ {
+  "start": 207182,
+  "page": 40,
+  "size": 8.1,
+  "text": "Acquisition Termination Cost"
+ },
+ {
+  "start": 207386,
+  "page": 41,
+  "size": 8.1,
+  "text": "Other Income (Expense), Net"
+ },
+ {
+  "start": 208400,
+  "page": 41,
+  "size": 8.1,
+  "text": "Income Taxes"
+ },
+ {
+  "start": 210848,
+  "page": 42,
+  "size": 9.0,
+  "text": "Liquidity and Capital Resources"
+ },
+ {
+  "start": 212191,
+  "page": 42,
+  "size": 9.0,
+  "text": "Liquidity"
+ },
+ {
+  "start": 214064,
+  "page": 42,
+  "size": 8.1,
+  "text": "Capital Return to Shareholders"
+ },
+ {
+  "start": 215439,
+  "page": 43,
+  "size": 8.1,
+  "text": "Outstanding Indebtedness and Commercial Paper Program"
+ },
+ {
+  "start": 216198,
+  "page": 43,
+  "size": 8.1,
+  "text": "Material Cash Requirements and Other Obligations"
+ },
+ {
+  "start": 217092,
+  "page": 43,
+  "size": 8.1,
+  "text": "Climate Change"
+ },
+ {
+  "start": 217315,
+  "page": 43,
+  "size": 8.1,
+  "text": "Adoption of New and Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 217585,
+  "page": 43,
+  "size": 9.0,
+  "text": "Item 7A. Quantitative and Qualitative Disclosures about Market Risk"
+ },
+ {
+  "start": 217653,
+  "page": 43,
+  "size": 8.1,
+  "text": "Investment and Interest Rate Risk"
+ },
+ {
+  "start": 218668,
+  "page": 44,
+  "size": 8.1,
+  "text": "Foreign Exchange Rate Risk"
+ },
+ {
+  "start": 220858,
+  "page": 44,
+  "size": 9.0,
+  "text": "Item 8. Financial Statements and Supplementary Data"
+ },
+ {
+  "start": 221065,
+  "page": 44,
+  "size": 9.0,
+  "text": "Item 9. Changes in and Disagreements with Accountants on Accounting and Financial Disclosure"
+ },
+ {
+  "start": 221164,
+  "page": 44,
+  "size": 9.0,
+  "text": "Item 9A. Controls and Procedures"
+ },
+ {
+  "start": 221197,
+  "page": 44,
+  "size": 8.1,
+  "text": "Controls and Procedures"
+ },
+ {
+  "start": 221221,
+  "page": 44,
+  "size": 8.1,
+  "text": "Disclosure Controls and Procedures"
+ },
+ {
+  "start": 221549,
+  "page": 44,
+  "size": 8.1,
+  "text": "Management’s Annual Report on Internal Control Over Financial Reporting"
+ },
+ {
+  "start": 222658,
+  "page": 44,
+  "size": 8.1,
+  "text": "Changes in Internal Control Over Financial Reporting"
+ },
+ {
+  "start": 223389,
+  "page": 45,
+  "size": 8.1,
+  "text": "Inherent Limitations on Effectiveness of Controls"
+ },
+ {
+  "start": 224190,
+  "page": 45,
+  "size": 9.0,
+  "text": "Item 9B. Other Information"
+ },
+ {
+  "start": 224665,
+  "page": 45,
+  "size": 9.0,
+  "text": "Item 9C. Disclosure Regarding Foreign Jurisdictions that Prevent Inspections"
+ },
+ {
+  "start": 224758,
+  "page": 45,
+  "size": 9.0,
+  "text": "Part III"
+ },
+ {
+  "start": 225092,
+  "page": 45,
+  "size": 9.0,
+  "text": "Item 10. Directors, Executive Officers and Corporate Governance"
+ },
+ {
+  "start": 225156,
+  "page": 45,
+  "size": 8.1,
+  "text": "Identification of Directors"
+ },
+ {
+  "start": 225381,
+  "page": 45,
+  "size": 8.1,
+  "text": "Identification of Executive Officers"
+ },
+ {
+  "start": 225656,
+  "page": 45,
+  "size": 8.1,
+  "text": "Identification of Audit Committee and Financial Experts"
+ },
+ {
+  "start": 226013,
+  "page": 45,
+  "size": 8.1,
+  "text": "Material Changes to Procedures for Recommending Directors"
+ },
+ {
+  "start": 226327,
+  "page": 45,
+  "size": 8.1,
+  "text": "Delinquent Section 16(a) Reports"
+ },
+ {
+  "start": 226595,
+  "page": 45,
+  "size": 8.1,
+  "text": "Code of Conduct"
+ },
+ {
+  "start": 227358,
+  "page": 46,
+  "size": 9.0,
+  "text": "Item 11. Executive Compensation"
+ },
+ {
+  "start": 227717,
+  "page": 46,
+  "size": 9.0,
+  "text": "Item 12. Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters"
+ },
+ {
+  "start": 227821,
+  "page": 46,
+  "size": 8.1,
+  "text": "Ownership of NVIDIA Securities"
+ },
+ {
+  "start": 228098,
+  "page": 46,
+  "size": 8.1,
+  "text": "Equity Compensation Plan Information"
+ },
+ {
+  "start": 228354,
+  "page": 46,
+  "size": 9.0,
+  "text": "Item 13. Certain Relationships and Related Transactions, and Director Independence"
+ },
+ {
+  "start": 228809,
+  "page": 46,
+  "size": 9.0,
+  "text": "Item 14. Principal Accountant Fees and Services"
+ },
+ {
+  "start": 229103,
+  "page": 47,
+  "size": 9.0,
+  "text": "Part IV"
+ },
+ {
+  "start": 229111,
+  "page": 47,
+  "size": 9.0,
+  "text": "Item 15. Exhibit and Financial Statement Schedules"
+ },
+ {
+  "start": 230217,
+  "page": 48,
+  "size": 8.1,
+  "text": "Report of Independent Registered Public Accounting Firm"
+ },
+ {
+  "start": 230338,
+  "page": 48,
+  "size": 8.1,
+  "text": "Opinions on the Financial Statements and Internal Control over Financial Reporting"
+ },
+ {
+  "start": 231866,
+  "page": 48,
+  "size": 8.1,
+  "text": "Basis for Opinions"
+ },
+ {
+  "start": 234213,
+  "page": 48,
+  "size": 8.1,
+  "text": "Definition and Limitations of Internal Control over Financial Reporting"
+ },
+ {
+  "start": 235747,
+  "page": 49,
+  "size": 8.1,
+  "text": "Critical Audit Matters"
+ },
+ {
+  "start": 239368,
+  "page": 50,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Income (In millions, except per share data)"
+ },
+ {
+  "start": 240468,
+  "page": 51,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Comprehensive Income"
+ },
+ {
+  "start": 241342,
+  "page": 52,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Consolidated Balance Sheets (In millions, except par value)"
+ },
+ {
+  "start": 243010,
+  "page": 53,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Shareholders' Equity"
+ },
+ {
+  "start": 245310,
+  "page": 54,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Consolidated Statements of Cash Flows (In millions)"
+ },
+ {
+  "start": 247898,
+  "page": 55,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 247981,
+  "page": 55,
+  "size": 9.0,
+  "text": "Note 1 - Organization and Summary of Significant Accounting Policies"
+ },
+ {
+  "start": 248050,
+  "page": 55,
+  "size": 8.1,
+  "text": "Our Company"
+ },
+ {
+  "start": 248311,
+  "page": 55,
+  "size": 8.1,
+  "text": "Fiscal Year"
+ },
+ {
+  "start": 248455,
+  "page": 55,
+  "size": 8.1,
+  "text": "Principles of Consolidation"
+ },
+ {
+  "start": 248681,
+  "page": 55,
+  "size": 8.1,
+  "text": "Use of Estimates"
+ },
+ {
+  "start": 250261,
+  "page": 55,
+  "size": 8.1,
+  "text": "Revenue Recognition"
+ },
+ {
+  "start": 251018,
+  "page": 55,
+  "size": 8.1,
+  "text": "Product Sales Revenue"
+ },
+ {
+  "start": 252582,
+  "page": 56,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 252677,
+  "page": 56,
+  "size": 8.1,
+  "text": "License and Development Arrangements"
+ },
+ {
+  "start": 253302,
+  "page": 56,
+  "size": 8.1,
+  "text": "Software Licensing"
+ },
+ {
+  "start": 253972,
+  "page": 56,
+  "size": 8.1,
+  "text": "Cloud Services"
+ },
+ {
+  "start": 254536,
+  "page": 56,
+  "size": 8.1,
+  "text": "Contracts with Multiple Performance Obligations"
+ },
+ {
+  "start": 255507,
+  "page": 56,
+  "size": 8.1,
+  "text": "Product Warranties"
+ },
+ {
+  "start": 256045,
+  "page": 56,
+  "size": 8.1,
+  "text": "Stock-based Compensation"
+ },
+ {
+  "start": 257317,
+  "page": 56,
+  "size": 8.1,
+  "text": "Litigation, Investigation and Settlement Costs"
+ },
+ {
+  "start": 257839,
+  "page": 57,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 258511,
+  "page": 57,
+  "size": 8.1,
+  "text": "Foreign Currency Remeasurement"
+ },
+ {
+  "start": 259226,
+  "page": 57,
+  "size": 8.1,
+  "text": "Income Taxes"
+ },
+ {
+  "start": 261475,
+  "page": 57,
+  "size": 8.1,
+  "text": "Net Income Per Share"
+ },
+ {
+  "start": 261920,
+  "page": 57,
+  "size": 8.1,
+  "text": "Cash and Cash Equivalents and Marketable Securities"
+ },
+ {
+  "start": 263449,
+  "page": 58,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 263767,
+  "page": 58,
+  "size": 8.1,
+  "text": "Fair Value of Financial Instruments"
+ },
+ {
+  "start": 265241,
+  "page": 58,
+  "size": 8.1,
+  "text": "Concentration of Credit Risk"
+ },
+ {
+  "start": 265993,
+  "page": 58,
+  "size": 8.1,
+  "text": "Inventories"
+ },
+ {
+  "start": 267223,
+  "page": 58,
+  "size": 8.1,
+  "text": "Property and Equipment"
+ },
+ {
+  "start": 267963,
+  "page": 58,
+  "size": 8.1,
+  "text": "Leases"
+ },
+ {
+  "start": 269024,
+  "page": 59,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 269119,
+  "page": 59,
+  "size": 8.1,
+  "text": "Goodwill"
+ },
+ {
+  "start": 270090,
+  "page": 59,
+  "size": 8.1,
+  "text": "Intangible Assets and Other Long-Lived Assets"
+ },
+ {
+  "start": 271802,
+  "page": 59,
+  "size": 8.1,
+  "text": "Business Combination"
+ },
+ {
+  "start": 273230,
+  "page": 59,
+  "size": 8.1,
+  "text": "Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 274757,
+  "page": 60,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 274852,
+  "page": 60,
+  "size": 8.1,
+  "text": "Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 274894,
+  "page": 60,
+  "size": 8.1,
+  "text": "Recent Accounting Pronouncements Not Yet Adopted"
+ },
+ {
+  "start": 275976,
+  "page": 60,
+  "size": 9.0,
+  "text": "Note 2 - Business Combination"
+ },
+ {
+  "start": 276006,
+  "page": 60,
+  "size": 8.1,
+  "text": "Termination of the Arm Share Purchase Agreement"
+ },
+ {
+  "start": 276495,
+  "page": 60,
+  "size": 9.0,
+  "text": "Note 3 - Leases"
+ },
+ {
+  "start": 277579,
+  "page": 61,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 277674,
+  "page": 61,
+  "size": 8.1,
+  "text": "Other information related to leases was as follows:"
+ },
+ {
+  "start": 278284,
+  "page": 61,
+  "size": 9.0,
+  "text": "Note 4 - Stock-Based Compensation"
+ },
+ {
+  "start": 279842,
+  "page": 62,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 281234,
+  "page": 62,
+  "size": 8.1,
+  "text": "Equity Incentive Program"
+ },
+ {
+  "start": 281590,
+  "page": 62,
+  "size": 8.1,
+  "text": "Amended and Restated 2007 Equity Incentive Plan"
+ },
+ {
+  "start": 283437,
+  "page": 62,
+  "size": 8.1,
+  "text": "Amended and Restated 2012 Employee Stock Purchase Plan"
+ },
+ {
+  "start": 284288,
+  "page": 63,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 284383,
+  "page": 63,
+  "size": 8.1,
+  "text": "Equity Award Activity"
+ },
+ {
+  "start": 285289,
+  "page": 63,
+  "size": 9.0,
+  "text": "Note 5 - Net Income Per Share"
+ },
+ {
+  "start": 286133,
+  "page": 63,
+  "size": 9.0,
+  "text": "Note 6 - Goodwill"
+ },
+ {
+  "start": 286916,
+  "page": 64,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 287011,
+  "page": 64,
+  "size": 9.0,
+  "text": "Note 7 - Amortizable Intangible Assets"
+ },
+ {
+  "start": 288196,
+  "page": 65,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 288291,
+  "page": 65,
+  "size": 9.0,
+  "text": "Note 8 - Cash Equivalents and Marketable Securities"
+ },
+ {
+  "start": 289790,
+  "page": 66,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 291677,
+  "page": 67,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 291772,
+  "page": 67,
+  "size": 9.0,
+  "text": "Note 9 - Fair Value of Financial Assets and Liabilities and Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 293279,
+  "page": 67,
+  "size": 8.1,
+  "text": "Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 294498,
+  "page": 68,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 295826,
+  "page": 68,
+  "size": 9.0,
+  "text": "Note 10 - Balance Sheet Components"
+ },
+ {
+  "start": 296439,
+  "page": 69,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 298349,
+  "page": 70,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 300099,
+  "page": 70,
+  "size": 9.0,
+  "text": "Deferred Revenue"
+ },
+ {
+  "start": 300930,
+  "page": 71,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 301482,
+  "page": 71,
+  "size": 9.0,
+  "text": "Note 11 - Derivative Financial Instruments"
+ },
+ {
+  "start": 303447,
+  "page": 72,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 303542,
+  "page": 72,
+  "size": 9.0,
+  "text": "Note 12 - Debt"
+ },
+ {
+  "start": 303557,
+  "page": 72,
+  "size": 8.1,
+  "text": "Long-Term Debt"
+ },
+ {
+  "start": 304954,
+  "page": 72,
+  "size": 8.1,
+  "text": "Commercial Paper"
+ },
+ {
+  "start": 305122,
+  "page": 72,
+  "size": 9.0,
+  "text": "Note 13 - Commitments and Contingencies"
+ },
+ {
+  "start": 305162,
+  "page": 72,
+  "size": 8.1,
+  "text": "Purchase Obligations"
+ },
+ {
+  "start": 306151,
+  "page": 73,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 306461,
+  "page": 73,
+  "size": 8.1,
+  "text": "Accrual for Product Warranty Liabilities"
+ },
+ {
+  "start": 307538,
+  "page": 73,
+  "size": 8.1,
+  "text": "Litigation"
+ },
+ {
+  "start": 307549,
+  "page": 73,
+  "size": 8.1,
+  "text": "Securities Class Action and Derivative Lawsuits"
+ },
+ {
+  "start": 309625,
+  "page": 74,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 313194,
+  "page": 74,
+  "size": 8.1,
+  "text": "Accounting for Loss Contingencies"
+ },
+ {
+  "start": 313892,
+  "page": 75,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 313987,
+  "page": 75,
+  "size": 9.0,
+  "text": "Note 14 - Income Taxes"
+ },
+ {
+  "start": 315800,
+  "page": 76,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 319670,
+  "page": 77,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 322556,
+  "page": 77,
+  "size": 9.0,
+  "text": "Note 15 - Shareholders’ Equity"
+ },
+ {
+  "start": 322587,
+  "page": 77,
+  "size": 8.1,
+  "text": "Capital Return Program"
+ },
+ {
+  "start": 324223,
+  "page": 78,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 324318,
+  "page": 78,
+  "size": 9.0,
+  "text": "Note 16 - Employee Retirement Plans"
+ },
+ {
+  "start": 324596,
+  "page": 78,
+  "size": 9.0,
+  "text": "Note 17 - Segment Information"
+ },
+ {
+  "start": 327447,
+  "page": 79,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 329523,
+  "page": 80,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to the Consolidated Financial Statements"
+ },
+ {
+  "start": 331510,
+  "page": 82,
+  "size": 8.1,
+  "text": "Exhibit Index"
+ },
+ {
+  "start": 337600,
+  "page": 83,
+  "size": 9.0,
+  "text": "Item 16. Form 10-K Summary"
+ },
+ {
+  "start": 337643,
+  "page": 84,
+  "size": 8.1,
+  "text": "Signatures"
+ },
+ {
+  "start": 337885,
+  "page": 84,
+  "size": 8.1,
+  "text": "NVIDIA Corporation"
+ },
+ {
+  "start": 337980,
+  "page": 84,
+  "size": 8.1,
+  "text": "Power of Attorney"
+ },
+ {
+  "start": 340846,
+  "page": 87,
+  "size": 9.0,
+  "text": "CONSENT OF INDEPENDENT REGISTERED PUBLIC ACCOUNTING FIRM"
+ },
+ {
+  "start": 341587,
+  "page": 88,
+  "size": 9.0,
+  "text": "EXHIBIT 31.1"
+ },
+ {
+  "start": 341600,
+  "page": 88,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 344868,
+  "page": 89,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 348157,
+  "page": 89,
+  "size": 9.0,
+  "text": "EXHIBIT 31.2"
+ },
+ {
+  "start": 348170,
+  "page": 90,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 349843,
+  "page": 91,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 351548,
+  "page": 91,
+  "size": 9.0,
+  "text": "EXHIBIT 32.2"
+ },
+ {
+  "start": 351569,
+  "page": 92,
+  "size": 15.3,
+  "text": "COMPENSATION RECOVERY POLICY"
+ },
+ {
+  "start": 351630,
+  "page": 92,
+  "size": 12.6,
+  "text": "Policy Purpose | Applicability"
+ },
+ {
+  "start": 352883,
+  "page": 92,
+  "size": 12.6,
+  "text": "Policy Statement | Responsibilities"
+ },
+ {
+  "start": 356209,
+  "page": 93,
+  "size": 15.3,
+  "text": "COMPENSATION RECOVERY POLICY"
+ },
+ {
+  "start": 358798,
+  "page": 93,
+  "size": 9.0,
+  "text": "COMPLIANCE, VIOLATIONS and CONSEQUENCES"
+ },
+ {
+  "start": 358918,
+  "page": 93,
+  "size": 9.0,
+  "text": "ADMINISTRATION, TERMINATION and AMENDMENT"
+ },
+ {
+  "start": 360611,
+  "page": 94,
+  "size": 15.3,
+  "text": "COMPENSATION RECOVERY POLICY"
+ },
+ {
+  "start": 361300,
+  "page": 94,
+  "size": 12.6,
+  "text": "Speak Up | Reporting Concerns"
+ },
+ {
+  "start": 362050,
+  "page": 94,
+  "size": 12.6,
+  "text": "Resources | Questions"
+ },
+ {
+  "start": 362292,
+  "page": 95,
+  "size": 15.3,
+  "text": "COMPENSATION RECOVERY POLICY"
+ },
+ {
+  "start": 365794,
+  "page": 96,
+  "size": 9.0,
+  "text": "Exhibit A"
+ },
+ {
+  "start": 365804,
+  "page": 96,
+  "size": 9.0,
+  "text": "NVIDIA Corporation"
+ },
+ {
+  "start": 365823,
+  "page": 96,
+  "size": 9.0,
+  "text": "Compensation Recovery Policy"
+ },
+ {
+  "start": 365852,
+  "page": 96,
+  "size": 9.0,
+  "text": "Form of Executive Acknowledgment"
+ },
+ {
+  "start": 367470,
+  "page": 96,
+  "size": 8.1,
+  "text": "Agreed and Acknowledged:"
+ }
+]

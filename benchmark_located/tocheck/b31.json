@@ -1,0 +1,197 @@
+[
+ {
+  "n": 300,
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "question": "How did NVIDIA's gross margin, operating expenses, other income and income tax rate change in the second quarter of fiscal 2025 compared with a year earlier, and what does the company say caused each change?",
+  "answer": "Gross margin rose to 75.1% from 70.1%, mainly because of strong Data Center revenue growth, even though inventory and excess purchase obligation provisions of $908 million, mostly for low-yielding Blackwell material, net of releases cut the margin by 2.7 points. Operating expenses rose 48% to $3,932 million (but fell to 13.1% of revenue from 19.8%), driven by compensation and benefits including stock-based compensation, reflecting employee growth and pay increases, and by a 118% increase in compute and infrastructure investments within research and development. Other income (expense), net rose to $572 million from $181 million, on higher interest income from larger cash and debt security balances and gains in the fair value of equity investments. Income tax expense was $2.6 billion, 13.6% of pre-tax income versus 11.4%, because the foreign-derived intangible income deduction was a smaller share of a larger income. For the full fiscal year the company expects gross margins in the mid-70% range and operating expense growth in the mid to upper 40% range.",
+  "points": [
+   "Gross margin increased to 75.1% from 70.1% a year earlier, primarily due to strong Data Center revenue growth.",
+   "Inventory and excess purchase obligation provisions were $908 million in the quarter, mainly for low-yielding Blackwell material, with a net unfavorable gross margin effect of 2.7%.",
+   "Total operating expenses rose 48% to $3,932 million, driven mainly by compensation and benefits reflecting employee growth and compensation increases.",
+   "Research and development growth also reflected a 118% increase in compute and infrastructure investments.",
+   "Other income (expense), net increased to $572 million from $181 million, due to higher interest income and increases in the fair value of equity investments.",
+   "The effective tax rate rose to 13.6% from 11.4%, mainly because of a lower percentage of benefit from the foreign-derived intangible income deduction relative to higher pre-tax income.",
+   "For fiscal year 2025 the company expects gross margins in the mid-70% range."
+  ]
+ },
+ {
+  "n": 301,
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "question": "What was NVIDIA's liquidity position at the end of the second quarter of fiscal 2025, where did its cash come from and go during the first half of the year, and what debt and shareholder-return commitments does it carry?",
+  "answer": "At July 28, 2024 NVIDIA held $34,800 million of cash, cash equivalents and marketable securities, up from $25,984 million at January 28, 2024, and believes this is sufficient for at least the next twelve months. In the first half, operating activities provided $29,833 million (up from $9,259 million on revenue growth, partly offset by higher tax payments), investing used $8,877 million (mainly net purchases of marketable securities and land and buildings), and financing used $19,665 million (mainly higher share repurchases and RSU-related tax payments). In the quarter it repurchased 62.8 million shares for $7.0 billion and paid $246 million of dividends; first-half figures were $15.1 billion and $344 million. $7.5 billion of repurchase authority remained at quarter end, and after the Board added $50.0 billion on August 26, 2024, $53.9 billion was available. Debt consists of notes with a net carrying amount of $8,461 million, none due within one year, plus an unused $575 million commercial paper program.",
+  "points": [
+   "Cash, cash equivalents and marketable securities totaled $34,800 million (about $34.8 billion) at July 28, 2024, up from $25,984 million at January 28, 2024.",
+   "Net cash provided by operating activities in the first half was $29,833 million, up from $9,259 million, due to revenue growth partly offset by higher tax payments.",
+   "Net cash used in financing activities was $19,665 million in the first half, mainly from higher share repurchases and tax payments related to RSUs.",
+   "The company repurchased $7.0 billion of stock in the second quarter and $15.1 billion in the first half.",
+   "After an additional $50.0 billion authorization on August 26, 2024, $53.9 billion was available for repurchases.",
+   "Cash dividends paid were $246 million in the quarter and $344 million in the first half.",
+   "Long-term debt had a net carrying amount of $8,461 million with nothing due within one year.",
+   "The company has a $575 million commercial paper program with nothing outstanding."
+  ]
+ },
+ {
+  "n": 302,
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "question": "Why does NVIDIA warn that it may end up with too little or too much product relative to what customers want, and what has that already cost it?",
+  "answer": "NVIDIA relies on third parties to make its products, has long manufacturing lead times (sometimes more than 12 months) and no guaranteed wafer, component or capacity supply, so it must build inventory and commit to supply before demand is known; it has paid premiums and deposits and entered prepaid manufacturing and capacity agreements, and many orders are non-cancellable and non-returnable. Demand is hard to estimate because of factors such as competing products, economic conditions, data center capacity and energy, export controls, and sales made indirectly through channel partners. Its faster cadence of product transitions, with a new GPU computing architecture each year and old and new products shipping together, adds to the difficulty. Mismatches have produced both product shortages and excess inventory and significantly harmed results: the company has taken inventory provisions and impairments, cut prices and paid cancellation penalties, and in the second quarter of fiscal 2025 gross margin was hurt by provisions for low-yielding Blackwell material after a change to the Blackwell GPU mask. Underestimating demand risks lost revenue, market share and customer relationships; overestimating it risks unsellable inventory and purchase commitments.",
+  "points": [
+   "NVIDIA uses third parties to manufacture its products and has long manufacturing lead times, in some cases more than 12 months, without guaranteed supply.",
+   "It commits to supply in advance, including paying premiums and deposits and entering prepaid manufacturing and capacity agreements.",
+   "Mismatches between supply and demand have resulted in both product shortages and excess inventory and have significantly harmed financial results.",
+   "More frequent product transitions, including a new GPU computing architecture each year, make supply and demand harder to manage.",
+   "Gross margin in the second quarter of fiscal 2025 was negatively affected by inventory provisions for low-yielding Blackwell material, following a change to the Blackwell GPU mask to improve yield.",
+   "If demand is overestimated the company may be unable to reduce inventory or purchase commitments, an effect amplified by non-cancellable and non-returnable purchase orders."
+  ]
+ },
+ {
+  "n": 303,
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "question": "Apart from its own supply planning, what does NVIDIA say could make its sales unpredictable or cut them off, from unexpected uses of its chips to reliance on a few buyers and action by governments and regulators?",
+  "answer": "NVIDIA says demand for new products is hard to estimate: generative AI has lifted Data Center demand but its long-term trajectory is unknown, and unplanned uses of GPUs such as cryptocurrency mining have caused spikes and drops, with the Ethereum 2.0 merge in 2022 reducing mining use and feeding aftermarket and gray market resales that compete with new products. Its revenue is concentrated: direct Customers A, B, C and D were 14%, 11%, 11% and 10% of second-quarter revenue, two indirect customers buying through Customer B and Customer E were each estimated at 10% or more, and because most sales are on a purchase order basis customers can cancel, change or delay with little notice. Its business is also exposed to laws and regulators worldwide: its AI position has drawn inquiries, including from the French Competition Authority and regulators in the EU, US, UK, China and South Korea, new AI rules such as the EU AI Act may raise costs or delay deployments, and trade restrictions and sanctions already led it to stop direct sales to Russia in fiscal year 2023.",
+  "points": [
+   "Generative AI has driven increased Data Center demand but NVIDIA says the long-term trajectory is unknown and its impact cannot be estimated precisely.",
+   "Use of GPUs for cryptocurrency mining has caused inconsistent spikes and drops in demand, and the Ethereum 2.0 merge in 2022 reduced mining use and increased aftermarket GPU sales.",
+   "Resale of products on the gray market competes with new products and makes demand forecasting difficult.",
+   "Revenue is concentrated in a few customers: four direct customers were 14%, 11%, 11% and 10% of second-quarter revenue, and two indirect customers buying through Customer B and Customer E were each estimated at 10% or more.",
+   "Most sales are made on a purchase order basis, so customers can cancel, change or delay purchases with little notice and without penalty.",
+   "NVIDIA's position in AI markets has drawn regulatory interest and information requests worldwide, including an inquiry by the French Competition Authority.",
+   "AI-specific regulation such as the EU AI Act could increase costs and delay or halt deployment of systems using NVIDIA products.",
+   "Sanctions and export controls related to the war in Ukraine led NVIDIA to stop direct sales to Russia in fiscal year 2023."
+  ]
+ },
+ {
+  "n": 304,
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "question": "How have export controls restricted NVIDIA's chip sales, which products and destinations do they cover, and what damage does the company say they have done or could do to its business?",
+  "answer": "Since the third quarter of fiscal 2023 the U.S. government has required licenses to export NVIDIA's A100 and H100 integrated circuits and systems containing them to China (including Hong Kong and Macau) and Russia. In October 2023 the requirements were widened to China and Country Groups D1, D4, and D5 (including Saudi Arabia, the UAE and Vietnam, excluding Israel) and to products above performance thresholds including the A100, A800, H100, H800, L4, L40, L40S and RTX 4090; on October 23, 2023 they became effective immediately for several of these, and NVIDIA has not received licenses to ship the restricted products to China. NVIDIA moved some testing, validation, supply and distribution operations out of China and Hong Kong and developed products that do not need a license. It says the license process is slow and opaque, with the Notified Advanced Computing process yielding no approvals for China, and that its competitive position has been harmed: controls may exclude it from all or part of the China market and other markets such as the Middle East, encourage customers to design-out U.S. semiconductors and buy from foreign competitors, disrupt supply and distribution through Hong Kong, and leave it with excess inventory. It also faces Chinese government measures, such as an Action Plan on accelerator standards for data centers, and depends on supply from overseas partners, especially in Taiwan.",
+  "points": [
+   "U.S. export licensing requirements announced in the third quarter of fiscal 2023 cover NVIDIA's A100 and H100 integrated circuits and systems containing them for China (including Hong Kong and Macau) and Russia.",
+   "In October 2023 the requirements were extended to China and Country Groups D1, D4, and D5 for products exceeding performance thresholds, including the A800, H800, L40S and RTX 4090.",
+   "On October 23, 2023 the requirements became effective immediately for certain products, and NVIDIA has not received licenses to ship the restricted products to China.",
+   "The licensing process is time-consuming and lacks clear standards, and the Notified Advanced Computing process has not resulted in approvals for exports to customers in China.",
+   "NVIDIA says its competitive position has been harmed and that controls may encourage customers to design-out U.S. semiconductors and buy from competitors not subject to the restrictions.",
+   "The Chinese government may also impose restrictions, such as an Action Plan setting standards for accelerators in data centers that could limit use of NVIDIA products.",
+   "NVIDIA depends on supply from overseas partners, especially in Taiwan, and restrictions on that supply would hurt its business."
+  ]
+ },
+ {
+  "n": 305,
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "question": "What dealings in NVIDIA's own stock does the quarterly report disclose for the second quarter of fiscal 2025 (buybacks, shares withheld from employees, new share issuances and executive trading plans), and who signed the report and what was filed with it?",
+  "answer": "In the quarter NVIDIA repurchased 62.8 million shares for $7.0 billion in three monthly periods at average prices of $91.50, $121.36 and $123.63, leaving $7.5 billion authorized at July 28, 2024; on August 26, 2024 the Board added $50.0 billion, and after a further 31.5 million shares bought for $3.6 billion, $53.9 billion remained. It withheld about 11 million shares worth $1.6 billion to cover taxes on vesting RSUs. It issued unregistered shares to key employees of an acquired company: 215,120 shares (about $25 million) on May 28, 2024 and 212,353 shares (about $26 million) on July 2, 2024, under the Section 4(a)(2) exemption. Executive Vice President Ajay K. Puri terminated on July 22, 2024 a Rule 10b5-1 plan covering up to 1,008,320 shares, after 100,110 had been sold. The exhibits include the amended certificate of incorporation, the Amended and Restated 2007 Equity Incentive Plan, the 2012 Employee Stock Purchase Plan and the CEO and CFO certifications, and the report was signed on August 28, 2024 by Chief Financial Officer Colette M. Kress.",
+  "points": [
+   "NVIDIA repurchased 62.8 million shares for $7.0 billion in the second quarter of fiscal 2025.",
+   "Average prices paid per share in the three monthly periods were $91.50, $121.36 and $123.63.",
+   "On August 26, 2024 the Board approved an additional $50.0 billion of repurchase authorization, leaving $53.9 billion available.",
+   "About 11 million shares worth $1.6 billion were withheld in the quarter to cover tax withholding on RSU vesting.",
+   "NVIDIA issued 215,120 and 212,353 unregistered shares, worth about $25 million and $26 million, to key employees of an acquired company.",
+   "Ajay K. Puri terminated a Rule 10b5-1 trading arrangement for up to 1,008,320 shares on July 22, 2024.",
+   "Exhibits filed include the Amended and Restated 2007 Equity Incentive Plan and 2012 Employee Stock Purchase Plan, along with officer certifications.",
+   "The report was signed on August 28, 2024 by Colette M. Kress, Executive Vice President and Chief Financial Officer."
+  ]
+ },
+ {
+  "n": 306,
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "question": "Under NVIDIA's Amended and Restated 2007 Equity Incentive Plan, who runs the plan, what powers do they have, to whom can those powers be delegated, and what limits apply?",
+  "answer": "The plan, which succeeds NVIDIA's Prior Plans and terminates on April 26, 2030, covers Employees, Directors and Consultants and is administered by the Board unless it delegates to a Committee. The Board decides who receives awards, when, of what type and on what terms, interprets the plan, settles controversies, and may suspend, terminate or amend it and approve or amend award agreements. Its powers are limited: vesting or exercisability may be accelerated only on a participant's death or Disability or on a Corporate Transaction or Change in Control; suspension, termination or amendment may not materially impair existing awards without the participant's written consent; and stockholder approval is required for amendments that materially increase the shares available, expand eligibility, increase benefits or reduce prices, extend the term or expand award types. The Board may delegate administration to a Committee (which may consist solely of two or more Outside Directors or Non-Employee Directors and may sub-delegate), and may delegate to other persons or bodies the authority to designate recipients, other than Officers, and share amounts, though no one may grant an award to themself.",
+  "points": [
+   "The Board administers the plan unless and until it delegates administration to a Committee or Committees.",
+   "The Board determines who receives awards, when, what type and on what terms, and may interpret, amend, suspend or terminate the plan.",
+   "Vesting or exercisability of an award may be accelerated only in the event of the participant's death or Disability or a Corporate Transaction or Change in Control.",
+   "Stockholder approval is required for amendments that materially increase available shares, expand eligibility, increase benefits, extend the plan's term or expand the types of awards.",
+   "A Committee may consist solely of two or more Outside Directors or two or more Non-Employee Directors.",
+   "The Board or a Committee may delegate to other persons or bodies the authority to designate recipients other than Officers, but no one may grant an award to themself.",
+   "Eligible recipients are Employees, Directors and Consultants.",
+   "The plan is the successor to and continuation of the Prior Plans and has a termination date of April 26, 2030."
+  ]
+ },
+ {
+  "n": 307,
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "question": "How many shares can be issued under NVIDIA's 2007 Equity Incentive Plan, how was that pool built up and how do shares return to it, and what caps and shareholder safeguards restrict the awards made from it?",
+  "answer": "The plan's share reserve is capped at 10,289,710,640 shares. It is made up of an initial 152,767,766 shares approved in 2007 (including shares from prior plans), further tranches approved by stockholders in 2012, 2014, 2016, 2018, 2020 and 2022, 733,103,298 shares added for the 4-for-1 split effective July 19, 2021 and 9,260,739,576 shares added for the 10-for-1 split effective June 7, 2024. Shares from awards that expire or terminate unexercised, are forfeited or repurchased by the company, or are settled in cash revert to and again become available for issuance, but shares withheld or tendered to pay an exercise price or taxes, or repurchased on the open market with exercise proceeds, do not. No more than 10,000,000,000 shares may be issued through incentive stock options, and in any fiscal year no participant may receive options, SARs or similar awards over more than 80,000,000 shares, performance stock awards over more than 80,000,000 shares, or performance cash awards worth more than $6,000,000. The Board may not reprice or cancel underwater options or SARs for cash or other awards unless stockholders approved it within the prior twelve (12) months, and dividends on unvested shares cannot be paid before vesting.",
+  "points": [
+   "The aggregate number of shares issuable under the plan may not exceed 10,289,710,640 shares.",
+   "The reserve consists of an initial 152,767,766 shares approved in 2007 plus later stockholder-approved additions and stock split adjustments.",
+   "The reserve includes 9,260,739,576 shares added to reflect the 10-for-1 stock split effective June 7, 2024.",
+   "Shares under awards that expire, terminate, are forfeited or repurchased by the company, or are settled in cash revert to and again become available for issuance, while shares withheld for exercise price or taxes do not.",
+   "The maximum number of shares issuable on exercise of incentive stock options is 10,000,000,000.",
+   "No participant may be granted in a fiscal year appreciation-type awards or performance stock awards covering more than 80,000,000 shares each, or performance cash awards of more than $6,000,000.",
+   "Options and SARs cannot be repriced, or cancelled for cash or other awards when underwater, unless stockholders approved the action within the prior twelve months."
+  ]
+ },
+ {
+  "n": 308,
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, what rules govern stock options and stock appreciation rights: who can receive them, how long they last, how they must be priced, how the exercise price can be paid and whether they can be transferred?",
+  "answer": "Incentive stock options may be granted only to employees of the company or a parent corporation or subsidiary corporation; other awards may go to Employees, Directors and Consultants, and a consultant qualifies only if a Form S-8 registration is available. No option or SAR may be exercisable more than ten (10) years after grant, and its exercise or strike price may not be less than Fair Market Value on the grant date (except for awards assumed or substituted under Section 409A). A Ten Percent Stockholder may receive an incentive stock option only if the price is at least one hundred ten percent (110%) of Fair Market Value and the term is no more than five years. The exercise price may be paid, as the Board decides, by cash, check or electronic transfer, through a Regulation T broker program, by net exercise for nonstatutory options, or by other legal consideration acceptable to the Board. Unless the Board decides otherwise, options and SARs are not transferable except by will or the laws of descent and distribution, are exercisable in life only by the participant, may be transferred under a domestic relations order with approval, and may pass to a designated beneficiary on death. They may vest in periodic installments set by the Board.",
+  "points": [
+   "Incentive stock options may be granted only to employees of the company or its parent or subsidiary corporation, while other stock awards may be granted to Employees, Directors and Consultants.",
+   "A consultant is eligible for an award only if a Form S-8 registration statement is available to register the offer or sale.",
+   "No option or SAR is exercisable after ten years from its grant date.",
+   "The exercise or strike price may not be less than the Fair Market Value of the stock on the grant date.",
+   "A Ten Percent Stockholder may receive an incentive stock option only at an exercise price of at least 110% of Fair Market Value and with a term of no more than five years.",
+   "Permitted payment methods include cash or check, a Regulation T broker-assisted program, net exercise for nonstatutory options, and other legal consideration acceptable to the Board.",
+   "By default options and SARs are not transferable except by will or the laws of descent and distribution and are exercisable during life only by the participant.",
+   "With approval, an option or SAR may be transferred under a domestic relations order."
+  ]
+ },
+ {
+  "n": 309,
+  "pages": [
+   49,
+   50,
+   51
+  ],
+  "question": "Under NVIDIA's 2007 Equity Incentive Plan, what happens to a holder's stock options, stock appreciation rights and restricted stock when their service with the company ends, and how does the outcome depend on the reason for leaving?",
+  "answer": "Unless the award agreement says otherwise, a participant whose service ends for reasons other than Cause, death or Disability may exercise the vested portion of an option or SAR only until the earlier of 90 days following termination or the end of its term; if exercise in that time would breach securities registration rules or create short-swing liability under Section 16(b), the period is extended until 90 days in which exercise is permitted have run. If service ends because of Disability, the period is 12 months following termination. If service ends because of death, the option or SAR becomes fully vested and exercisable and may be exercised by the estate or a beneficiary within 18 months following death (also where the participant dies during a post-termination exercise period, without acceleration). If service is terminated for Cause, the option or SAR terminates immediately. All these periods are capped by the award's original term. For restricted stock, unvested shares may be forfeited to or repurchased by the company on termination, except that the award vests fully on death. Options held by non-exempt employees are generally not exercisable until six (6) months following grant, with exceptions such as death, Disability, a Change in Control or retirement.",
+  "points": [
+   "On termination other than for Cause, death or Disability, vested options and SARs may be exercised until the earlier of 90 days after termination or the expiration of their term.",
+   "If exercise would violate securities registration requirements or cause short-swing liability, the post-termination period is extended until 90 days during which exercise is permitted have elapsed, but not beyond the award's term.",
+   "On termination due to Disability, the exercise period is 12 months following termination (or the end of the term if earlier).",
+   "On termination due to death, the option or SAR becomes fully vested and exercisable.",
+   "After death, the estate or a beneficiary may exercise within 18 months following the date of death (or the end of the term if earlier).",
+   "If service is terminated for Cause, the option or SAR terminates immediately and can no longer be exercised.",
+   "For restricted stock, the company may take back unvested shares through a forfeiture condition or a repurchase right when service ends, except that the award vests fully on death.",
+   "Options or SARs granted to non-exempt employees are not first exercisable until at least six months after grant, subject to exceptions such as death or Disability."
+  ]
+ }
+]

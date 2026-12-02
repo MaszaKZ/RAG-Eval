@@ -1,0 +1,20 @@
+Place s166
+Page 26 of the document; page image: pages/p026.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+168 %
+We specialize in markets where our computing platforms can provide tremendous acceleration for applications. These platforms incorporate processors,
+interconnects, software, algorithms, systems and services to deliver unique value. Our platforms address four large markets where our expertise is critical: Data
+Center, Gaming, Professional Visualization, and Automotive.
+Revenue was $30.0 billion, up 122% from a year ago and up 15% sequentially.
+Data Center revenue was up 154% from a year ago and up 16% sequentially. The strong sequential and year-on-year growth was driven by demand for our
+Hopper GPU computing platform for training and inferencing of large language models, recommendation engines, and generative AI applications. Sequential
+growth was driven by consumer internet and enterprise companies. Cloud service providers represented roughly 45% of our Data Center revenue, and more
+than 50% stemmed from consumer internet and enterprise companies. Strong year-on-year growth was driven by all customer types from both compute and
+networking revenue. Customers continue to accelerate their Hopper architecture purchases while gearing up to adopt Blackwell. Data Center compute revenue
+was $22.6 billion, up 162% from a year ago and up 17% sequentially. Networking revenue was $3.7 billion, up 114% from a year ago driven by InfiniBand and
+Ethernet for AI revenue, which includes Spectrum-X end-to-end ethernet platform. Networking revenue sequentially was up 16% and includes a doubling of
+Ethernet for AI revenue.
+We shipped customer samples of our Blackwell architecture in the second quarter. We executed a change to the Blackwell GPU mask to improve production

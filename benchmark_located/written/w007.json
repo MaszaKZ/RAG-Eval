@@ -1,0 +1,14 @@
+{
+  "question": "What investments does NVIDIA hold in other companies, how are they valued and shown in its accounts, and how did they change during the first half of fiscal 2025?",
+  "answer": "NVIDIA's investments in non-affiliated entities are mainly non-marketable equity securities in privately held companies. They sit in long-term other assets, are valued under the measurement alternative, and their realized and unrealized gains and losses go through other income and expense, net. Their carrying value rose from $1,321 million at the start of the fiscal year to $1,819 million at July 28, 2024, reflecting $421 million of net additions, $92 million of unrealized gains and $15 million of impairments and unrealized losses; cumulative gross unrealized gains stand at $362 million and cumulative losses and impairments at $60 million. Publicly-held equity securities are measured at Level 1 fair value; they were $225 million within other assets at January 28, 2024 (making total investments in non-affiliated entities $1,546 million then), and in the second quarter of fiscal 2025 they were reclassified to marketable securities, where they were worth $419 million at July 28, 2024.",
+  "points": [
+    {"text": "The investments are mainly non-marketable equity securities in privately held companies, recorded in long-term other assets and valued under the measurement alternative.", "required": true},
+    {"text": "Gains and losses on these investments are recognized in other income and expense, net.", "required": false},
+    {"text": "The carrying value of non-marketable equity securities rose from $1,321 million to $1,819 million over the first half of fiscal 2025.", "required": true},
+    {"text": "Net additions over the six months were $421 million, with $92 million of unrealized gains and $15 million of impairments and unrealized losses.", "required": true},
+    {"text": "Cumulative gross unrealized gains were $362 million and cumulative gross losses and impairments $60 million at July 28, 2024.", "required": false},
+    {"text": "Publicly-held equity securities were reclassified to marketable securities in the second quarter of fiscal 2025 and had a fair value of $419 million at July 28, 2024.", "required": true},
+    {"text": "At January 28, 2024 publicly-held equity securities of $225 million were in other assets, where investments in non-affiliated entities totaled $1,546 million.", "required": false}
+  ],
+  "anchors": ["measurement alternative", "1,321", "1,819", "421", "$362 million", "419", "225", "1,546"]
+}

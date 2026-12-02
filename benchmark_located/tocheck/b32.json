@@ -1,0 +1,191 @@
+[
+ {
+  "n": 310,
+  "pages": [
+   52,
+   53,
+   54
+  ],
+  "question": "How do restricted stock units and performance-based awards work under NVIDIA's 2007 Equity Incentive Plan, and what does the plan say the company does and does not owe to people who hold awards?",
+  "answer": "A restricted stock unit award may be settled in shares, their cash equivalent or a combination, with vesting conditions set by the Board; unvested units are forfeited when service ends, but vest fully on death. Performance stock awards and performance cash awards are payable only if Performance Goals are met over a Performance Period, as determined by the Committee; on death a performance stock award is deemed earned at 100% of the target level and fully vested. For awards meant to qualify under Section 162(m), goals must be set no later than the earlier of 90 days after the period starts or when 25% of the Performance Period has elapsed, the Committee must certify attainment, and it may reduce or eliminate the compensation. The company must keep enough shares available and seek needed regulatory authority, but need not register the plan or awards, has no duty to advise holders about exercising or to minimize the tax consequences of an award, and gives no right to continued employment or service. Holders have no stockholder rights until shares are issued and recorded; if an award agreement conflicts with the corporate records because of a clerical error, the corporate records will control; awards may be cut if a holder's time commitment is reduced; and incentive stock options first exercisable in a year above $100,000 are treated as nonstatutory options.",
+  "points": [
+   "A restricted stock unit award may be settled in shares of common stock, their cash equivalent or a combination, as determined by the Board.",
+   "Unvested restricted stock units are forfeited on termination of service, but the award vests fully if service ends because of death.",
+   "Performance stock and performance cash awards are payable contingent on attaining Performance Goals during a Performance Period, and on death a performance stock award is deemed earned at 100% of the target level.",
+   "For awards intended to qualify under Section 162(m), goals must be set no later than the earlier of 90 days after the period begins or when 25% of the Performance Period has elapsed.",
+   "For such awards the Committee must certify attainment and may reduce or eliminate the compensation otherwise due.",
+   "The company has no duty to advise holders about exercising awards or to minimize the tax consequences of an award.",
+   "The plan confers no right to continue in employment or service, and holders have no stockholder rights until shares are issued.",
+   "If an award agreement differs from the corporate records because of a clerical error the corporate records control, and incentive stock options exceeding $100,000 first exercisable in a calendar year are treated as nonstatutory options."
+  ]
+ },
+ {
+  "n": 311,
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "question": "Under NVIDIA's Amended and Restated 2007 Equity Incentive Plan, what happens to outstanding stock awards if the company is dissolved, is acquired in a corporate transaction or undergoes a change in control, and when can the company take awards back or delay paying them?",
+  "answer": "On a dissolution or liquidation, after ten days' prior written notice, all outstanding stock awards (other than vested shares not subject to repurchase or forfeiture) terminate immediately before completion, although the Board may choose to make some or all awards fully vested first. On a corporate transaction or a change in control, the surviving or acquiring corporation (or its parent) may assume, continue or substitute similar awards for all or part of the outstanding awards. If it does not, awards held by current participants (those whose continuous service has not ended) vest in full, contingent on the deal, as of a date the Board sets or else five business days before the effective time, and terminate if not exercised by the effective time; awards held by anyone else are not accelerated and terminate if not exercised before the effective time, after at least five business days' advance written notice. Separately, all awards are subject to recoupment under any clawback policy the company must adopt under listing standards, the Dodd-Frank Act or other law, and the Board may add further recovery terms such as a right to reacquire shares on the occurrence of Cause. Payment can also be delayed: the Board may defer delivery of stock or cash consistent with Section 409A, and a specified employee's deferred compensation due on separation from service is not paid until six months after separation (or death, if earlier).",
+  "points": [
+   "On a dissolution or liquidation, outstanding stock awards (other than vested shares not subject to repurchase or forfeiture) terminate immediately before its completion, following ten days' prior written notice.",
+   "On a corporate transaction or change in control, the surviving or acquiring corporation or its parent may assume, continue or substitute similar awards for outstanding stock awards.",
+   "If awards are not assumed, continued or substituted, those held by current participants are accelerated in full before the effective time (on a date the Board sets or, failing that, five business days before) and terminate if not exercised by the effective time.",
+   "If awards are not assumed, continued or substituted, those held by people who are not current participants are not accelerated and terminate if not exercised before the effective time.",
+   "All awards are subject to recoupment under any clawback policy the company is required to adopt, and the Board may add recovery provisions such as a reacquisition right upon the occurrence of Cause.",
+   "For a specified employee under Section 409A, deferred compensation payable on separation from service is delayed until six months after separation or, if earlier, death."
+  ]
+ },
+ {
+  "n": 312,
+  "pages": [
+   57,
+   58,
+   59
+  ],
+  "question": "What counts as a change in control under NVIDIA's 2007 Equity Incentive Plan, and what does a change in control do to employees' stock awards depending on whether the acquirer takes them over?",
+  "answer": "A change in control occurs when, in one transaction or a series of related ones: (i) a person becomes the owner of securities representing more than 50% of the combined voting power of NVIDIA other than through a merger or similar transaction (but not through a financing by issuing equity, or merely because a company share repurchase pushes a holder over the threshold); (ii) a merger, consolidation or similar transaction is consummated after which NVIDIA's stockholders do not own more than 50% of the combined voting power of the surviving entity or its parent in substantially the same proportions; (iii) all or substantially all of the consolidated assets are sold, leased, exclusively licensed or otherwise disposed of, other than to an entity more than 50% owned by NVIDIA's stockholders in the same proportions; or (iv) the members of the Board at the plan's adoption (the Incumbent Board, including new members approved by a majority of it) cease to be at least a majority of the Board. On a change in control the surviving or acquiring corporation may assume, continue or substitute awards. If it does not, awards held by current participants vest in full before the effective time (on a date set by the Board or, failing that, five business days before) and terminate if not exercised by then, while awards held by others are not accelerated and terminate if not exercised before the effective time after at least five business days' notice. Any further acceleration on or after a change in control applies only if the award agreement or another written agreement provides for it; otherwise none occurs.",
+  "points": [
+   "A change in control occurs when a person becomes the owner of securities representing more than 50% of the combined voting power of the company other than by a merger, consolidation or similar transaction.",
+   "A change in control occurs on a merger, consolidation or similar transaction after which the company's prior stockholders do not own more than 50% of the combined voting power of the surviving entity or its parent.",
+   "A change in control occurs on a sale, lease, exclusive license or other disposition of all or substantially all of the consolidated assets, or when the Incumbent Board ceases to be at least a majority of the Board.",
+   "The surviving or acquiring corporation may assume, continue or substitute awards; if it does not, current participants' awards are accelerated in full before the effective time and terminate if not exercised by then.",
+   "Unassumed awards held by persons other than current participants are not accelerated and terminate if not exercised before the effective time.",
+   "Additional acceleration on or after a change in control happens only if an award agreement or other written agreement provides for it; absent such a provision there is none.",
+   "An acquisition of securities in a transaction whose primary purpose is to obtain financing for the company through issuing equity is not a change in control."
+  ]
+ },
+ {
+  "n": 313,
+  "pages": [
+   59,
+   60,
+   61
+  ],
+  "question": "How does NVIDIA's 2007 Equity Incentive Plan define a \"Change in Control\" and a \"Corporate Transaction\", and how do the two definitions differ?",
+  "answer": "A Change in Control is any of: (i) a person becoming the owner of securities representing more than 50% of the company's combined voting power other than by a merger or similar transaction; (ii) a consummated merger, consolidation or similar transaction after which the company's stockholders do not own more than 50% of the combined voting power of the surviving entity or its parent; (iii) a consummated sale, lease, exclusive license or other disposition of all or substantially all consolidated assets, other than to an entity more than 50% owned by the company's stockholders; or (iv) the Incumbent Board (directors at adoption plus those approved by a majority of them) ceasing to be at least a majority of the Board. It excludes transactions done only to change the company's domicile, is not triggered merely by the announcement or commencement of a tender offer or stockholder approval of a deal, and can be superseded by a definition in an individual written agreement. A Corporate Transaction is the consummation of any of: (i) a sale or other disposition of all or substantially all consolidated assets; (ii) a sale or other disposition of at least 50% of the outstanding securities (at least 90% for awards granted before the 2012 annual meeting); (iii) a merger, consolidation or similar transaction in which the company is not the surviving corporation; or (iv) one in which it survives but its outstanding common stock is converted or exchanged into other property. The Change in Control test thus turns on who holds voting power and on board composition, while the Corporate Transaction test turns on the form of the deal. Where needed for Section 409A, neither is deemed to occur unless the event is also a change in ownership or effective control, or in ownership of a substantial portion of assets, under Treasury Regulation Section 1.409A-3(i)(5).",
+  "points": [
+   "A Change in Control includes a person becoming the owner of securities representing more than 50% of the company's combined voting power other than by merger, consolidation or similar transaction.",
+   "A Change in Control includes a merger after which the company's stockholders do not hold more than 50% of the voting power of the survivor or its parent, and a disposition of all or substantially all consolidated assets.",
+   "A Change in Control includes the Incumbent Board ceasing to constitute at least a majority of the Board.",
+   "A Corporate Transaction includes a sale or other disposition of all or substantially all consolidated assets, or of at least 50% of the outstanding securities (at least 90% for awards granted before the 2012 annual meeting of stockholders).",
+   "A Corporate Transaction includes a merger, consolidation or similar transaction in which the company is not the surviving corporation, or in which it survives but its common stock is converted or exchanged into other property.",
+   "A Change in Control does not include a transaction effected exclusively to change the company's domicile, and is not deemed to occur on the announcement or commencement of a tender offer or on stockholder approval alone.",
+   "Where required for Section 409A compliance, neither a Change in Control nor a Corporate Transaction is deemed to occur unless the event also qualifies under Treasury Regulation Section 1.409A-3(i)(5)."
+  ]
+ },
+ {
+  "n": 314,
+  "pages": [
+   61,
+   62,
+   63
+  ],
+  "question": "How do the definitions in NVIDIA's 2007 Equity Incentive Plan settle who counts as an employee, a disabled participant or a non-employee director, how the fair market value of the stock is set, and what performance can be measured for performance awards?",
+  "answer": "An Employee is any person employed by the company or an affiliate; service solely as a director, or payment of a director's fee, does not make someone an employee. Disability is the inability to engage in any substantial gainful activity because of a medically determinable physical or mental impairment expected to result in death or to last a continuous period of not less than twelve months, as determined by the Board on medical evidence. A Non-Employee Director is a director who is not a current employee or officer, receives no compensation for services other than as a director beyond amounts that would not need disclosure under Item 404(a) of Regulation S-K, and has no other interest or business relationship requiring such disclosure (or who otherwise qualifies under Rule 16b-3). Fair Market Value, if the stock is listed or traded on an established exchange or market, is the closing sales price on the date of determination unless the Board decides otherwise; if there is no closing price that day, it is the closing selling price on the last preceding date with a quotation; if there is no such market, the Board determines it in good faith in compliance with Sections 409A and 422 of the Code. Performance Criteria are chosen by the Committee (or the Board) from a long list including earnings measures, total stockholder return, return on equity, stock price, margins, cash flow, revenue targets, market share and workforce diversity, and Performance Goals based on them may be set company-wide or for business units, in either absolute terms or relative to comparable companies or indices.",
+  "points": [
+   "An Employee is a person employed by the company or an affiliate, and service solely as a director or receipt of a director's fee does not make a director an employee.",
+   "Disability means inability to engage in any substantial gainful activity because of a medically determinable impairment expected to result in death or to last a continuous period of not less than twelve months.",
+   "A Non-Employee Director is a director who is not a current employee or officer and has no compensation, interest or business relationship that would require disclosure under Item 404 of Regulation S-K, or who otherwise qualifies under Rule 16b-3.",
+   "If the stock is listed or traded on an established exchange or market, fair market value is the closing sales price on the date of determination unless the Board determines otherwise.",
+   "If there is no closing sales price on the determination date, fair market value is the closing selling price on the last preceding date for which a quotation exists, and absent any such market the Board sets it in good faith.",
+   "Performance criteria are selected from a listed set of measures such as earnings, total stockholder return, stock price, cash flow, revenue targets, market share and workforce diversity.",
+   "Performance goals may be set on a company-wide basis or for business units, divisions, affiliates or segments, in absolute terms or relative to comparable companies or indices."
+  ]
+ },
+ {
+  "n": 315,
+  "pages": [
+   63,
+   64,
+   65
+  ],
+  "question": "How is performance measured for performance-based awards under NVIDIA's 2007 Equity Incentive Plan, and what kinds of stock award does the plan recognise?",
+  "answer": "The Committee (or the Board, for awards not intended to be performance-based compensation under Section 162(m)) selects Performance Criteria from a list of measures: earnings measures (gross profit, operating income, income before tax, net income, earnings per share, with specified inclusions or exclusions), total stockholder return, return on equity, assets or investment, stock price, margins, cash flow, sales or revenue targets, expense and working capital levels, market share, debt, customer satisfaction, workforce diversity, employee retention, quality and others. Performance Goals based on those criteria are set for a Performance Period and may be company-wide or for business units, divisions, affiliates or segments, in absolute terms or relative to comparable companies or indices; partial achievement may yield partial payment or vesting. In calculating attainment the Committee may adjust the method, for example to exclude stock-based compensation, restructuring charges, acquisition-related amortisation and costs, exchange rate effects, changes in accounting principles or tax law, unusual or infrequent items, and impairments. Performance Periods are chosen by the Committee and may be of varying and overlapping duration. A Stock Award is any right to receive common stock under the plan: an Option, a Restricted Stock Award, a Restricted Stock Unit Award (a right to shares or their cash equivalent), a Stock Appreciation Right (a right to the appreciation on common stock), a Performance Stock Award or any Other Stock Award.",
+  "points": [
+   "The Committee, or the Board for awards not intended to qualify as performance-based compensation under Section 162(m), selects the performance criteria and sets the performance goals.",
+   "The performance criteria are drawn from a listed set of measures such as earnings, total stockholder return, stock price, cash flow, revenue targets, market share and workforce diversity.",
+   "Performance goals may be set company-wide or for business units, divisions, affiliates or segments, in absolute terms or relative to comparable companies or indices.",
+   "Attainment may be calculated with adjustments that exclude items such as stock-based compensation, restructuring charges, acquisition-related costs, exchange rate effects and changes in accounting principles or tax law.",
+   "The performance period is the time selected for measuring the goals, and periods may be of varying and overlapping duration.",
+   "The plan's stock awards are options, restricted stock awards, restricted stock unit awards, stock appreciation rights, performance stock awards and other stock awards."
+  ]
+ },
+ {
+  "n": 316,
+  "pages": [
+   66,
+   67,
+   68
+  ],
+  "question": "What is NVIDIA's Amended and Restated 2012 Employee Stock Purchase Plan for, how is it structured and administered, and how many shares may be issued under it?",
+  "answer": "The plan is the successor to and continuation of NVIDIA's 1998 Employee Stock Purchase Plan; it gives eligible employees of the company and designated companies an opportunity to buy common stock through a series of purchase rights, to retain and attract employees and give them an incentive to exert maximum efforts for the company's success. It has two components: a 423 Component intended to qualify as an employee stock purchase plan under Section 423 of the Code, and a Non-423 Component that need not meet those requirements, so as to allow participation by employees who are foreign nationals or work outside the United States. The Board administers the plan (and may delegate some or all administration to a committee): it decides how and when purchase rights are granted and the terms of each offering, designates which related corporations and affiliates participate, interprets, amends, suspends or terminates the plan, and may adopt sub-plans for non-U.S. employees; its good-faith determinations are final, binding and conclusive. The share reserve is a maximum of 3,737,293,320 shares, made up of 3,363,563,988 shares added for the 10-for-1 stock split effective June 7, 2024, 280,296,999 for the 4-for-1 split effective July 19, 2021, amounts approved at the 2020, 2018, 2016, 2014 and 2012 annual meetings (2,000,000, 13,500,000, 10,000,000, 12,500,000 and 32,000,000), up to 8,432,333 from the 1998 plan's available reserve and up to 15,000,000 returning shares. Offerings are set by the Board and may not run longer than 27 months.",
+  "points": [
+   "The plan succeeds and continues the 1998 Employee Stock Purchase Plan and lets eligible employees of the company and designated companies buy common stock through purchase rights.",
+   "Its stated aim is to retain employees, attract new ones and give them an incentive to exert maximum efforts for the success of the company.",
+   "The plan has a 423 Component intended to qualify as an employee stock purchase plan under Section 423 of the Code and a Non-423 Component that does not have to, for employees who are foreign nationals or outside the United States.",
+   "The Board administers the plan, setting the terms of offerings and designating participating companies, and may delegate some or all administration to a committee.",
+   "No more than 3,737,293,320 shares of common stock may be issued under the plan.",
+   "The share reserve includes 3,363,563,988 shares added to reflect the 10-for-1 stock split effective June 7, 2024.",
+   "An offering period may not exceed 27 months from the offering date."
+  ]
+ },
+ {
+  "n": 317,
+  "pages": [
+   69,
+   70,
+   71
+  ],
+  "question": "How does taking part in NVIDIA's Employee Stock Purchase Plan work for an employee: who is eligible, how much stock can they buy and at what price, how do they contribute or withdraw, and what happens to their contributions at a purchase date or if they leave?",
+  "answer": "Purchase rights go only to employees of the company or of designated related corporations or affiliates. The Board may require a period of continuous employment before an offering (never as long as two years) and may require customary employment of more than 20 hours per week and more than five months per calendar year. No one may be granted rights if afterwards they would own five percent or more of the voting power or value of the company's stock, and rights may not accrue at more than $25,000 of fair market value of stock per calendar year; officers may participate, though the Board may exclude highly compensated employees. Each right lets the employee buy shares with up to 15% of eligible earnings (as a percentage or maximum dollar amount set by the Board), and the Board may cap shares per participant or per offering, with pro rata allocation if the cap is exceeded. The purchase price is not less than the lesser of 85% of the participant's offering date price and 85% of the fair market value on the purchase date. Employees enrol by an enrollment form authorising payroll deductions, may change contributions if the offering permits, and may withdraw by delivering a withdrawal form, whereupon the right terminates and unused contributions are returned. Rights also terminate immediately if the participant is no longer an employee or is otherwise ineligible, with contributions returned; rights are not transferable except by will, descent or beneficiary designation, and no interest is paid on contributions unless law requires. On each purchase date accumulated contributions buy whole shares (no fractional shares unless the offering provides); a leftover less than the price of one share carries to the next offering, while a larger leftover is refunded without interest.",
+  "points": [
+   "Only employees of the company or of designated related corporations or affiliates are eligible, and the Board may require prior continuous employment (less than two years) and customary employment of more than 20 hours per week and more than five months per year.",
+   "An employee who would own five percent or more of the company's stock cannot be granted rights, and rights cannot accrue at a rate above $25,000 of fair market value of stock per calendar year.",
+   "A purchase right covers shares purchasable with no more than 15% of the employee's eligible earnings during the offering.",
+   "The purchase price is not less than the lesser of 85% of the offering date price and 85% of the fair market value on the purchase date.",
+   "Contributions are made by payroll deduction under an enrollment form, and a participant may withdraw by delivering a withdrawal form, which ends the purchase right and returns accumulated unused contributions.",
+   "Purchase rights terminate immediately when a participant is no longer an employee or otherwise ineligible, and accumulated unused contributions are distributed to them.",
+   "On a purchase date contributions buy whole shares only (unless the offering provides for fractions), with a remainder smaller than one share's price carried to the next offering and a larger remainder refunded without interest."
+  ]
+ },
+ {
+  "n": 318,
+  "pages": [
+   71,
+   72,
+   73
+  ],
+  "question": "What events can delay, change or end an employee's purchase rights under NVIDIA's Employee Stock Purchase Plan, such as registration problems, the participant's death, a corporate transaction or the Board amending or ending the plan, and what protections and limits apply to participants in those cases?",
+  "answer": "Purchase rights cannot be exercised unless the shares are covered by an effective registration statement under the Securities Act and the plan materially complies with applicable laws; otherwise the purchase date is delayed, but not beyond 27 months from the offering date, after which no rights are exercised and unused contributions are returned without interest. If the company cannot, at commercially reasonable cost, obtain regulatory authority to grant rights or issue stock, it is relieved of liability for not doing so. If a participant dies, shares and contributions go to a designated beneficiary if the company has permitted a designation, otherwise to the executor or administrator of the estate, or failing that to the spouse, dependents or relatives or another person the company designates. On a capitalization adjustment the Board proportionately adjusts the securities and prices. On a corporate transaction the surviving or acquiring corporation may assume, continue or substitute the rights; if it does not, accumulated contributions are used to buy shares within ten business days before the transaction and the rights then terminate. The Board may amend the plan at any time, but stockholder approval is needed where law or listing rules require it (for example to materially increase the shares available or expand eligibility), and it may suspend or terminate the plan at any time, after which no rights are granted. Outstanding rights will not be materially impaired by an amendment, suspension or termination except with the holder's consent, to comply with laws including Section 423, or to obtain or keep favourable tax, listing or regulatory treatment. The company makes no promise of favourable tax treatment and has no liability under Section 409A, and no rights are exercised unless stockholders approve the plan within 12 months before or after its adoption.",
+  "points": [
+   "Purchase rights cannot be exercised unless the shares are covered by an effective Securities Act registration statement and the plan is in material legal compliance; the purchase date is delayed, but never beyond 27 months from the offering date, after which contributions are returned.",
+   "On a participant's death, shares and contributions go to a permitted designated beneficiary or otherwise to the executor or administrator of the estate, and failing that to the spouse, dependents, relatives or another person the company designates.",
+   "On a corporate transaction the surviving or acquiring corporation may assume, continue or substitute purchase rights; if it does not, accumulated contributions buy shares within ten business days before the transaction and the rights then terminate.",
+   "The Board may amend, suspend or terminate the plan at any time, but stockholder approval is required for amendments where applicable law or listing requirements demand it, such as a material increase in shares available.",
+   "Rights granted before an amendment, suspension or termination will not be materially impaired except with the holder's consent, to comply with laws or listing requirements, or to obtain or maintain favourable tax, listing or regulatory treatment.",
+   "The company makes no representation that purchase rights will receive favourable tax treatment and disavows any covenant to maintain it.",
+   "No purchase rights are exercised unless stockholders approve the plan within 12 months before or after the Board adopts it."
+  ]
+ },
+ {
+  "n": 319,
+  "pages": [
+   73,
+   74,
+   75
+  ],
+  "question": "Going by the closing provisions and definitions of NVIDIA's Employee Stock Purchase Plan, what are the plan's 423 and Non-423 components, how are an offering, its purchase periods, employee contributions and the stock's price defined, and which law governs the plan?",
+  "answer": "The 423 Component is the part of the plan under which purchase rights that satisfy the requirements for employee stock purchase plans (options under Section 423(b) of the Code) may be granted to eligible employees; the Non-423 Component is the part under which rights not intended to satisfy those requirements may be granted. A Designated 423 Corporation is a related corporation the Board selects for the 423 Component, and a Designated Non-423 Corporation is a related corporation or affiliate selected for the Non-423 Component. An Offering is the grant of purchase rights to eligible employees, with the rights exercised automatically at the end of one or more Purchase Periods; it starts on an Offering Date chosen by the Board, and each Purchase Period generally runs from the offering date or the first trading day after a purchase date and ends on a Purchase Date, when shares are bought. Contributions are the payroll deductions and any other additional payments the offering specifically allows to fund the exercise. The Offering Date Price is the fair market value of a share on the offering date applicable to the participant, and Fair Market Value is the closing sales price on the exchange or market on the date of determination (or the last preceding date with a quotation), or, absent such a market, a value the Board sets in good faith. The Effective Date is the date of the 2012 annual meeting at which stockholders approved the plan. The plan is governed by the laws of the State of California, is not an employment contract, and sale proceeds become general funds of the company.",
+  "points": [
+   "The 423 Component covers purchase rights that satisfy the requirements for employee stock purchase plans under Section 423 of the Code, while the Non-423 Component covers rights not intended to satisfy those requirements.",
+   "An offering is a grant of purchase rights to eligible employees that are exercised automatically at the end of one or more purchase periods.",
+   "A purchase period generally begins on the offering date or the first trading day after a purchase date and ends on a purchase date, the date on which shares are purchased.",
+   "Contributions are the payroll deductions and other additional payments specifically provided for in the offering that a participant makes to fund the exercise of a purchase right.",
+   "The offering date price is the fair market value of a share on the participant's offering date, and fair market value is the closing sales price on the exchange or market on the date of determination, or a good-faith Board determination if there is no such market.",
+   "The plan is governed by the laws of the State of California.",
+   "The plan's effective date is the date of the company's 2012 annual meeting, provided stockholders approved it there."
+  ]
+ }
+]

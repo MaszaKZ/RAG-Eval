@@ -1,0 +1,20 @@
+Place s191
+Page 34 of the document; page image: pages/p034.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+rapidly changing technology or customer requirements;
+•
+the availability of sufficient data center capacity or energy for customers to procure;
+•
+new product introductions and transitions resulting in less demand for existing products;
+•
+new or unexpected end-use cases;
+•
+increase in demand for competitive products;
+•
+business decisions made by third parties;
+•
+the demand for accelerated computing, AI-related cloud services, or large language models;
+34

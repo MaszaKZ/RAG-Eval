@@ -1,0 +1,20 @@
+Place s158
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Three Months Ended
+Six Months Ended
+Jul 28, 2024
+Jul 28, 2024
+Customer A
+14 %
+14 %
+Customer B
+11 %
+*
+Customer C
+11 %
+*
+Customer D

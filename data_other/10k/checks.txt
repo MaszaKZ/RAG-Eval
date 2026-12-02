@@ -1,0 +1,14 @@
+table rows of the PDF kept whole
+    layout                 255/273
+figure rows with their column header in the chunk
+    layout                 337/355
+chunks under 300 / over 500 tokens
+    layout                 10 (smallest 215) / 0 of 227
+sections / chunks in none / longest
+    layout                 134 / 0 / 12 chunks
+headings whose own section is retrieved, top 5, fixed cutoff 0.5
+    layout                 81/128
+the same, cutoff 0.83 of the best hit, sections read whole
+    layout                 117/128
+passages read per search: median / largest
+    layout                 11 / 25 of 227

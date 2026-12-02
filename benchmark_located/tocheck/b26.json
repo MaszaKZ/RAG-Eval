@@ -1,0 +1,137 @@
+[
+ {
+  "n": 250,
+  "pages": [
+   51
+  ],
+  "question": "How are shares granted as restricted stock under NVIDIA's equity incentive plan held while the restrictions are still in place?",
+  "answer": "At the Board's election and to the extent consistent with the company's bylaws, the shares may be held in book entry form subject to the company's instructions until the restrictions lapse, or be evidenced by a certificate held in the form and manner the Board determines.",
+  "points": [
+   "The shares may be held in book entry form subject to the company's instructions until the restrictions lapse.",
+   "Alternatively the shares may be evidenced by a certificate held in a form and manner determined by the Board.",
+   "The choice is made at the Board's election, to the extent consistent with the company's bylaws."
+  ]
+ },
+ {
+  "n": 251,
+  "pages": [
+   51
+  ],
+  "question": "What happens to unvested restricted stock under NVIDIA's equity incentive plan when the holder stops working for the company, and is the outcome different if the holder dies?",
+  "answer": "When a participant's continuous service ends, the company may take back, through a forfeiture condition or a repurchase right, any or all of the shares that have not vested as of the termination date. If service ends because of the participant's death, the restricted stock award becomes fully vested as of that date.",
+  "points": [
+   "On termination of service the company may receive, by forfeiture or repurchase, any or all shares that have not vested by the termination date.",
+   "If service ends because of the participant's death, the restricted stock award becomes fully vested as of the date service terminates.",
+   "The vesting schedule is otherwise determined by the Board."
+  ]
+ },
+ {
+  "n": 252,
+  "pages": [
+   52
+  ],
+  "question": "In what form can NVIDIA restricted stock units be paid out under its equity incentive plan, and can the payout be pushed later than the vesting date?",
+  "answer": "A restricted stock unit award may be settled by delivering shares of common stock, their cash equivalent, any combination of the two or any other form of consideration, as determined by the Board and set out in the award agreement. At grant the Board may also impose restrictions or conditions that delay delivery of the shares (or cash equivalent) until some time after vesting.",
+  "points": [
+   "Restricted stock units may be settled in shares of common stock, their cash equivalent, a combination, or another form of consideration.",
+   "The Board may impose restrictions or conditions at grant that delay delivery until after the award vests.",
+   "The form of settlement is determined by the Board and contained in the award agreement."
+  ]
+ },
+ {
+  "n": 253,
+  "pages": [
+   52
+  ],
+  "question": "If an NVIDIA employee holding a performance-based stock award dies before the performance period is over, how much of the award do they get under the equity incentive plan?",
+  "answer": "The performance stock award is deemed earned at 100% of the target level of performance and is fully vested as of the date of death, with the shares issued promptly after the date of death.",
+  "points": [
+   "The award is deemed earned at 100% of the target level of performance.",
+   "The award is fully vested as of the date of death.",
+   "The shares are issued promptly following the date of death."
+  ]
+ },
+ {
+  "n": 254,
+  "pages": [
+   53
+  ],
+  "question": "For NVIDIA awards meant to qualify as performance-based compensation for tax deduction purposes, by when must the performance goals be set?",
+  "answer": "The Committee must set the performance goals and the payout formula no later than the earlier of 90 days after the performance period begins and the date on which 25% of the performance period has elapsed, and in any event while achievement of the goals remains substantially uncertain.",
+  "points": [
+   "The goals must be set no later than the earlier of 90 days after the start of the performance period and the date 25% of the period has elapsed.",
+   "The goals must be set while their achievement remains substantially uncertain.",
+   "The Committee is the body that sets the goals and the formula for the amount payable.",
+   "Before payment the Committee certifies the extent to which the goals have been satisfied."
+  ]
+ },
+ {
+  "n": 255,
+  "pages": [
+   53
+  ],
+  "question": "Besides options, stock appreciation rights, restricted stock, restricted stock units and performance awards, can NVIDIA's equity incentive plan grant other kinds of stock-based awards, and who sets their terms?",
+  "answer": "Yes. Other stock awards valued by reference to or based on common stock, including its appreciation in value, may be granted alone or in addition to the other award types. The Board has sole and complete authority to decide who receives them, when, how many shares (or cash equivalent) and all other terms, except that they always become fully vested if the holder's service ends because of death.",
+  "points": [
+   "The plan allows other forms of stock awards valued by reference to or based on common stock, granted alone or alongside other awards.",
+   "The Board has sole and complete authority to determine the recipients, timing, number of shares and other terms.",
+   "If the participant's service terminates because of death, these awards become fully vested as of the termination date."
+  ]
+ },
+ {
+  "n": 256,
+  "pages": [
+   55
+  ],
+  "question": "How can NVIDIA collect the taxes it has to withhold on an award made under its equity incentive plan?",
+  "answer": "Unless the award agreement prohibits it, the company may at its discretion, in addition to withholding from other compensation, use any one or a combination of: having the participant tender a cash payment; withholding shares from those issued or issuable under the award (not exceeding the maximum tax required to be withheld by law, or such other amount needed to avoid liability accounting); withholding cash from an award settled in cash; withholding payment from other amounts payable to the participant; or another method set out in the award agreement.",
+  "points": [
+   "The company may require the participant to tender a cash payment.",
+   "The company may withhold shares of common stock from the shares issued or issuable under the award.",
+   "Shares withheld may not exceed in value the maximum tax required to be withheld by law (or the amount needed to avoid liability classification for accounting).",
+   "The company may withhold cash from a cash-settled award or from other amounts payable to the participant.",
+   "The choice of method is in the company's sole discretion unless prohibited by the award agreement."
+  ]
+ },
+ {
+  "n": 257,
+  "pages": [
+   55
+  ],
+  "question": "Can the delivery of shares or cash from an NVIDIA equity award be postponed after it is exercised, vests or settles, and what rules govern that?",
+  "answer": "Yes. To the extent the law permits, the Board in its sole discretion may defer delivery of stock or payment of cash on exercise, vesting or settlement of all or part of an award and may set up programs for participants to make deferral elections. Deferrals must be made in accordance with Section 409A of the Internal Revenue Code, and the Board may decide when and in what annual percentages participants receive payments, including lump sums, after their service ends.",
+  "points": [
+   "The Board, in its sole discretion and to the extent permitted by law, may defer delivery of stock or payment of cash under an award.",
+   "The Board may establish programs and procedures for participants to make deferral elections.",
+   "Deferrals by participants must be made in accordance with Section 409A of the Code.",
+   "The Board may determine when and in what annual percentages participants receive payments, including lump sum payments, after termination of service."
+  ]
+ },
+ {
+  "n": 258,
+  "pages": [
+   56
+  ],
+  "question": "Can NVIDIA take back compensation already granted under its equity incentive plan?",
+  "answer": "Yes. All awards under the plan are subject to recoupment under any clawback policy the company must adopt under the listing standards of an exchange where its securities are listed, or as otherwise required by the Dodd-Frank Act or other applicable law. The Board may also put further clawback, recovery or recoupment terms in an award agreement, including a right to reacquire previously acquired shares or other cash or property when Cause occurs.",
+  "points": [
+   "All awards under the plan are subject to recoupment under any clawback policy the company is required to adopt under stock exchange listing standards, the Dodd-Frank Act or other applicable law.",
+   "The Board may impose additional clawback, recovery or recoupment provisions in an award agreement.",
+   "Such provisions may include a right to reacquire previously acquired shares or other cash or property upon the occurrence of Cause."
+  ]
+ },
+ {
+  "n": 259,
+  "pages": [
+   56
+  ],
+  "question": "If NVIDIA were acquired or merged in a corporate transaction, could the buyer take over the outstanding stock awards under the equity incentive plan?",
+  "answer": "Yes. Unless the award agreement says otherwise, the surviving or acquiring corporation (or its parent) may assume or continue any or all outstanding stock awards or substitute similar awards, including awards to acquire the same consideration paid to NVIDIA's stockholders, and may do so for only a portion of an award. NVIDIA may also assign its reacquisition or repurchase rights over shares issued under awards to the successor or its parent.",
+  "points": [
+   "The surviving or acquiring corporation (or its parent) may assume or continue any or all outstanding stock awards or substitute similar stock awards.",
+   "It may choose to assume, continue or substitute only a portion of a stock award.",
+   "The company's reacquisition or repurchase rights may be assigned to the successor or its parent.",
+   "This applies except as otherwise stated in the stock award agreement."
+  ]
+ }
+]

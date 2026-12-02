@@ -1,0 +1,20 @@
+Place s103
+Page 8 of the document; page image: pages/p008.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+861 
+Prepaid expenses and other assets
+(12)
+(592)
+Accounts payable
+801 
+789 
+Accrued and other current liabilities
+3,314 
+2,675 
+Other long-term liabilities
+584 
+236 
+Net cash provided by operating activities

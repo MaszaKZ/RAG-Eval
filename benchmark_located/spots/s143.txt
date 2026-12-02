@@ -1,0 +1,20 @@
+Place s143
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+fair value of these non-designated contracts was recorded in other income or expense and offsets the change in fair value of the hedged foreign currency
+denominated monetary assets and liabilities, which was also recorded in other income or expense.
+The table below presents the notional value of our foreign currency contracts outstanding:
+Jul 28, 2024
+Jan 28, 2024
+(In millions)
+Designated as cash flow hedges
+$
+1,278 
+$
+1,168 
+Non-designated hedges
+$
+894 

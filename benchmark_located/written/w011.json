@@ -1,0 +1,14 @@
+{
+  "question": "What drove NVIDIA's revenue growth in the quarter ended July 28, 2024, and how concentrated was that revenue by market, region and customer?",
+  "answer": "Revenue grew to $30,040 million from $13,507 million, and management attributes the growth to data center compute platforms and networking for accelerated computing and AI, with Hopper architecture demand strong and Blackwell production due to ramp from the fourth quarter. Data Center revenue was $26,272 million, up from $10,323 million, made up of $22,604 million of Compute and $3,668 million of Networking; the other markets were much smaller: Gaming $2,880 million, Professional Visualization $454 million, Automotive $346 million and OEM and Other $88 million. By billing location the United States accounted for $13,022 million (up from $6,043 million), then Taiwan $5,740 million, Singapore $5,622 million and China including Hong Kong $3,667 million. Revenue was also concentrated in a few direct customers: Customer A was 14% of the quarter's revenue, Customers B and C 11% each and Customer D 10%, all primarily in Compute & Networking.",
+  "points": [
+    {"text": "Data Center revenue was $26,272 million, the great majority of the quarter's $30,040 million total.", "required": true},
+    {"text": "Data Center revenue rose from $10,323 million a year earlier, accounting for most of the growth.", "required": true},
+    {"text": "Within Data Center, Compute was $22,604 million and Networking $3,668 million.", "required": false},
+    {"text": "Gaming was the next largest market at $2,880 million.", "required": false},
+    {"text": "The United States was the largest region by billing location at $13,022 million.", "required": true},
+    {"text": "Four direct customers each made up 10% or more of quarterly revenue, led by Customer A at 14%.", "required": true},
+    {"text": "Management says growth was driven by data center compute and networking for accelerated computing and AI, with strong Hopper demand.", "required": false}
+  ],
+  "anchors": ["26,272", "10,323", "22,604", "2,880", "13,022", "Customer A", "Hopper architecture demand is strong"]
+}

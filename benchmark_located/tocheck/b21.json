@@ -1,0 +1,134 @@
+[
+ {
+  "n": 200,
+  "pages": [
+   25
+  ],
+  "question": "How often does NVIDIA now aim to bring out a new Data Center GPU architecture, and what problems does it say this faster pace could cause?",
+  "answer": "NVIDIA seeks to complete a new GPU computing architecture each year. It says the more frequent transitions and larger number of products may magnify the challenge of managing supply and demand and create revenue volatility, could cause quality or production issues that raise inventory provisions, warranty or other costs or delay products, and may lead customers to delay buying existing products.",
+  "points": [
+   "NVIDIA seeks to complete a new GPU computing architecture each year for the Data Center.",
+   "The increased frequency of transitions may magnify the challenges of managing supply and demand, which may create volatility in revenue.",
+   "The frequency and complexity of new products could result in quality or production issues that increase inventory provisions, warranty or other costs, or result in product delays.",
+   "Customers may delay purchasing existing products or may not adopt new products as fast as forecasted."
+  ]
+ },
+ {
+  "n": 201,
+  "pages": [
+   26
+  ],
+  "question": "How many employees does NVIDIA have in the region affected by the conflict in and around Israel, and has the conflict had a significant effect on its business so far?",
+  "answer": "NVIDIA has approximately 4,000 employees in the region, who primarily support its networking products. It has not experienced significant impact or expense to its business, and its networking supply chain has not been significantly affected, though a prolonged conflict could affect future product development, operations and revenue.",
+  "points": [
+   "NVIDIA has approximately 4,000 employees in the region.",
+   "NVIDIA has not experienced significant impact or expense to its business from the conflict.",
+   "The employees primarily support research and development, operations, and sales and marketing of networking products.",
+   "A substantial number of employees in the region have been called up for active military duty, which may disrupt product development or operations.",
+   "If the conflict is further extended, it could impact future product development, operations and revenue."
+  ]
+ },
+ {
+  "n": 202,
+  "pages": [
+   26
+  ],
+  "question": "How did NVIDIA's total revenue in the second quarter of fiscal year 2025 compare with the quarter immediately before it?",
+  "answer": "Revenue was $30,040 million in the quarter ended July 28, 2024, up 15% from $26,044 million in the quarter ended April 28, 2024.",
+  "points": [
+   "Revenue for the three months ended July 28, 2024 was $30,040 million.",
+   "Revenue for the three months ended April 28, 2024 was $26,044 million.",
+   "Revenue rose 15% quarter over quarter.",
+   "Revenue in the year-earlier quarter ended July 30, 2023 was $13,507 million."
+  ]
+ },
+ {
+  "n": 203,
+  "pages": [
+   26
+  ],
+  "question": "What were NVIDIA's operating expenses in the quarter ended July 28, 2024, and how fast did they grow from the previous quarter and from a year earlier?",
+  "answer": "Operating expenses were $3,932 million, up 12% from $3,497 million in the prior quarter and up 48% from $2,662 million a year earlier.",
+  "points": [
+   "Operating expenses for the three months ended July 28, 2024 were $3,932 million.",
+   "Operating expenses rose 12% from $3,497 million in the quarter ended April 28, 2024.",
+   "Operating expenses rose 48% from $2,662 million in the quarter ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 204,
+  "pages": [
+   26
+  ],
+  "question": "How much net income did NVIDIA earn in the quarter ended July 28, 2024, and how did that compare with the previous quarter and the same quarter a year earlier?",
+  "answer": "Net income was $16,599 million, up 12% from $14,881 million in the prior quarter and up 168% from $6,188 million a year earlier.",
+  "points": [
+   "Net income for the quarter ended July 28, 2024 was $16,599 million (about $16.6 billion).",
+   "That was up 12% from $14,881 million in the quarter ended April 28, 2024.",
+   "That was up 168% from $6,188 million in the quarter ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 205,
+  "pages": [
+   26
+  ],
+  "question": "In the second quarter of fiscal 2025, what share of NVIDIA's Data Center revenue came from cloud service providers, and what share came from consumer internet and enterprise companies?",
+  "answer": "Cloud service providers accounted for roughly 45% of Data Center revenue, and more than 50% came from consumer internet and enterprise companies.",
+  "points": [
+   "Cloud service providers represented roughly 45% of Data Center revenue.",
+   "More than 50% of Data Center revenue came from consumer internet and enterprise companies."
+  ]
+ },
+ {
+  "n": 206,
+  "pages": [
+   27
+  ],
+  "question": "Why did NVIDIA's gross margin fall in the second quarter of fiscal 2025 compared with the quarter before?",
+  "answer": "The sequential decline was primarily driven by inventory provisions for low-yielding Blackwell material and a higher mix of new products within Data Center.",
+  "points": [
+   "The sequential gross margin decrease was driven by inventory provisions for low-yielding Blackwell material.",
+   "A higher mix of new products within Data Center also contributed to the sequential decrease."
+  ]
+ },
+ {
+  "n": 207,
+  "pages": [
+   27
+  ],
+  "question": "What was NVIDIA's Professional Visualization revenue in the second quarter of fiscal 2025, and how fast was it growing?",
+  "answer": "Professional Visualization revenue was $454 million, up 6% from the previous quarter and up 20% from a year ago.",
+  "points": [
+   "Professional Visualization revenue for the second quarter of fiscal year 2025 was $454 million.",
+   "It was up 6% from the previous quarter.",
+   "It was up 20% from a year ago."
+  ]
+ },
+ {
+  "n": 208,
+  "pages": [
+   28
+  ],
+  "question": "What fraction of NVIDIA's revenue was consumed by cost of revenue in the quarter ended July 28, 2024, compared with the same quarter a year earlier?",
+  "answer": "Cost of revenue was 24.9% of revenue in the quarter ended July 28, 2024, down from 29.9% in the quarter ended July 30, 2023.",
+  "points": [
+   "Cost of revenue was 24.9% of revenue in the three months ended July 28, 2024.",
+   "Cost of revenue was 29.9% of revenue in the three months ended July 30, 2023."
+  ]
+ },
+ {
+  "n": 209,
+  "pages": [
+   28
+  ],
+  "question": "As a percentage of revenue, how much did NVIDIA spend on research and development in the second quarter and first half of fiscal 2025, versus the same periods of fiscal 2024?",
+  "answer": "R&D was 10.3% of revenue in the second quarter of fiscal 2025 (15.1% a year earlier) and 10.4% in the first half (18.9% a year earlier).",
+  "points": [
+   "Research and development was 10.3% of revenue in the three months ended July 28, 2024.",
+   "Research and development was 15.1% of revenue in the three months ended July 30, 2023.",
+   "Research and development was 10.4% of revenue in the six months ended July 28, 2024.",
+   "Research and development was 18.9% of revenue in the six months ended July 30, 2023."
+  ]
+ }
+]

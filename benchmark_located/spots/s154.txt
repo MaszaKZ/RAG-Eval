@@ -1,0 +1,20 @@
+Place s154
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+(2,164)
+$
+(1,576)
+Unallocated cost of revenue and operating expenses
+(280)
+(163)
+(508)
+(317)
+Acquisition-related and other costs
+(144)
+(137)
+(286)
+(311)

@@ -1,0 +1,20 @@
+Place s203
+Page 44 of the document; page image: pages/p044.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(d) Purpose. The Company, by means of the Plan, seeks to secure and retain the services of the group of persons eligible to receive
+Awards as set forth in Section 1(b), to provide incentives for such persons to exert maximum efforts for the success of the Company and any
+Affiliate, and to provide a means by which such eligible recipients may be given an opportunity to benefit from increases in value of the Common
+Stock through the granting of Stock Awards.
+(e) Section 162(m) Transition Relief. Notwithstanding anything in the Plan to the contrary, any reference in the Plan to “performance-
+based compensation” under Section 162(m) of the Code will only apply to any Award that is intended, and is eligible, to qualify as such pursuant
+to the transition relief provided by the Tax Cuts and Jobs Act (the “TCJA”) for remuneration provided by a written binding contract which was in
+effect on November 2, 2017 and which was not subsequently materially modified, as determined by the Board, in its sole discretion, in
+accordance with the TCJA and any applicable guidance, rulings or regulations issued by any governmental authority.
+2.
+Administration.
+(a) Administration by Board. The Board will administer the Plan unless and until the Board delegates administration of the Plan to a
+Committee or Committees, as provided in Section 2(c).
+(b) Powers of Board. The Board will have the power, subject to, and within the limitations of, the express provisions of the Plan:

@@ -9,3 +9,4 @@ results/_*.txt
 tools/
 results_v3/logs/
 benchmark_located/pages/
+data_other/*/chroma/

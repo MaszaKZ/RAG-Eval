@@ -1,0 +1,20 @@
+Place s227
+Page 62 of the document; page image: pages/p062.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(iii)
+In the absence of such markets for the Common Stock, the Fair Market Value will be determined by the Board in good faith and
+in a manner that complies with Sections 409A and 422 of the Code.
+(y) “Full Value Award” means a Stock Award that is not an Option with respect to which the exercise or strike price is at least 100% of the
+Fair Market Value on the date of grant or a Stock Appreciation Right with respect to which the exercise or strike price is at least 100% of the Fair
+Market Value on the date of grant.
+(z) “Incentive Stock Option” means an option that is intended to be, and qualifies as, an “incentive stock option” within the meaning of
+Section 422 of the Code and the regulations promulgated thereunder.
+(aa) “Non-Employee Director” means a Director who either (i) is not a current employee or officer of the Company or an Affiliate, does not
+receive compensation, either directly or indirectly, from the Company or an Affiliate for services rendered as a consultant or in any capacity other
+than as a Director (except for an amount as to which disclosure would not be required under Item 404(a) of Regulation S-K promulgated
+pursuant to the Securities Act (“Regulation S-K”)), does not possess an interest in any other transaction for which disclosure would be required
+under Item 404(a) of Regulation S-K, and is not engaged in a business relationship for which disclosure would be required pursuant to
+Item 404(b) of Regulation S-K; or (ii) is otherwise considered a “non-employee director” for purposes of Rule 16b-3.

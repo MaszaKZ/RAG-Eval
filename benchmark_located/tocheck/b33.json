@@ -1,0 +1,40 @@
+[
+ {
+  "n": 320,
+  "pages": [
+   75,
+   76,
+   77
+  ],
+  "question": "Under the definitions of NVIDIA's Employee Stock Purchase Plan, who counts as an employee and a participant and which companies' staff can be covered, and how are the timing of an offering and the price of the stock defined?",
+  "answer": "An Employee is any person, including an officer or director, who is treated as an employee in the records of the company or a Related Corporation (including an affiliate); serving solely as a director or receiving a director's fee does not make someone an employee. An Eligible Employee is an employee who meets the eligibility requirements of both the offering documents and the plan, and a Participant is an eligible employee who holds an outstanding purchase right. A Related Corporation is any parent or subsidiary corporation of the company as defined in Sections 424(e) and 424(f) of the Code. An Offering is the grant of purchase rights to eligible employees, exercised automatically at the end of one or more Purchase Periods, on terms set out in an offering document approved by the Board; it begins on an Offering Date selected by the Board, and a Purchase Period generally begins on the offering date or the first Trading Day after a purchase date and ends on a Purchase Date, when shares are bought. A Trading Day is any day on which the exchanges or markets where the stock is listed, such as the NYSE or the Nasdaq Global Select Market, are open for trading. The Offering Date Price is the fair market value of a share on the participant's offering date, and Fair Market Value is the closing sales price on the exchange or market on the date of determination, or on the last preceding date with a quotation, or, where there is no such market, the value the Board determines in good faith.",
+  "points": [
+   "An employee is any person, including an officer or director, treated as an employee in the records of the company or a related corporation, but service solely as a director does not make someone an employee.",
+   "A participant is an eligible employee who holds an outstanding purchase right.",
+   "A related corporation is any parent or subsidiary corporation of the company as defined in Sections 424(e) and 424(f) of the Code.",
+   "An offering is a grant of purchase rights to eligible employees exercised automatically at the end of one or more purchase periods, each of which ends on a purchase date.",
+   "A trading day is any day on which the exchanges or markets where the common stock is listed, such as the NYSE or Nasdaq Global Select Market, are open for trading.",
+   "Fair market value is the closing sales price of the stock on its exchange or market on the date of determination, or on the last preceding date with a quotation, or a good-faith Board determination if there is no such market.",
+   "The offering date price is the fair market value of a share on the offering date applicable to the participant."
+  ]
+ },
+ {
+  "n": 321,
+  "pages": [
+   78,
+   79,
+   80
+  ],
+  "question": "What do NVIDIA's chief financial officer and chief executive officer personally certify about the quarterly report for the period ended July 28, 2024, and what is the legal standing of those certifications?",
+  "answer": "In Exhibit 31.2, Colette M. Kress, Executive Vice President and Chief Financial Officer, certifies that she has reviewed the Form 10-Q; that, based on her knowledge, it contains no untrue statement of a material fact or misleading omission and its financial statements fairly present in all material respects the company's financial condition, results of operations and cash flows; that she and the other certifying officer are responsible for disclosure controls and procedures and internal control over financial reporting, have designed and evaluated them and disclosed any material change in internal control during the quarter; and that they have disclosed to the auditors and audit committee all significant deficiencies and material weaknesses and any fraud, whether or not material, involving management or employees with a significant role in internal control. In Exhibits 32.1 and 32.2, Jen-Hsun Huang, President and Chief Executive Officer, and Ms. Kress each certify under Exchange Act Rule 13a-14(b) and 18 U.S.C. Section 1350 that, to the best of their knowledge, the report fully complies with Section 13(a) or 15(d) of the Exchange Act and that its information fairly presents, in all material respects, the company's financial condition and results of operations. All are dated August 28, 2024. The Section 1350 certifications accompany the Form 10-Q but are not deemed filed with the SEC and are not incorporated by reference into other filings; signed originals are retained by NVIDIA and furnished to the SEC on request.",
+  "points": [
+   "The CFO, Colette M. Kress, certifies that based on her knowledge the report contains no untrue statement of a material fact or misleading omission and that the financial statements fairly present the company's financial condition, results of operations and cash flows in all material respects.",
+   "She certifies that the certifying officers are responsible for, and have designed and evaluated, disclosure controls and procedures and internal control over financial reporting.",
+   "She certifies that significant deficiencies, material weaknesses and any fraud involving management or key internal-control employees have been disclosed to the auditors and the audit committee.",
+   "The CEO, Jen-Hsun Huang, and the CFO each certify under 18 U.S.C. Section 1350 that the report fully complies with Section 13(a) or 15(d) of the Exchange Act.",
+   "The Section 1350 certifications state that the information in the report fairly presents, in all material respects, the company's financial condition and results of operations.",
+   "The Section 1350 certifications are not deemed filed with the SEC and are not incorporated by reference into other filings.",
+   "The certifications are dated August 28, 2024."
+  ]
+ }
+]

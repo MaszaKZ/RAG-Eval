@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 169/367 [00:00<00:00, 1684.98it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2435.27it/s]
+1876 paragraphs, 227 chunks, tokens min/median/max = 215/333/500
+stored 227 vectors in collection chunks_layout_ctx_300_500
+134 outline entries

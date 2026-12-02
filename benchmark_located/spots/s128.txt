@@ -1,0 +1,20 @@
+Place s128
+Page 14 of the document; page image: pages/p014.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+419 
+$
+— 
+Debt securities issued by the U.S. Treasury
+Level 2
+$
+14,083 
+$
+9,524 
+Corporate debt securities
+Level 2
+$
+12,024 
+$

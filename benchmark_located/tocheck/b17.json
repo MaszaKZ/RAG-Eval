@@ -1,0 +1,138 @@
+[
+ {
+  "n": 160,
+  "pages": [
+   13
+  ],
+  "question": "At July 28, 2024, what was the fair value of NVIDIA's U.S. government agency debt that had been sitting at an unrealized loss for under a year, how big was that loss, and what was the fair value of agency debt in a loss position for a year or more?",
+  "answer": "U.S. government agency debt in a loss position for less than 12 months had a fair value of $4,031 million with a gross unrealized loss of $8 million; agency debt in a loss position for 12 months or greater had a fair value of $857 million.",
+  "points": [
+   "U.S. government agency debt securities in a continuous loss position for less than 12 months had an estimated fair value of $4,031 million at July 28, 2024.",
+   "The gross unrealized loss on those securities was $8 million.",
+   "U.S. government agency debt securities in a loss position for 12 months or greater had an estimated fair value of $857 million."
+  ]
+ },
+ {
+  "n": 161,
+  "pages": [
+   13
+  ],
+  "question": "In total, what was the fair value of NVIDIA's debt securities that were in an unrealized loss position at July 28, 2024, and how did it break down between those underwater for less than a year and those underwater for a year or longer?",
+  "answer": "Debt securities in an unrealized loss position had a total fair value of $9,781 million: $8,411 million in a loss position for less than 12 months (gross unrealized loss $14 million) and $1,370 million for 12 months or greater (gross unrealized loss $5 million).",
+  "points": [
+   "The total estimated fair value of debt securities in an unrealized loss position at July 28, 2024 was $9,781 million.",
+   "$8,411 million had been in a loss position for less than 12 months.",
+   "$1,370 million had been in a loss position for 12 months or greater.",
+   "Gross unrealized losses were $14 million for the under-12-month group and $5 million for the 12-months-or-greater group."
+  ]
+ },
+ {
+  "n": 162,
+  "pages": [
+   13
+  ],
+  "question": "At the end of fiscal year 2024 (January 28, 2024), how much of NVIDIA's U.S. Treasury debt holdings that were sitting at an unrealized loss had been in that position for under a year, and how much for a year or longer?",
+  "answer": "U.S. Treasury securities with a fair value of $3,343 million had been in a loss position for less than 12 months (gross unrealized loss $5 million), and $1,078 million for 12 months or greater (gross unrealized loss $5 million), for a total of $4,421 million with a $10 million gross unrealized loss.",
+  "points": [
+   "U.S. Treasury securities in a loss position for less than 12 months had an estimated fair value of $3,343 million.",
+   "U.S. Treasury securities in a loss position for 12 months or greater had an estimated fair value of $1,078 million.",
+   "The gross unrealized loss was $5 million in each of the two time bands.",
+   "In total these securities had a fair value of $4,421 million and a gross unrealized loss of $10 million."
+  ]
+ },
+ {
+  "n": 163,
+  "pages": [
+   13
+  ],
+  "question": "As of January 28, 2024, what was the fair value of NVIDIA's corporate bonds that were carrying unrealized losses, and how was it split between those under water for less than a year and those for a year or more?",
+  "answer": "Corporate debt securities in an unrealized loss position had a total fair value of $1,924 million (gross unrealized loss $5 million): $1,306 million in a loss position for less than 12 months (loss $3 million) and $618 million for 12 months or greater (loss $2 million).",
+  "points": [
+   "Corporate debt securities in a loss position had a total estimated fair value of $1,924 million at January 28, 2024.",
+   "$1,306 million of that had been in a loss position for less than 12 months.",
+   "$618 million of that had been in a loss position for 12 months or greater.",
+   "The total gross unrealized loss on these securities was $5 million ($3 million and $2 million for the two bands)."
+  ]
+ },
+ {
+  "n": 164,
+  "pages": [
+   13
+  ],
+  "question": "Across all of NVIDIA's debt investments that were in an unrealized loss position at January 28, 2024, what was the combined fair value and the combined gross unrealized loss, and how much of each related to positions held at a loss for at least 12 months?",
+  "answer": "In total, $7,015 million of fair value with a gross unrealized loss of $16 million; of that, $1,696 million of fair value and $7 million of loss related to securities in a loss position for 12 months or greater (the rest, $5,319 million and $9 million, for less than 12 months).",
+  "points": [
+   "The total estimated fair value of debt securities in a loss position at January 28, 2024 was $7,015 million.",
+   "The total gross unrealized loss was $16 million.",
+   "Securities in a loss position for 12 months or greater had a fair value of $1,696 million and a gross unrealized loss of $7 million.",
+   "Securities in a loss position for less than 12 months had a fair value of $5,319 million and a gross unrealized loss of $9 million."
+  ]
+ },
+ {
+  "n": 165,
+  "pages": [
+   14
+  ],
+  "question": "How much of NVIDIA's debt securities portfolio at July 28, 2024 was due to mature within one year?",
+  "answer": "Debt securities maturing in less than one year had an amortized cost of $15,535 million and an estimated fair value of $15,532 million at July 28, 2024.",
+  "points": [
+   "Debt securities with a contractual maturity of less than one year had an estimated fair value of $15,532 million at July 28, 2024.",
+   "Their amortized cost was $15,535 million.",
+   "The figures cover debt securities included in cash equivalents and marketable securities."
+  ]
+ },
+ {
+  "n": 166,
+  "pages": [
+   14
+  ],
+  "question": "On what basis does NVIDIA work out the fair values of its financial assets and liabilities, and how often does it revisit how they are classified?",
+  "answer": "Fair values are determined using quoted market prices of identical assets or market prices of similar assets from active markets, and the fair value classification is reviewed on a quarterly basis.",
+  "points": [
+   "Fair values are determined using quoted market prices of identical assets or market prices of similar assets from active markets.",
+   "NVIDIA reviews fair value classification on a quarterly basis."
+  ]
+ },
+ {
+  "n": 167,
+  "pages": [
+   14
+  ],
+  "question": "What was the fair value of the U.S. Treasury securities NVIDIA held at July 28, 2024, how did that compare with January 28, 2024, and which fair value hierarchy level are they priced under?",
+  "answer": "$14,083 million at July 28, 2024, up from $9,524 million at January 28, 2024; they are classified as Level 2.",
+  "points": [
+   "Debt securities issued by the U.S. Treasury had a fair value of $14,083 million at July 28, 2024.",
+   "Their fair value was $9,524 million at January 28, 2024.",
+   "They are in the Level 2 pricing category."
+  ]
+ },
+ {
+  "n": 168,
+  "pages": [
+   14
+  ],
+  "question": "How much did NVIDIA hold in certificates of deposit and in foreign government bonds at July 28, 2024, compared with the start of the fiscal year?",
+  "answer": "Certificates of deposit were $141 million at July 28, 2024, down from $510 million at January 28, 2024; foreign government bonds were nil at July 28, 2024, down from $174 million. Both are Level 2.",
+  "points": [
+   "Certificates of deposit had a fair value of $141 million at July 28, 2024.",
+   "Certificates of deposit had a fair value of $510 million at January 28, 2024.",
+   "NVIDIA held no foreign government bonds at July 28, 2024.",
+   "Foreign government bonds had a fair value of $174 million at January 28, 2024.",
+   "Both categories are priced as Level 2."
+  ]
+ },
+ {
+  "n": 169,
+  "pages": [
+   14
+  ],
+  "question": "What was the fair value of NVIDIA's notes maturing in 2026 at July 28, 2024, and what happened to the fair value shown for its notes that were due in 2024?",
+  "answer": "The 3.20% Notes Due 2026 had a fair value of $973 million at July 28, 2024 ($970 million at January 28, 2024), Level 2. The 0.584% Notes Due 2024 showed no fair value at July 28, 2024, versus $1,228 million at January 28, 2024.",
+  "points": [
+   "The 3.20% Notes Due 2026 had a fair value of $973 million at July 28, 2024.",
+   "The 0.584% Notes Due 2024 had no fair value balance at July 28, 2024, compared with $1,228 million at January 28, 2024.",
+   "The 3.20% Notes Due 2026 had a fair value of $970 million at January 28, 2024.",
+   "The notes are classified as Level 2."
+  ]
+ }
+]

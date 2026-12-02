@@ -1,0 +1,14 @@
+{
+  "question": "Where did NVIDIA's revenue and operating income for the quarter ended July 28, 2024 come from, by business segment, by geography and by major customer?",
+  "answer": "By segment, Compute & Networking produced $26,446 million of the $30,040 million revenue and $18,848 million of operating income, while Graphics produced $3,594 million of revenue and $1,369 million of operating income. The \"All Other\" category, which carries no revenue, was a $1,575 million operating loss, mostly stock-based compensation of $1,154 million, bringing consolidated operating income to $18,642 million. By geography, measured by the billing location of the customer, the United States was largest at $13,022 million, followed by Taiwan ($5,740 million), Singapore ($5,622 million, though most of those shipments went elsewhere), China including Hong Kong ($3,667 million) and other countries ($1,989 million). Four direct customers each represented 10% or more of quarterly revenue (Customer A 14%, Customers B and C 11% each, Customer D 10%), all primarily attributable to Compute & Networking.",
+  "points": [
+    {"text": "Compute & Networking generated $26,446 million of the quarter's $30,040 million revenue.", "required": true},
+    {"text": "Compute & Networking operating income was $18,848 million.", "required": false},
+    {"text": "Graphics generated $3,594 million of revenue and $1,369 million of operating income.", "required": true},
+    {"text": "The \"All Other\" category was an operating loss of $1,575 million, mainly stock-based compensation expense.", "required": false},
+    {"text": "The United States was the largest geography at $13,022 million of revenue.", "required": true},
+    {"text": "Singapore revenue was $5,622 million, but geography is based on the customer's billing location and most of those shipments went elsewhere.", "required": false},
+    {"text": "Four direct customers each accounted for 10% or more of quarterly revenue, the largest (Customer A) at 14%, all primarily in Compute & Networking.", "required": true}
+  ],
+  "anchors": ["26,446", "18,848", "3,594", "(1,575)", "13,022", "5,622", "billing location of the customer", "Customer A"]
+}

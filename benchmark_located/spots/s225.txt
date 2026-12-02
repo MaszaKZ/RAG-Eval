@@ -1,0 +1,20 @@
+Place s225
+Page 61 of the document; page image: pages/p061.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+the consummation of a merger, consolidation or similar transaction following which the Company is the surviving corporation but
+the shares of Common Stock outstanding immediately preceding the merger, consolidation or similar transaction are converted or exchanged by
+virtue of the merger, consolidation or similar transaction into other property, whether in the form of securities, cash or otherwise.
+To the extent required for compliance with Section 409A of the Code, in no event will an event be deemed a Corporate Transaction if such
+transaction is not also a “change in the ownership or effective control of” the Company or “a change in the ownership of a substantial portion of
+the assets of” the Company as determined under Treasury Regulation Section 1.409A-3(i)(5) (without regard to any alternative definition
+thereunder).
+(o) “Covered Employee” will have the meaning provided in Section 162(m)(3) of the Code and the regulations promulgated thereunder.
+(p) “Director” means a member of the Board.
+(q) “Directors’ Plan” means the Company’s 1998 Non-Employee Directors’ Stock Option Plan.
+(r)
+“Disability” means, with respect to a Participant, the inability of such Participant to engage in any substantial gainful activity by reason
+of any medically determinable physical or mental impairment which can be expected to result in death or that has lasted or can be expected to
+last for a continuous period of not less than twelve (12) months, as provided in Section 22(e)(3) and 409A(a)(2)(c)(i) of the Code, and will be

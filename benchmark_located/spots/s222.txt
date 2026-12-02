@@ -1,0 +1,20 @@
+Place s222
+Page 58 of the document; page image: pages/p058.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(a) “Affiliate” means, at the time of determination, any “parent” or “subsidiary” of the Company as such terms are defined in Rule 405 of the
+Securities Act. The Board will have the authority to determine the time or times at which “parent” or “subsidiary” status is determined within the
+foregoing definition.
+(b) “Award” means a Stock Award or a Performance Cash Award.
+(c) “Award Agreement” means a written agreement between the Company and a Participant evidencing the terms and conditions of an
+Award.
+(d) “Board” means the Board of Directors of the Company.
+(e) “Capitalization Adjustment” means any change that is made in, or other events that occur with respect to, the Common Stock subject
+to the Plan or subject to any Stock Award after the Effective Date without the receipt of consideration by the Company through merger,
+consolidation, reorganization, recapitalization, reincorporation, stock dividend, dividend in property other than cash, stock split, liquidating
+dividend, combination of shares, exchange of shares, change in corporate structure or any similar equity restructuring transaction, as that term is
+used in Financial Accounting Standards Board Accounting Standards Codification Topic 718 (or any successor thereto). Notwithstanding the
+foregoing, the conversion of any convertible securities of the Company will not be treated as a Capitalization Adjustment.
+(f)

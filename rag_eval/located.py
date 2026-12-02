@@ -22,7 +22,14 @@ A small probe set (questions the document does not answer, and questions that
 assume something it contradicts) is written at every fourth place and reported
 on its own.
 
+A second round adds more places (so that differences between systems can be
+told apart) and "wide" questions: a run of consecutive pages is drawn, and the
+writer asks what a reader would want from those pages as a whole, with anchors
+from several places in them. Retrieval on a wide question is the share of its
+anchors that were read.
+
   python -m rag_eval.located spots      # freeze the system, draw the places, write the briefs
+  python -m rag_eval.located more       # second round: more places and wide spans
   python -m rag_eval.located tocheck    # after the writers: anchors on the page, batches for checking
   python -m rag_eval.located assemble   # after the checkers: items.jsonl
   python -m rag_eval.located retrieval TAG RETRIEVER   # anchors found in what a run retrieved
@@ -120,6 +127,125 @@ Write one file per batch, `checked/<batch id>.json`, in the same folder as the
 "absent_ok": true, "premise_ok": true, "valid": true, "note": ""}}]}}
 """
 
+WIDE_BRIEF = """# Writing wide questions
+
+You are writing questions to test a system that answers questions about {doc}.
+You have been given some span files. Each names a run of consecutive pages and
+points to images of them. Look at the images: read the pages as printed.
+
+Read this brief, your span files and their page images, and nothing else in
+the repository. Other files would show you the system being tested.
+
+For each span, write the question a reader of this document would bring to
+those pages as a whole: something the pages deal with at length, whose full
+answer has to be gathered from several places across them and could not be
+given from any one paragraph or table row. The reader has not seen the pages,
+so the question must stand on its own and use a reader's words. Do not aim for
+any particular kind of question: write what these pages are for.
+
+Give:
+- "question";
+- "answer": the correct answer in full, as briefly as that allows;
+- "points": 4 to 8 things a correct answer must say, each one sentence that
+  can be checked on its own, with "required" true when no correct answer could
+  leave it out (at least 3 required);
+- "anchors": 4 to 8 strings copied exactly from the pages, each a single figure
+  as printed or a phrase of at most six words from one line, taken from the
+  different places the answer comes from, at least one for every point.
+
+Write one file per span, `written/<span id>.json`, in the same folder as the
+`spots` folder, as JSON:
+
+{{"question": "...", "answer": "...", "points": [{{"text": "...", "required": true}}],
+"anchors": ["..."]}}
+"""
+
+MORE = {"body": 120, "exhibits": 60}   # second round of places
+WIDE = {"body": 24, "exhibits": 16}    # runs of consecutive pages
+WIDE_PAGES = 3
+
+
+def more(seed=8):
+    """Second round. Places already drawn are left alone; new regions do not overlap them."""
+    import pymupdf
+    pages = _pages()
+    index = json.loads((DIR / "spots.json").read_text(encoding="utf-8"))
+    lines_of = {n: [x for x in t.split("\n") if x.strip()] for n, t in enumerate(pages, 1)}
+    taken = []  # (page, first, last) of every region drawn so far
+    for sid, info in index.items():
+        region = (DIR / "spots" / f"{sid}.txt").read_text(encoding="utf-8").split("\n\n", 2)[-1].strip().split("\n")
+        lines = lines_of[info["page"]]
+        first = next((a for a in range(len(lines)) if lines[a:a + len(region)] == region), None)
+        if first is not None:
+            taken.append((info["page"], first, first + len(region)))
+    rng = random.Random(seed)
+    new, k = [], len(index)
+    for stratum, n in MORE.items():
+        nos = [p for p in lines_of if (p >= EXHIBITS_FROM) == (stratum == "exhibits")]
+        weights = [len(pages[p - 1]) for p in nos]
+        got, tries = [], 0
+        while len(got) < n and tries < 20000:
+            tries += 1
+            page = rng.choices(nos, weights)[0]
+            lines = lines_of[page]
+            if len(lines) < 4:
+                continue
+            first = max(0, min(rng.randrange(len(lines)) - REGION_LINES // 2, len(lines) - REGION_LINES))
+            last = min(len(lines), first + REGION_LINES)
+            if any(p == page and first < b and a < last for p, a, b in taken + got):
+                continue
+            got.append((page, first, last))
+        rng.shuffle(got)
+        new += [(stratum, p, a, b, "dev" if i < len(got) // 2 else "test") for i, (p, a, b) in enumerate(got)]
+    wide = []
+    for stratum, n in WIDE.items():
+        nos = [p for p in lines_of if (p >= EXHIBITS_FROM) == (stratum == "exhibits")]
+        starts = [p for p in nos if p + WIDE_PAGES - 1 in nos]
+        got = []
+        for p in rng.sample(starts, len(starts)):
+            if len(got) < n and all(abs(p - q) >= 2 for q in got):  # spans may share at most one page
+                got.append(p)
+        wide += [(stratum, p, "dev" if i < len(got) // 2 else "test") for i, p in enumerate(got)]
+    with pymupdf.open(config.PDF_PATH) as doc:
+        def image(page):
+            path = DIR / "pages" / f"p{page:03d}.png"
+            if not path.exists():
+                doc[page - 1].get_pixmap(dpi=110).save(path)
+
+        (DIR / "pages").mkdir(exist_ok=True)
+        for stratum, page, first, last, split in sorted(new, key=lambda x: (x[1], x[2])):
+            k += 1
+            sid = f"s{k:03d}"
+            image(page)
+            index[sid] = {"stratum": stratum, "page": page, "split": split, "probes": False, "round": 2}
+            (DIR / "spots" / f"{sid}.txt").write_text(
+                f"Place {sid}\nPage {page} of the document; page image: pages/p{page:03d}.png\n"
+                f"Probes: no\n\nThe region (text as stored in the PDF; see the "
+                f"image for the layout):\n\n" + "\n".join(lines_of[page][first:last]) + "\n", encoding="utf-8")
+        for n, (stratum, page, split) in enumerate(sorted(wide, key=lambda x: x[1]), 1):
+            wid = f"w{n:03d}"
+            span = list(range(page, page + WIDE_PAGES))
+            for q in span:
+                image(q)
+            index[wid] = {"stratum": stratum, "page": page, "pages": span, "split": split, "probes": False,
+                          "round": 2, "wide": True}
+            (DIR / "spots" / f"{wid}.txt").write_text(
+                f"Span {wid}\nPages {span[0]} to {span[-1]} of the document; page images: "
+                + ", ".join(f"pages/p{q:03d}.png" for q in span) + "\n", encoding="utf-8")
+    (DIR / "wide_brief.md").write_text(WIDE_BRIEF.format(doc=config.DOC_DESCRIPTION), encoding="utf-8")
+    (DIR / "spots.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
+    protocol = json.loads((DIR / "protocol.json").read_text(encoding="utf-8"))
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=config.ROOT).stdout.strip()
+    protocol["round_2"] = {"written": time.strftime("%Y-%m-%d %H:%M:%S"), "seed": seed, "places": MORE,
+                           "wide_spans": WIDE, "wide_pages": WIDE_PAGES, "system_commit": commit,
+                           "rule": "Drawn and split before any of these questions existed. No change is made "
+                                   "to the system between scoring their dev half and their test half."}
+    (DIR / "protocol.json").write_text(json.dumps(protocol, indent=1), encoding="utf-8")
+    count = lambda rows, part: {s: sum(r[0] == s and r[-1] == part for r in rows) for s in MORE}  # noqa: E731
+    print("new places  dev", count(new, "dev"), "test", count(new, "test"))
+    print("wide spans  dev", count(wide, "dev"), "test", count(wide, "test"))
+
+
 def _norm(s):
     return re.sub(r"\s+", " ", s.replace(",", "").replace("$", " ").replace(" ", " ")).strip().lower()
 
@@ -198,34 +324,38 @@ def _written():
         if not path.exists():
             continue
         w = json.loads(path.read_text(encoding="utf-8"))
-        records = [{**w, "kind": "located", "qid": "q" + sid[1:]}]
+        records = [{**w, "kind": "located", "qid": ("q" if sid[0] == "s" else "v") + sid[1:]}]
+        where = " ".join(pages[q - 1] for q in info.get("pages") or [info["page"]])
         for p in w.get("probes") or []:
             if p.get("kind") in ("unanswerable", "wrong_assumption") and p.get("question"):
                 records.append({**p, "qid": "q" + sid[1:] + p["kind"][0]})
         for r in records:
             r.pop("probes", None)
             anchors = r.get("anchors") or []
-            r["anchors_ok"] = all(_norm(a) in pages[info["page"] - 1] for a in anchors) and \
+            r["anchors_ok"] = all(_norm(a) in where for a in anchors) and \
                 (bool(anchors) or r["kind"] == "unanswerable")
             out.append({**r, **info, "spot": sid})
     return out
 
 def tocheck(batch=10):
     raw = _written()
-    keep = [(n, r) for n, r in enumerate(raw) if r["anchors_ok"] and r.get("question")]
+    done = set()
+    for path in (DIR / "checked").glob("*.json"):
+        done |= {r.get("n") for r in json.loads(path.read_text(encoding="utf-8")).get("reviews") or []}
+    keep = [(n, r) for n, r in enumerate(raw) if r["anchors_ok"] and r.get("question") and n not in done]
     (DIR / "tocheck").mkdir(exist_ok=True)
-    for old in (DIR / "tocheck").glob("*.json"):
-        old.unlink()
+    first = len(list((DIR / "tocheck").glob("*.json")))  # earlier batches keep their names
     for b in range(0, len(keep), batch):
-        listing = [{"n": n, "page": r["page"], "question": r["question"],
+        listing = [{"n": n, "pages": r.get("pages") or [r["page"]], "question": r["question"],
                     **({"answer": r["answer"]} if r.get("answer") else {}),
                     "points": [p["text"] for p in r.get("points") or []],
                     **({"missing": r["missing"]} if r.get("missing") else {}),
                     **({"truth": r["truth"]} if r.get("truth") else {})} for n, r in keep[b:b + batch]]
-        (DIR / "tocheck" / f"b{b // batch + 1:02d}.json").write_text(
+        (DIR / "tocheck" / f"b{first + b // batch + 1:02d}.json").write_text(
             json.dumps(listing, ensure_ascii=False, indent=1), encoding="utf-8")
     bad = [r["qid"] for r in raw if not r["anchors_ok"]]
-    print(f"written {len(raw)}, anchors on the page {len(keep)}, batches {-(-len(keep) // batch)}; "
+    print(f"written {len(raw)}, already checked {len(done)}, to check {len(keep)} in batches "
+          f"b{first + 1:02d}-b{first + -(-len(keep) // batch):02d}; "
           f"anchors not found: {bad}")
 
 def assemble():
@@ -241,14 +371,15 @@ def assemble():
         points = [p for p in r.get("points") or [] if p.get("text")]
         kind = r["kind"]
         item = {"id": r["qid"], "source": "located", "question": r["question"],
-                "capability": r["stratum"] if kind == "located" else
+                "capability": (r["stratum"] + ("_wide" if r.get("wide") else "")) if kind == "located" else
                               "refuse" if kind == "unanswerable" else "false_premise",
                 "expected": "answer" if kind == "located" else
                             "refuse" if kind == "unanswerable" else "correct_premise",
                 "nuggets": [] if kind == "unanswerable" else [p["text"] for p in points],
                 "anchors": r.get("anchors") or [], "evidence_chunks": [], "wording": "original",
                 "stratum": r["stratum"], "page": r["page"], "spot": r["spot"], "split": r["split"],
-                "probe": kind != "located", "verified": bool(review.get("valid")), "review": review}
+                "probe": kind != "located", "wide": bool(r.get("wide")), "round": r.get("round", 1),
+                "verified": bool(review.get("valid")), "review": review}
         if points and kind != "unanswerable":
             item["required"] = [bool(p.get("required", True)) for p in points]
         if r.get("answer"):
@@ -264,7 +395,7 @@ def assemble():
     kept = [it for it in items if it["verified"]]
     print(f"written {len(items)}, kept {len(kept)}")
     for split in ("dev", "test"):
-        for name in ("body", "exhibits", "refuse", "false_premise"):
+        for name in ("body", "exhibits", "body_wide", "exhibits_wide", "refuse", "false_premise"):
             print(f"  {split:4s} {name:14s} {sum(it['split'] == split and it['capability'] == name for it in kept)}"
                   f" of {sum(it['split'] == split and it['capability'] == name for it in items)}")
     return items
@@ -276,8 +407,50 @@ def load(split=None, probes=None):
 
 def anchors_found(item, text):
     """Retrieval, scored by program: every anchor is in the text the system read."""
+    return bool(item["anchors"]) and anchor_share(item, text) == 1.0
+
+
+def anchor_share(item, text):
+    """The share of a question's anchors that are in the text the system read."""
     flat = _norm(text)
-    return bool(item["anchors"]) and all(_norm(a) in flat for a in item["anchors"])
+    return sum(_norm(a) in flat for a in item["anchors"]) / len(item["anchors"]) if item["anchors"] else 0.0
+
+
+def _body(text):
+    """A passage without the context line a system may have put in front of it."""
+    return text.split("\n", 1)[-1] if text.startswith("Context: ") else text
+
+
+def retrieve_only(split, retriever, k=config.DEFAULT_K, tag=""):
+    """Run only the retrieval step on every located question of a split and score it.
+    No answer is generated, so this costs embeddings (and a routing call, for 'routed')."""
+    from .bench import _parallel
+    from .ingest import load_chunks
+    from .retrieve import build, filter_by_threshold
+    by_id = {c.id: c for c in load_chunks()}
+    ret = build(retriever)
+
+    def one(it):
+        hits = ret.search(it["question"], k)
+        if ret.name == "dense":
+            hits = filter_by_threshold(hits, config.DEFAULT_THRESHOLD)
+        ids = [c for c, _ in hits]
+        text = "\n".join(_body(by_id[c].text) for c in ids)
+        return {"id": it["id"], "group": it["capability"], "passages": len(ids),
+                "share": anchor_share(it, text), "found": anchors_found(it, text)}
+
+    rows = _parallel(one, load(split, probes=False))
+    out = config.ROOT / "results_located"
+    out.mkdir(exist_ok=True)
+    with open(out / f"retrieval_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    for g in sorted({r["group"] for r in rows}):
+        sub_ = [r for r in rows if r["group"] == g]
+        print(f"{tag or retriever:12s} {g:14s} all anchors {sum(r['found'] for r in sub_):3d}/{len(sub_):<3d} "
+              f"mean share {sum(r['share'] for r in sub_) / len(sub_):.2f}  "
+              f"median passages {sorted(r['passages'] for r in sub_)[len(sub_) // 2]}")
+    return rows
 
 def retrieval(tag, retriever):
     """For a saved run (under the parser set in RAG_PARSER): were the anchors retrieved?"""
@@ -293,9 +466,9 @@ def retrieval(tag, retriever):
             continue
 
         # Anchors are looked for in the document's own words, not in an added context line.
-        text = "\n".join(by_id[c].text.split("\n", 1)[-1] if by_id[c].text.startswith("Context: ")
-                         else by_id[c].text for c in r["retrieved"] if c in by_id)
-        out[r["id"]] = {"found": anchors_found(it, text), "passages": len(r["retrieved"]),
+        text = "\n".join(_body(by_id[c].text) for c in r["retrieved"] if c in by_id)
+        out[r["id"]] = {"found": anchors_found(it, text), "share": anchor_share(it, text),
+                        "passages": len(r["retrieved"]),
                         "full": bool(cap._full(r, items))}
     return out
 
@@ -333,6 +506,11 @@ if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if cmd == "spots":
         spots()
+    elif cmd == "more":
+        more()
+    elif cmd == "retrieve":
+        retrieve_only(args[0], args[1], int(args[2]) if len(args) > 2 else config.DEFAULT_K,
+                      args[3] if len(args) > 3 else "")
     elif cmd == "tocheck":
         tocheck()
     elif cmd == "assemble":

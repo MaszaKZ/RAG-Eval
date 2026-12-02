@@ -1,0 +1,20 @@
+Place s230
+Page 65 of the document; page image: pages/p065.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(xx) “Securities Act” means the Securities Act of 1933, as amended.
+(yy) “Stock Appreciation Right” or “SAR” means a right to receive the appreciation on Common Stock that is granted pursuant to the terms
+and conditions of Section 5.
+(zz) “Stock Appreciation Right Agreement” means a written agreement between the Company and a holder of a Stock Appreciation Right
+evidencing the terms and conditions of a Stock Appreciation Right grant. Each Stock Appreciation Right Agreement will be subject to the terms
+and conditions of the Plan.
+(aaa) “Stock Award” means any right to receive Common Stock granted under the Plan, including an Option, a Restricted Stock Award, a
+Restricted Stock Unit Award, a Stock Appreciation Right, a Performance Stock Award, or any Other Stock Award.
+(bbb) “Stock Award Agreement” means a written agreement between the Company and a Participant evidencing the terms and conditions
+of a Stock Award grant. Each Stock Award Agreement will be subject to the terms and conditions of the Plan.
+(ccc) “Subsidiary” means, with respect to the Company, (i) any corporation of which more than fifty percent (50%) of the outstanding capital
+stock having ordinary voting power to elect a majority of the board of directors of such corporation (irrespective of whether, at the time, stock of
+any other class or classes of such corporation will have or might have voting power by reason of the happening of any contingency) is at the
+time, directly or indirectly, Owned by the Company, and (ii) any partnership, limited liability company or other entity in which the Company has a

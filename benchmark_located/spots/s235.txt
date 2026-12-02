@@ -1,0 +1,20 @@
+Place s235
+Page 68 of the document; page image: pages/p068.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+4.
+Grant of Purchase Rights; Offering.
+(a) The Board may from time to time grant or provide for the grant of Purchase Rights to Eligible Employees under an Offering on Offering
+Dates selected by the Board. Each Offering will be in such form and will contain such terms and conditions as the Board will deem appropriate,
+and with respect to the 423 Component will comply with the requirement of Section 423(b)(5) of the Code that all Employees granted Purchase
+Rights will have the same rights and privileges. The provisions of separate Offerings need not be identical, but each Offering will include (through
+incorporation of the provisions of this Plan by reference in the document comprising the Offering or otherwise) the period during which the
+Offering will be effective, which period will not exceed 27 months beginning with the Offering Date, and the substance of the provisions contained
+in Sections 5 through 8, inclusive.
+(b) If a Participant has more than one Purchase Right outstanding under the Plan, unless he or she otherwise indicates in forms delivered
+to the Company: (i) each form will apply to all of his or her Purchase Rights under the Plan; and (ii) a Purchase Right with a lower exercise price
+(or an earlier-granted Purchase Right, if different Purchase Rights have identical exercise prices) will be exercised to the fullest possible extent
+before a Purchase Right with a higher exercise price (or a later-granted Purchase Right if different Purchase Rights have identical exercise
+prices) will be exercised.

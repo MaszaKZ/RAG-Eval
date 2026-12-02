@@ -1,0 +1,20 @@
+Place s127
+Page 14 of the document; page image: pages/p014.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+25,684 
+$
+25,724 
+Note 7 - Fair Value of Financial Assets and Liabilities and Investments in Non-Affiliated Entities
+The fair values of our financial assets and liabilities are determined using quoted market prices of identical assets or market prices of similar assets from active
+markets. We review fair value classification on a quarterly basis.
+Pricing Category
+Fair Value at
+Jul 28, 2024
+Jan 28, 2024
+(In millions)
+Assets
+Cash equivalents and marketable securities:
+Money market funds

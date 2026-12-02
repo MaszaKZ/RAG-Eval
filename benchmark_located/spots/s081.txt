@@ -1,0 +1,20 @@
+Place s081
+Page 1 of the document; page image: pages/p001.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+Washington, D.C. 20549
+FORM 10-Q
+☒
+QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+For the quarterly period ended July 28, 2024
+OR
+☐
+TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934
+Commission file number: 0-23985
+NVIDIA CORPORATION
+(Exact name of registrant as specified in its charter)
+Delaware

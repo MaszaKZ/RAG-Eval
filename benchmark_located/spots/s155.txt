@@ -1,0 +1,20 @@
+Place s155
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+4 
+— 
+Total
+$
+(1,575)
+$
+(1,139)
+$
+(2,954)
+$
+(2,204)
+Revenue by geographic areas is based upon the billing location of the customer. The end customer and shipping location may be different from our customer’s
+billing location. For example, most shipments associated with Singapore revenue were to locations other than Singapore and shipments to Singapore were
+insignificant. Revenue by geographic areas was as follows:

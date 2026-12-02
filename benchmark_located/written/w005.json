@@ -1,0 +1,14 @@
+{
+  "question": "How do NVIDIA's employee equity awards affect its results for the quarter ended July 28, 2024, in terms of expense, dilution of earnings per share and its tax rate?",
+  "answer": "Stock-based compensation expense was $1,154 million in the quarter (up from $842 million a year earlier) and $2,164 million for the first half, with most of it, $832 million in the quarter, charged to research and development. At July 28, 2024 there were 348 million RSUs, PSUs and market-based PSUs outstanding, and $12.8 billion of unearned stock-based compensation expense remained to be recognized over a weighted average 2.5 years (0.8 years for the ESPP). Outstanding equity awards added 270 million dilutive shares to the 24,578 million basic weighted average shares, giving diluted net income per share of $0.67 against basic $0.68. Tax benefits from stock-based compensation are one of the reasons the effective tax rate, 13.6% for the quarter, was below the 21% U.S. federal statutory rate.",
+  "points": [
+    {"text": "Stock-based compensation expense was $1,154 million for the quarter, up from $842 million a year earlier.", "required": true},
+    {"text": "Most of the quarter's stock-based compensation, $832 million, was in research and development.", "required": false},
+    {"text": "348 million RSUs, PSUs and market-based PSUs were outstanding at July 28, 2024.", "required": false},
+    {"text": "Unearned stock-based compensation expense was $12.8 billion, to be recognized over a weighted average of 2.5 years for RSUs and PSUs.", "required": true},
+    {"text": "Outstanding equity awards had a dilutive impact of 270 million shares in the quarter.", "required": true},
+    {"text": "Diluted net income per share for the quarter was $0.67, against basic of $0.68.", "required": true},
+    {"text": "The effective tax rate was 13.6% for the quarter, below the 21% statutory rate partly because of tax benefits from stock-based compensation.", "required": false}
+  ],
+  "anchors": ["1,154", "832", "348", "$12.8 billion", "270", "0.67", "13.6%", "tax benefits from stock-based"]
+}

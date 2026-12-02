@@ -1,0 +1,12 @@
+Place s243
+Page 76 of the document; page image: pages/p076.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(ee) “Related Corporation” means any “parent corporation” or “subsidiary corporation” of the Company whether now or subsequently
+established, as those terms are defined in Sections 424(e) and 424(f), respectively, of the Code.
+(ff) “Securities Act” means the U.S. Securities Act of 1933, as amended.
+(gg) “Trading Day” means any day on which the exchange(s) or market(s) on which shares of Common Stock are listed, including but not
+limited to the NYSE, Nasdaq Global Select Market, the Nasdaq Global Market, the Nasdaq Capital Market or any successors thereto, is open for
+trading.

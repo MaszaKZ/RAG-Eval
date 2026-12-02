@@ -1,0 +1,20 @@
+Place s139
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+187 
+Other
+190 
+199 
+Total accrued and other current liabilities
+$
+10,289 
+$
+6,682 
+(1)    During the second quarter of fiscal years 2025 and 2024, we recorded $563 million and $232 million, respectively and during the first half of fiscal years 2025 and 2024, we recorded $746 million and
+$261 million, respectively, in cost of revenue.
+(2)    Deferred revenue includes customer advances and unearned revenue related to hardware support, software support, cloud services, and license and development arrangements. The balance as of
+July 28, 2024 and January 28, 2024 included $340 million and $233 million of customer advances, respectively.
+16

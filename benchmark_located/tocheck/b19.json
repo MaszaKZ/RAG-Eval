@@ -1,0 +1,133 @@
+[
+ {
+  "n": 180,
+  "pages": [
+   17
+  ],
+  "question": "During the first half of fiscal 2025, how much new deferred revenue did NVIDIA add and how much did it recognize as revenue out of deferred revenue, starting from what opening balance?",
+  "answer": "Starting from a balance of $1,337 million, NVIDIA added $1,478 million of deferred revenue and recognized $1,094 million as revenue in the six months ended July 28, 2024.",
+  "points": [
+   "Deferred revenue additions were $1,478 million in the first half of fiscal 2025.",
+   "Revenue recognized from deferred revenue was $1,094 million in the first half of fiscal 2025.",
+   "The deferred revenue balance at the beginning of the period was $1,337 million."
+  ]
+ },
+ {
+  "n": 181,
+  "pages": [
+   17
+  ],
+  "question": "For NVIDIA's revenue contracts lasting longer than a year, how much revenue was still to be recognized as of July 28, 2024, and what share of it is expected within the next twelve months?",
+  "answer": "$1.3 billion is included in deferred revenue and a further $123 million has not yet been billed nor recognized; approximately 37% of the combined amount will be recognized as revenue over the next twelve months.",
+  "points": [
+   "For contracts longer than one year, $1.3 billion is included in deferred revenue as of July 28, 2024.",
+   "A further $123 million has not yet been billed nor recognized as revenue.",
+   "Approximately 37% of the combined amount will be recognized as revenue over the next twelve months."
+  ]
+ },
+ {
+  "n": 182,
+  "pages": [
+   17
+  ],
+  "question": "What was the notional amount of NVIDIA's outstanding foreign currency contracts at July 28, 2024, split between those treated as cash flow hedges and those not designated as hedges?",
+  "answer": "$1,278 million designated as cash flow hedges and $894 million of non-designated hedges at July 28, 2024 (versus $1,168 million and $597 million at January 28, 2024).",
+  "points": [
+   "Foreign currency contracts designated as cash flow hedges had a notional value of $1,278 million at July 28, 2024.",
+   "Non-designated hedges had a notional value of $894 million at July 28, 2024.",
+   "At January 28, 2024 the notional values were $1,168 million for cash flow hedges and $597 million for non-designated hedges."
+  ]
+ },
+ {
+  "n": 183,
+  "pages": [
+   18
+  ],
+  "question": "What effective interest rate did NVIDIA's notes maturing in 2024 carry, and how much of them was still on the balance sheet at July 28, 2024?",
+  "answer": "The 0.584% Notes Due 2024 had an effective interest rate of 0.66%, and their carrying value at July 28, 2024 was nil (they were no longer outstanding).",
+  "points": [
+   "The effective interest rate on the 0.584% Notes Due 2024 was 0.66%.",
+   "The carrying value of the 0.584% Notes Due 2024 at July 28, 2024 was zero.",
+   "The notes had no expected remaining term at July 28, 2024."
+  ]
+ },
+ {
+  "n": 184,
+  "pages": [
+   18
+  ],
+  "question": "For NVIDIA's notes that mature in 2031, what is the carrying value, the effective interest rate and the expected remaining term as of July 28, 2024?",
+  "answer": "The 2.00% Notes Due 2031 were carried at $1,250 million, with an effective interest rate of 2.09% and an expected remaining term of 6.9 years.",
+  "points": [
+   "The carrying value of the 2.00% Notes Due 2031 at July 28, 2024 was $1,250 million.",
+   "The effective interest rate on the 2.00% Notes Due 2031 was 2.09%.",
+   "The expected remaining term of the 2.00% Notes Due 2031 was 6.9 years."
+  ]
+ },
+ {
+  "n": 185,
+  "pages": [
+   18
+  ],
+  "question": "How much had NVIDIA committed to inventory purchases and long-term supply and capacity as of July 28, 2024, and what drove the increase from the year before?",
+  "answer": "Outstanding inventory purchases and long-term supply and capacity obligations totaled $27.8 billion, up from the prior year because of commitments for Hopper and Blackwell capacity and components.",
+  "points": [
+   "Outstanding inventory purchase and long-term supply and capacity obligations totaled $27.8 billion as of July 28, 2024.",
+   "The increase from the prior year was due to commitments for Hopper and Blackwell capacity and components.",
+   "Other non-inventory purchase obligations were $12.0 billion, including $9.8 billion of multi-year cloud service agreements."
+  ]
+ },
+ {
+  "n": 186,
+  "pages": [
+   19
+  ],
+  "question": "Of NVIDIA's future purchase commitments as of July 28, 2024, how much falls due in the rest of fiscal year 2025 and how much in fiscal year 2026?",
+  "answer": "$21,934 million in the remainder of fiscal year 2025 (excluding the first half) and $10,671 million in fiscal year 2026.",
+  "points": [
+   "Purchase commitments for fiscal year 2025, excluding its first half, were $21,934 million.",
+   "Purchase commitments for fiscal year 2026 were $10,671 million."
+  ]
+ },
+ {
+  "n": 187,
+  "pages": [
+   19
+  ],
+  "question": "Has NVIDIA booked any liability for the indemnities it has given to other parties, and can it say what the most it might have to pay is?",
+  "answer": "No. NVIDIA has not recorded any liability for its indemnifications, and it says maximum potential future payments cannot be estimated because many of the agreements have no maximum stated liability.",
+  "points": [
+   "NVIDIA has not recorded any liability in its financial statements for the indemnifications.",
+   "Maximum potential future payments cannot be estimated because many of the agreements do not have a maximum stated liability.",
+   "The indemnities cover matters such as tax, product and employee liabilities, and intellectual property indemnification in technology-related agreements with third parties."
+  ]
+ },
+ {
+  "n": 188,
+  "pages": [
+   20
+  ],
+  "question": "Has NVIDIA set aside any reserve for the shareholder and derivative lawsuits over its statements about cryptocurrency mining demand, and why or why not?",
+  "answer": "No. As of July 28, 2024 NVIDIA had no accrued contingent liabilities for these legal proceedings because it believes liabilities, while possible, are not probable; any possible loss or range of loss cannot be reasonably estimated.",
+  "points": [
+   "As of July 28, 2024 there were no accrued contingent liabilities associated with the legal proceedings.",
+   "NVIDIA's reason is its belief that liabilities, while possible, are not probable.",
+   "Any possible loss or range of loss in these matters cannot be reasonably estimated at this time."
+  ]
+ },
+ {
+  "n": 189,
+  "pages": [
+   21
+  ],
+  "question": "Which businesses does NVIDIA report inside its Compute & Networking segment?",
+  "answer": "Data Center accelerated computing platforms and AI solutions and software; networking; automotive platforms and autonomous and electric vehicle solutions; Jetson for robotics and other embedded platforms; and DGX Cloud computing services.",
+  "points": [
+   "The segment includes Data Center accelerated computing platforms and AI solutions and software.",
+   "The segment includes networking.",
+   "The segment includes automotive platforms and autonomous and electric vehicle solutions.",
+   "The segment includes Jetson for robotics and other embedded platforms.",
+   "The segment includes DGX Cloud computing services."
+  ]
+ }
+]

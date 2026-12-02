@@ -1,0 +1,20 @@
+Place s240
+Page 73 of the document; page image: pages/p073.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+deferral exception available under Section 409A of the Code, including the requirement that the shares subject to a Purchase Right be delivered
+within the short-term deferral period. Subject to Section 13(b) hereof, in the case of a Participant who would otherwise be subject to Section
+409A of the Code, to the extent the Board determines that a Purchase Right or the exercise, payment, settlement or deferral thereof is subject to
+Section 409A of the Code, the Purchase Right will be granted, exercised, paid, settled or deferred in a manner that will comply with Section 409A
+of the Code, including U.S. Department of Treasury regulations and other interpretive guidance issued thereunder, including without limitation
+any such regulations or other guidance that may be issued after the adoption of the Plan. Notwithstanding the foregoing, the Company will have
+no liability to a Participant or any other party if the Purchase Right that is intended to be exempt from or compliant with Section 409A of the Code
+is not so exempt or compliant or for any action taken by the Board with respect thereto.
+(b) Although the Company may endeavor to (i) qualify a Purchase Right for favorable tax treatment under the laws of the United States or
+jurisdictions outside of the United States or (ii) avoid adverse tax treatment (e.g., under Section 409A of the Code), the Company makes no
+representation to that effect and expressly disavows any covenant to maintain favorable or avoid unfavorable tax treatment, notwithstanding
+anything to the contrary in this Plan, including Section 13(a) hereof. The Company will be unconstrained in its corporate activities without regard
+to the potential negative tax impact on Participants under the Plan.
+14. Effective Date of Plan.

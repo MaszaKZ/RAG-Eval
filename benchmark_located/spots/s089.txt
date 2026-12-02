@@ -1,0 +1,20 @@
+Place s089
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(In millions)
+(Unaudited)
+Jul 28, 2024
+Jan 28, 2024
+Assets
+Current assets:
+Cash and cash equivalents
+$
+8,563 
+$
+7,280 
+Marketable securities
+26,237 
+18,704 

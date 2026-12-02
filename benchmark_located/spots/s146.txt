@@ -1,0 +1,20 @@
+Place s146
+Page 18 of the document; page image: pages/p018.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+As of July 28, 2024, we complied with the required covenants, which are non-financial in nature, under the outstanding notes.
+Commercial Paper
+We have a $575 million commercial paper program to support general corporate purposes. As of July 28, 2024, we had no commercial paper outstanding.
+Note 12 - Commitments and Contingencies
+Purchase Obligations
+Our purchase obligations reflect our commitment to purchase components used to manufacture our products, including long-term supply and capacity
+agreements, certain software and technology licenses, other goods and services and long-lived assets.
+As of July 28, 2024, we had outstanding inventory purchases and long-term supply and capacity obligations totaling $27.8 billion, an increase from the prior year
+due to commitments for Hopper and Blackwell capacity and components. We enter into agreements with contract manufacturers that allow them to procure
+inventory based upon our defined criteria, and in certain instances, these agreements are cancellable, able to be rescheduled, and adjustable for our business
+needs prior to placing firm orders. Though, changes to these agreements may result in additional costs. Other non-inventory purchase obligations were
+$12.0 billion, including $9.8 billion of multi-year cloud service agreements. We expect our cloud service agreements to be used to support our research and
+development efforts and our DGX Cloud offerings.
+18

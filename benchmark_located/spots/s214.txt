@@ -1,0 +1,20 @@
+Place s214
+Page 52 of the document; page image: pages/p052.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(i)
+Performance Stock Awards. A Performance Stock Award is a Stock Award that is payable (including that may be granted, vest
+or exercised) contingent upon the attainment during a Performance Period of certain Performance Goals. A Performance Stock Award may
+require the completion of a specified period of Continuous Service. In the event a Participant’s Continuous Service terminates as a result of his
+or her death, then the Performance Stock Award will be deemed to have been earned at 100% of the target level of performance, will be fully
+vested, as of the date of death, and shares thereunder will be issued promptly following the date of death. The length of any Performance
+Period, the Performance Goals to be achieved during the Performance Period, and the measure of whether and to what degree such
+Performance Goals have been attained will be conclusively determined by the Committee (or, to the extent that an Award is not intended to
+qualify as “performance-based compensation” under Section 162(m) of the Code, the Board), in its sole discretion. In addition, to the extent
+permitted by applicable law and the applicable Award Agreement, the Board or the Committee, as applicable, may determine that cash may be
+used in payment of Performance Stock Awards.
+(ii)
+Performance Cash Awards. A Performance Cash Award is a cash award that is payable contingent upon the attainment during
+a Performance Period of certain Performance Goals. A Performance Cash Award may also require the completion of a specified period of

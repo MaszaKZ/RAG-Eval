@@ -1,0 +1,14 @@
+{
+  "question": "How much did NVIDIA earn in the first six months of fiscal 2025, and how did its assets, liabilities and shareholders' equity change between January 28, 2024 and July 28, 2024?",
+  "answer": "For the six months ended July 28, 2024 NVIDIA had revenue of $56,084 million (against $20,699 million a year earlier) and net income of $31,480 million (against $8,232 million). Other comprehensive income added only $29 million, so total comprehensive income was $31,509 million. Over the same six months total assets grew from $65,728 million to $85,227 million, with marketable securities rising from $18,704 million to $26,237 million and cash and cash equivalents from $7,280 million to $8,563 million. Total liabilities rose from $22,750 million to $27,070 million, and total shareholders' equity rose from $42,978 million to $58,157 million.",
+  "points": [
+    {"text": "Six-month revenue was $56,084 million, compared with $20,699 million a year earlier.", "required": false},
+    {"text": "Six-month net income was $31,480 million, compared with $8,232 million a year earlier.", "required": true},
+    {"text": "Total comprehensive income for the six months was $31,509 million, only $29 million more than net income.", "required": false},
+    {"text": "Total assets rose from $65,728 million at January 28, 2024 to $85,227 million at July 28, 2024.", "required": true},
+    {"text": "Marketable securities rose from $18,704 million to $26,237 million.", "required": false},
+    {"text": "Total liabilities rose from $22,750 million to $27,070 million.", "required": true},
+    {"text": "Total shareholders' equity rose from $42,978 million to $58,157 million.", "required": true}
+  ],
+  "anchors": ["56,084", "31,480", "31,509", "85,227", "26,237", "27,070", "58,157"]
+}

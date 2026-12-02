@@ -1,0 +1,20 @@
+Place s092
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+2,541 
+Total liabilities
+27,070 
+22,750 
+Commitments and contingencies - see Note 12
+Shareholders’ equity:
+Preferred stock
+— 
+— 
+Common stock
+25 
+25 
+Additional paid-in capital
+12,115 
