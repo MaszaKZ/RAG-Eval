@@ -1,7 +1,21 @@
 # RAG-Eval
 
-作业要求的逐条对照和十个问题的问答见 [REPORT.md](REPORT.md) 的开头两节，结论和最终配置也在那里；完整过程记录见 [RESULTS.md](RESULTS.md)。
-下面的说明写于项目早期，介绍的是基础流程和第一版评测；后来加入的能力评测、事实表和配置实验见 REPORT.md。
+作业要求的逐条对照和十个问题的问答见 [REPORT.md](REPORT.md) 的开头两节，现在的结论在它的"结论"一节；完整过程记录见 [RESULTS.md](RESULTS.md)，其中第 22 节是最新的系统和评测。
+
+**现状（2026-12-02）：** 评测重做过一次。新的评测在 PDF 上随机抽位置出题，检索由程序评分，分了开发集和测试集。
+结论是没有哪个配置全面胜出：新系统加标题链在附件和多处汇总的问题上明显最好，在正文单点查找上不比早先的配置好，
+在表格单元格查找上更差；都远好于按作业规定的基线；把整份文档交给模型仍然最准。还没有人写的题和人工评分。
+
+三个最常用的入口：
+
+```bash
+python scripts/checks.py unstructured tables layout   # 不用题目的部件检查
+bash scripts/located_retrieval.sh dev && python scripts/located_retrieval_report.py dev   # 新评测：检索
+bash scripts/located_runs.sh dev && python scripts/located_report.py dev                  # 新评测：回答
+```
+
+下面的说明写于项目早期，介绍的是基础流程和第一版评测；后来加入的能力评测、事实表和配置实验，以及新的系统和评测，见 REPORT.md。
+其中"相似度阈值怎么定"一小节的做法已被取代：固定阈值量的主要是查询长短，见 REPORT.md"作业要求的实现"。
 
 课程作业 4.1 的 PDF 语义搜索 RAG，重点放在评测上。文档是 NVIDIA 截至 2024 年 7 月 28 日的季度 10-Q（80 页），按作业要求：unstructured 解析，tiktoken 切成 300 到 500 token 的块，OpenAI `text-embedding-3-small` 做 embedding，存进 Chroma（cosine），top-K 检索加阈值过滤，再由 LLM 根据检索结果回答。
 
