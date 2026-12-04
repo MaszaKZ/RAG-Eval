@@ -83,6 +83,8 @@ python -m rag_eval.probes auto-retrieve picked     # 探针：检索，程序评
 python -m rag_eval.probes auto-answers picked      # 探针：回答，按数字是否原样给出评分
 python -m rag_eval.probes short                    # 由句子填空生成不超过 15 个词的短问题
 python -m rag_eval.probes short-retrieve picked    # 短问题：检索，程序评分
+python -m rag_eval.probes typos                    # 带错别字的短问题：由短问题生成
+python -m rag_eval.probes typo-retrieve picked     # 检索，程序评分
 python -m rag_eval.probes absent                   # 文档答不了的问题：取自其他文件的表格探针
 python -m rag_eval.probes absent-answers picked _improved   # 作答，看是否说明文档里没有
 python -m rag_eval.probes premise                  # 问题里带着错的数字：由句子填空生成

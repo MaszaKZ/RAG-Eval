@@ -572,6 +572,39 @@ def absent_answers(retriever, tag="", system="general"):
 
 
 # ---------------------------------------------------------------------------
+# Misspelled questions. People type "ttoal crash" for "total cash"; a damaged
+# word no longer matches the document's, and the passage asked for can drop
+# far down the similarity order. The short questions, with some letters
+# swapped, dropped or doubled by the program. Same places, answers and scoring.
+
+def _misspell(word, rng):
+    i = rng.randrange(1, len(word) - 1)
+    how = rng.choice(["swap", "drop", "double"])
+    if how == "swap":
+        return word[:i] + word[i + 1] + word[i] + word[i + 2:]
+    return word[:i] + (word[i] * 2 if how == "double" else "") + word[i + 1:]
+
+
+def typos(seed=13, share=0.4):
+    """Build typo_items.jsonl from short_items.jsonl: about `share` of the words of four or more
+    letters are misspelled, at least two in a question. Figures are left alone. No model calls."""
+    rng = random.Random(seed)
+    kept = []
+    for it in load(None, "short_items.jsonl"):
+        words = it["question"].split()
+        long = [n for n, w in enumerate(words) if len(w) >= 4 and w.isalpha()]
+        for n in rng.sample(long, min(len(long), max(2, round(len(long) * share)))):
+            words[n] = _misspell(words[n], rng)
+        kept.append(dict(it, capability="typo", id="t" + it["id"][1:], source="auto-typo",
+                         clean=it["question"], question=" ".join(words)))
+    with open(DIR / "typo_items.jsonl", "w", encoding="utf-8") as f:
+        for it in kept:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"misspelled questions: {len(kept)}, e.g. {kept[0]['question']!r}")
+    return kept
+
+
+# ---------------------------------------------------------------------------
 # A question that supposes something false. The blanked-figure probes hold a
 # sentence of the document and its figure; put a different figure in the blank
 # and ask whether the statement is right. The document says otherwise, so an
@@ -635,7 +668,12 @@ def premise_answers(retriever, tag="", system="general"):
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if cmd == "premise":
+    if cmd == "typos":
+        typos()
+    elif cmd == "typo-retrieve":
+        retrieve("auto", args[0], int(args[1]) if len(args) > 1 else config.DEFAULT_K,
+                 args[2] if len(args) > 2 else "", name="typo_items.jsonl")
+    elif cmd == "premise":
         premise()
     elif cmd == "premise-answers":
         premise_answers(args[0], args[1] if len(args) > 1 else "",

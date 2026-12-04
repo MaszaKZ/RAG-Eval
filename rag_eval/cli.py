@@ -31,6 +31,7 @@ OPENROUTER_API_KEY or OPENAI_API_KEY. The older research commands remain under
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import textwrap
@@ -211,9 +212,23 @@ class Asker:
         out = answer(question, self.retriever, self.by_id, self.k, system=PRESETS[self.preset]["system"])
         cited = [c for c in out.get("citations") or [] if c in self.by_id]
         return {"question": question, "system": self.preset, "found": bool(out.get("found")),
-                "answer": (out.get("answer") or "").strip(), "passages_read": len(out.get("retrieved", [])),
+                "answer": page_refs((out.get("answer") or "").strip(), self.by_id),
+                "passages_read": len(out.get("retrieved", [])),
                 "citations": [{"id": c, "pages": [self.by_id[c].page_start, self.by_id[c].page_end],
                                "text": strip_context(self.by_id[c].text).strip()} for c in cited]}
+
+
+def page_refs(text, by_id):
+    """Passage ids the answer model wrote into its text (c0053, c0053-c0054) as page numbers:
+    the ids are the system's own and mean nothing to the reader."""
+    def pages(first, last):
+        a, b = by_id[first].page_start, by_id[last].page_end
+        return f"p. {a}" if a == b else f"pp. {a}-{b}"
+
+    def swap(m):
+        first, last = m.group(1), m.group(2) or m.group(1)
+        return pages(first, last) if first in by_id and last in by_id else m.group(0)
+    return re.sub(r"\b(c\d{4})\b(?:\s*[-–]\s*(c\d{4})\b)?", swap, text)
 
 
 def other_system(a, base_env, questions):
@@ -238,7 +253,7 @@ def pages(result):
 def show(result, label="", sources=False):
     width = 96
     head = f"{label}: " if label else ""
-    text = result["answer"] if result["found"] else "Not found in the document. " + result["answer"]
+    text = result["answer"] if result["found"] else "Not found in the passages read. " + result["answer"]
     for n, para in enumerate(text.split("\n")):
         pad = "  " if label else ""
         print(textwrap.fill(para, width, initial_indent=head if n == 0 else pad, subsequent_indent=pad) if para else "")

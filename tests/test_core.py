@@ -439,3 +439,12 @@ def test_premise_probes_change_the_figure_and_keep_its_form(tmp_path, monkeypatc
     (made,) = probes.premise()
     assert made["id"] == "p007" and made["answer"] == "154" and made["wrong"] != "154"
     assert f'Revenue was up {made["wrong"]}% from a year ago' in made["question"] and "____" not in made["question"]
+
+
+def test_cli_shows_page_numbers_for_passage_ids_in_an_answer():
+    from types import SimpleNamespace as Ch
+    from rag_eval.cli import page_refs
+    by_id = {"c0053": Ch(page_start=25, page_end=25), "c0054": Ch(page_start=25, page_end=26),
+             "c0090": Ch(page_start=37, page_end=38)}
+    text = "Licensing history (c0053-c0054; Risk Factors, c0090). See c0053 and c9999."
+    assert page_refs(text, by_id) == "Licensing history (pp. 25-26; Risk Factors, pp. 37-38). See p. 25 and c9999."

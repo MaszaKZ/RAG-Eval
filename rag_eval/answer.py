@@ -53,7 +53,8 @@ SYSTEM_SECTION = (
 # of question fails under these prompts, the fix belongs in retrieval or in the
 # principle, not in an added sentence.
 SYSTEM_GENERAL = (
-    "You answer questions about {doc}. The context you are given is your only source.\n"
+    "You answer questions about {doc}. The context you are given is passages selected from "
+    "that document, not all of it, and is your only source.\n"
     "Someone will rely on your answer instead of reading the document. Give them what the "
     "context says about what they asked, and make sure they could not come away believing "
     "anything about the document that the context does not support, whether from what you "
