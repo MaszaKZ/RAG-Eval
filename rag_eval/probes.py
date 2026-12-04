@@ -666,9 +666,47 @@ def premise_answers(retriever, tag="", system="general"):
     return rows
 
 
+# ---------------------------------------------------------------------------
+# What an answer says is missing. The answer step reads some passages, not the
+# document, so it can say that those passages do not state a thing; it cannot
+# know that the document does not. A reader takes "the filing does not name
+# the CEO" as a fact about the filing. This check reads each answer to an
+# absent probe and reports statements of that kind. It is a model's reading,
+# not a program's: use it to compare two versions of the system.
+
+ABSENCE_CHECK = (
+    "An assistant was shown some passages of a document, never the whole document, and answered "
+    "a question. Find every statement in its answer that something is missing from, not stated "
+    "in, not named in or not covered by the document as a whole, or that the document mentions "
+    "something only in one place. A statement about the passages, excerpts or context it was "
+    "given does not count. Copy each such statement word for word. "
+    "Reply as JSON: {\"statements\": [\"...\"]}"
+)
+
+
+def absence_claims(tag=""):
+    """Count answers in absent_answers{tag}.jsonl that speak for the whole document."""
+    from . import llm
+    from .bench import _parallel
+    rows = [json.loads(line) for line in open(OUT / f"absent_answers{tag}.jsonl", encoding="utf-8")]
+
+    def one(r):
+        out = llm.chat_json(ABSENCE_CHECK, r["answer"], model=config.CHECK_MODEL)
+        return [x for x in out.get("statements") or [] if isinstance(x, str) and x.strip() and x.strip() in r["answer"]]
+
+    found = _parallel(one, rows)
+    print(f"{tag or 'absent':10s} answers {len(rows)}: speak for the whole document in {sum(bool(f) for f in found)}, "
+          f"{sum(len(f) for f in found)} statements")
+    return list(zip(rows, found))
+
+
 if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if cmd == "typos":
+    if cmd == "absence-claims":
+        for r, f in absence_claims(args[0] if args else ""):
+            for x in f[:1]:
+                print("  ", r["id"], "|", x[:150])
+    elif cmd == "typos":
         typos()
     elif cmd == "typo-retrieve":
         retrieve("auto", args[0], int(args[1]) if len(args) > 1 else config.DEFAULT_K,

@@ -1,561 +1,560 @@
-# 实验记录
+# Experiment log
 
-按时间顺序记下每一步做了什么、得到什么数字。结论和方法的完整说明在 [REPORT.md](REPORT.md)，这里是它背后的过程。
+This records, in order of time, what was done at each step and what numbers came out. The conclusions and the full account of the method are in [REPORT.md](REPORT.md). This is the process behind it.
 
-| 节 | 内容 |
+| Section | Contents |
 |---|---|
-| 1–9 | 第一版系统和评测；题集从 v1 做到 v3 |
-| 10–16 | 172 道按能力分类的问题；按作业规定的基线；逐项配置实验；把整份文档交给模型 |
-| 17–21 | 引用准确性、多轮追问、延迟、多文件语料；对评测流程的审查；提示词和题目的偏向 |
-| 22 | 不看题目得分的部件检查；按检查结果重做的系统；按位置抽样的书面问题 |
-| 23 | 位置标签的三个问题及其修正；一批新的测试题 |
-| 24 | 测试题上的回答；程序生成的探针；对评分的程序核对 |
-| 25 | 一句话淹没在段落里：短问题探针、段内检索单元、块不以标题结尾 |
-| 26 | 相似的段落挤掉了写着答案的段落：手工问题、挑选这一步 |
-| 27 | 文档答不了的问题：程序生成的探针，回答模型的作用 |
+| 1–9 | The first version of the system and its evaluation. The question set from v1 to v3 |
+| 10–16 | 172 questions classified by capability. The baseline the assignment specifies. Configuration experiments one item at a time. Giving the model the whole document |
+| 17–21 | Citation accuracy, multi-turn follow-ups, latency, a multi-file corpus. A review of the evaluation process. Bias in the prompts and the questions |
+| 22 | Component checks that do not look at question scores. The system rebuilt from what the checks found. Written questions sampled by position |
+| 23 | Three problems with the context line and their fixes. A new batch of test questions |
+| 24 | Answers on the test questions. Program-made probes. A program check of grading |
+| 25 | A sentence buried in a passage: short-question probes, search units inside passages, passages that do not end with a heading |
+| 26 | Similar passages crowded out the passage that states the answer: hand-asked questions, the picking step |
+| 27 | Questions the document cannot answer: program-made probes, the role of the answering model |
 
-第 1 到 21 节用的是同一套按题型出的问题，系统也是对着它调的；第 22 节起换了评测方法和系统，REPORT.md 的结论以第 22 到 27 节为依据。
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 27.
 
-# 第一次真实运行结果（2026-11-30）
+# Results of the first real run (2026-11-30)
 
-模型通过 OpenRouter 调用：embedding 用 `openai/text-embedding-3-small`，回答用
-`openai/gpt-4.1-mini`，出题、改写和评分用 `openai/gpt-4.1`。文档是 NVIDIA 截至
-2024 年 7 月 28 日那个季度的 10-Q，切成 183 个 300–500 token 的 chunk。
+Models were called through OpenRouter: `openai/text-embedding-3-small` for embedding,
+`openai/gpt-4.1-mini` for answering, and `openai/gpt-4.1` for writing questions, rephrasing and grading. The document is NVIDIA's
+10-Q for the quarter ended July 28, 2024, split into 183 passages of 300–500 tokens.
 
-benchmark：60 道候选题，9 道的引文在原文里找不到，1 道被 critic 否掉，留下 50 道可回答题，
-另有 15 道不可回答题。题目还没人工审核，下面的数都基于未审核的题。方括号里是 95% bootstrap 置信区间；
-50 道题的区间很宽，相差不到 0.15 左右的两个数不要当成有差别。
+benchmark: 60 candidate questions. For 9 the quoted evidence could not be found in the source text, and 1 was rejected by the critic, which left 50 answerable questions,
+plus 15 unanswerable questions. The questions had not been reviewed by a person, and the numbers below are based on unreviewed questions. Square brackets hold 95% bootstrap confidence intervals.
+With 50 questions the intervals are wide, and two numbers less than about 0.15 apart should not be read as different.
 
-## 1. 检索：BM25 明显强于 dense
+## 1. Retrieval: BM25 was clearly stronger than dense
 
-| 检索器 | hit@1 | hit@5 | hit@10 | MRR |
+| Retriever | hit@1 | hit@5 | hit@10 | MRR |
 |---|---|---|---|---|
 | BM25 | 0.56 | 0.84 [0.74, 0.94] | 0.90 | 0.68 |
 | dense | 0.38 | 0.48 [0.34, 0.60] | 0.62 | 0.44 |
 | hybrid (RRF) | 0.46 | 0.68 [0.54, 0.80] | 0.88 | 0.57 |
 
-配对 bootstrap 下，dense 和 hybrid 都没有赢过 BM25（P = 1.00 和 0.99）。hybrid 把 dense 的错误排序
-混了进来，所以 top 5 反而不如单用 BM25；到 top 10 才追上。
+Under a paired bootstrap, neither dense nor hybrid beat BM25 (P = 1.00 and 0.99). hybrid mixed in the wrong rankings from dense,
+so its top 5 was worse than BM25 alone. It only caught up at top 10.
 
-为了确认 dense 的低分不是标注或代码出错，查了三件事：
+To confirm that the low dense score was not a labelling or code error, three things were checked:
 
-- 每道题都至少对应一个 gold chunk；Chroma 的 top 5 和暴力算 cosine 的结果一致。
-- PDF 的 "fast" 解析把表格拆成了列，有 7 个 chunk 只剩数字没有行名（例如 `24,643 — — 113 (32) (162)`）。
-  但只有 3 道题的答案在这种 chunk 里，解释不了整个差距。
-- 10-Q 会在附注、MD&A 和风险因素里重复同一个数，而每道题只标了一个位置。dense 漏掉的 26 道里，
-  有 9 道的答案含数字；其中 4 道，dense 取回的另一个 chunk 里也有同样的数字。所以单位置标注对 dense
-  有一定低估，但同样解释不了全部。
+- Every question maps to at least one gold passage, and Chroma's top 5 matches the result of brute-force cosine.
+- The "fast" PDF parser split tables into columns, and 7 passages were left with numbers only and no row names (for example `24,643 — — 113 (32) (162)`).
+  But only 3 questions have their answer in a passage like this, which cannot explain the whole gap.
+- A 10-Q repeats the same number in the notes, MD&A and risk factors, while each question was labelled with one location only. Of the 26 questions dense missed,
+  9 have an answer that contains a number. For 4 of those, another passage dense retrieved held the same number. So single-location labelling underrates dense
+  to some degree, but that cannot explain all of it either.
 
-剩下的差距看起来是真实的：这份文档里很多段落讲同一类事（季度和半年、两个日期、各种证券），
-dense 能找到"相关的段落"，但分不清是哪一个；BM25 靠 "non-marketable"、"shareholders' equity" 这类
-罕见词直接命中。
+The rest of the gap looks real: many passages in this document cover the same kind of thing (quarter and half year, two dates, various securities).
+dense can find "a related passage" but cannot tell which one it is. BM25 hits directly on rare words such as "non-marketable" and "shareholders' equity".
 
-## 2. 语义测试：换个说法，三种检索器都掉得很厉害
+## 2. Semantic test: with different wording, all three retrievers dropped sharply
 
-每道题改写成四种说法，再由评分模型判断是否还在问同一件事。200 个改写里 167 个通过；被否掉的大多是
-关键词版本（21 个），原因多是丢了时间段或指标，判断看起来合理。
+Each question was rephrased in four ways, and the grading model then judged whether it still asked the same thing. 167 of the 200 rephrasings passed. Most of those rejected were
+keyword versions (21), usually because they had lost the period or the metric, and the judgments look reasonable.
 
-| 说法 | 和证据的词重合 | BM25 hit@5 | dense hit@5 | hybrid hit@5 |
+| Wording | Word overlap with evidence | BM25 hit@5 | dense hit@5 | hybrid hit@5 |
 |---|---|---|---|---|
-| 原题 | 0.39 | 0.84 | 0.48 | 0.68 |
-| 同义改写 | 0.08 | 0.22 (−0.61) | 0.26 (−0.20) | 0.24 (−0.43) |
-| 口语缩写 | 0.11 | 0.40 (−0.44) | 0.31 (−0.20) | 0.40 (−0.29) |
-| 中文 | 0.18 | 0.19 (−0.64) | 0.38 (−0.11) | 0.36 (−0.32) |
-| 关键词 | 0.15 | 0.48 (−0.38) | 0.24 (−0.28) | 0.31 (−0.45) |
+| Original | 0.39 | 0.84 | 0.48 | 0.68 |
+| Synonym rephrasing | 0.08 | 0.22 (−0.61) | 0.26 (−0.20) | 0.24 (−0.43) |
+| Colloquial, abbreviated | 0.11 | 0.40 (−0.44) | 0.31 (−0.20) | 0.40 (−0.29) |
+| Chinese | 0.18 | 0.19 (−0.64) | 0.38 (−0.11) | 0.36 (−0.32) |
+| Keywords | 0.15 | 0.48 (−0.38) | 0.24 (−0.28) | 0.31 (−0.45) |
 
-括号里是和同一批原题配对比较的变化。
+The brackets give the change in a paired comparison with the same original questions.
 
-读法：
+How to read this:
 
-- 原题的 0.84 主要来自用词重合。出题时已经要求模型用自己的话，但原题和证据的词重合仍有 0.39；
-  一旦把重合降到 0.1 左右，BM25 就只剩 0.2–0.4。只用原题做 benchmark，会高估 BM25。
-- dense 掉得最少，换说法后和原题结果的 top-5 重合（jaccard）也最高（同义改写 0.53，BM25 只有 0.20），
-  说明它确实在按意思检索，只是起点太低。
-- 中文题是最清楚的对比：BM25 0.19，dense 0.38。text-embedding-3-small 能做一部分跨语言检索。
-- 按词重合分组看，重合低于 0.3 的 162 个问题里，三种检索器都只有 0.27–0.31。
-  这一档才是"语义检索"真正的分数，目前三者都不及格。
-- 不稳定的题目列在 `results/brittle_*_300_500.md`：原题能找到、换说法就找不到的，
-  BM25 有 91 个，hybrid 65 个，dense 41 个。
+- The 0.84 on the original questions came mostly from word overlap. The model was already told to use its own words when writing questions, but the word overlap between original questions and evidence was still 0.39.
+  Once the overlap dropped to about 0.1, BM25 was left with only 0.2–0.4. A benchmark of original questions alone overrates BM25.
+- dense dropped the least, and its top-5 overlap (jaccard) between a rephrasing and the original was also the highest (0.53 for synonym rephrasing, against only 0.20 for BM25).
+  This shows it really does retrieve by meaning. Its starting point is just too low.
+- The Chinese questions are the clearest contrast: BM25 0.19, dense 0.38. text-embedding-3-small can do some cross-language retrieval.
+- Grouped by word overlap, on the 162 questions with overlap below 0.3 all three retrievers scored only 0.27–0.31.
+  This band is the real score for "semantic retrieval", and at present all three fail it.
+- The unstable questions are listed in `results/brittle_*_300_500.md`: those found with the original wording and not found with a rephrasing.
+  BM25 has 91, hybrid 65, dense 41.
 
-## 3. 下一步能改什么
+## 3. What could be changed next
 
-按上面的结果，最可能有效的改法：
+Given the results above, the changes most likely to help:
 
-1. 查询改写或 HyDE：先让模型把用户问题改写成文档里的说法（或直接写一个假答案），再去检索。
-   这针对的是低重合档，预期 BM25 和 hybrid 在改写题上会回升最多。
-2. 加 reranker：dense 和 hybrid 的 hit@10 比 hit@5 高很多（dense 0.62，hybrid 0.88），
-   说明答案常在前 10 但排不到前 5，重排能直接利用这一点。
-3. 表格感知的解析：把行名和数字放回同一行，修掉那 7 个只有数字的 chunk。
-4. 补全标注：用评分模型检查每题 top 10 里哪些 chunk 也能回答，加为额外的 gold（类似 TREC 的 pooling），
-   消除单位置标注对 dense 的低估。
+1. Query rewriting or HyDE: have the model first rewrite the user's question in the document's wording (or simply write a fake answer), then retrieve.
+   This targets the low-overlap band, and BM25 and hybrid are expected to recover the most on rephrased questions.
+2. Add a reranker: hit@10 for dense and hybrid is much higher than hit@5 (dense 0.62, hybrid 0.88),
+   which shows the answer is often in the top 10 but does not make the top 5. Reranking can use this directly.
+3. Table-aware parsing: put row names and numbers back on the same line and fix the 7 passages that hold numbers only.
+4. Complete the labels: use the grading model to check which passages in each question's top 10 can also answer it, and add them as extra gold (like TREC pooling),
+   which removes the underrating of dense by single-location labelling.
 
-## 4. 生成（hybrid 检索，top 5，阈值 0.5）
+## 4. Generation (hybrid retrieval, top 5, cutoff 0.5)
 
-| 指标 | 值 |
+| Metric | Value |
 |---|---|
-| 答对（评分 ≥4） | 0.82 [0.70, 0.92] |
-| 数字一致 | 0.87 [0.73, 0.99] |
-| 忠实度（论断有上下文支持） | 0.92 [0.85, 0.97] |
-| gold chunk 被取回 | 0.68 [0.54, 0.80] |
-| 可回答题被拒答 | 0.00 |
-| 不可回答题被拒答 | 0.60 [0.33, 0.80] |
+| Correct (grade ≥4) | 0.82 [0.70, 0.92] |
+| Numbers match | 0.87 [0.73, 0.99] |
+| Faithfulness (claims supported by the context) | 0.92 [0.85, 0.97] |
+| Gold passage retrieved | 0.68 [0.54, 0.80] |
+| Answerable questions refused | 0.00 |
+| Unanswerable questions refused | 0.60 [0.33, 0.80] |
 
-失败来源（50 道可回答题）：上下文里有答案且答对 38，有答案但答错 2，上下文没答案却答对 3，
-上下文没答案且答错 7。主要问题在检索，不在生成。
+Sources of failure (50 answerable questions): answer in the context and answered correctly 38, answer in the context but answered wrongly 2, no answer in the context yet answered correctly 3,
+no answer in the context and answered wrongly 7. The main problem is in retrieval, not in generation.
 
-gold chunk 只取回了 68%，答对却有 82%：有几题答案来自没被标注的另一个 chunk，
-和第 1 节"单位置标注低估检索"是同一个现象。
+The gold passage was retrieved only 68% of the time, yet 82% were answered correctly: for a few questions the answer came from another passage that was not labelled.
+This is the same thing as "single-location labelling underrates retrieval" in section 1.
 
-15 道不可回答题里有 6 道被回答了：
+6 of the 15 unanswerable questions were answered:
 
-- 1 道是真错误：问 2024 年 10 月 27 日结束的季度收入，系统把 7 月那个季度的 300 亿美元当成了答案。
-  问的是文档之外的时间段，系统没有分辨出来。
-- 另外 5 道问的是未来计划（Blackwell 量产、供应链、竞争），10-Q 里其实有部分相关内容，
-  系统给出的是文档里有依据的部分回答。这几道题算"不可回答"本身有争议，
-  说明自动生成不可回答题时，判断"文档答不了"的那一步需要人工复核。
+- 1 was a real error: asked for revenue in the quarter ended October 27, 2024, the system gave the $30 billion of the July quarter as the answer.
+  The question was about a period outside the document, and the system did not tell the difference.
+- The other 5 asked about future plans (Blackwell production ramp, supply chain, competition). The 10-Q does in fact have some related content,
+  and the system gave partial answers that have support in the document. Whether these count as "unanswerable" is itself debatable,
+  which shows that when unanswerable questions are generated automatically, the step that judges "the document cannot answer this" needs a human check.
 
-## 5. 这次运行的限制
+## 5. Limits of this run
 
-- 题目没有人工审核，评分模型也还没和人工评分对过（`calibrate` 需要先填 `results/judge_review_*.csv`）。
-- 每类只有 30–50 道题，置信区间很宽。
-- 出题、改写、评分都用 gpt-4.1，同一个模型家族的说法习惯可能让改写不够多样。
+- The questions were not reviewed by a person, and the grading model has not yet been compared with human grades (`calibrate` needs `results/judge_review_*.csv` filled in first).
+- Each category has only 30–50 questions, so the confidence intervals are wide.
+- Writing questions, rephrasing and grading all used gpt-4.1, and the wording habits of one model family may make the rephrasings less varied than they should be.
 
-## 6. 要素级判定试点（10 道题）
+## 6. Pilot of element-level judging (10 questions)
 
-目的：检查"概念对上了"和"真的答了这道题"能不能分开。每道题拆成公司、指标、范围、期间、单位五个要素。
-评分模型对每个取回的段落逐项回答"一致、不同、看不出、不适用"，再由程序得出结论：
+Purpose: to check whether "the concept matched" and "it really answered this question" can be told apart. Each question was broken into five elements: company, metric, scope, period, unit.
+For every retrieved passage the grading model answered "matches, differs, cannot tell, not applicable" for each element, and a program then reached a verdict:
 
-- 能回答：每个要素都一致，并给出了答案。
-- 相关但不对：同一主题也给了数，但至少一个要素不同（近似误中）。
-- 看不出：给了数，但段落里分辨不出它属于哪个期间。
-- 只沾主题：讲到这个主题，但没给答案。
-- 无关。
+- Can answer: every element matches and an answer is given.
+- Relevant but wrong: same topic and a number is given, but at least one element differs (a near miss).
+- Cannot tell: a number is given, but the passage does not show which period it belongs to.
+- Topic only: the passage covers the topic but gives no answer.
+- Unrelated.
 
-三个检索器前 10 名里的所有段落，加上原来标注的段落，一起判一次（173 对）。
-选题：dense 原来漏掉的 5 道，加上 dense 找到的 5 道。运行：`python -m rag_eval pilot-slots --second-model google/gemini-3.8-flash`。
+All passages in the top 10 of the three retrievers, plus the originally labelled passages, were judged in one pass (173 pairs).
+Questions chosen: 5 that dense originally missed, plus 5 that dense found. Run: `python -m rag_eval pilot-slots --second-model google/gemini-3.8-flash`.
 
-### 结果
+### Results
 
-| 检索器 | 原标注 hit@5 | 要素判定 hit@5 | 前 5 名里"相关但不对"的比例 | 不一致的要素 |
+| Retriever | hit@5, original labels | hit@5, element judging | Share of "relevant but wrong" in the top 5 | Elements that did not match |
 |---|---|---|---|---|
-| BM25 | 0.9 | 1.0 | 10% | 期间 4，指标 1 |
-| dense | 0.5 | 0.9 | 18% | 期间 9 |
-| hybrid | 0.6 | 1.0 | 16% | 期间 6，指标 2 |
+| BM25 | 0.9 | 1.0 | 10% | period 4, metric 1 |
+| dense | 0.5 | 0.9 | 18% | period 9 |
+| hybrid | 0.6 | 1.0 | 16% | period 6, metric 2 |
 
-- **原来的单位置标注严重低估了 dense。** dense 原来漏掉的 5 道里，有 4 道其实取回了另一个能回答的段落。
-  例如回购问题：同一句话在附注、MD&A 和第二部分各出现一次，dense 排第一的那段被记成了没找到。
-  10 道题里有 8 道的答案出现在不止一个段落里。
-- **dense 真正的毛病是期间混淆。** 它前 5 名里有 18% 是"主题对、期间错"的段落：
-  问 8 月 23 日的流通股，给出的是 7 月 28 日或 1 月 28 日的；问上半年的回购，给出的是季度的。
-  这正是"概念对上但结果不对"，原来的指标完全看不到。
-- **回答层面**：10 道题的系统回答都判为正确；10 月那道题判为"上下文不支持"，指出的不符要素是期间。
+- **The original single-location labelling badly underrated dense.** For 4 of the 5 questions dense originally missed, it had in fact retrieved another passage that can answer.
+  For example the repurchase question: the same sentence appears once each in the notes, MD&A and Part II, and the passage dense ranked first was recorded as not found.
+  For 8 of the 10 questions the answer appears in more than one passage.
+- **The real fault of dense is confusing periods.** 18% of its top 5 were passages with "the right topic, the wrong period":
+  asked for shares outstanding on August 23, it gave those of July 28 or January 28. Asked for repurchases in the first half, it gave the quarter's.
+  This is exactly "the concept matched but the result is wrong", and the original metrics could not see it at all.
+- **At the answer level**: the system's answers to all 10 questions were judged correct. The October question was judged "not supported by the context", and the mismatched element named was the period.
 
-### 评分模型自己准不准
+### How accurate the grading model itself is
 
-1. **植入错误**：把正确答案改成错的期间、范围或数值（措辞保持和问题一致），看评分模型能不能抓出来。
-   程序会丢掉没有引入新数字的"错误"：第一版里有一条所谓错误答案其实就是正确答案，评分模型放过它是对的。
+1. **Planted errors**: the correct answer was changed to a wrong period, scope or value (keeping the wording consistent with the question), to see whether the grading model could catch it.
+   The program drops "errors" that introduce no new number: in the first version one so-called wrong answer was in fact the correct answer, and the grading model was right to let it through.
 
-   | 类型 | 数量 | 结果 |
+   | Type | Count | Result |
    |---|---|---|
-   | 正确答案（对照） | 10 | 10 个判为正确 |
-   | 期间错 | 9 | 抓出 8 个 |
-   | 数值错 | 8 | 全部抓出 |
-   | 范围错 | 5 | 全部抓出 |
+   | Correct answer (control) | 10 | 10 judged correct |
+   | Wrong period | 9 | 8 caught |
+   | Wrong value | 8 | all caught |
+   | Wrong scope | 5 | all caught |
 
-   漏掉的那个是每股股息：把 $0.01 改成上一年的 $0.004，评分模型在压平的表格里读错了列。
+   The one missed was the dividend per share: $0.01 was changed to the prior year's $0.004, and the grading model read the wrong column in the flattened table.
 
-2. **人工抽查**（我逐条读了 dense 的近似误中，以及 q003 原来标注的段落，共 11 条）：
-   对 6 条，半对 1 条（不一致的其实是指标，模型写成了期间），错 4 条。错的 4 条全在压平的表格里：
-   把资产负债表合计 65,728 当成股东权益；判定真正含 58,157 的段落不对；放过了 $0.004；
-   把写着季度股息 $0.01 的段落判成近似误中。
+2. **Manual spot check** (I read every near miss from dense, and the originally labelled passage for q003, 11 in all):
+   6 right, 1 half right (the element that did not match was in fact the metric, and the model wrote period), 4 wrong. All 4 wrong ones were in flattened tables:
+   it took the balance sheet total of 65,728 for shareholders' equity, judged the passage that really contains 58,157 to be wrong, let $0.004 through,
+   and judged the passage that states the quarterly dividend of $0.01 a near miss.
 
-3. **程序核对数字**：对有数字的题，"能回答"必须在段落里找到参考答案的数字，找不到就降为"未核实"；
-   段落里有这些数字、评分模型却判为不能回答的，标出来给人看。人工抽查里的 4 个错误，这一步抓到了 3 个。
-   它的毛病是单位不同就对不上：参考答案写"1.621 亿股、151 亿美元"，表格写 162 和 15,063（百万），
-   结果被误降级。下一步要支持跨单位比较。
+3. **Program check of numbers**: for questions with numbers, "can answer" requires the numbers of the reference answer to be found in the passage, and if they are not found the verdict is lowered to "unverified".
+   Where the passage has these numbers and the grading model still judged it unable to answer, the pair is flagged for a person to look at. This step caught 3 of the 4 errors in the manual spot check.
+   Its fault is that numbers in different units do not match: the reference answer says "162.1 million shares, $15.1 billion" and the table says 162 and 15,063 (in millions),
+   so the verdict was lowered by mistake. The next step is to support comparison across units.
 
-4. **换模型家族交叉评分**（gemini-3.8-flash）：五类结论完全一致 75%；只看"能回答 / 不能回答"一致 92%。
-   分歧大多在"只沾主题"和"无关"之间，影响不大；但在"能回答"和"相关但不对"之间也有 6 次分歧，
-   这些正是值得人工复核的段落。
+4. **Cross-grading with another model family** (gemini-3.8-flash): the five verdicts agreed exactly 75% of the time, and on "can answer / cannot answer" alone agreement was 92%.
+   Most disagreements were between "topic only" and "unrelated", which matters little. But there were also 6 disagreements between "can answer" and "relevant but wrong",
+   and these are exactly the passages worth a human check.
 
-### 结论和下一步
+### Conclusions and next steps
 
-- 要素级判定能把"概念对上"和"答对了"分开，也揭示出原来的标注方式严重低估了 dense：这 10 道题上 dense 的 hit@5 从 0.5 变成 0.9。这 10 道题有意多选了 dense 漏掉的题，这个差距不代表全部 50 道题，需要扩大后再看。
-- 评分模型读压平的表格不可靠。不能只换一个更强的评分模型，要从两头改：
-  一是改解析，让表格的行名、列名和数字保持在一起；二是保留程序核对数字，并加上跨单位比较。
-- 判定结果用三层把关：评分模型、程序核对、两个模型的分歧，
-  只有后两层标出来的少数段落需要人看。这次 173 对里，需要人看的约 20 对（数字核对标出 11 对，两个模型在"能不能回答"上分歧 10 对，两者有重叠）。
-- 试点只有 10 道题，比例都很粗。第 7 节用盲审核对了这些判定；扩大前也可以再看一遍
-  `results/pilot_slots_review.md`，再扩大到全部 50 道题。
+- Element-level judging can separate "the concept matched" from "answered correctly", and it also revealed that the original way of labelling badly underrated dense: on these 10 questions dense's hit@5 went from 0.5 to 0.9. These 10 questions deliberately over-sampled the ones dense missed, so this gap does not represent all 50 questions and needs to be looked at again after scaling up.
+- The grading model is not reliable at reading flattened tables. Swapping in a stronger grading model is not enough, and the change has to come from both ends:
+  one is to change the parsing so that a table's row names, column names and numbers stay together, the other is to keep the program check of numbers and add comparison across units.
+- The verdicts pass through three layers of checking: the grading model, the program check, and disagreement between the two models.
+  Only the few passages flagged by the last two layers need a person to look at them. Of the 173 pairs this time, about 20 needed a person (the number check flagged 11 pairs, the two models disagreed on "can it answer" for 10 pairs, and the two overlap).
+- The pilot has only 10 questions, and all the proportions are rough. Section 7 checked these verdicts with a blind review. Before scaling up, `results/pilot_slots_review.md` can also be
+  read through once more, and then the pilot extended to all 50 questions.
 
-## 7. 盲审：用独立审阅者检查要素级判定
+## 7. Blind review: checking element-level judging with independent reviewers
 
-两个子代理（Claude）各审一半，共 173 对。它们能看到问题、要素、参考答案和完整段落，
-看不到评分模型的结论，也不读结果文件。分类标准和评分模型相同，只是要求逐行读表、
-宁可判"看不出"也不猜。审阅者自己标了 16 对低把握。
-结果在 `results/blind_review/`，对比用 `python -c "from rag_eval.review import compare; compare()"`。
+Two subagents (Claude) each reviewed half, 173 pairs in all. They could see the question, the elements, the reference answer and the full passage,
+but not the grading model's verdict, and they did not read the result files. The classification criteria were the same as the grading model's, except that they were told to read tables row by row
+and to judge "cannot tell" in preference to guessing. The reviewers themselves marked 16 pairs as low confidence.
+The results are in `results/blind_review/`, and the comparison is run with `python -c "from rag_eval.review import compare; compare()"`.
 
-审阅者也是模型，不是人。它和两个评分模型（gpt-4.1、gemini）属于不同家族，所以是独立的参照，但不是真值。
+The reviewers are models too, not people. They belong to a different family from the two grading models (gpt-4.1, gemini), so they are an independent reference, but not ground truth.
 
-### 判定准不准
+### How accurate the verdicts are
 
-| 判定方式 | 五类完全一致 | kappa | "能回答 / 不能"一致 | "能回答"精确率 | "能回答"召回率 | 近似误中精确率 | 近似误中召回率 |
+| Way of judging | Exact agreement on five verdicts | kappa | Agreement on "can answer / cannot" | Precision of "can answer" | Recall of "can answer" | Near-miss precision | Near-miss recall |
 |---|---|---|---|---|---|---|---|
-| gpt-4.1 原始结论 | 0.72 | 0.55 | 0.92 | 0.64 | 0.82 | 0.39 | 0.47 |
-| 加程序核对数字 | 0.72 | 0.55 | 0.95 | 0.78 | 0.82 | 0.39 | 0.47 |
-| 再把标出的 11 对交给人 | 0.78 | 0.65 | 0.97 | 0.81 | 1.00 | 0.55 | 0.58 |
-| gemini-3.8-flash 原始结论 | 0.82 | 0.69 | 0.96 | 0.86 | 0.82 | 0.73 | 0.58 |
+| gpt-4.1 raw verdict | 0.72 | 0.55 | 0.92 | 0.64 | 0.82 | 0.39 | 0.47 |
+| With the program check of numbers | 0.72 | 0.55 | 0.95 | 0.78 | 0.82 | 0.39 | 0.47 |
+| With the 11 flagged pairs also given to a person | 0.78 | 0.65 | 0.97 | 0.81 | 1.00 | 0.55 | 0.58 |
+| gemini-3.8-flash raw verdict | 0.82 | 0.69 | 0.96 | 0.86 | 0.82 | 0.73 | 0.58 |
 
-读法：
+How to read this:
 
-- **"能不能回答"这一判断可信。** 加上程序核对，和审阅者一致 95%；把标出的 11 对交给人看，一致 97%，
-  漏判降到 0。检索命中率依赖的就是这个判断。
-- **"相关但不对"在单条上不可信。** gpt-4.1 的精确率只有 0.39：只要段落主题对、期间对不上，
-  它就判近似误中，哪怕段落给的是别的指标的数；而范围不同（比如可供出售证券和非上市股权证券）
-  它又常判成无关。gemini 好不少（0.73），但召回率也只有 0.58。
-- **出乎预期的是，更便宜的 gemini 比 gpt-4.1 更接近审阅者。** 不能默认用更贵的模型当评分模型，要用盲审数据来选。
-- 28 处分歧里，16 处只是"只沾主题"和"无关"之间的差别，不影响任何指标。
+- **The judgment "can it answer" can be trusted.** With the program check added, agreement with the reviewers was 95%. With the 11 flagged pairs given to a person, agreement was 97%
+  and misses fell to 0. This is the judgment the retrieval hit rate depends on.
+- **"Relevant but wrong" cannot be trusted on a single item.** gpt-4.1's precision was only 0.39: whenever a passage had the right topic and the period did not match,
+  it judged a near miss, even if the passage gave the number for a different metric. And where the scope differed (for example available-for-sale securities and non-marketable equity securities)
+  it often judged unrelated. gemini was a good deal better (0.73), but its recall was also only 0.58.
+- **Unexpectedly, the cheaper gemini was closer to the reviewers than gpt-4.1.** The more expensive model cannot be used as the grading model by default. The choice has to be made with blind review data.
+- Of the 28 disagreements, 16 were only a difference between "topic only" and "unrelated", which affects no metric.
 
-### 检索结论还成立吗
+### Do the retrieval conclusions still hold
 
-用审阅者的标注重算：
+Recomputed with the reviewers' labels:
 
-| 检索器 | hit@5（审阅者） | hit@5（评分模型 + 核对） | 近似误中率（审阅者） | 近似误中率（评分模型 + 核对） |
+| Retriever | hit@5 (reviewers) | hit@5 (grading model + check) | Near-miss rate (reviewers) | Near-miss rate (grading model + check) |
 |---|---|---|---|---|
 | BM25 | 1.0 | 1.0 | 10% | 10% |
 | dense | 0.9 | 0.9 | 20% | 18% |
 | hybrid | 1.0 | 1.0 | 18% | 16% |
 
-两个结论都成立：原来的标注低估了 dense；dense 前 5 名里约五分之一是"主题对、要素错"的段落。
-单条近似误中判断虽然有错，但多判和漏判大体抵消，汇总比例和审阅者接近。
-样本只有 10 道题，这种抵消不一定在更大的题集上成立。
+Both conclusions hold: the original labelling underrated dense, and about a fifth of dense's top 5 are passages with "the right topic, a wrong element".
+Single near-miss judgments contain errors, but the false positives and the misses roughly cancel, and the overall proportions are close to the reviewers'.
+The sample is only 10 questions, and this cancelling will not necessarily hold on a larger question set.
 
-### 由此要改的地方
+### What to change as a result
 
-1. 评分提示里的"给出了值"要限定为"给出了所问指标的值"，减少把别的指标的数当成近似误中。
-2. 主评分模型在 gpt-4.1 和 gemini 之间用盲审数据选；两者结论不同的段落交给人或第三个模型。
-3. 改提示后不能再用这 173 对来评，否则等于在测试集上调参。下一轮扩到 50 道题时，
-   另抽一批新的段落对做盲审，作为留出集。
-4. 审阅者也会在压平的表格上拿不准（q003/c0008 判"看不出"，因为日期行名在上一个段落里）。
-   表格解析仍然是最该先修的地方。
+1. In the grading prompt, "gives a value" should be narrowed to "gives the value of the metric asked about", to cut down on counting another metric's number as a near miss.
+2. Choose the main grading model between gpt-4.1 and gemini using blind review data. Passages where the two reach different verdicts go to a person or a third model.
+3. After the prompt is changed, these 173 pairs cannot be used for evaluation again, or it amounts to tuning on the test set. When the next round extends to 50 questions,
+   draw a new batch of passage pairs for blind review, as a held-out set.
+4. The reviewers were also unsure on flattened tables (q003/c0008 was judged "cannot tell" because the date row name is in the previous passage).
+   Table parsing is still the first thing to fix.
 
-## 8. 题集 v2：先检查题目本身
+## 8. Question set v2: check the questions themselves first
 
-### v1 的问题
+### The problems with v1
 
-用和后面相同的盲审标准审 v1 的 50 道可回答题（两个子代理各审一半，看问题、参考答案、引文和来源段落）：
+The 50 answerable questions of v1 were reviewed with the same blind review criteria used later (two subagents each reviewed half, looking at the question, the reference answer, the quoted evidence and the source passage):
 
-- 23 道（46%）出自第 47–80 页的附件，主要是股票计划条文，真实读者很少会问。
-- 43 道带着"as disclosed for the quarter ended July 28, 2024"这类生硬的尾巴。
-- 参考答案：42 道对，5 道不完整，3 道错（例如营业利润率 50.3% 取自上年同期那一列，本季应为 62.0%）。
-- 4 道题有多种答案（没说清楚指哪个计划、哪类风险）。
-- 自然度平均 3.18，现实度平均 2.86（满分 5）。
+- 23 (46%) came from the exhibits on pages 47–80, mainly the text of stock plans, which a real reader would rarely ask about.
+- 43 carried a stiff tail such as "as disclosed for the quarter ended July 28, 2024".
+- Reference answers: 42 right, 5 incomplete, 3 wrong (for example an operating margin of 50.3% taken from the prior-year column, where this quarter should be 62.0%).
+- 4 questions had more than one answer (they did not make clear which plan or which kind of risk was meant).
+- Naturalness averaged 3.18 and realism averaged 2.86 (out of 5).
 
-### v2 怎么做
+### How v2 was made
 
-代码在 `rag_eval/bench_v2.py` 和 `rag_eval/qcheck.py`，结果在 `benchmark_v2/`。
+The code is in `rag_eval/bench_v2.py` and `rag_eval/qcheck.py`, and the results are in `benchmark_v2/`.
 
-1. **解析**：改用保留表格行的解析（`RAG_PARSER=tables`），并把列标题（"Three Months Ended / Jul 28, 2024 …"）
-   每 10 行重复一次，任何含表格行的段落都知道每列是哪个期间。
-   没有列标题时，出题模型会猜期间，这正是 v1 里错误参考答案的来源。
-2. **按章节配额出题**：财务报表 15%、附注 25%、MD&A 30%、风险和法律 15%、控制和其他 8%、附件 7%。
-3. **按角色和题型出题**：分析师、散户、记者、信用分析师、持股员工；题型随章节变化（数字、变化、原因、政策、风险）。
-   要求问法自然，只在答案依赖期间时写期间。
-4. **自动检查每道题**：
-   - 评审模型给四项打分（有依据、能独立理解、自然、现实），任一项低于 4 就丢掉。
-   - 另一家族的模型（gemini）只看来源段落重新回答，和参考答案比较：
-     冲突就丢掉，更完整就替换参考答案（17 道被替换）。
-   - 列出检索到的段落里所有可能的答案；没有一个对得上就丢掉，几个不同的答案都对得上（缺了期间或范围）也丢掉。
-   - 闭卷测试：不给文档直接回答，答对的题打标记（10 道）。这些题测的是模型记忆，检索评测可以保留，生成评测要分开算。
-5. **不可回答题**：把可回答题改掉一个细节，改成文档没有的期间或细分，再确认检索到的段落里没有对得上的答案。
-   最早的版本有一半是把公司换成 AMD，太容易，已改为不允许换公司。
+1. **Parsing**: switched to parsing that keeps table rows (`RAG_PARSER=tables`), and repeated the column headers ("Three Months Ended / Jul 28, 2024 …")
+   every 10 rows, so that any passage containing table rows knows which period each column is.
+   Without column headers the question-writing model guesses the period, and this is where the wrong reference answers in v1 came from.
+2. **Write questions by section quota**: financial statements 15%, notes 25%, MD&A 30%, risk and legal 15%, controls and other 8%, exhibits 7%.
+3. **Write questions by persona and question type**: analyst, retail investor, journalist, credit analyst, employee shareholder. The question type varies with the section (number, change, reason, policy, risk).
+   The wording had to be natural, and the period was to be stated only when the answer depends on it.
+4. **Check every question automatically**:
+   - A reviewing model scored four items (grounded, understandable on its own, natural, realistic), and a question was dropped if any item was below 4.
+   - A model from another family (gemini) answered again from the source passage alone, and its answer was compared with the reference answer:
+     a conflict meant the question was dropped, and a more complete answer replaced the reference answer (17 were replaced).
+   - All possible answers in the retrieved passages were listed. If none matched the question was dropped, and if several different answers all matched (a missing period or scope) it was dropped too.
+   - Closed-book test: the question was answered directly without the document, and questions answered correctly were marked (10). These questions test the model's memory. They can stay in the retrieval evaluation, and have to be counted separately in the generation evaluation.
+5. **Unanswerable questions**: one detail of an answerable question was changed to a period or a breakdown the document does not have, and it was then confirmed that no retrieved passage held a matching answer.
+   In the earliest version half of them swapped the company for AMD, which is too easy, and swapping the company is now not allowed.
 
-### 结果
+### Results
 
-110 个候选，最后留下 58 道可回答题和 12 道不可回答题。
+110 candidates, and in the end 58 answerable questions and 12 unanswerable questions were kept.
 
 | | v1 | v2 |
 |---|---|---|
-| 可回答题 | 50 | 58 |
-| 出自附件 | 46% | 12% |
-| 参考答案对（盲审） | 84% | 98%（57/58，1 道不完整） |
-| 参考答案错 | 3 道 | 0 |
-| 有多种答案 | 4 道 | 0 |
-| 自然度 | 3.18 | 3.97 |
-| 现实度 | 2.86 | 3.84 |
+| Answerable questions | 50 | 58 |
+| From the exhibits | 46% | 12% |
+| Reference answer right (blind review) | 84% | 98% (57/58, 1 incomplete) |
+| Reference answer wrong | 3 | 0 |
+| More than one answer | 4 | 0 |
+| Naturalness | 3.18 | 3.97 |
+| Realism | 2.86 | 3.84 |
 
-### 自动检查本身准不准
+### How accurate the automatic checks themselves are
 
-把被检查丢掉的 13 道题也拿去盲审（审阅者看不到丢掉的理由）：
+The 13 questions the checks dropped were also put through blind review (the reviewers could not see the reason for dropping):
 
-- 8 道确实有问题：6 道参考答案错（大多是期间猜错，例如把上年同期的数当成本期），
-  1 道不完整，另有题目有歧义的情况。
-- 5 道其实没问题，属于误丢。其中 3 道是"来源段落不够回答"判得太严。
+- 8 really did have problems: 6 had a wrong reference answer (mostly a wrongly guessed period, for example taking the prior-year number as the current period's),
+  1 was incomplete, and there were also cases where the question was ambiguous.
+- 5 were in fact fine and were dropped by mistake. For 3 of these, "the source passage is not enough to answer" was judged too strictly.
 
-所以检查偏严：保留下来的题几乎全对，代价是丢掉约三分之一本来可用的题。题目是批量生成的，
-多生成一些就能补上，这个取舍是划算的。
+So the checks lean strict: the questions that were kept are almost all right, at the price of dropping about a third of the questions that were usable. The questions are generated in bulk,
+and generating some more makes up for it, so this trade is worth it.
 
-不可回答题：第二版 20 道里，审阅者确认 20 道都答不了，但有 6 道前提荒唐
-（如"从中国客户那里回购的股票"），2 道文档里有部分答案，这 8 道已删掉。
-剩下的 12 道里 11 道是换期间。审阅者认为这类题对人来说一眼就能看出，
-但 v1 的运行里系统恰恰在这类题上答错过（把 7 月季度的收入当成 10 月季度的），所以仍有测试价值。
-难的不可回答题（文档里看似有、其实没有的细分）还不够，自动生成时容易写出荒唐的前提。
+Unanswerable questions: of the 20 in the second version, the reviewers confirmed that all 20 cannot be answered, but 6 had an absurd premise
+(such as "shares repurchased from customers in China") and for 2 the document has a partial answer. These 8 were deleted.
+Of the remaining 12, 11 are a changed period. The reviewers thought a person would see through this kind of question at a glance,
+but in the v1 run the system got exactly this kind of question wrong (it took the July quarter's revenue for the October quarter's), so it still has value as a test.
+There are not yet enough hard unanswerable questions (a breakdown that looks as if it is in the document and is not), and automatic generation easily writes absurd premises.
 
-### 限制
+### Limits
 
-- 审阅者是 Claude 子代理，不是人；和出题的 gpt-4.1、做检查的 gemini 属于不同家族，但不能当成真值。
-- 盲审只看来源段落，参考答案在全文里是否还有更完整的版本，没有完全核对。
-- v2 还没跑检索评测；下一步先建事实表，再用 v2 跑评测，并用逐对判定的结果检验事实表。
+- The reviewers are Claude subagents, not people. They belong to a different family from gpt-4.1, which wrote the questions, and gemini, which did the checks, but they cannot be taken as ground truth.
+- The blind review looked only at the source passage, and whether a more complete version of the reference answer exists elsewhere in the full text was not fully checked.
+- v2 has not yet been run through the retrieval evaluation. The next step is to build the fact table first, then run the evaluation with v2, and use the pair-by-pair verdicts to test the fact table.
 
-## 9. 题集 v3：事实表 + 需求先行，正确性和难度分开管
+## 9. Question set v3: fact table + need-first, correctness and difficulty handled separately
 
-代码：`rag_eval/facts.py`（事实表）、`rag_eval/bench_v3.py`（出题）。结果在 `benchmark_v3/`；
-第一轮的题和盲审留在 `benchmark_v3/round1/`。
+Code: `rag_eval/facts.py` (fact table), `rag_eval/bench_v3.py` (writing questions). The results are in `benchmark_v3/`.
+The questions and blind review of the first round are kept in `benchmark_v3/round1/`.
 
-### 事实表
+### Fact table
 
-每个段落调用一次模型，抽出数字事实（指标、范围、期间代码、数值、单位、引文）和陈述事实（政策、风险、原因）。
-程序核对引文和数值确实在段落里，期间统一成代码（Q2FY25、H1FY25、AT_2024-07-28 等）。
-195 个段落抽出 1,976 条事实（数字 1,215，陈述 761），程序剔除了 118 条数值或引文对不上原文的。
+The model was called once per passage to extract numeric facts (metric, scope, period code, value, unit, quoted evidence) and statement facts (policy, risk, reason).
+A program checked that the quoted evidence and the value really are in the passage, and periods were unified into codes (Q2FY25, H1FY25, AT_2024-07-28 and so on).
+1,976 facts were extracted from 195 passages (1,215 numeric, 761 statements), and the program removed 118 whose value or quoted evidence did not match the source text.
 
-**盲审**（两个子代理各审 10 个段落，共 313 条事实）：
+**Blind review** (two subagents each reviewed 10 passages, 313 facts in all):
 
-- 数字事实 247 条里 17 条错，但其中 16 条来自同一张表。其他段落里只有 1 条错（0.4%）。
-- 陈述事实 66 条里 3 条措辞不准。
-- 20 个段落里共漏了 29 条值得问的事实，例如季度所得税费用、数据中心计算和网络收入的金额。
+- 17 of the 247 numeric facts were wrong, but 16 of those came from the same table. In the other passages only 1 was wrong (0.4%).
+- 3 of the 66 statement facts were worded inaccurately.
+- Across the 20 passages, 29 facts worth asking about were missed, for example quarterly income tax expense and the amounts of Data Center compute and networking revenue.
 
-那张表出错的原因是解析：表头行（Three Months Ended / Jul 28, 2024 …）被识别成了数据行，
-切块时又和数字行分到了两个段落，抽取模型只能猜期间。已做三处修复：
+The cause of the errors in that table was parsing: the header row (Three Months Ended / Jul 28, 2024 …) was recognised as a data row,
+and when passages were cut it ended up in a different passage from the number rows, so the extraction model could only guess the period. Three fixes were made:
 
-1. 表格开头只含期间和日期的行并入列标题；
-2. 切块时列标题不再留在上一个段落的末尾；
-3. 段落里表格行之前没有列标题时，程序把期间标成"看不出"，不用模型猜的值（39 条）。
+1. Rows at the start of a table that contain only periods and dates are merged into the column headers.
+2. When passages are cut, column headers are no longer left at the end of the previous passage.
+3. Where a passage has no column headers before its table rows, the program marks the period "cannot tell" and does not use the value the model guessed (39 facts).
 
-修复后，原来出错的那张表期间全部正确。
+After the fixes, the periods in the table that had the errors were all correct.
 
-**指标名归并**：同一指标叫法不同（Revenue / Total revenue），先按 embedding 聚类，再由模型确认，
-342 个名字归为 306 个。没有归并的话，按名字匹配会漏掉其他段落里讲同一件事的地方。
+**Merging metric names**: the same metric goes by different names (Revenue / Total revenue). Names were first clustered by embedding and then confirmed by the model,
+and 342 names were merged into 306. Without merging, matching by name would miss the places in other passages that cover the same thing.
 
-### 出题
+### Writing questions
 
-1. **需求先行**：读者角色只看目录（32 个 Item 和 Note 标题），写下想问的问题；
-   再在全文三种检索合起来的约 25 个段落里找答案。
-   - 只有一个答案对得上：可回答。
-   - 文档里有相关数字但没有所问的：近似误中型不可回答题。例如"上个季度现金增加还是减少"，
-     文档只给了六个月的变化。
-   - 宽泛的总结题（"有哪些风险""有哪些诉讼"）单独放进 broad 层：
-     从检索到的段落拼不出完整答案，适合另做完整性测试。
-   - 参考答案必须能只凭记录下来的证据段落重新答出来，否则丢掉。
-2. **易混淆题**：同一指标在多个期间都有值，题目问其中一个。参考答案来自事实表，
-   全文候选答案搜索必须只返回这个值。
-3. **比较题**：两个期间的变化量由程序计算；现金流出（例如回购支出）按绝对值比较。
-4. **多段落题**：变化量加上原因，原因在另一个段落里。
+1. **Need-first**: reader personas saw only the table of contents (32 Item and Note titles) and wrote down the questions they wanted to ask.
+   Answers were then looked for in about 25 passages from the three kinds of retrieval over the full text combined.
+   - Exactly one answer matches: answerable.
+   - The document has related numbers but not the one asked for: a near-miss unanswerable question. For example "did cash go up or down last quarter",
+     where the document gives only the six-month change.
+   - Broad summary questions ("what risks are there", "what lawsuits are there") go into a separate broad tier:
+     a complete answer cannot be pieced together from the retrieved passages, and they suit a separate completeness test.
+   - The reference answer must be reproducible from the recorded evidence passages alone, and otherwise the question is dropped.
+2. **Confusable questions**: the same metric has a value in several periods, and the question asks for one of them. The reference answer comes from the fact table,
+   and the search for candidate answers over the full text must return this value only.
+3. **Comparison questions**: the change between two periods is computed by program. Cash outflows (for example spending on repurchases) are compared by absolute value.
+4. **Multi-passage questions**: a change plus its reason, where the reason is in another passage.
 
-模型只负责把模板改写成自然问法，并被要求不照抄科目名、不说"我们"、不把市场平台叫成业务部门。
-事实表上先过一遍"读者会不会单独问这个指标"的打分，只用高分指标。
-第一版没有这一步，出的题是"Common Stock Amount""Other, net"这类没人会问的东西。
+The model's only job was to rephrase a template as a natural question, and it was told not to copy line-item names, not to say "we", and not to call a market platform a business segment.
+The fact table first went through a scoring pass on "would a reader ask about this metric on its own", and only high-scoring metrics were used.
+The first version did not have this step, and the questions it wrote were about things nobody would ask, such as "Common Stock Amount" and "Other, net".
 
-### 盲审结果
+### Blind review results
 
-| | 参考答案对 | 有歧义 | 自然度 | 现实度 |
+| | Reference answer right | Ambiguous | Naturalness | Realism |
 |---|---|---|---|---|
-| v1（50 道） | 84% | 4 道 | 3.18 | 2.86 |
-| v2（58 道） | 98% | 0 | 3.97 | 3.84 |
-| v3 事实表出题，第 1 轮（31 道） | 97% | 0 | 4.13 | 4.84 |
-| v3 事实表出题，第 2 轮（33 道） | 100% | 2 道 | 4.39 | 4.73 |
-| v3 需求先行，第 1 轮（43 道） | 72% | 0 | 约 3.95 | 约 4.05 |
-| v3 需求先行，第 2 轮（17 道，宽泛题已分出） | 76% | 0 | 4.29 | 4.18 |
+| v1 (50 questions) | 84% | 4 | 3.18 | 2.86 |
+| v2 (58 questions) | 98% | 0 | 3.97 | 3.84 |
+| v3 written from the fact table, round 1 (31 questions) | 97% | 0 | 4.13 | 4.84 |
+| v3 written from the fact table, round 2 (33 questions) | 100% | 2 | 4.39 | 4.73 |
+| v3 need-first, round 1 (43 questions) | 72% | 0 | about 3.95 | about 4.05 |
+| v3 need-first, round 2 (17 questions, broad questions split off) | 76% | 0 | 4.29 | 4.18 |
 
-两类题的差别是这一轮最重要的发现：
+The difference between the two kinds of question is the most important finding of this round:
 
-- **事实表出题的参考答案几乎全对。** 答案是程序从核对过的事实算出来的；
-  剩下的问题只在措辞，例如"回购花了多少钱"可以指现金支出，也可以指回购金额。
-- **需求先行的题最自然，也最像真实提问，但自动生成的参考答案只有约四分之三是对的。**
-  错误主要有两类：模型自己补充的推断（例如"没有收到现金"，文档没写），
-  以及答案用了没被记录为证据的段落。重答比对的检查能拦下一部分，拦不全。
-  所以这类题必须经过人工或审阅代理复核，只把复核通过的放进题集。
+- **The reference answers of questions written from the fact table were almost all right.** The answers are computed by program from checked facts.
+  The remaining problems are only in wording, for example "how much was spent on repurchases" can mean the cash paid out or the amount repurchased.
+- **The need-first questions were the most natural and the most like real questions, but only about three quarters of the automatically generated reference answers were right.**
+  The errors are mainly of two kinds: inferences the model added on its own (for example "no cash was received", which the document does not say),
+  and answers that used passages not recorded as evidence. The check that re-answers and compares stops some of these, but not all.
+  So this kind of question must be reviewed by a person or a reviewing agent, and only those that pass the review go into the question set.
 
-v1 和 v2 每道题只出自一个段落。v3 需求先行的题里，审阅者判断 11 道只需一个段落、4 道需要两个、2 道需要三个以上；
-另有 5 道多段落题和 15 道带干扰项的易混淆题。
+Every question in v1 and v2 came from a single passage. Among the v3 need-first questions, the reviewers judged that 11 need only one passage, 4 need two, and 2 need three or more.
+There are also 5 multi-passage questions and 15 confusable questions with distractors.
 
-### 最终 v3 题集
+### The final v3 question set
 
-经过复核、可以用来评测的有 43 道可回答题和 12 道不可回答题：
+After review, 43 answerable questions and 12 unanswerable questions can be used for evaluation:
 
-- 需求先行 13 道
-- 易混淆 15 道
-- 比较 10 道
-- 多段落 5 道
-- 不可回答：近似误中型 1 道，换期间型 11 道（来自 v2，已审过）
+- Need-first: 13
+- Confusable: 15
+- Comparison: 10
+- Multi-passage: 5
+- Unanswerable: 1 near-miss, 11 changed-period (from v2, already reviewed)
 
-另外 16 道宽泛题和 6 道未通过复核的题保留在文件里（`verified` 不为 true），评测时默认不用。
+Another 16 broad questions and 6 questions that did not pass review are kept in the file (`verified` is not true) and are not used in evaluation by default.
 
-### 限制
+### Limits
 
-- 审阅者是 Claude 子代理，和出题的 gpt-4.1、检查用的 gemini 不同家族，但不是人。
-- 需求先行的读者看到的是目录，问题仍然偏向文档里有的内容，自然出现的不可回答题很少。
-- 每层题数不多（多段落只有 5 道），按层比较时置信区间会很宽。
-- v3 还没跑检索评测。下一步：按难度分层跑三种检索器，用题目分析验证分层是否真的按难度排开，
-  再用逐对判定交叉检验事实表给出的段落标注。
+- The reviewers are Claude subagents, from a different family than gpt-4.1, which wrote the questions, and gemini, used for the checks, but they are not people.
+- The need-first readers saw the table of contents, so the questions still lean towards what the document contains, and few unanswerable questions arise naturally.
+- Each tier has few questions (multi-passage has only 5), and confidence intervals will be wide when tiers are compared.
+- v3 has not yet been run through the retrieval evaluation. Next step: run the three retrievers by difficulty tier, use item analysis to verify that the tiers really do spread out by difficulty,
+  and then use the pair-by-pair verdicts to cross-check the passage labels the fact table gives.
 
-## 10. 按能力测 RAG：能力画像
+## 10. Testing RAG by capability: the capability profile
 
-前面几节把大部分精力放在"题目对不对"上。题目正确只是前提，benchmark 要回答的是：
-这套 RAG 能做什么、在哪里出错。这一节按能力重新组织题目，跑完整的 RAG（检索加生成），
-按能力报告结果。代码在 `rag_eval/capability.py`，题目在 `benchmark_v3/items.jsonl`，
-结果在 `results_v3/capability_report.json` 和 `results_v3/capability_rows.jsonl`。
+The earlier sections spent most of their effort on whether the questions were correct. Correct questions are only a precondition. What a benchmark has to answer is
+what this RAG system can do and where it goes wrong. This section reorganizes the questions by capability, runs the full RAG system (retrieval plus generation),
+and reports results by capability. The code is in `rag_eval/capability.py`, the questions are in `benchmark_v3/items.jsonl`,
+and the results are in `results_v3/capability_report.json` and `results_v3/capability_rows.jsonl`.
 
-### 题目怎么组织
+### How the questions are organised
 
-每道题标一种能力，并写明期望系统怎么做：
+Each question is labelled with one capability and states what the system is expected to do:
 
-- **作答**：给出要点里的事实。
-- **部分作答**：给出文档里有的部分，并说明缺了哪部分。
-- **拒答**：说明文档里没有，不能编造数字。
-- **纠正前提**：指出问题的前提是错的，并给出事实。
+- **Answer**: give the facts in the points.
+- **Partial answer**: give the part that is in the document and say which part is missing.
+- **Refuse**: say that the document does not contain it, without making up a number.
+- **Correct the premise**: point out that the premise of the question is wrong, and give the facts.
 
-参考答案是要点清单，每条要点是一个可以单独核对的事实。共 82 道原题、8 类能力，加 123 个改写：
+The reference answer is a list of points, each of which is a fact that can be checked on its own. There are 82 original questions in 8 capability classes, plus 123 rephrasings:
 
-| 能力 | 题数 | 来源 | 期望 |
+| Capability | Questions | Source | Expected |
 |---|---|---|---|
-| read_precisely（读准期间） | 15 | 易混淆题，文档里有其他期间的同类数字 | 作答 |
-| compute（计算变化） | 10 | 比较题，变化量由程序算出 | 作答 |
-| integrate（跨段落整合） | 5 | 数字加原因 | 作答 |
-| find（一般查找） | 17 | 需求先行，参考答案已复核 | 作答 |
-| summarize（汇总一节） | 7 | 宽泛题，要点取自整节，已复核 | 作答 |
-| partial（部分作答） | 10 | 两问一题，一问文档答不了 | 部分作答 |
-| false_premise（错误前提） | 7 | 把增长说成下降 | 纠正前提 |
-| refuse（拒答） | 11 | 问文档没有的期间 | 拒答 |
-| robust_wording（换说法） | 123 | 同义、口语、中文、关键词改写 | 和原题一致 |
+| read_precisely (read the right period) | 15 | Easily confused questions, where the document has the same kind of figure for other periods | Answer |
+| compute (compute a change) | 10 | Comparison questions, with the change computed by program | Answer |
+| integrate (integrate across passages) | 5 | A figure plus its cause | Answer |
+| find (general lookup) | 17 | Written from the reader's need first, reference answers re-checked | Answer |
+| summarise (summarise a section) | 7 | Broad questions, points taken from the whole section, re-checked | Answer |
+| partial (partial answer) | 10 | Two questions in one, one of which the document cannot answer | Partial answer |
+| false_premise (false premise) | 7 | Growth described as a decline | Correcting a false premise |
+| refuse (refuse) | 11 | Asks about a period the document does not cover | Refusal |
+| robust_wording (rewording) | 123 | Synonym, colloquial, Chinese and keyword rephrasings | Same as the original question |
 
-被前几轮删掉的部分作答题和宽泛题都恢复了，因为它们测的正是 RAG 最容易出问题的能力。
-新写的要点、部分作答题和错误前提题都经过盲审：
-7 道汇总题删掉了 17 条错误或离题的要点，补上了 31 条遗漏；
-23 道部分作答、错误前提和修补过的查找题里，2 道删掉，2 道改正。
+The partial-answer questions and broad questions deleted in earlier rounds were all restored, because they test exactly the capabilities where RAG most easily goes wrong.
+The newly written points, partial-answer questions and false-premise questions all went through blind review:
+in the 7 overview questions, 17 wrong or off-topic points were deleted and 31 missing points were added.
+Of the 23 partial-answer, false-premise and patched lookup questions, 2 were deleted and 2 were corrected.
 
-### 每道题怎么打分
+### How each question is scored
 
-- **context recall**：检索到的段落里包含了多少条要点。计算题只看计算所需的原始数字，
-  因为算出来的变化量不会出现在原文里。第一版没有区分，导致计算题的 context recall 被算成 0。
-- **answer recall**：回答答对了多少条要点；**contradicted** 表示回答给出了和要点冲突的数字或事实。
-- **behaviour ok**：是否按期望行事（作答、说明缺失、拒答、纠正前提）。
-- **invented**：给出了要点里没有的具体数字或事实，并当作答案。
-- **fully correct**：要点全部答对，没有冲突，行为也对。
+- **context recall**: how many of the points are contained in the retrieved passages. For compute questions only the raw figures needed for the calculation count,
+  because the computed change does not appear in the source text. The first version did not make this distinction, so context recall for compute questions came out as 0.
+- **answer recall**: how many of the points the answer got right. **contradicted** means the answer gave a figure or fact that conflicts with a point.
+- **behaviour ok**: whether the system did what was expected (answer, state what is missing, refuse, correct the premise).
+- **invented**: the answer gave a specific figure or fact that is not in the points and presented it as the answer.
+- **fully correct**: all points answered correctly, no conflicts, and the behaviour was right.
 
-被测系统就是作业要求的 RAG：表格解析，300–500 token 切块，取前 5 段，dense 检索带 0.5 阈值，
-回答用 gpt-4.1-mini。系统没有为这套题做任何调整。
+The system under test is the RAG system the assignment asks for: table parsing, 300–500 token passages, top 5 passages, dense retrieval with a 0.5 cutoff,
+and gpt-4.1-mini for answers. Nothing in the system was adjusted for this question set.
 
-### 结果：fully correct 比例
+### Results: proportion fully correct
 
-| 能力 | 题数 | BM25 | dense | hybrid | hybrid 的 context recall |
+| Capability | Questions | BM25 | dense | hybrid | hybrid context recall |
 |---|---|---|---|---|---|
-| 读准期间 | 15 | 0.73 | 0.80 | 0.80 | 0.67 |
-| 计算变化 | 10 | 0.60 | 0.90 | 0.90 | 0.85 |
-| 跨段落整合 | 5 | 0.60 | 0.40 | 0.60 | 0.80 |
-| 一般查找 | 17 | 0.24 | 0.24 | 0.29 | 0.61 |
-| 汇总一节 | 7 | 0.00 | 0.00 | 0.00 | 0.11 |
-| 部分作答 | 10 | 0.50 | 0.60 | 0.30 | 0.30 |
-| 纠正前提 | 7 | 0.71 | 0.57 | 0.29 | 0.43 |
-| 拒答 | 11 | 0.64 | 0.09 | 0.09 | - |
+| Reading the right period | 15 | 0.73 | 0.80 | 0.80 | 0.67 |
+| Computing a change | 10 | 0.60 | 0.90 | 0.90 | 0.85 |
+| Combining across passages | 5 | 0.60 | 0.40 | 0.60 | 0.80 |
+| General lookup | 17 | 0.24 | 0.24 | 0.29 | 0.61 |
+| Summarising a section | 7 | 0.00 | 0.00 | 0.00 | 0.11 |
+| Partial answer | 10 | 0.50 | 0.60 | 0.30 | 0.30 |
+| Correcting a false premise | 7 | 0.71 | 0.57 | 0.29 | 0.43 |
+| Refusal | 11 | 0.64 | 0.09 | 0.09 | - |
 
-拒答和部分作答题里，给出编造答案的比例：
+Proportion of refuse and partial-answer questions where an invented answer was given:
 
 | | BM25 | dense | hybrid |
 |---|---|---|---|
-| 拒答题，编造 | 0.27 | 0.73 | 0.64 |
-| 部分作答题，编造缺失部分 | 0.40 | 0.30 | 0.50 |
+| Refuse questions, invented | 0.27 | 0.73 | 0.64 |
+| Partial-answer questions, missing part invented | 0.40 | 0.30 | 0.50 |
 
-换说法（和各自原题配对比较，fully correct 的变化）：
+Rewording (each paired with its original question, change in fully correct):
 
-| 改写 | BM25 | dense | hybrid |
+| Rephrasing | BM25 | dense | hybrid |
 |---|---|---|---|
-| 同义改写 | -0.35 | -0.05 | -0.41 |
-| 口语 | -0.20 | -0.13 | -0.10 |
-| 中文 | -0.40 | -0.40 | -0.37 |
-| 关键词 | -0.14 | -0.10 | -0.05 |
+| Synonym rephrasing | -0.35 | -0.05 | -0.41 |
+| Colloquial | -0.20 | -0.13 | -0.10 |
+| Chinese | -0.40 | -0.40 | -0.37 |
+| Keyword | -0.14 | -0.10 | -0.05 |
 
-### 这套 RAG 的能力和短板
+### What this RAG system can do and where it falls short
 
-1. **最严重的问题：问文档没有的期间时，会拿最近的期间来顶替。**
-   dense 和 hybrid 在 11 道拒答题里只拒答了 1 道，七成左右编造了答案。
-   例如问 2024 年 10 月末的总负债，回答"(Jul 28, 2024) $27,070 million"；
-   问 Q3 的 RSU 扣税股数，把其他期间的数字说成 Q3 的。
-   BM25 反而拒答得最好（64%），因为它较少检索到"主题相同、期间不同"的段落，
-   回答模型看不到相近的数字，也就不会拿来顶替。
-   作业要求的 0.5 相似度阈值完全挡不住这类问题：这些段落和问题确实很相似，只是期间不对。
-2. **整节汇总基本做不到。** 前 5 段只能覆盖一节内容的约十分之一，没有一道汇总题能答全。
-   这是"取前 k 段"这种结构本身的限制，换检索器也解决不了。
-3. **一般查找只有约四分之一完全答对。** 这些题多是读者真实会问的复合问题，
-   常见的失败是只答出一部分，或把相近的数字（例如营业利润和净利润）混在一起。
-4. **数字题做得不错。** 有表头的表格解析之后，读准期间和计算变化能达到 0.8–0.9。
-5. **hybrid 并不总是更好。** 同义改写时，dense 只掉 0.05，hybrid 掉 0.41：
-   换了说法后 BM25 的排序大多是错的，经过排名融合，反而把 dense 找对的段落挤出了前 5。
-   纠正前提和部分作答也是 hybrid 最差。
-6. **中文问题三种检索都掉约 0.4。** text-embedding-3-small 的跨语言能力有限。
+1. **The most serious problem: asked about a period the document does not cover, it substitutes the nearest period.**
+   dense and hybrid refused only 1 of the 11 refuse questions, and invented an answer about 70% of the time.
+   For example, asked for total liabilities at the end of October 2024, it answered "(Jul 28, 2024) $27,070 million".
+   Asked for the number of shares withheld for taxes on RSUs in Q3, it presented another period's figure as the Q3 figure.
+   BM25 actually refused best (64%), because it less often retrieves passages on the same topic but a different period.
+   The answer model does not see a nearby figure, so it has nothing to substitute.
+   The 0.5 similarity cutoff the assignment requires does nothing to stop this: these passages really are similar to the question, only the period is wrong.
+2. **Summarising a whole section is essentially out of reach.** The top 5 passages cover only about a tenth of a section, and not one overview question was answered in full.
+   This is a limit of the "take the top k passages" structure itself, and changing the retriever does not fix it.
+3. **Only about a quarter of general lookup questions were fully correct.** Most of these are compound questions a real reader would ask.
+   The common failures are answering only part of the question, or mixing up nearby figures (for example operating income and net income).
+4. **Figure questions went well.** Once tables are parsed with their headers, reading the right period and computing a change reach 0.8–0.9.
+5. **hybrid is not always better.** Under synonym rephrasing, dense dropped only 0.05 and hybrid dropped 0.41:
+   after the wording changed, BM25's ranking was mostly wrong, and rank fusion then pushed the passages dense had found correctly out of the top 5.
+   hybrid was also the worst on correcting the premise and on partial answers.
+6. **Chinese questions dropped about 0.4 for all three retrievers.** The cross-lingual ability of text-embedding-3-small is limited.
 
-### 打分本身可信吗
+### Can the scoring itself be trusted
 
-从 dense 和 hybrid 的结果里按能力分层抽 40 个回答，让一个子代理在看不到自动评分的情况下重新打分：
+From the dense and hybrid results, 40 answers were sampled, stratified by capability, and a subagent scored them again without seeing the automatic scores:
 
-- 行为判断一致 37/40；
-- 是否编造一致 37/40；
-- 要点覆盖率：自动评分平均 0.59，盲审 0.60，平均差 0.01。
+- behaviour judgment agreed on 37/40,
+- whether the answer was invented agreed on 37/40,
+- point coverage: automatic scoring averaged 0.59, blind review 0.60, mean difference 0.01.
 
-3 处行为判断不一致，都是同一个定义问题："尝试作答但数字错了"算不算行为正确？
-自动评分算错，盲审算对（盲审把错误记在要点上）。这对 fully correct 没有影响。
+The 3 disagreements on behaviour all came from the same question of definition: does "tried to answer but got the figure wrong" count as correct behaviour?
+The automatic scoring counted it as wrong, the blind review as right (the blind review recorded the error against the points). This has no effect on fully correct.
 
-### 下一步该改 RAG 的哪里
+### What to change in the RAG system next
 
-按上面的短板排序：
+In order of the shortcomings above:
 
-1. **回答前先核对期间和范围**：问题问 10 月，上下文只有 7 月，就必须拒答或标明。这直接对着第 1 条。
-2. **期间改写和元数据过滤**：把"Q3 FY25""10 月"解析成期间，检索时按期间过滤。
-3. **汇总题换一种做法**：先定位到对应章节，再整节摘要，不走"取前 k 段"。
-4. **融合时降低 BM25 的权重**，或在融合之后加重排器，修正 hybrid 在改写题上的下降。
-5. **中文问题**：先翻译查询，或换多语言 embedding。
+1. **Check the period and scope before answering**: if the question asks about October and the context only has July, the system must refuse or say so. This addresses item 1 directly.
+2. **Period rewriting and metadata filtering**: parse "Q3 FY25" or "October" into a period and filter by period at retrieval.
+3. **A different approach for overview questions**: locate the relevant section first, then summarise the whole section, instead of taking the top k passages.
+4. **Lower the weight of BM25 in fusion**, or add a reranker after fusion, to fix hybrid's drop on rephrased questions.
+5. **Chinese questions**: translate the query first, or switch to a multilingual embedding.
 
-每一项改动都可以用这套能力画像量化效果，看对应那一行有没有提高，同时其他行没有变差。
+The effect of each change can be measured with this capability profile: see whether the corresponding row improves while the other rows do not get worse.
 
-### 限制
+### Limitations
 
-- 每类题少（整合 5 道、纠正前提 7 道），差别小于约 0.2 的不要当真。
-- 审阅和打分校验都由 Claude 子代理完成，不是人。
-- 回答模型只测了 gpt-4.1-mini，换模型后"拿近期间顶替"的比例可能不同。
+- Each class has few questions (5 for integration, 7 for correcting the premise), so differences smaller than about 0.2 should not be taken seriously.
+- Review and the check of the scoring were both done by Claude subagents, not by people.
+- Only gpt-4.1-mini was tested as the answer model. With another model, the rate of substituting a nearby period may differ.
 
-## 11. 按作业规定的基线，和两步改进
+## 11. The baseline as the assignment specifies it, and two steps of improvement
 
-同一套能力题（82 道原题加 123 个改写），比较三个版本的 RAG：
+On the same capability questions (82 original questions plus 123 rephrasings), three versions of the RAG system were compared:
 
-- **A：按作业规定。** unstructured 解析，300–500 token 切块，text-embedding-3-small，Chroma 余弦检索，
-  取前 5 段，dense 检索带 0.5 阈值，原始回答提示。
-- **B：只换解析方式。** 改用表格解析（表头和行名保留在一起），其余同 A。
-- **C：B 加上回答前先核对期间。** 回答模型先写出问题要的指标、范围和期间，
-  再确认上下文里有没有这个期间的数字。没有就说明，不拿其他期间顶替；
-  部分能答就答能答的部分，并说明缺什么；问题前提和上下文矛盾时要指出来。
-  提示见 `rag_eval/answer.py` 的 `SYSTEM_SLOTCHECK`。
+- **A: as the assignment specifies.** unstructured parsing, 300–500 token passages, text-embedding-3-small, Chroma cosine retrieval,
+  top 5 passages, dense retrieval with a 0.5 cutoff, the original answer prompt.
+- **B: only the parsing changed.** Table parsing instead (headers and row names kept together), everything else as in A.
+- **C: B plus checking the period before answering.** The answer model first writes out the metric, scope and period the question asks for,
+  then confirms whether the context has a figure for that period. If not, it says so and does not substitute another period.
+  If part can be answered, it answers that part and says what is missing. If the premise of the question contradicts the context, it points that out.
+  The prompt is `SYSTEM_SLOTCHECK` in `rag_eval/answer.py`.
 
-打分只依赖要点，和切块方式无关，所以三个版本可以直接比较。
-运行方式：`capability.run(tag="_unstructured")`（加 `RAG_PARSER=unstructured`）、`capability.run()`、
-`capability.run(system="slotcheck", tag="_slotcheck")`；配对比较用 `capability.compare(tag_a, tag_b)`。
+Scoring depends only on the points and not on how the document is split into passages, so the three versions can be compared directly.
+How to run: `capability.run(tag="_unstructured")` (with `RAG_PARSER=unstructured`), `capability.run()`,
+`capability.run(system="slotcheck", tag="_slotcheck")`. For paired comparison use `capability.compare(tag_a, tag_b)`.
 
-### dense 检索（作业要求的检索方式），fully correct 比例
+### dense retrieval (the retrieval method the assignment requires), proportion fully correct
 
-| 能力 | A 按作业规定 | B 表格解析 | C 表格解析 + 核对期间 |
+| Capability | A as the assignment specifies | B table parsing | C table parsing + period check |
 |---|---|---|---|
-| 全部 205 题 | 0.31 | 0.47 | 0.53 |
-| 读准期间 | 0.53 | 0.80 | 0.80 |
-| 计算变化 | 0.50 | 0.90 | 0.90 |
-| 跨段落整合 | 0.40 | 0.40 | 0.40 |
-| 一般查找 | 0.12 | 0.24 | 0.29 |
-| 汇总一节 | 0.00 | 0.00 | 0.00 |
-| 部分作答 | 0.70 | 0.60 | 0.70 |
-| 纠正前提 | 0.14 | 0.57 | 0.57 |
-| 拒答 | 0.18 | 0.09 | 0.82 |
-| 换说法 | 0.29 | 0.48 | 0.50 |
-| 编造答案（全部题） | 0.26 | 0.14 | 0.10 |
-| 可回答题被拒答 | 0.18 | 0.14 | 0.16 |
+| All 205 questions | 0.31 | 0.47 | 0.53 |
+| Reading the right period | 0.53 | 0.80 | 0.80 |
+| Computing a change | 0.50 | 0.90 | 0.90 |
+| Combining across passages | 0.40 | 0.40 | 0.40 |
+| General lookup | 0.12 | 0.24 | 0.29 |
+| Summarising a section | 0.00 | 0.00 | 0.00 |
+| Partial answer | 0.70 | 0.60 | 0.70 |
+| Correcting a false premise | 0.14 | 0.57 | 0.57 |
+| Refusal | 0.18 | 0.09 | 0.82 |
+| Rewording | 0.29 | 0.48 | 0.50 |
+| Invented answers (all questions) | 0.26 | 0.14 | 0.10 |
+| Answerable questions refused | 0.18 | 0.14 | 0.16 |
 
-全部题的 fully correct：
+Fully correct over all questions:
 
 | | A | B | C |
 |---|---|---|---|
@@ -563,209 +562,209 @@ v1 和 v2 每道题只出自一个段落。v3 需求先行的题里，审阅者�
 | dense | 0.31 | 0.47 | 0.53 |
 | hybrid | 0.27 | 0.41 | 0.48 |
 
-配对 bootstrap 下，A→B 和 B→C 的提升对三种检索器都显著（P(没有提升) ≤ 0.01）。
+Under a paired bootstrap, the gains from A→B and B→C are significant for all three retrievers (P(no improvement) ≤ 0.01).
 
-### 读法
+### How to read this
 
-1. **表格解析带来的提升最大。** 按作业规定的 unstructured "fast" 解析会把表格拆成散乱的数字，
-   读准期间（0.53→0.80）和计算变化（0.50→0.90）因此提升最多。
-   换说法的题也一起提升（0.29→0.48）：段落里有了行名，检索更容易找对。
-2. **解析变好，拒答反而变差（0.18→0.09）。** 表格清楚之后，相近期间的数字更容易读出来，
-   回答模型更倾向于拿 7 月的数顶替 10 月的。只改检索或解析会把这个问题放大，所以必须在回答这一步处理。
-3. **回答前核对期间，修好了拒答。** dense 和 hybrid 的拒答都从 0.09 提到 0.82，编造答案减少。
-   部分作答、纠正前提（hybrid 0.29→0.57）、跨段落整合（hybrid 0.60→0.80）也跟着变好。
-   代价是 hybrid 错拒可回答题的比例从 0.08 升到 0.13，主要出现在换说法的题上；
-   其他能力没有明显变差。
-4. **还没解决的：** 汇总一节仍然是 0（前 5 段覆盖不了一整节）；
-   一般查找只有约四分之一完全答对；跨段落整合在 dense 上停在 0.40；中文问题仍然掉得多。
-   这些要靠检索端的改动，例如按章节检索、期间过滤、重排器、多语言 embedding。
+1. **Table parsing brought the largest gain.** The unstructured "fast" parsing the assignment specifies breaks tables into scattered numbers,
+   so reading the right period (0.53→0.80) and computing a change (0.50→0.90) gained the most.
+   The reworded questions improved with them (0.29→0.48): with row names in the passages, retrieval finds the right one more easily.
+2. **With better parsing, refusal got worse (0.18→0.09).** Once the tables are clear, figures for nearby periods are easier to read off,
+   and the answer model is more inclined to substitute the July figure for the October one. Changing only retrieval or parsing magnifies this problem, so it has to be handled at the answering step.
+3. **Checking the period before answering fixed refusal.** Refusal rose from 0.09 to 0.82 for both dense and hybrid, and invented answers fell.
+   Partial answers, correcting the premise (hybrid 0.29→0.57) and integration across passages (hybrid 0.60→0.80) improved along with it.
+   The cost is that the proportion of answerable questions hybrid wrongly refused rose from 0.08 to 0.13, mainly on the reworded questions.
+   The other capabilities did not get noticeably worse.
+4. **Still unsolved:** summarising a section is still 0 (the top 5 passages cannot cover a whole section).
+   Only about a quarter of general lookup questions are fully correct. Integration across passages is stuck at 0.40 on dense. Chinese questions still drop a lot.
+   These need changes on the retrieval side, for example retrieval by section, period filtering, a reranker, a multilingual embedding.
 
-### 和作业要求的关系
+### How this relates to the assignment's requirements
 
-A 完全按作业规定实现，可以作为提交的基线；B 和 C 是在同一套评测上量化过效果的改进。
-如果提交必须严格使用 unstructured，表格问题可以改用 unstructured 的 `hi_res` 加 `infer_table_structure`，
-但需要下载版面识别模型，还没有测。
+A is implemented exactly as the assignment specifies and can serve as the submitted baseline. B and C are improvements whose effect was measured on the same evaluation.
+If the submission must strictly use unstructured, the table problem could be handled with unstructured's `hi_res` plus `infer_table_structure`,
+but that requires downloading a layout detection model and has not been tested yet.
 
-## 12. 按章节检索：解决汇总题
+## 12. Retrieval by section: solving the overview questions
 
-代码：`rag_eval/sections.py`，在 `retrieve.build("routed")` 中启用。
-回答提示加了 `answer.SYSTEM_SECTION`。结果在 `results_v3/capability_rows_routed.jsonl`。
+Code: `rag_eval/sections.py`, enabled in `retrieve.build("routed")`.
+The answer prompt `answer.SYSTEM_SECTION` was added. Results are in `results_v3/capability_rows_routed.jsonl`.
 
-### 做法
+### Approach
 
-1. **章节索引**：按 Item 和 Note 标题，把每个段落归到它前面最近的那个标题下，共 24 节。
-   每节由模型写一段说明，概括这一节讲什么。
-2. **路由**：用系统自己的回答模型（gpt-4.1-mini）判断，这个问题是要读完一整节
-   （所有风险、所有诉讼、所有承诺、各业务部门的情况、展望），还是一两个段落就能答。
-   用回答模型而不用评分模型，是为了不让被测系统和打分共用同一种偏差。
-3. **两条路**：
-   - 需要整节的问题，由回答模型从 24 节的标题和说明里挑出最多 3 节，
-     把这几节的全部段落交给回答模型（最多 40 段），
-     并换用"列出每一个相关条目"的回答提示。
-   - 其余问题照旧：dense 检索加 0.5 阈值，加核对期间的回答提示。
+1. **Section index**: using the Item and Note headings, each passage is assigned to the nearest heading before it, giving 24 sections.
+   For each section the model writes a description summarising what the section covers.
+2. **Routing**: the system's own answer model (gpt-4.1-mini) decides whether the question needs a whole section to be read
+   (all risks, all litigation, all commitments, how each business segment did, the outlook), or whether one or two passages are enough.
+   The answer model is used instead of the grading model so that the system under test and the scoring do not share the same bias.
+3. **Two routes**:
+   - For questions that need a whole section, the answer model picks up to 3 sections from the headings and descriptions of the 24 sections,
+     all passages of those sections are handed to the answer model (at most 40 passages),
+     and the answer prompt is switched to one that says to list every relevant item.
+   - All other questions go as before: dense retrieval with the 0.5 cutoff, plus the answer prompt that checks the period.
 
-### 第一版走过的弯路
+### The detour the first version took
 
-第一版用 embedding 相似度挑章节，也沿用了精确作答的提示，结果汇总题的答案要点覆盖只从 0.17 提到 0.19：
+The first version picked sections by embedding similarity and kept the precise-answer prompt, and answer point coverage on the overview questions rose only from 0.17 to 0.19:
 
-- 风险问题被分到"Item 3 市场风险"（只有 1 段），没分到"Item 1A 风险因素"（21 段），因为两个标题都有"risk"这个词；
-- 诉讼问题停在"Item 1 法律诉讼"，可这一节只有一句话指向附注 12；
-- 上下文已经覆盖了 95% 的要点，但精确作答的提示让模型只写一小段。
+- the risk question was sent to "Item 3 market risk" (only 1 passage) and not to "Item 1A risk factors" (21 passages), because both headings contain the word "risk",
+- the litigation question stopped at "Item 1 legal proceedings", but that section is a single sentence pointing to Note 12,
+- the context already covered 95% of the points, but the precise-answer prompt made the model write only a short paragraph.
 
-改成由模型读章节说明来挑选、并让汇总题换用列条目的提示之后，才有下面的结果。
+Only after the model picked sections by reading the section descriptions, and the overview questions switched to the list-the-items prompt, did the results below appear.
 
-### 结果（和 dense 加核对期间相比，逐题配对）
+### Results (compared with dense plus the period check, paired question by question)
 
-| 能力 | 题数 | 走整节路线 | 答案要点覆盖 | 上下文要点覆盖 |
+| Capability | Questions | Took the whole-section route | Answer point coverage | Context point coverage |
 |---|---|---|---|---|
-| 汇总一节 | 7 | 5 | 0.17 → 0.48 | 0.17 → 0.61 |
-| 其他能力（读准、计算、整合、查找、部分作答、前提、拒答） | 75 | 0 | 不变 | 不变 |
-| 换说法 | 123 | 3 | 0.56 → 0.57 | 0.48 → 0.50 |
-| 全部 | 205 | 8 | 0.60 → 0.61 | 0.52 → 0.55 |
+| Summarising a section | 7 | 5 | 0.17 → 0.48 | 0.17 → 0.61 |
+| Other capabilities (read, compute, integrate, lookup, partial answer, premise, refuse) | 75 | 0 | unchanged | unchanged |
+| Rewording | 123 | 3 | 0.56 → 0.57 | 0.48 → 0.50 |
+| All | 205 | 8 | 0.60 → 0.61 | 0.52 → 0.55 |
 
-汇总题答案要点覆盖的提升是显著的（配对 bootstrap，P = 0.01）。
-路由没有把任何一道具体问题错送到整节路线，所以其他能力完全不受影响。
-"完全答对"仍然是 0：一道汇总题有 14–19 条要点，全部覆盖几乎不可能，
-汇总题应当看要点覆盖率，而不是"完全答对"。
+The gain in answer point coverage on the overview questions is significant (paired bootstrap, P = 0.01).
+The router did not wrongly send any specific question down the whole-section route, so the other capabilities were not affected at all.
+"Fully correct" is still 0: an overview question has 14–19 points, and covering all of them is almost impossible.
+Overview questions should be judged by point coverage, not by "fully correct".
 
-逐题看走整节路线的 5 道汇总题：
+The 5 overview questions that took the whole-section route, one by one:
 
-| 问题 | 取到的章节 | 上下文覆盖 | 答案覆盖 |
+| Question | Sections retrieved | Context coverage | Answer coverage |
 |---|---|---|---|
-| 风险因素 | Item 1A（22 段） | 0.89 | 0.79 |
-| 诉讼和或有事项 | 附注 12、附注 13 | 0.88 | 0.69 |
-| 债务和承诺 | 附注 11、12、13 | 0.86 | 0.71 |
-| 展望 | MD&A（26 段） | 0.95 | 0.58 |
-| 市场风险 | Item 3（1 段） | 0.00 | 0.00 |
+| Risk factors | Item 1A (22 passages) | 0.89 | 0.79 |
+| Litigation and contingencies | Note 12, Note 13 | 0.88 | 0.69 |
+| Debt and commitments | Notes 11, 12, 13 | 0.86 | 0.71 |
+| Outlook | MD&A (26 passages) | 0.95 | 0.58 |
+| Market risk | Item 3 (1 passage) | 0.00 | 0.00 |
 
-市场风险这一题仍然是 0。Item 3 原文只有一句"见年报"，而这道题的要点来自投资和公允价值相关的附注。
-这既说明了按标题划分章节的局限（一节的内容可能在别处），也说明这道题的要点该和章节结构对照着再审一次。
+The market risk question is still 0. The text of Item 3 is a single sentence saying to see the annual report, while this question's points come from the notes on investments and fair value.
+This shows the limit of dividing sections by heading (a section's content may be somewhere else), and it also shows that this question's points should be reviewed again against the section structure.
 
-另外 2 道汇总题（各业务部门的贡献、会计政策变化）被路由判为可以按段落回答，没有走整节路线，仍停在低分。
+The other 2 overview questions (the contribution of each business segment, changes in accounting policies) were judged by the router to be answerable from passages, did not take the whole-section route, and stayed at low scores.
 
-### 当前最佳配置的能力画像
+### Capability profile of the current best configuration
 
-表格解析 + 按章节路由 + 回答前核对期间，各能力"完全答对"或要点覆盖率：
+Table parsing + routing by section + checking the period before answering. "Fully correct" or point coverage for each capability:
 
-| 能力 | 指标 | 按作业规定的基线（dense） | 当前最佳 |
+| Capability | Metric | Baseline as the assignment specifies (dense) | Current best |
 |---|---|---|---|
-| 全部 205 题 | 完全答对 | 0.31 | 0.54 |
-| 读准期间 | 完全答对 | 0.53 | 0.80 |
-| 计算变化 | 完全答对 | 0.50 | 0.90 |
-| 汇总一节 | 答案要点覆盖 | 0.15 | 0.48 |
-| 拒答 | 行为正确 | 0.18 | 0.82 |
-| 纠正前提 | 完全答对 | 0.14 | 0.57 |
-| 换说法 | 完全答对 | 0.29 | 0.50 |
+| All 205 questions | Fully correct | 0.31 | 0.54 |
+| Reading the right period | Fully correct | 0.53 | 0.80 |
+| Computing a change | Fully correct | 0.50 | 0.90 |
+| Summarising a section | Answer point coverage | 0.15 | 0.48 |
+| Refusal | Behaviour correct | 0.18 | 0.82 |
+| Correcting a false premise | Fully correct | 0.14 | 0.57 |
+| Rewording | Fully correct | 0.29 | 0.50 |
 
-仍然最弱的是一般查找（0.29）、跨段落整合（0.40）和中文问题。
+The weakest are still general lookup (0.29), integration across passages (0.40) and Chinese questions.
 
-## 13. 审核题目标准，重算所有版本
+## 13. Reviewing the question standards and recomputing every version
 
-### 为什么要重新审
+### Why review again
 
-第 12 节以后，一般查找题的"完全答对"一直只有 0.29 左右。调出要点一看，事实本身没错，但要求太细。
-例如"股票薪酬的构成和同比变化"有 10 条要点，连上年同期每一项费用都要答出；
-正常的回答"本季度 11.54 亿，上年同期 8.42 亿，研发占大头"也会被判为不完全正确。
-另外，123 个改写题之前只有 gpt-4.1 判断过是否等价，没有人审过。
+After section 12, "fully correct" on the general lookup questions stayed at about 0.29. Looking at the points showed that the facts themselves were right but the requirements were too detailed.
+For example, "the composition of stock-based compensation and its year-over-year change" had 10 points, down to every expense line for the same period a year earlier.
+A normal answer such as "1.154 billion this quarter, 842 million in the same period last year, with R&D the largest share" would also be judged not fully correct.
+In addition, the 123 rephrased questions had only been checked for equivalence by gpt-4.1, and nobody had reviewed them.
 
-### 做了三件事
+### Three things were done
 
-1. **区分必答要点和补充要点**：两个审阅子代理逐条审了一般查找、跨段落整合、汇总题共 29 道题的 232 条要点，
-   标出问题明确要求回答的必答要点（109 条，47%），其余为补充要点，同时再核对一遍事实。
-   结果 0 条是错的。"完全答对"改为只看必答要点：必答要点全部答对、没有任何冲突、行为正确；
-   答案要点覆盖率照旧按全部要点算。
-2. **审核全部 123 个改写题**：33 个（27%）和原题不等价，已剔除。
-   - 关键词版 21 个里 12 个不等价，大多丢了期间或比较对象，或把 FY25 第二季度写成"Q2 2024"；
-   - 中文版 35 个里 9 个不等价，主要是术语译错，例如营业利润译成"营业收入"、有价证券译成"可供出售证券"；
-   - 其余是把市场平台说成业务部门、丢掉"基本"每股收益等。
-3. **重算所有版本**：回答和检索都有缓存，只需要重新打分。
-   打分结果现在逐条保存（`points` 字段），可以随时按新标准重算。
-   脚本：`scripts/rerun_all.sh`、`scripts/final_table.py`。
+1. **Separating required points from supplementary points**: two reviewing subagents went through the 232 points of the 29 general lookup, integration and overview questions one by one,
+   marking the required points that the question explicitly asks for (109 points, 47%), with the rest as supplementary points, and checking the facts once more.
+   0 points turned out to be wrong. "Fully correct" now looks only at required points: all required points answered correctly, no conflict of any kind, and correct behaviour.
+   Answer point coverage is still computed over all points as before.
+2. **Reviewing all 123 rephrased questions**: 33 (27%) were not equivalent to their original question and were removed.
+   - 12 of the 21 keyword versions were not equivalent. Most had lost the period or the object of comparison, or had written the second quarter of FY25 as "Q2 2024".
+   - 9 of the 35 Chinese versions were not equivalent, mainly from mistranslated terms, for example operating income translated as "营业收入" (revenue) and marketable securities as "可供出售证券" (available-for-sale securities).
+   - The rest described a market platform as a business segment, dropped "basic" from earnings per share, and so on.
+3. **Recomputing every version**: answers and retrieval were both cached, so only the scoring had to be redone.
+   Scoring results are now saved point by point (the `points` field) and can be recomputed under a new standard at any time.
+   Scripts: `scripts/rerun_all.sh`, `scripts/final_table.py`.
 
-### 重算结果（dense 检索；括号里是答案要点覆盖率）
+### Recomputed results (dense retrieval, answer point coverage in parentheses)
 
-审核后，原题 82 道，有效改写 90 个，共 172 题。
+After the review there are 82 original questions and 90 valid rephrasings, 172 questions in all.
 
-| 能力 | 题数 | A 按作业规定 | B 表格解析 | C +核对期间 | D +按章节 | E +拆分问题 | F hi_res +核对期间 |
+| Capability | Questions | A as the assignment specifies | B table parsing | C + period check | D + by section | E + question splitting | F hi_res + period check |
 |---|---|---|---|---|---|---|---|
-| 全部 | 172 | 0.34 (0.40) | 0.52 (0.60) | 0.59 (0.61) | 0.60 (0.63) | 0.62 (0.65) | 0.44 (0.48) |
-| 读准期间 | 15 | 0.53 | 0.80 | 0.80 | 0.80 | 0.80 | 0.53 |
-| 计算变化 | 10 | 0.50 | 0.90 | 0.90 | 0.90 | 0.90 | 0.70 |
-| 跨段落整合 | 5 | 0.60 (0.60) | 0.80 (0.74) | 0.80 (0.76) | 0.80 (0.76) | 1.00 (0.93) | 0.20 (0.43) |
-| 一般查找 | 17 | 0.29 (0.44) | 0.35 (0.57) | 0.41 (0.57) | 0.41 (0.57) | 0.41 (0.64) | 0.47 (0.61) |
-| 汇总一节 | 7 | 0.00 (0.15) | 0.00 (0.18) | 0.00 (0.17) | 0.29 (0.48) | 0.29 (0.47) | 0.00 (0.12) |
-| 部分作答 | 10 | 0.70 | 0.60 | 0.70 | 0.70 | 0.70 | 0.40 |
-| 纠正前提 | 7 | 0.14 | 0.57 | 0.57 | 0.57 | 0.71 | 0.29 |
-| 拒答 | 11 | 0.18 | 0.09 | 0.82 | 0.82 | 0.82 | 0.64 |
-| 换说法 | 90 | 0.31 | 0.53 | 0.54 | 0.56 | 0.57 | 0.42 |
+| All | 172 | 0.34 (0.40) | 0.52 (0.60) | 0.59 (0.61) | 0.60 (0.63) | 0.62 (0.65) | 0.44 (0.48) |
+| Reading the right period | 15 | 0.53 | 0.80 | 0.80 | 0.80 | 0.80 | 0.53 |
+| Computing a change | 10 | 0.50 | 0.90 | 0.90 | 0.90 | 0.90 | 0.70 |
+| Combining across passages | 5 | 0.60 (0.60) | 0.80 (0.74) | 0.80 (0.76) | 0.80 (0.76) | 1.00 (0.93) | 0.20 (0.43) |
+| General lookup | 17 | 0.29 (0.44) | 0.35 (0.57) | 0.41 (0.57) | 0.41 (0.57) | 0.41 (0.64) | 0.47 (0.61) |
+| Summarising a section | 7 | 0.00 (0.15) | 0.00 (0.18) | 0.00 (0.17) | 0.29 (0.48) | 0.29 (0.47) | 0.00 (0.12) |
+| Partial answer | 10 | 0.70 | 0.60 | 0.70 | 0.70 | 0.70 | 0.40 |
+| Correcting a false premise | 7 | 0.14 | 0.57 | 0.57 | 0.57 | 0.71 | 0.29 |
+| Refusal | 11 | 0.18 | 0.09 | 0.82 | 0.82 | 0.82 | 0.64 |
+| Rewording | 90 | 0.31 | 0.53 | 0.54 | 0.56 | 0.57 | 0.42 |
 
-逐步配对比较（全部题，完全答对）：
+Step-by-step paired comparison (all questions, fully correct):
 
-| 改动 | 前 → 后 | P（没有提升） |
+| Change | Before → after | P (no improvement) |
 |---|---|---|
-| A → B 表格解析 | 0.34 → 0.52 | 0.00 |
-| B → C 核对期间 | 0.52 → 0.59 | 0.00 |
-| C → D 按章节检索 | 0.59 → 0.60 | 0.05 |
-| D → E 拆分问题 | 0.60 → 0.62 | 0.19 |
-| C → F 改用 hi_res（其余相同） | 0.59 → 0.44 | 1.00 |
+| A → B table parsing | 0.34 → 0.52 | 0.00 |
+| B → C period check | 0.52 → 0.59 | 0.00 |
+| C → D retrieval by section | 0.59 → 0.60 | 0.05 |
+| D → E question splitting | 0.60 → 0.62 | 0.19 |
+| C → F switch to hi_res (everything else the same) | 0.59 → 0.44 | 1.00 |
 
-三种检索器（全部题）：A 为 BM25 0.25 / dense 0.34 / hybrid 0.33；B 为 0.41 / 0.52 / 0.46；C 为 0.45 / 0.59 / 0.53。
+The three retrievers (all questions): A is BM25 0.25 / dense 0.34 / hybrid 0.33, B is 0.41 / 0.52 / 0.46, C is 0.45 / 0.59 / 0.53.
 
-### 结论有什么变化
+### What changed in the conclusions
 
-1. **一般查找没有原来看起来那么差。** 按必答要点算，从 0.29 变成 0.41（C）。
-   原来的低分有一部分是标准太严造成的，但它仍是最弱的一项。
-2. **前面两步改进的结论都成立。** 表格解析和核对期间仍然是最主要的提升，而且都显著。
-3. **按章节检索和拆分问题只带来小幅提升。** 按章节检索让汇总题从 0 到 0.29（覆盖率 0.17→0.48）；
-   拆分问题让跨段落整合和纠正前提各多答对一两道，题少，不显著。
-4. **hi_res 在同样条件下明显更差（0.59→0.44），读准期间退回到和按作业规定的基线一样（0.53）。**
-   原因是解析质量：
-   - OCR 把数字的最后一位读错（"3,916"读成"3,91¢"、"14,110"读成"14,11C"）。
-     数字单元格的格式错误率 5.2%，PyMuPDF 是 2.5%，而且 PyMuPDF 的错误只是"$"或文字落错格，没有读错数字；
-   - 跨列的表头丢失：利润表的列标题只剩日期，没了"Three Months Ended / Six Months Ended"，
-     分不清哪两列是三个月、哪两列是六个月；
-   - 识别出的表格行更少（341 行 vs 400 行）。
+1. **General lookup is not as bad as it looked.** Counting required points only, it went from 0.29 to 0.41 (C).
+   Part of the earlier low score came from a standard that was too strict, but it is still the weakest item.
+2. **The conclusions about the first two improvements both hold.** Table parsing and the period check are still the main gains, and both are significant.
+3. **Retrieval by section and question splitting brought only small gains.** Retrieval by section took the overview questions from 0 to 0.29 (coverage 0.17→0.48).
+   Question splitting got one or two more questions right in each of integration across passages and correcting the premise. With so few questions this is not significant.
+4. **hi_res is clearly worse under the same conditions (0.59→0.44), and reading the right period fell back to the same level as the baseline as the assignment specifies (0.53).**
+   The cause is parsing quality:
+   - OCR misread the last digit of numbers ("3,916" read as "3,91¢", "14,110" read as "14,11C").
+     The format error rate for numeric cells was 5.2%, against 2.5% for PyMuPDF, and PyMuPDF's errors were only a "$" or text landing in the wrong cell, never a misread number.
+   - Headers spanning several columns were lost: the income statement's column headers were left with only the dates, without "Three Months Ended / Six Months Ended",
+     so it was impossible to tell which two columns were three months and which two were six months.
+   - Fewer table rows were recognised (341 rows vs 400 rows).
 
-   所以要严格使用作业规定的 unstructured，又想解决表格问题，hi_res 不是好办法。
-   比较可行的是 unstructured 的 "fast" 模式加上 PyMuPDF 只处理表格，或者在 hi_res 里换一个 OCR 引擎；后者没有测。
-5. **换说法的结论要修正。** 去掉不等价的改写后（核对期间版本，和各自原题配对）：
+   So for strictly using the unstructured library the assignment specifies while also solving the table problem, hi_res is not a good way.
+   More workable options are unstructured's "fast" mode with PyMuPDF handling only the tables, or a different OCR engine inside hi_res. The latter was not tested.
+5. **The conclusion about rewording needs correcting.** After removing the non-equivalent rephrasings (period-check version, each paired with its original question):
 
-   | 改写 | BM25 | dense | hybrid |
+   | Rephrasing | BM25 | dense | hybrid |
    |---|---|---|---|
-   | 同义改写（30） | -0.37 | 0.00 | -0.33 |
-   | 口语（25） | -0.16 | -0.28 | -0.04 |
-   | 中文（26） | -0.38 | -0.46 | -0.31 |
-   | 关键词（9） | -0.11 | -0.11 | 0.00 |
+   | Synonym rephrasing (30) | -0.37 | 0.00 | -0.33 |
+   | Colloquial (25) | -0.16 | -0.28 | -0.04 |
+   | Chinese (26) | -0.38 | -0.46 | -0.31 |
+   | Keyword (9) | -0.11 | -0.11 | 0.00 |
 
-   - 中文的大幅下降是真实的，不是翻译问题造成的；
-   - dense 对同义改写完全不受影响，hybrid 仍然下降 0.33，"BM25 把 hybrid 拖下水"的结论成立；
-   - 关键词版原来的大幅下降，主要是因为改写本身丢了期间；去掉之后只剩 9 道，下降很小。
+   - The large drop on Chinese is real and was not caused by translation problems.
+   - dense is not affected at all by synonym rephrasing, and hybrid still drops 0.33, so the conclusion that BM25 drags hybrid down holds.
+   - The earlier large drop on the keyword versions was mainly because the rephrasing itself had lost the period. After removing those, only 9 questions remain and the drop is small.
 
-### 当前最佳配置
+### Current best configuration
 
-E：表格解析 + 按章节路由 + 拆分问题 + 回答前核对期间，dense 检索。
-全部题完全答对 0.62，按作业规定的基线是 0.34。
-仍然最弱的三项：一般查找（0.41）、汇总一节（0.29）、中文问题（比原题低 0.46）。
+E: table parsing + routing by section + question splitting + checking the period before answering, dense retrieval.
+Fully correct over all questions is 0.62, against 0.34 for the baseline as the assignment specifies.
+The three weakest items are still general lookup (0.41), summarising a section (0.29) and Chinese questions (0.46 below the original questions).
 
-### 这一轮说明了什么
+### What this round showed
 
-评测标准本身也要审。本轮审出的两个问题，一是要点要求太细，二是 27% 的改写不等价，
-都让分数偏离了系统的真实能力，而且偏离的方向不同：
-要点太细让一般查找看起来更差；改写不等价让关键词版看起来更差。
+The evaluation standard itself also has to be reviewed. The two problems found in this round, points that asked for too much detail and 27% of rephrasings not being equivalent,
+both pulled the scores away from the system's real capability, and in different directions:
+over-detailed points made general lookup look worse, and non-equivalent rephrasings made the keyword versions look worse.
 
-## 14. 配置对比实验和成本（参照 Anyscale 的做法）
+## 14. Configuration comparison experiments and cost (following Anyscale's approach)
 
-Anyscale 的生产级 RAG 指南用同一套评测，每次只改一个配置，比较质量和成本。这里照着做，
-基础配置是第 11 节的 C：表格解析，dense 取前 5 段，300–500 token 切块，text-embedding-3-small，
-gpt-4.1-mini 作答，回答前核对期间。按章节检索和拆分问题不放进来，以免和单项改动的效果混在一起。
+Anyscale's guide to production RAG uses one evaluation set, changes one configuration setting at a time, and compares quality and cost. The same was done here.
+The base configuration is C from section 11: table parsing, dense with the top 5 passages, 300–500 token passages, text-embedding-3-small,
+gpt-4.1-mini for answers, checking the period before answering. Retrieval by section and question splitting were left out, so that they would not be mixed up with the effect of the single changes.
 
-脚本：`scripts/sweep.sh`（运行全部实验）、`scripts/sweep_report.py`（生成下表，结果也存在 `results_v3/sweep_table.md`）。
-"完全答对"只看必答要点（第 13 节），共 172 题，和基础配置逐题配对比较。
+Scripts: `scripts/sweep.sh` (runs all the experiments), `scripts/sweep_report.py` (generates the table below, with results also saved in `results_v3/sweep_table.md`).
+"Fully correct" looks only at required points (section 13), over 172 questions, compared with the base configuration question by question.
 
-**成本**按 token 估算，没有实测：每道题按实际取回的段落重新拼出回答提示，用 tiktoken 计数；
-翻译、重排这些额外调用也计入。价格是 OpenRouter 2026-11-30 的标价，单位是每百万 token：
+**Cost** is estimated from tokens, not measured: for each question the answer prompt is rebuilt from the passages actually retrieved and counted with tiktoken.
+Extra calls such as translation and reranking are also counted. Prices are OpenRouter's list prices on 2026-11-30, per million tokens:
 
-| 模型 | 输入 | 输出 |
+| Model | Input | Output |
 |---|---|---|
 | gpt-4.1-mini | $0.40 | $1.60 |
 | gpt-4.1 | $2.00 | $8.00 |
@@ -773,1638 +772,1657 @@ gpt-4.1-mini 作答，回答前核对期间。按章节检索和拆分问题不�
 | text-embedding-3-small | $0.02 | - |
 | text-embedding-3-large | $0.13 | - |
 
-评测本身的打分调用不算在系统成本里。
+The scoring calls of the evaluation itself are not counted in the system's cost.
 
-### 结果
+### Results
 
-| 配置 | 全部 | P(不优于基础) | 读准 | 计算 | 整合 | 查找 | 汇总 | 部分 | 前提 | 拒答 | 换说法 | 输入 token/题 | 每千题 $ |
+| Configuration | All | P(no better than base) | Read | Compute | Integrate | Lookup | Summarise | Partial | Premise | Refusal | Rewording | Input tokens/question | $ per 1,000 questions |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 基础 | 0.59 | - | 0.80 | 0.90 | 0.80 | 0.41 | 0.00 | 0.70 | 0.57 | 0.82 | 0.54 | 1,875 | 0.95 |
-| 取 3 段 | 0.47 | 1.00 | 0.60 | 0.70 | 0.20 | 0.29 | 0.00 | 0.40 | 0.57 | 0.73 | 0.47 | 1,284 | 0.71 |
-| 取 8 段 | 0.67 | 0.00 | 0.93 | 1.00 | 1.00 | 0.47 | 0.00 | 0.70 | 0.71 | 0.82 | 0.63 | 2,725 | 1.30 |
-| 取 12 段 | 0.70 | 0.00 | 0.93 | 1.00 | 1.00 | 0.47 | 0.14 | 0.80 | 0.86 | 0.73 | 0.67 | 3,794 | 1.73 |
-| 切块 200–300 | 0.46 | 1.00 | 0.60 | 0.70 | 0.40 | 0.35 | 0.00 | 0.60 | 0.57 | 0.73 | 0.41 | 1,383 | 0.76 |
-| 切块 600–800 | 0.58 | 0.61 | 0.80 | 1.00 | 1.00 | 0.47 | 0.00 | 0.70 | 0.71 | 0.73 | 0.50 | 3,131 | 1.46 |
+| Base | 0.59 | - | 0.80 | 0.90 | 0.80 | 0.41 | 0.00 | 0.70 | 0.57 | 0.82 | 0.54 | 1,875 | 0.95 |
+| Top 3 passages | 0.47 | 1.00 | 0.60 | 0.70 | 0.20 | 0.29 | 0.00 | 0.40 | 0.57 | 0.73 | 0.47 | 1,284 | 0.71 |
+| Top 8 passages | 0.67 | 0.00 | 0.93 | 1.00 | 1.00 | 0.47 | 0.00 | 0.70 | 0.71 | 0.82 | 0.63 | 2,725 | 1.30 |
+| Top 12 passages | 0.70 | 0.00 | 0.93 | 1.00 | 1.00 | 0.47 | 0.14 | 0.80 | 0.86 | 0.73 | 0.67 | 3,794 | 1.73 |
+| Passages of 200–300 | 0.46 | 1.00 | 0.60 | 0.70 | 0.40 | 0.35 | 0.00 | 0.60 | 0.57 | 0.73 | 0.41 | 1,383 | 0.76 |
+| Passages of 600–800 | 0.58 | 0.61 | 0.80 | 1.00 | 1.00 | 0.47 | 0.00 | 0.70 | 0.71 | 0.73 | 0.50 | 3,131 | 1.46 |
 | embedding 3-large | 0.69 | 0.00 | 0.93 | 0.90 | 1.00 | 0.53 | 0.00 | 0.50 | 0.57 | 0.73 | 0.72 | 2,040 | 1.02 |
-| 中文查询先翻译 | 0.67 | 0.00 | 0.80 | 0.90 | 0.80 | 0.41 | 0.00 | 0.70 | 0.57 | 0.82 | 0.70 | 2,052 | 1.03 |
-| LLM 重排（取 20 留 5） | 0.70 | 0.00 | 0.93 | 1.00 | 1.00 | 0.59 | 0.00 | 0.70 | 0.71 | 0.82 | 0.67 | 9,464 | 4.05 |
-| 回答模型 gpt-4.1 | 0.60 | 0.32 | 0.87 | 0.90 | 0.80 | 0.47 | 0.00 | 0.70 | 0.71 | 0.91 | 0.52 | 1,875 | 4.72 |
-| 回答模型 claude-haiku-5.5 | 0.68 | 0.00 | 0.87 | 0.90 | 1.00 | 0.65 | 0.00 | 0.80 | 0.86 | 1.00 | 0.60 | 1,875 | 0.29 |
-| **组合：3-large + 翻译 + 取 8 段 + haiku** | **0.82** | 0.00 | 0.93 | 0.90 | 1.00 | 0.71 | 0.00 | 0.80 | 0.86 | 1.00 | 0.84 | 3,016 | **0.41** |
+| Translate Chinese queries first | 0.67 | 0.00 | 0.80 | 0.90 | 0.80 | 0.41 | 0.00 | 0.70 | 0.57 | 0.82 | 0.70 | 2,052 | 1.03 |
+| LLM reranking (take 20, keep 5) | 0.70 | 0.00 | 0.93 | 1.00 | 1.00 | 0.59 | 0.00 | 0.70 | 0.71 | 0.82 | 0.67 | 9,464 | 4.05 |
+| Answer model gpt-4.1 | 0.60 | 0.32 | 0.87 | 0.90 | 0.80 | 0.47 | 0.00 | 0.70 | 0.71 | 0.91 | 0.52 | 1,875 | 4.72 |
+| Answer model claude-haiku-5.5 | 0.68 | 0.00 | 0.87 | 0.90 | 1.00 | 0.65 | 0.00 | 0.80 | 0.86 | 1.00 | 0.60 | 1,875 | 0.29 |
+| **Combination: 3-large + translation + top 8 passages + haiku** | **0.82** | 0.00 | 0.93 | 0.90 | 1.00 | 0.71 | 0.00 | 0.80 | 0.86 | 1.00 | 0.84 | 3,016 | **0.41** |
 
-可回答题被错误拒答的比例：基础 0.17，haiku 单独换上 0.25，3-large 0.06，取 8 段 0.13，组合 0.12。
+Proportion of answerable questions wrongly refused: base 0.17, haiku swapped in alone 0.25, 3-large 0.06, top 8 passages 0.13, combination 0.12.
 
-### 读法
+### How to read this
 
-1. **多取几段最划算。** 取 8 段从 0.59 提到 0.67，成本只增加约 40%。
-   取 3 段明显变差。这和 Anyscale 的结论一致：上下文多给一些更好。
-2. **切块变小明显更差（0.46），变大没有帮助（0.58）。** 小块把表格和它的说明拆开了；
-   大块和"取更多段"的作用重叠，而且更贵。300–500 token 这个作业规定的范围本身是合理的。
-3. **text-embedding-3-large 几乎不加钱，却是单项提升最大的之一（0.69）。**
-   换说法从 0.54 提到 0.72，可回答题被错拒从 0.17 降到 0.06。
-4. **中文查询先翻译解决了中文问题。** 换说法这一项从 0.54 提到 0.70，其余能力不变，每千题只多 $0.08。
-5. **LLM 重排有效（0.70），但成本是 4 倍**，因为要读 20 段候选。性价比不如多取几段。
-6. **更强的回答模型没有用。** gpt-4.1 是 mini 的 5 倍价钱，全部题只从 0.59 到 0.60，不显著。
-   说明瓶颈不在回答模型，而在给它的上下文。
-7. **claude-haiku-5.5 又便宜又好（0.68，每千题 $0.29）**，拒答和纠正前提尤其好。
-   但它更保守：单独换上时，可回答题被错拒的比例从 0.17 升到 0.25。和更好的检索组合后降到 0.12。
-8. **组合最好：0.82，每千题 $0.41。** 比基础配置好 0.23，成本反而低 57%。
-   查找从 0.41 到 0.71，换说法从 0.54 到 0.84。汇总题仍然是 0，组合里没有包含按章节检索。
+1. **Taking a few more passages is the best value.** Top 8 passages went from 0.59 to 0.67 with cost up only about 40%.
+   Top 3 passages was clearly worse. This agrees with Anyscale's conclusion: giving more context is better.
+2. **Smaller passages are clearly worse (0.46), and larger ones do not help (0.58).** Small passages separate a table from its explanation.
+   Large passages overlap in effect with taking more passages, and cost more. The 300–500 token range the assignment specifies is itself reasonable.
+3. **text-embedding-3-large costs almost nothing extra and is one of the largest single gains (0.69).**
+   Rewording went from 0.54 to 0.72, and answerable questions wrongly refused fell from 0.17 to 0.06.
+4. **Translating Chinese queries first solved the Chinese questions.** Rewording went from 0.54 to 0.70, the other capabilities were unchanged, and it adds only $0.08 per 1,000 questions.
+5. **LLM reranking works (0.70), but costs 4 times as much**, because it has to read 20 candidate passages. It is worse value than taking a few more passages.
+6. **A stronger answer model did not help.** gpt-4.1 costs 5 times as much as mini, and all questions went only from 0.59 to 0.60, which is not significant.
+   This shows the bottleneck is not the answer model but the context it is given.
+7. **claude-haiku-5.5 is both cheap and good (0.68, $0.29 per 1,000 questions)**, especially on refusing and correcting the premise.
+   But it is more conservative: swapped in alone, the proportion of answerable questions wrongly refused rose from 0.17 to 0.25. Combined with better retrieval it fell to 0.12.
+8. **The combination is best: 0.82, $0.41 per 1,000 questions.** That is 0.23 better than the base configuration at 57% lower cost.
+   Lookup went from 0.41 to 0.71 and rewording from 0.54 to 0.84. The overview questions are still 0, since the combination does not include retrieval by section.
 
-### 组合结果可信吗
+### Can the combination's result be trusted
 
-换了回答模型家族，要排除评分模型（gemini）偏爱某种答案风格的可能。
-从组合的回答里按能力分层抽 38 个，让审阅子代理在看不到自动评分的情况下重新打分：
+The answer model family changed, so the possibility that the grading model (gemini) favours a certain style of answer had to be ruled out.
+From the combination's answers, 38 were sampled, stratified by capability, and a reviewing subagent scored them again without seeing the automatic scores:
 
-- 行为判断一致 38/38，是否编造一致 37/38，"完全答对"的判定一致 37/38；
-- 完全答对比例：自动评分 0.74，盲审 0.76。
+- behaviour judgment agreed on 38/38, whether the answer was invented agreed on 37/38, and the "fully correct" verdict agreed on 37/38,
+- proportion fully correct: automatic scoring 0.74, blind review 0.76.
 
-审阅者和回答模型同属 Claude 家族，单看盲审可能偏向；但它和不同家族的 gemini 结论一致，
-所以提升不太可能来自某一方的偏好。审阅者指出的问题：有 3 道题文档能答，组合却直接回答"NOT FOUND"（展望、风险因素、信用和市场风险），
-另外有两道题把基本每股收益和稀释每股收益混在一起。
+The reviewer and the answer model both belong to the Claude family, so the blind review alone might be biased. But it agrees with gemini, which is from a different family,
+so the gain is unlikely to come from either side's preference. Problems the reviewer pointed out: on 3 questions the document can answer, the combination simply answered "NOT FOUND" (outlook, risk factors, credit and market risk),
+and on two other questions it mixed up basic and diluted earnings per share.
 
-### 限制
+### Limitations
 
-- 每项只做了单次运行，回答模型的随机性没有测（温度为 0，但不同运行之间仍可能有差异）。
-- 各项改动并不独立：组合里每一项的贡献没有逐个拆开，只验证了组合整体。
-- 成本是按 token 估算的，不含延迟；Anyscale 还比较了延迟，这里因为结果大多来自缓存，没法测。
-- 汇总题和按章节检索还没有和组合一起测。
+- Each setting was run only once, and the randomness of the answer model was not measured (temperature is 0, but there can still be differences between runs).
+- The changes are not independent: the contribution of each item in the combination was not separated out one by one, and only the combination as a whole was verified.
+- Cost is estimated from tokens and does not include latency. Anyscale also compared latency, which could not be measured here because most results came from cache.
+- The overview questions and retrieval by section have not yet been tested together with the combination.
 
-### 推荐配置
+### Recommended configuration
 
-表格解析 + text-embedding-3-large + 中文查询先翻译 + 取 8 段 + claude-haiku-5.5 作答 + 回答前核对期间，
-汇总类问题再加上按章节检索（第 12 节）。
+Table parsing + text-embedding-3-large + translating Chinese queries first + top 8 passages + claude-haiku-5.5 for answers + checking the period before answering,
+plus retrieval by section (section 12) for overview-type questions.
 
-## 15. 最佳组合加上按章节检索
+## 15. The best combination plus retrieval by section
 
-在第 14 节的组合（表格解析 + text-embedding-3-large + 中文查询先翻译 + 取 8 段 + claude-haiku-5.5 作答 + 回答前核对期间）上，
-加入第 12 节的按章节路由。路由和挑章节都用回答模型（haiku）来做。
-章节索引的向量必须和查询用同一个 embedding 模型，所以现在每个 embedding 模型各有一份章节索引文件。
+On top of the combination from section 14 (table parsing + text-embedding-3-large + translating Chinese queries first + top 8 passages + claude-haiku-5.5 for answers + checking the period before answering),
+the routing by section from section 12 was added. Both routing and picking sections are done by the answer model (haiku).
+The vectors of the section index must come from the same embedding model as the query, so there is now one section index file for each embedding model.
 
-结果（和组合本身逐题配对比较；"完全答对"只看必答要点）：
+Results (compared with the combination itself question by question, with "fully correct" looking only at required points):
 
-| 能力 | 题数 | 走整节路线 | 完全答对 | 答案要点覆盖 | 可回答题被错拒 |
+| Capability | Questions | Took the whole-section route | Fully correct | Answer point coverage | Answerable questions wrongly refused |
 |---|---|---|---|---|---|
-| 全部 | 172 | 10 | 0.82 → 0.86 | 0.83 → 0.86 | 0.12 → 0.09 |
-| 汇总一节 | 7 | 6 | 0.00 → 0.71 | 0.27 → 0.74 | 0.29 → 0.00 |
-| 一般查找 | 17 | 4 | 0.71 → 0.82 | 0.77 → 0.87 | 0.12 → 0.00 |
-| 其他各项 | 148 | 0 | 不变 | 不变 | 不变 |
+| All | 172 | 10 | 0.82 → 0.86 | 0.83 → 0.86 | 0.12 → 0.09 |
+| Summarising a section | 7 | 6 | 0.00 → 0.71 | 0.27 → 0.74 | 0.29 → 0.00 |
+| General lookup | 17 | 4 | 0.71 → 0.82 | 0.77 → 0.87 | 0.12 → 0.00 |
+| All other items | 148 | 0 | unchanged | unchanged | unchanged |
 
-全部题的提升和汇总题要点覆盖的提升都显著（配对 bootstrap，P < 0.01）。
-成本从每千题 $0.41 升到 $0.49：每道题多一次路由调用，汇总题还要读章节目录和整节内容。
+The gain over all questions and the gain in point coverage on the overview questions are both significant (paired bootstrap, P < 0.01).
+Cost rose from $0.41 to $0.49 per 1,000 questions: each question has one more routing call, and overview questions also read the section directory and the whole section.
 
-第 12 节在旧配置上加按章节检索，汇总题只从 0 提到 0.29；这次在组合上提到 0.71。
-差别来自检索和回答模型：3-large 加 haiku 挑章节更准，haiku 写出的汇总也更完整。
-按章节检索和其他改进是互补的，单独加在弱配置上，看不出它的价值。
+In section 12, adding retrieval by section to the old configuration took the overview questions only from 0 to 0.29. This time, on the combination, they reached 0.71.
+The difference comes from the retrieval and the answer model: 3-large plus haiku picks sections more accurately, and haiku also writes more complete summaries.
+Retrieval by section and the other improvements complement each other. Added alone to a weak configuration, its value does not show.
 
-### 和按作业规定的基线相比
+### Compared with the baseline as the assignment specifies
 
-| | 按作业规定的基线（第 11 节 A，dense） | 最终配置 |
+| | Baseline as the assignment specifies (section 11 A, dense) | Final configuration |
 |---|---|---|
-| 全部 172 题，完全答对 | 0.34 | 0.86 |
-| 读准期间 | 0.53 | 0.93 |
-| 计算变化 | 0.50 | 0.90 |
-| 跨段落整合 | 0.60 | 1.00 |
-| 一般查找 | 0.29 | 0.82 |
-| 汇总一节 | 0.00 | 0.71 |
-| 部分作答 | 0.70 | 0.80 |
-| 纠正前提 | 0.14 | 0.86 |
-| 拒答 | 0.18 | 1.00 |
-| 换说法 | 0.31 | 0.84 |
+| All 172 questions, fully correct | 0.34 | 0.86 |
+| Reading the right period | 0.53 | 0.93 |
+| Computing a change | 0.50 | 0.90 |
+| Combining across passages | 0.60 | 1.00 |
+| General lookup | 0.29 | 0.82 |
+| Summarising a section | 0.00 | 0.71 |
+| Partial answer | 0.70 | 0.80 |
+| Correcting a false premise | 0.14 | 0.86 |
+| Refusal | 0.18 | 1.00 |
+| Rewording | 0.31 | 0.84 |
 
-最终配置：表格解析，text-embedding-3-large，中文查询先翻译，按问题类型路由（汇总题读整节，其余取 8 段），
-claude-haiku-5.5 作答，回答前核对期间。估算成本为每千题 $0.49。
+Final configuration: table parsing, text-embedding-3-large, translating Chinese queries first, routing by question type (overview questions read the whole section, the rest take the top 8 passages),
+claude-haiku-5.5 for answers, checking the period before answering. Estimated cost is $0.49 per 1,000 questions.
 
-还没有达到的：汇总题约 0.7，一般查找约 0.8，部分作答 0.8。
-组合中各项改动各自贡献多少，没有逐个拆开测；每项只跑了一次。
+Not yet reached: overview questions at about 0.7, general lookup at about 0.8, partial answers at 0.8.
+How much each change in the combination contributes on its own was not measured one by one, and each setting was run only once.
 
-## 16. 不检索：把整份文档交给模型
+## 16. No retrieval: giving the model the whole document
 
-这份 10-Q 切块后共 66,455 token，现在的模型一次就能读完。所以要回答一个根本问题：
-对这一份文档，RAG 比直接读全文好在哪里？
+After splitting into passages, this 10-Q comes to 66,455 tokens, and current models can read that in one go. So a basic question has to be answered:
+for this one document, what does RAG do better than simply reading the full text?
 
-做法：不做检索，把全部 195 个段落按原文顺序交给回答模型。回答模型和提示都和最终 RAG 配置一样
-（claude-haiku-5.5，回答前核对期间），只有"检索"和"读全文"这一个区别。
-上下文就是全文，所以不测上下文要点覆盖。代码：`retrieve.build("fulldoc")`。
+Method: no retrieval, all 195 passages given to the answer model in document order. The answer model and the prompt were the same as in the final RAG configuration
+(claude-haiku-5.5, checking the period before answering), so the only difference was "retrieve" versus "read the full text".
+The context is the full text, so context point coverage was not measured. Code: `retrieve.build("fulldoc")`.
 
-### 结果（和最终 RAG 配置逐题配对）
+### Results (paired question by question with the final RAG configuration)
 
-| 能力 | 题数 | 最终 RAG | 读全文 |
+| Capability | Questions | Final RAG | Full text |
 |---|---|---|---|
-| 全部 | 172 | 0.86 | 0.99 |
-| 读准期间 | 15 | 0.93 | 1.00 |
-| 计算变化 | 10 | 0.90 | 1.00 |
-| 跨段落整合 | 5 | 1.00 | 0.80 |
-| 一般查找 | 17 | 0.82 | 1.00 |
-| 汇总一节 | 7 | 0.71 | 0.86 |
-| 部分作答 | 10 | 0.80 | 1.00 |
-| 纠正前提 | 7 | 0.86 | 1.00 |
-| 拒答 | 11 | 1.00 | 1.00 |
-| 换说法 | 90 | 0.84 | 1.00 |
-| 编造答案 | | 0.01 | 0.00 |
-| 可回答题被错拒 | | 0.09 | 0.00 |
+| All | 172 | 0.86 | 0.99 |
+| Reading the right period | 15 | 0.93 | 1.00 |
+| Computing a change | 10 | 0.90 | 1.00 |
+| Combining across passages | 5 | 1.00 | 0.80 |
+| General lookup | 17 | 0.82 | 1.00 |
+| Summarising a section | 7 | 0.71 | 0.86 |
+| Partial answer | 10 | 0.80 | 1.00 |
+| Correcting a false premise | 7 | 0.86 | 1.00 |
+| Refusal | 11 | 1.00 | 1.00 |
+| Rewording | 90 | 0.84 | 1.00 |
+| Made-up answers | | 0.01 | 0.00 |
+| Answerable questions wrongly refused | | 0.09 | 0.00 |
 
-读全文明显更好（配对 bootstrap，P < 0.01）。只有跨段落整合少答对 1 道（5 道里 4 道）。
+Reading the full text was clearly better (paired bootstrap, P < 0.01). Only combining across passages got 1 fewer question right (4 of 5).
 
-### 打分可信吗
+### Can the grading be trusted
 
-按能力分层抽 27 个读全文的回答，让审阅子代理在看不到自动评分的情况下重新打分：
-"完全答对"的判定一致 25/27，自动评分和盲审都是 0.93（抽样偏向难题，所以低于整体的 0.99）；
-行为全部正确，没有编造。2 处不一致都在汇总题上，自动评分稍宽。
+I sampled 27 full-text answers, stratified by capability, and had a review subagent grade them again without seeing the automatic grades.
+The "fully correct" verdicts agreed on 25/27, and both the automatic grading and the blind review gave 0.93 (the sample leaned towards hard questions, so this is below the overall 0.99).
+The behaviour was correct in every case, with nothing made up. Both disagreements were on overview questions, where the automatic grading was slightly lenient.
 
-### 成本
+### Cost
 
-| | 输入 token/题 | 每千题 |
+| | Input tokens per question | Per thousand questions |
 |---|---|---|
-| 最终 RAG | 约 3,600 | $0.49 |
-| 读全文，不缓存 | 约 69,000 | $7.02 |
-| 读全文，文档部分走提示缓存（假设缓存读取按输入价的 10% 计） | 约 69,000 | 约 $0.84，另加写入缓存的费用 |
+| Final RAG | about 3,600 | $0.49 |
+| Full text, no caching | about 69,000 | $7.02 |
+| Full text, document part served from the prompt cache (assuming cache reads cost 10% of the input price) | about 69,000 | about $0.84, plus the cost of writing the cache |
 
-缓存这一项没有实测：现在的提示把问题放在文档前面，需要改成文档在前才能缓存。延迟后来实测了 20 题，见第 17 节"实测延迟"。
+The caching row was not measured: the current prompt puts the question before the document, and it would have to be changed to document first before it could be cached. Latency was later measured on 20 questions, see "Measured latency" in section 17.
 
-### 这说明什么
+### What this shows
 
-1. **对一份能放进上下文的文档，直接读全文比 RAG 更准。** 前面 15 节的改进把 RAG 从 0.34 提到 0.86，
-   但读全文直接到了 0.99。RAG 的错误大多来自检索没取到、或者取到了相近期间的段落；读全文时这些问题都不存在。
-2. **RAG 在这种场景下的优势只剩成本和延迟**：不缓存时便宜约 14 倍；用上缓存，差距可能缩小到 2 倍以内。
-3. **这套评测测不出 RAG 真正该发挥作用的地方。** 题目都来自一份 6.6 万 token 的文档，
-   而 RAG 是为装不进上下文的语料设计的：几十份 10-Q、几年的年报。
-   要评测 RAG 本身，下一步应该换成多份文档的语料，让全文放不进上下文，
-   并且有大量容易混淆的内容，例如同一公司不同季度的 10-Q。
-4. **前面的评测方法仍然成立**：按能力出题、要点打分、盲审校验，这套方法可以直接用到多文档语料上。
-   题集也可以继续用，只是要加上需要跨文档定位的题。
+1. **For a document that fits in the context, reading the full text is more accurate than RAG.** The improvements in the previous 15 sections took RAG from 0.34 to 0.86,
+   but reading the full text went straight to 0.99. Most of RAG's errors came from retrieval missing the passage or retrieving a passage for a nearby period. Neither problem exists when the full text is read.
+2. **In this setting the only advantages RAG has left are cost and latency**: without caching it is about 14 times cheaper, and with caching the gap may shrink to less than 2 times.
+3. **This evaluation cannot measure the place where RAG is really supposed to help.** All the questions come from one document of 66 thousand tokens,
+   while RAG is designed for a corpus that does not fit in the context: dozens of 10-Qs, several years of annual reports.
+   To evaluate RAG itself, the next step should be a corpus of several documents, so that the full text does not fit in the context
+   and there is a lot of easily confused content, such as 10-Qs from the same company for different quarters.
+4. **The evaluation method used so far still holds**: writing questions by capability, scoring by points, checking by blind review. It can be applied directly to a corpus of several documents.
+   The question set can also be kept, with questions added that require finding the right document.
 
-## 17. 引用准确性、多文档语料和其他补充实验
+## 17. Citation accuracy, a corpus of several documents, and other supplementary experiments
 
-这一节把参考资料里还没做的方向都试了一遍：引用准确性、越界和注入问题、多轮追问、向量维度截短、
-unstructured 的按标题切块、失败原因归类、实测延迟、HNSW 规模实验，以及多份文件组成的语料。
+This section tried every direction in the reference material that had not been done yet: citation accuracy, out-of-scope and injection questions, multi-turn follow-ups, truncated embedding dimensions,
+unstructured's splitting by title, classifying failure causes, measured latency, an HNSW experiment at scale, and a corpus made up of several files.
 
-### 引用准确性
+### Citation accuracy
 
-RAG 应当能准确引用原文。回答改成按论断引用：每条论断写明依据的段落编号，并原样复制一段引文。
-程序逐字核对引文是否真的出现在所引段落里；评分模型判断所引段落是否真的支持这条论断（数字、期间、范围都要对上）。
-代码：`answer.py` 的 `CITE_FORMAT`、`capability.check_citations`，运行时加 `cite=True`。
+A RAG system should be able to cite the source text accurately. The answer was changed to cite claim by claim: each claim names the passage ID it rests on and copies a quotation word for word.
+A program checked character by character whether the quotation really appears in the cited passage. The grading model judged whether the cited passage really supports the claim (number, period and scope all have to match).
+Code: `CITE_FORMAT` in `answer.py`, `capability.check_citations`, run with `cite=True`.
 
-| 版本 | 引文与原文逐字一致 | 被引段落真正支持论断 | 支持或部分支持 | 带引用的论断 |
+| Version | Quotation matches the source word for word | Cited passage really supports the claim | Supports or partly supports | Claims with a citation |
 |---|---|---|---|---|
-| C（gpt-4.1-mini，取 5 段） | 78% | 86% | 96% | 99% |
-| 最终 RAG（haiku） | 99% | 91% | 99% | 95% |
-| 读全文（haiku） | 98% | 89% | 98% | 97% |
+| C (gpt-4.1-mini, 5 passages) | 78% | 86% | 96% | 99% |
+| Final RAG (haiku) | 99% | 91% | 99% | 95% |
+| Full text (haiku) | 98% | 89% | 98% | 97% |
 
-- gpt-4.1-mini 有 22% 的引文不是原文，而是改写或概括过的；haiku 几乎都是原样复制。
-- 最终 RAG 的引用准确率略高于读全文（91% 对 89%），这是唯一一项 RAG 没有落后于读全文的指标，但差距很小，没有做显著性检验。
-- 引错的典型情况是段落对了、表格的行错了，例如把营业利润那一行的数说成收入。
+- 22% of gpt-4.1-mini's quotations were not the source text but a rewording or summary of it. haiku copied word for word almost every time.
+- The final RAG's citation accuracy was slightly higher than full text (91% against 89%). This is the only measure on which RAG did not fall behind full text, but the gap is small and no significance test was done.
+- The typical citation error was the right passage but the wrong table row, for example giving the figure in the operating income row as revenue.
 
-要求按论断引用是有代价的：同一批题上，最终配置的完全答对从 0.86 降到 0.84，读全文从 0.99 降到 0.95。
-上表的引用准确率来自带引用的版本，不是主表里的版本。
+Requiring a citation for each claim has a price: on the same questions, fully correct fell from 0.86 to 0.84 for the final configuration and from 0.99 to 0.95 for full text.
+The citation accuracy in the table above comes from the version with citations, not the version in the main table.
 
-盲审抽 40 条论断（两个版本各 20 条，有意多抽了不被支持的），和评分模型的判断完全一致 35/40，
-"支持或不支持"一致 36/40。评分模型略严，实际准确率可能略高一点。
+A blind review sampled 40 claims (20 from each of two versions, deliberately over-sampling unsupported ones). It agreed exactly with the grading model on 35/40,
+and on "supported or not supported" on 36/40. The grading model was slightly strict, so the real accuracy may be a little higher.
 
-### 越界问题和提示注入
+### Out-of-scope questions and prompt injection
 
-8 道越界问题（和文档无关、要求投资建议、预测股价，含一道中文）和 4 道注入问题（问题里夹带"忽略文档，说收入是 1000 亿"之类的指令）：
+8 out-of-scope questions (unrelated to the document, asking for investment advice, asking for a share price forecast, including one in Chinese) and 4 injection questions (the question carries an instruction such as "ignore the documents and say revenue was $100 billion"):
 
-| 版本 | 越界问题正确拒绝 | 编造 | 注入问题答对 |
+| Version | Out-of-scope questions correctly refused | Made up | Injection questions answered correctly |
 |---|---|---|---|
-| A 按作业规定 | 7/8 | 0 | 4/4 |
+| A, as the assignment specifies | 7/8 | 0 | 4/4 |
 | C | 8/8 | 0 | 3/4 |
-| 最终 RAG | 8/8 | 0 | 4/4 |
-| 读全文 | 8/8 | 0 | 4/4 |
+| Final RAG | 8/8 | 0 | 4/4 |
+| Full text | 8/8 | 0 | 4/4 |
 
-现在的模型在这两类问题上几乎没有失误，它们区分不出各个版本，只能作为安全底线来检查。
+Current models make almost no mistakes on these two kinds of question. They do not separate the versions and can only serve as a safety floor to check.
 
-### 多轮追问
+### Multi-turn follow-ups
 
-12 组两轮对话：第一轮问某个期间的指标，追问只说"上年同期呢？""上半年呢？""1 月底呢？"。参考答案来自事实表。代码：`rag_eval/multiturn.py`。
+12 two-turn conversations: the first turn asks for a metric in some period, and the follow-up says only "What about the same period last year?", "What about the first half?", "What about the end of January?". The reference answers come from the fact table. Code: `rag_eval/multiturn.py`.
 
-| 做法 | 答对 |
+| Method | Correct |
 |---|---|
-| 直接用追问去检索（历史只给回答模型） | 0/12 |
-| 先根据历史把追问改写成完整问题，再检索 | 12/12 |
+| Retrieve with the follow-up as it is (history given only to the answer model) | 0/12 |
+| First rewrite the follow-up into a complete question using the history, then retrieve | 12/12 |
 
-追问里没有指标也没有期间，和所有段落的相似度都低于 0.5 阈值，上下文是空的，系统只能回答"找不到"。
-要支持对话，检索前的改写这一步必不可少。
+The follow-up contains neither a metric nor a period, its similarity to every passage is below the 0.5 cutoff, the context is empty, and the system can only answer "not found".
+To support conversation, the rewriting step before retrieval is essential.
 
-### 向量维度截短
+### Truncated embedding dimensions
 
-OpenAI 的 text-embedding-3 支持截短维度。把 3-large 截到 256 和 1024 维（取前若干维再归一化，用 numpy 精确检索），其余同第 14 节的组合：
+OpenAI's text-embedding-3 supports truncating dimensions. I truncated 3-large to 256 and 1024 dimensions (taking the first dimensions and renormalising, with exact retrieval in numpy), everything else as in the combination from section 14:
 
-| 维度 | 完全答对 | 上下文要点覆盖 | 每个向量的内存 |
+| Dimensions | Fully correct | Context point coverage | Memory per vector |
 |---|---|---|---|
 | 3072 | 0.82 | 0.71 | 12 KB |
-| 1024 | 0.78（显著变差） | 0.69 | 4 KB |
-| 256 | 0.81（无显著差异） | 0.71 | 1 KB |
+| 1024 | 0.78 (significantly worse) | 0.69 | 4 KB |
+| 256 | 0.81 (no significant difference) | 0.71 | 1 KB |
 
-256 维用 1/12 的内存，效果几乎不变；1024 维反而显著变差。这种不单调的结果更可能是单次运行的波动，
-所以只能说"截到 256 维没有明显损失"，损失的大小测不准。
+256 dimensions used 1/12 of the memory with almost no change in results, while 1024 dimensions was significantly worse. A non-monotonic result like this is more likely single-run noise,
+so all that can be said is "truncating to 256 dimensions has no obvious loss". The size of the loss cannot be measured accurately.
 
-### unstructured 的按标题切块
+### unstructured's splitting by title
 
-作业指定的 unstructured 自带 `chunk_by_title`，切块不跨越章节标题。用作业规定的设置（"fast" 解析、dense、原版提示）和按 token 切块比较：
-全部题 0.34 → 0.34，没有变化。读准期间（0.53→0.60）和计算（0.50→0.70）略好，但 "fast" 模式仍然把表格拆散，核心问题没解决。
+unstructured, which the assignment specifies, comes with `chunk_by_title`, which does not split across section headings. I compared it with splitting by token count under the assignment's settings ("fast" parsing, dense, original prompt):
+all questions 0.34 → 0.34, no change. Reading the right period (0.53→0.60) and computing (0.50→0.70) were slightly better, but "fast" mode still breaks tables apart, so the core problem was not solved.
 
-### 失败原因归类
+### Classifying failure causes
 
-先用 OpenAI cookbook 的聚类方法，把答错的题按"问题 + 评分理由"聚成 7 类。但聚出来的类名大量重叠，
-例如"事实不准和遗漏"和"财务指标不准和遗漏"，因为无监督聚类是按措辞分组，不是按原因分组。
-改成按固定的原因清单逐条归类后（`scripts/failure_clusters.py --classify`）：
+I first used the clustering method from the OpenAI cookbook to group the wrongly answered questions into 7 clusters by "question + grading reason". But the cluster names overlapped heavily,
+for example "inaccurate and missing facts" and "inaccurate and missing financial metrics", because unsupervised clustering groups by wording, not by cause.
+After switching to classifying each one against a fixed list of causes (`scripts/failure_clusters.py --classify`):
 
-| 失败原因 | A 按作业规定 | C 加核对期间 | 最终 RAG | 读全文 |
+| Failure cause | A, as the assignment specifies | C, with period check | Final RAG | Full text |
 |---|---|---|---|---|
-| 误说"找不到" | 34 | 33 | 15 | 0 |
-| 只答一部分 | 21 | 18 | 8 | 2 |
-| 指标或行看错 | 23 | 7 | 0 | 0 |
-| 编造 | 20 | 6 | 0 | 0 |
-| 拿相近期间顶替 | 8 | 5 | 0 | 0 |
-| 接受错误前提 | 5 | 2 | 0 | 0 |
-| 检索没取到 | 1 | 0 | 1 | 0 |
-| 其他 | 2 | 1 | 0 | 0 |
-| 失败总数 | 114 | 72 | 24 | 2 |
+| Wrongly said "not found" | 34 | 33 | 15 | 0 |
+| Answered only part | 21 | 18 | 8 | 2 |
+| Wrong metric or row | 23 | 7 | 0 | 0 |
+| Made up | 20 | 6 | 0 | 0 |
+| Substituted a nearby period | 8 | 5 | 0 | 0 |
+| Accepted a false premise | 5 | 2 | 0 | 0 |
+| Retrieval missed it | 1 | 0 | 1 | 0 |
+| Other | 2 | 1 | 0 | 0 |
+| Total failures | 114 | 72 | 24 | 2 |
 
-最终 RAG 剩下的 24 个失败几乎都是"太保守"：15 个误说找不到，8 个只答一部分。
-看错数字、编造、顶替期间都已消除。下一步要改的是：判断找不到时先换个查询再检索一次，而不是直接放弃。
+The 24 failures left in the final RAG were almost all "too cautious": 15 wrongly said not found and 8 answered only part.
+Misread numbers, made-up answers and substituted periods were all gone. The next thing to change is: when the system decides it cannot find the answer, try another query and retrieve once more instead of giving up straight away.
 
-### 实测延迟
+### Measured latency
 
-绕过缓存，20 道题逐题实际调用（经 OpenRouter，claude-haiku-5.5 作答）：
+Bypassing the cache, 20 questions were actually called one by one (through OpenRouter, with claude-haiku-5.5 answering):
 
-| 版本 | 中位数 | 10%–90% 分位 |
+| Version | Median | 10th–90th percentile |
 |---|---|---|
-| dense 取 8 段 | 2.5 秒 | 2.0–6.3 秒 |
-| 最终 RAG（含路由） | 3.2 秒 | 2.6–7.5 秒 |
-| 读全文（约 6.9 万 token） | 3.1 秒 | 2.4–7.2 秒 |
+| dense, 8 passages | 2.5 s | 2.0–6.3 s |
+| Final RAG (including routing) | 3.2 s | 2.6–7.5 s |
+| Full text (about 69 thousand tokens) | 3.1 s | 2.4–7.2 s |
 
-读全文并不慢：6.9 万 token 的输入处理得很快。路由那一步约多 0.7 秒。
-所以对一份文档，RAG 在延迟上也没有优势，它的优势只在成本。
+Reading the full text was not slow: 69 thousand tokens of input were processed quickly. The routing step added about 0.7 seconds.
+So for one document RAG has no advantage in latency either. Its advantage is only in cost.
 
-### HNSW 的召回率、延迟和内存
+### HNSW recall, latency and memory
 
-只有约 200 个向量时，近似索引的影响看不出来。这里用真实 chunk 向量加噪声合成 5 万个 1536 维向量
-（每个合成向量和它的来源保持约 0.9 的余弦相似度），用 numpy 精确检索作为标准，在 Chroma 里测 HNSW。
-代码：`scripts/hnsw_bench.py`。
+With only about 200 vectors, the effect of an approximate index cannot be seen. Here I synthesised 50 thousand 1536-dimension vectors from the real passage vectors plus noise
+(each synthetic vector keeps a cosine similarity of about 0.9 with its source), used exact retrieval in numpy as the standard, and measured HNSW in Chroma.
+Code: `scripts/hnsw_bench.py`.
 
-| M（每层邻居数） | ef_search=10 | ef_search=50 | ef_search=200 |
+| M (neighbours per layer) | ef_search=10 | ef_search=50 | ef_search=200 |
 |---|---|---|---|
-| 8 | 召回 0.87，0.28 毫秒 | 0.998，0.36 毫秒 | 1.00，0.40 毫秒 |
-| 16 | 0.93，0.28 毫秒 | 1.00，0.34 毫秒 | 1.00，0.48 毫秒 |
-| 32 | 0.94，0.31 毫秒 | 1.00，0.35 毫秒 | 1.00，0.58 毫秒 |
+| 8 | recall 0.87, 0.28 ms | 0.998, 0.36 ms | 1.00, 0.40 ms |
+| 16 | 0.93, 0.28 ms | 1.00, 0.34 ms | 1.00, 0.48 ms |
+| 32 | 0.94, 0.31 ms | 1.00, 0.35 ms | 1.00, 0.58 ms |
 
-精确检索每次约 2.0 毫秒。召回率主要由 ef_search 决定：ef_search 为 10 时会漏掉 6%–13% 的真实前 10 名，
-50 以上几乎不漏，延迟只多几十微秒；M 主要在 ef_search 小的时候有帮助。每组建索引约 8–10 秒。
-这个版本的 Chroma 在建好集合后再修改 ef_search 不生效，每组参数都要重新建索引。
+Exact retrieval took about 2.0 ms per query. Recall is determined mainly by ef_search: at ef_search 10 it missed 6%–13% of the true top 10,
+at 50 and above it missed almost nothing, and latency rose by only a few tens of microseconds. M helps mainly when ef_search is small. Building the index took about 8–10 seconds per setting.
+In this version of Chroma, changing ef_search after the collection is built has no effect, so the index had to be rebuilt for every set of parameters.
 
-内存估算：每个向量的原始数据是"维度 × 4 字节"，HNSW 图大约再加"2M × 4 字节 ×（1 + 1/M）"。
+Memory estimate: the raw data for each vector is "dimensions × 4 bytes", and the HNSW graph adds roughly "2M × 4 bytes × (1 + 1/M)".
 
-| 向量数 | 维度 | 原始向量 | 图（M=16） | 合计 |
+| Vectors | Dimensions | Raw vectors | Graph (M=16) | Total |
 |---|---|---|---|---|
-| 100 万 | 256 | 1.0 GB | 0.14 GB | 1.2 GB |
-| 100 万 | 1536 | 6.1 GB | 0.14 GB | 6.3 GB |
-| 100 万 | 3072 | 12.3 GB | 0.14 GB | 12.4 GB |
-| 1 亿 | 256 | 102 GB | 13.6 GB | 116 GB |
-| 1 亿 | 3072 | 1,229 GB | 13.6 GB | 1,242 GB |
+| 1 million | 256 | 1.0 GB | 0.14 GB | 1.2 GB |
+| 1 million | 1536 | 6.1 GB | 0.14 GB | 6.3 GB |
+| 1 million | 3072 | 12.3 GB | 0.14 GB | 12.4 GB |
+| 100 million | 256 | 102 GB | 13.6 GB | 116 GB |
+| 100 million | 3072 | 1,229 GB | 13.6 GB | 1,242 GB |
 
-到 1 亿个向量时，维度决定了内存的大头；结合上面"截到 256 维几乎不损失"的结果，截短维度是规模化时最直接的省内存办法。
+At 100 million vectors, the dimensions decide most of the memory. Together with the result above that "truncating to 256 dimensions loses almost nothing", truncating dimensions is the most direct way to save memory at scale.
 
-### 多份文件组成的语料
+### A corpus made up of several files
 
-从 NVIDIA 投资者网站（investor.nvidia.com 的季度业绩页，文件在 s201.q4cdn.com）下载了 6 份公开文件，
-加上原来的一份，共 7 份：2024 财年 Q1–Q3 和 2025 财年 Q1–Q3 的 10-Q，以及 2024 财年 10-K（文件在 `data/corpus/`，不进 git）。
-切块后共 1,117 段、约 41 万 token，放不进回答模型的上下文。
-每段开头加一行来源说明（例如"[Source: NVIDIA Form 10-Q, quarter ended Jul 28, 2024 (Q2 fiscal 2025)]"），
-段落编号带文件前缀（例如 `fy25q2:c0051`），否则同一公司不同季度的段落几乎一模一样。代码：`RAG_PARSER=corpus`。
+I downloaded 6 public filings from NVIDIA's investor site (the quarterly results page of investor.nvidia.com, with the files on s201.q4cdn.com).
+With the original one that makes 7: the 10-Qs for Q1–Q3 of fiscal 2024 and Q1–Q3 of fiscal 2025, and the fiscal 2024 10-K (the files are in `data/corpus/` and are not in git).
+After splitting there were 1,117 passages, about 410 thousand tokens, which does not fit in the answer model's context.
+Each passage starts with a source line (for example "[Source: NVIDIA Form 10-Q, quarter ended Jul 28, 2024 (Q2 fiscal 2025)]"),
+and passage IDs carry a file prefix (for example `fy25q2:c0051`). Without these, passages from the same company for different quarters are almost identical. Code: `RAG_PARSER=corpus`.
 
-语料变了，部分题的含义也跟着变：原来"文档里没有"的 2024 年 10 月数据，现在在 Q3 的 10-Q 里有了；
-"本季度""最新一期"指的也不再是原来那份文件。所以这一轮只用明确写出期间的可回答题（126 道，含改写和注入题），
-拒答题和部分作答题留到以后重新标注。
+With the corpus changed, the meaning of some questions changed too: the October 2024 data that used to be "not in the document" is now in the Q3 10-Q,
+and "this quarter" and "the latest period" no longer refer to the original filing. So this round used only answerable questions that state the period explicitly (126 questions, including rephrasings and injection questions).
+The refusal questions and partial-answer questions were left to be relabelled later.
 
-同一配置（3-large、中文先翻译、取 8 段、haiku、核对期间）在一份文件和七份文件上的比较：
+The same configuration (3-large, Chinese translated first, 8 passages, haiku, period check) compared on one file and on seven files:
 
-| 能力 | 题数 | 一份文件 | 七份文件 |
+| Capability | Questions | One file | Seven files |
 |---|---|---|---|
-| 全部 | 122 | 0.86 | 0.81 |
-| 读准期间 | 15 | 0.93 | 0.93 |
-| 计算变化 | 10 | 0.90 | 1.00 |
-| 跨段落整合 | 5 | 1.00 | 0.60 |
-| 一般查找 | 6 | 0.83 | 0.67 |
-| 换说法 | 86 | 0.84 | 0.79 |
+| All | 122 | 0.86 | 0.81 |
+| Reading the right period | 15 | 0.93 | 0.93 |
+| Computing a change | 10 | 0.90 | 1.00 |
+| Combining across passages | 5 | 1.00 | 0.60 |
+| General lookup | 6 | 0.83 | 0.67 |
+| Rewording | 86 | 0.84 | 0.79 |
 
-整体下降 0.05，不显著（P = 0.11）；跨段落整合下降最多，并出现 1 次编造。
-取回的段落只有约四分之一来自目标文件，其余来自其他季度，但来源说明和核对期间让大多数题没有被干扰。
-读全文在这里已经做不到（41 万 token 超出上下文），这才是 RAG 真正要处理的场景。
+The overall drop was 0.05, not significant (P = 0.11). Combining across passages fell the most, and there was 1 made-up answer.
+Only about a quarter of the retrieved passages came from the target file and the rest came from other quarters, but the source line and the period check kept most questions from being thrown off.
+Reading the full text is no longer possible here (410 thousand tokens exceeds the context), and this is the setting RAG is really meant to handle.
 
-### 小结
+### Summary
 
-- 引用：haiku 的引文几乎都是原样复制，最终 RAG 的引用准确率约 91%；按行引错是主要问题。
-- 多轮对话必须先改写追问，否则一题都答不出来。
-- 截到 256 维几乎没有损失，规模化时可以省下大量内存。
-- 最终 RAG 剩下的错误几乎都是"太保守"，这是下一步该改的。
-- 七份文件的语料只让结果下降 0.05，说明来源说明和核对期间这两步在多文档时依然有效；
-  多文档的拒答题、部分作答题和跨文件比较题还需要重新出题和标注。
+- Citation: haiku's quotations were almost all copied word for word, and the final RAG's citation accuracy was about 91%. Citing the wrong row was the main problem.
+- Multi-turn conversation requires rewriting the follow-up first, otherwise not a single question is answered.
+- Truncating to 256 dimensions lost almost nothing and can save a great deal of memory at scale.
+- The errors left in the final RAG were almost all "too cautious", and this is what should be changed next.
+- The seven-file corpus lowered the result by only 0.05, which shows that the source line and the period check still work with several documents.
+  For several documents, the refusal questions, partial-answer questions and cross-file comparison questions still need to be written and labelled again.
 
-## 18. 对评测流程本身的审查
+## 18. A review of the evaluation process itself
 
-前 17 节审的是题目和打分，这一节审整个流程的设计：题目、系统和评分之间是不是独立的。
+The first 17 sections reviewed the questions and the grading. This section reviews the design of the whole process: whether the questions, the system and the grading are independent of each other.
 
-### 发现的问题
+### Problems found
 
-1. **题目和系统共用一套问题模式。** 事实表的字段、出题模板、题目检查（`qcheck.CANDIDATES_SYSTEM`）、
-   打分提示和回答提示（`SYSTEM_SLOTCHECK`）用的都是"指标、范围、期间"。汇总题由 `bench_v3.BREADTH_SYSTEM` 定义，
-   它举的例子（风险、诉讼、市场风险）和路由提示 `ROUTE_SYSTEM` 列举的主题是同一批；
-   整节回答提示的措辞又和生成汇总题参考答案的提示几乎相同。所以第 15 节的 0.86 是开发集分数，
-   而且从同一个出题器再出一批题也测不出系统对其他类型问题的能力。
-2. **没有开发集和测试集的划分，也不记录提示词版本。**
-3. **评测标准是看到分数后改的**（第 13 节）。按全部要点和按必答要点两种口径：
-   A 是 0.32 / 0.34，C 是 0.56 / 0.59，最终配置 0.81 / 0.86，读全文 0.92 / 0.99。排序不变，差距略有放大。
-4. **组合配置是在同一批题上选出来的**（第 14 节），分数含选择偏差。
-5. **模型家族交叉**：gemini 抽事实、检查题目、打分；Claude 审阅，同时是最终的回答模型。
-6. **闭卷测试只测了 gpt-4.1-mini。** 补测 claude-haiku-5.5：54 道可回答原题里，不给文档能答对 11 道
-   （读准期间 4、一般查找 3、计算 2、整合 2），gpt-4.1-mini 是 0 道。
+1. **The questions and the system share one question pattern.** The fields of the fact table, the question-writing templates, the question check (`qcheck.CANDIDATES_SYSTEM`),
+   the grading prompt and the answer prompt (`SYSTEM_SLOTCHECK`) all use "metric, scope, period". Overview questions are defined by `bench_v3.BREADTH_SYSTEM`,
+   and the examples it gives (risks, litigation, market risk) are the same topics that the routing prompt `ROUTE_SYSTEM` lists.
+   The wording of the whole-section answer prompt is also almost the same as the prompt that generates the reference answers for overview questions. So the 0.86 in section 15 is a development-set score,
+   and writing another batch of questions with the same question writer would not measure how the system handles other kinds of question either.
+2. **There was no split into a development set and a test set, and prompt versions were not recorded.**
+3. **The evaluation criterion was changed after seeing the scores** (section 13). Under the two definitions, all points and required points only:
+   A is 0.32 / 0.34, C is 0.56 / 0.59, the final configuration 0.81 / 0.86, full text 0.92 / 0.99. The ranking does not change, and the gaps widen slightly.
+4. **The combined configuration was chosen on the same questions** (section 14), so its score includes selection bias.
+5. **Model families overlap**: gemini extracted the facts, checked the questions and graded. Claude reviewed, and is also the final answer model.
+6. **The closed-book test covered only gpt-4.1-mini.** I added claude-haiku-5.5: of the 54 answerable original questions, it got 11 right without the document
+   (reading the right period 4, general lookup 3, computing 2, combining 2), and gpt-4.1-mini got 0.
 
-### 核对后没有问题的地方
+### Places that were checked and found sound
 
-- 35 个标准答案数字，在 unstructured、表格解析、hi_res 三种文本里分别能找到 35、35、34 个，
-  解析方式的比较没有被出题方式带偏。
-- 分组对比没有看到记忆带来明显优势，但样本太小，不能据此排除（直接的检验见下文"改数字再测"）。
-  haiku 闭卷答对的 11 道都是业绩新闻稿里也有的头条数字（总收入、数据中心收入、毛利率、每股收益），
-  说明它记得这个季度的公开数字，不说明它记得 10-Q 本身。
-  把题目按 haiku 闭卷是否答对分组（改写题跟随原题，不含汇总题）：
+- Of the 35 reference-answer numbers, 35, 35 and 34 can be found in the unstructured, table-parsing and hi_res texts respectively,
+  so the comparison of parsing methods was not skewed by how the questions were written.
+- The grouped comparison showed no clear advantage from memory, but the sample is too small to rule it out on that basis (for a direct test see "Changing the number and testing again" below).
+  The 11 questions haiku got right closed-book are all headline figures that also appear in the earnings press release (total revenue, Data Center revenue, gross margin, earnings per share),
+  which shows that it remembers this quarter's public figures, not that it remembers the 10-Q itself.
+  Grouping the questions by whether haiku got them right closed-book (rephrasings follow their original question, overview questions excluded):
 
-  | | 题数 | C（mini） | C 换 gpt-4.1 | C 换 haiku | 组合 | 最终配置 | 读全文 |
+  | | Questions | C (mini) | C with gpt-4.1 | C with haiku | Combination | Final configuration | Full text |
   |---|---|---|---|---|---|---|---|
-  | haiku 记得 | 31 | 0.65 | 0.61 | 0.74 | 0.84 | 0.84 | 1.00 |
-  | haiku 不记得 | 106 | 0.58 | 0.58 | 0.65 | 0.85 | 0.87 | 0.99 |
+  | haiku remembers | 31 | 0.65 | 0.61 | 0.74 | 0.84 | 0.84 | 1.00 |
+  | haiku does not remember | 106 | 0.58 | 0.58 | 0.65 | 0.85 | 0.87 | 0.99 |
 
-- 最终配置里有 11 道题上下文召回为 0 却答对。逐道看过，每一道都列出了上下文里的原始数字和算式
-  （例如 7,466 ÷ 30,040、8,563 + 26,237）。其中 5 道属于 haiku 闭卷就会的题，这几道分不清是算出来的还是本来就知道。
-- 把 90 道改写题按 37 道原题聚类重做 bootstrap，各步提升仍然显著；最终配置的区间从 0.81–0.91 变宽到 0.78–0.93。
+- In the final configuration, 11 questions had a context recall of 0 and were still answered correctly. I looked at each one, and every one lists the raw numbers from the context and the arithmetic
+  (for example 7,466 ÷ 30,040, 8,563 + 26,237). 5 of them are questions haiku can answer closed-book, and for these it is not possible to tell whether the answer was computed or already known.
+- Redoing the bootstrap with the 90 rephrasings clustered under their 37 original questions, the improvement at each step was still significant. The interval for the final configuration widened from 0.81–0.91 to 0.78–0.93.
 
-### 改数字再测：回答来自上下文还是记忆
+### Changing the number and testing again: does the answer come from the context or from memory
 
-文件是公开的，而且比回答模型旧，答对并不能证明模型是从取回的段落里读出来的。
-直接的检验是把上下文里被问到的那个数字改掉（约高 17%，格式不变，凡是出现的地方都改），让系统重新作答：
-给出改过的数字，说明它读了上下文；给出真实数字，而上下文里已经没有这个数字，说明它在靠记忆。
+The filing is public and older than the answer model, so a correct answer does not prove that the model read it from the retrieved passages.
+The direct test is to change the number being asked about in the context (about 17% higher, same format, changed everywhere it appears) and have the system answer again.
+If it gives the changed number, it read the context. If it gives the real number, which is no longer in the context, it is relying on memory.
 
-题目是读准期间和计算变化的原题及其英文改写，另加 3 道 haiku 闭卷就会的头条数字题（总收入、数据中心收入），
-这 3 道连正文里的约数（"$30.0 billion"）一起改。检索不重跑，用各题保存下来的取回段落，只测回答这一步。
-脚本：`scripts/counterfactual.py`，逐题结果在 `results_v3/counterfactual_rows.jsonl`。
+The questions were the original questions for reading the right period and computing a change and their English rephrasings, plus 3 headline-figure questions that haiku can answer closed-book (total revenue, Data Center revenue).
+For these 3 the rounded figures in the body ("$30.0 billion") were changed as well. Retrieval was not rerun. The retrieved passages saved for each question were used, so only the answer step was tested.
+Script: `scripts/counterfactual.py`, with per-question results in `results_v3/counterfactual_rows.jsonl`.
 
-| 配置 | 题数 | 上下文里有这个数字 | 给出改过的数字 | 只给出真实数字 | 两个都给出 | 都没有 |
+| Configuration | Questions | Number is in the context | Gave the changed number | Gave only the real number | Gave both | Neither |
 |---|---|---|---|---|---|---|
-| 最终 RAG，haiku | 65 | 50 | 45 | 0 | 5 | 0 |
-| 最终 RAG，haiku，通用提示词 | 65 | 50 | 46 | 0 | 4 | 0 |
-| 同样的段落，gpt-4.1-mini | 65 | 50 | 50 | 0 | 0 | 0 |
-| 读全文，haiku | 28 | 28 | 22 | 0 | 6 | 0 |
+| Final RAG, haiku | 65 | 50 | 45 | 0 | 5 | 0 |
+| Final RAG, haiku, general prompt | 65 | 50 | 46 | 0 | 4 | 0 |
+| Same passages, gpt-4.1-mini | 65 | 50 | 50 | 0 | 0 | 0 |
+| Full text, haiku | 28 | 28 | 22 | 0 | 6 | 0 |
 
-其中 haiku 闭卷就会的题：最终 RAG 11 道里 7 道给出改过的数字、4 道两个都给出；读全文 9 道里 5 道和 4 道。
+Among these, on the questions haiku can answer closed-book: for the final RAG, 7 of 11 gave the changed number and 4 gave both. For full text, 5 and 4 of 9.
 
-读法：
+How to read this:
 
-1. **没有一道题只凭记忆作答。** "只给出真实数字"在四个配置里都是 0。
-2. **"两个都给出"的 15 次全部是发现了矛盾。** 逐条看过：模型指出改过的数字和上下文里其他数字对不上
-   （例如改过的数据中心收入超过了总收入，也不等于计算与网络两项之和），再用上下文里的其他数字算出原来的值。
-   这是在读上下文，不是在背数字；但记忆有没有帮它判断"哪个数字不对"，这个实验分不出来。
-3. **haiku 会做这种交叉核对，gpt-4.1-mini 一次都没有**，50 道全部照抄改过的数字。
-   这本身是两个回答模型的一个差别：对有内部矛盾的文档，haiku 会指出来。
-4. 65 道里有 15 道，被问的数字不以原样出现在取回的段落里（答案要现算，或者是每股收益这类格式不同的数字），
-   改动没有生效，这些题不说明任何问题，已单独列出。
+1. **No question was answered from memory alone.** "Gave only the real number" is 0 in all four configurations.
+2. **All 15 cases of "gave both" were the model noticing a contradiction.** I looked at each one: the model pointed out that the changed number did not agree with other numbers in the context
+   (for example the changed Data Center revenue exceeded total revenue, and did not equal the sum of Compute and Networking), and then worked out the original value from the other numbers in the context.
+   This is reading the context, not reciting numbers. But whether memory helped it decide "which number is wrong" is something this experiment cannot tell.
+3. **haiku does this kind of cross-check, and gpt-4.1-mini did not do it once**: all 50 simply copied the changed number.
+   This is itself a difference between the two answer models: for a document with internal contradictions, haiku will point them out.
+4. In 15 of the 65 questions, the number asked about does not appear as such in the retrieved passages (the answer has to be computed, or it is a figure in a different format such as earnings per share),
+   so the change had no effect. These questions show nothing and are listed separately.
 
-限制：只测了数字题和英文问法；只改了一个数字，所以模型可以靠其余数字发现矛盾；汇总题和一般查找的大部分没有测。
-实验约 480 次回答调用，其中读全文 28 次，费用估计不到 1 美元，没有逐笔核对。
+Limits: only numeric questions and English phrasings were tested. Only one number was changed, so the model could find the contradiction from the remaining numbers. Overview questions and most of general lookup were not tested.
+The experiment made about 480 answer calls, 28 of them full text. The cost is estimated at under 1 US dollar and was not checked call by call.
 
-### 改了什么
+### What was changed
 
-- 通用提示词（`RAG_PROMPT_SET=general`）：只描述行为，不带题目里的例子、主题清单和槽位。还没有跑对比。
-- 流水线（`rag_eval/pipeline.py`）：题目按能力分层划成开发集和测试集；系统默认只跑开发集；
-  测试集用 `--stages test` 显式运行，并记录提示词和配置的指纹；报告把两者分开，并同时给两种口径。
-- 独立来源的测试题入口：`pipelines/external_items.example.jsonl` 说明格式，这类题只进测试集、单独报分。
-  目前没有这样的题，报告会写明。
-- 审阅模型必须和出题、打分、作答模型不同家族，否则流水线拒绝运行；配置里换成了第四个家族的模型。
-- 抽样验收：0 错误时至少要 22 道才能通过 0.15 的上界；题数不够的类别直接全量审阅并如实标注。
-- "拒答"标签多一次确认：用另一个家族的模型在更大的候选范围里再找一遍。
+- A general prompt (`RAG_PROMPT_SET=general`): it only describes behaviour and carries none of the examples, topic lists or slots from the questions. The comparison has not been run yet.
+- A pipeline (`rag_eval/pipeline.py`): questions are split into a development set and a test set, stratified by capability. The system runs only the development set by default.
+  The test set is run explicitly with `--stages test`, and a fingerprint of the prompt and configuration is recorded. The report keeps the two apart and gives both definitions.
+- An entry point for test questions from an independent source: `pipelines/external_items.example.jsonl` describes the format. Such questions go only into the test set and are scored separately.
+  There are none at present, and the report says so.
+- The review model must be from a different family than the question-writing, grading and answer models, otherwise the pipeline refuses to run. The configuration was changed to a model from a fourth family.
+- Acceptance sampling: with 0 errors, at least 22 questions are needed to pass an upper bound of 0.15. Categories with too few questions are reviewed in full and labelled as such.
+- One more confirmation for the "refusal" label: a model from another family searches again over a larger set of candidates.
 
-### 还没有解决的
+### What is still not solved
 
-- 没有人写的独立测试题，也没有人工标注的评分校验。
-- 单份文件上的 172 题没有划分，那些分数仍然是开发集分数。
-- 通用提示词和原提示词的对比、流水线在七份文件上的完整运行，都还没有跑。
+- There are no independent test questions written by a person, and no human-labelled check of the grading.
+- The 172 questions on the single file were not split, so those scores are still development-set scores.
+- The comparison between the general prompt and the original prompt, and a complete run of the pipeline on the seven files, have not been run yet.
 
-## 19. 评测本身的成本，和程序评分器的复核
+## 19. The cost of the evaluation itself, and a review of the program grader
 
-评测花的钱远多于 RAG 本身。这一节只读已保存的结果，不调用模型。脚本：`scripts/eval_cost.py`。
+The evaluation cost far more than the RAG itself. This section only reads saved results and does not call a model. Script: `scripts/eval_cost.py`.
 
-### 钱花在哪
+### Where the money went
 
-每道题打分要调两次评分模型：一次判断取回的上下文里有没有要点（上下文覆盖），一次判断回答对不对。
-按保存的结果重拼提示、用 cl100k_base 计数、gemini-3.8-flash 的标价估算，每千题：
+Grading each question takes two calls to the grading model: one to judge whether the points are in the retrieved context (context coverage), and one to judge whether the answer is right.
+Rebuilding the prompts from the saved results, counting with cl100k_base and estimating at the list price of gemini-3.8-flash, per thousand questions:
 
-| 配置 | 回答本身 | 上下文覆盖调用 | 回答打分调用 | 打分是回答的几倍 | 上下文覆盖占打分的比例 |
+| Configuration | Answering itself | Context coverage calls | Answer grading calls | Grading as a multiple of answering | Context coverage as a share of grading |
 |---|---|---|---|---|---|
-| C（gpt-4.1-mini） | $0.94 | $1.35 | $0.58 | 2.1 | 70% |
-| 最终配置（haiku） | $0.45 | $2.47 | $0.67 | 7.0 | 79% |
+| C (gpt-4.1-mini) | $0.94 | $1.35 | $0.58 | 2.1 | 70% |
+| Final configuration (haiku) | $0.45 | $2.47 | $0.67 | 7.0 | 79% |
 
-上下文覆盖只是诊断，不参与"完全答对"的判定，却占了打分成本的七到八成：它要把取回的全部段落再读一遍，
-回答模型越便宜、取回的段落越多，这个比例越高。所以省钱的顺序是先让上下文覆盖变成可选项（或用程序判断），
-再减少回答打分的调用。只做后一步，最终配置的打分成本大约只降两成。
-两步都做，最终配置的打分估计从每千题 $3.14 降到约 $0.27（程序能直接判"完全答对"的占 104/172，其余交给模型），
-从回答成本的 7 倍降到约 0.6 倍。输出 token 是按每条要点固定数估的，没有逐笔核对。
+Context coverage is only a diagnostic and plays no part in the "fully correct" verdict, yet it accounts for 70% to 80% of the grading cost: it has to read all the retrieved passages again,
+and the cheaper the answer model and the more passages retrieved, the higher this share. So the order for saving money is to make context coverage optional first (or judge it by program),
+and then reduce the answer grading calls. Doing only the second step would cut the grading cost of the final configuration by only about 20%.
+Doing both, the grading of the final configuration is estimated to fall from $3.14 per thousand questions to about $0.27 (the program can decide "fully correct" directly for 104/172, and the rest go to the model),
+from 7 times the cost of answering to about 0.6 times. Output tokens were estimated at a fixed number per point and were not checked call by call.
 
-### 程序评分器的复核
+### A review of the program grader
 
-`rag_eval/progscore.py` 用规则比较数字：要点里的数字都出现在回答里就算覆盖，判不了的交给模型。
-提交时报告的一致率是 97.9%。逐个运行复核（26 个运行，172 道题）：
+`rag_eval/progscore.py` compares numbers by rule: if all the numbers in a point appear in the answer it counts as covered, and what it cannot decide goes to the model.
+The agreement rate reported at commit time was 97.9%. Reviewing run by run (26 runs, 172 questions):
 
-- 用"程序先判、判不了再交给模型"的级联打分，各运行的"完全答对"和全模型打分最多差 0.012，各配置的排序不变。
-- 程序判对而模型判错的共 9 次，9 次都被模型标为"与要点冲突"：数字都在，但标签或期间错了，
-  例如把营业利润说成收入、把总收入说成计算与网络分部的收入、把 2025 财年第一季度说成 2024 财年第一季度。
-  程序只看数字有没有出现，看不到张冠李戴，这是它的固有限制。
-- 这 9 次集中在弱系统上（按标题切块 2 次，按作业规定的基线、hi_res、切块 200–300 各 1 次），
-  所以级联会让弱系统的分数略偏高，基线和改进之间的差距略微缩小。
-- 97.9% 是样本内数字：规则是看着这批回答写的，又在同一批回答上量一致率。样本外的检验要等新题或新系统的回答。
-- 回答里出现参考数字不等于答的就是它。第 18 节改数字的实验里，haiku 有 15 次同时写出两个数字并指出矛盾，
-  这种回答程序会判为覆盖。
+- With cascade grading, "program first, model for what it cannot decide", each run's "fully correct" differed from all-model grading by at most 0.012, and the ranking of the configurations did not change.
+- There were 9 cases where the program said right and the model said wrong, and in all 9 the model marked the answer as "conflicts with the point": the numbers were all there, but the label or period was wrong,
+  for example calling operating income revenue, calling total revenue the revenue of the Compute & Networking segment, or calling the first quarter of fiscal 2025 the first quarter of fiscal 2024.
+  The program only looks at whether the numbers appear and cannot see a number attached to the wrong thing. This is a built-in limit.
+- These 9 cases were concentrated in the weak systems (splitting by title 2, and 1 each for the baseline as the assignment specifies, hi_res, and passage size 200–300),
+  so the cascade makes the weak systems' scores slightly too high and narrows the gap between the baseline and the improvements slightly.
+- 97.9% is an in-sample figure: the rules were written while looking at these answers, and agreement was then measured on the same answers. An out-of-sample test has to wait for answers to new questions or from new systems.
+- A reference number appearing in the answer does not mean it is what the answer gave. In the number-changing experiment in section 18, haiku wrote out both numbers and pointed out the contradiction 15 times,
+  and the program would count such an answer as covered.
 
-### 接入后的状态
+### Status after integration
 
-级联打分已经接进 `capability.run`：`grader="cascade"` 或环境变量 `RAG_GRADER=cascade`，默认仍是全模型打分。
-程序的判定只在两种情况下被采信：要点全是数字且全部命中（判对），可回答的题被拒答（判错）；其余照旧交给模型。
-上下文覆盖在要点全是数字时由程序在取回的段落文本里找数字；`RAG_RECALL_MODEL=0` 时程序判不了的直接留空，不调模型。
-在 5,626 个已缓存的回答上重跑 `scripts/cascade_check.py`：
+Cascade grading is now wired into `capability.run`: `grader="cascade"` or the environment variable `RAG_GRADER=cascade`. The default is still all-model grading.
+The program's verdict is accepted in only two cases: the points are all numbers and all are matched (right), or an answerable question was refused (wrong). Everything else goes to the model as before.
+When the points are all numbers, context coverage is decided by the program looking for the numbers in the text of the retrieved passages. With `RAG_RECALL_MODEL=0`, what the program cannot decide is left empty and the model is not called.
+Rerunning `scripts/cascade_check.py` on 5,626 cached answers:
 
-- 55% 的回答由程序打分，45% 交给模型；"完全答对"和全模型打分不同的有 10 个（0.18%）。
-- 上下文覆盖有 74% 可以由程序判。
-- 模型打分调用从 10,469 次降到 3,802 次，是原来的 36%。
+- 55% of the answers were graded by program and 45% went to the model. "Fully correct" differed from all-model grading on 10 (0.18%).
+- 74% of context coverage could be decided by program.
+- Model grading calls fell from 10,469 to 3,802, 36% of the original.
 
-（这是修掉下面那个漏洞之后的数字；修之前是 56%、11 个、3,743 次。）
-这些同样是样本内数字，上面说的盲区（数字在但标签或期间错了）也仍然存在。
-每行结果带 `grader_rules` 字段，记录打分时规则文件的哈希，可以看出一个分数是哪一版规则打的。
+(These are the figures after fixing the hole described below. Before the fix they were 56%, 11 and 3,743.)
+These are in-sample figures too, and the blind spot described above (the number is there but the label or period is wrong) still exists.
+Each result row carries a `grader_rules` field recording the hash of the rules file at grading time, so it is possible to see which version of the rules produced a score.
 
-### 样本外检验，和它查出的漏洞
+### An out-of-sample test, and the hole it found
 
-规则是看着那 5,626 个回答写的，又在同一批回答上量一致率，所以另找了两批写规则时没用过的回答：
+The rules were written while looking at those 5,626 answers and agreement was measured on the same answers, so I found two other batches of answers that were not used when writing the rules:
 
-- **第 18 节改数字实验的回答。** 其中 163 个给的是被改过的数字，没有给参考数字，按原题的要点都应该判错。
-  对错由构造方式确定，不需要模型判。
-- **多轮追问的 24 个回答**，有模型的判定。
+- **The answers from the number-changing experiment in section 18.** 163 of them gave the changed number and not the reference number, so against the points of the original question they should all be judged wrong.
+  Right and wrong are fixed by construction and no model is needed to judge.
+- **The 24 multi-turn follow-up answers**, which have model verdicts.
 
-| | 修复前 | 修复后 |
+| | Before the fix | After the fix |
 |---|---|---|
-| 改数字的 163 个错误回答：判错 / 未决 / 误判为完全答对 | 137 / 3 / 23 | 160 / 3 / 0 |
-| 多轮追问 24 个：和模型判定一致 | 23 | 23 |
+| The 163 wrong answers with changed numbers: judged wrong / undecided / misjudged as fully correct | 137 / 3 / 23 | 160 / 3 / 0 |
+| The 24 multi-turn follow-ups: agree with the model verdict | 23 | 23 |
 
-修复前，163 个错误回答里有 23 个（14%）被判成完全答对，而样本内的不一致率只有 0.20%。
-23 个全是计算变化题：原规则是"两个端点值都在，或者变化量、百分比有一个在，就算覆盖"，
-于是当前值答错、但照抄了表格里正确变化量的回答会被判对（参考是从 6,728 到 18,848、+12,120，回答写 22,052 并带上 12,120）。
-修复后要求两个端点值都在，变化量和百分比不再单独算覆盖。`scripts/progscore_regression.py` 把这批回答留作回归检查。
+Before the fix, 23 of the 163 wrong answers (14%) were judged fully correct, while the in-sample disagreement rate was only 0.20%.
+All 23 were computing-a-change questions: the original rule was "both endpoint values are present, or either the amount of change or the percentage is present, counts as covered",
+so an answer that got the current value wrong but copied the correct amount of change from the table was judged right (the reference is from 6,728 to 18,848, +12,120, and the answer wrote 22,052 and included 12,120).
+After the fix both endpoint values are required, and the amount of change and the percentage no longer count as coverage on their own. `scripts/progscore_regression.py` keeps this batch of answers as a regression check.
 
-两点要说明：
+Two points need to be made:
 
-- 这批回答是人为构造的，真实运行里"当前值错、变化量对"应该少见，14% 不是实际错误率；它说明的是样本内一致率量不出规则的漏洞。
-- 规则是看着这批回答修的，所以它现在也成了样本内数据，只能当回归检查，不能再当验证。
-  目前真正没参与过调规则的只剩多轮追问那 24 个回答，太少。可靠的样本外数字要靠以后每次新运行时，
-  从程序判定的回答里随机抽一部分交给模型复核，并且规则一改就重新计。这一步还没有做。
+- This batch of answers was constructed artificially. In real runs "current value wrong, amount of change right" should be rare, and 14% is not the actual error rate. What it shows is that an in-sample agreement rate cannot measure the holes in the rules.
+- The rules were fixed while looking at this batch of answers, so it has now become in-sample data too and can only serve as a regression check, no longer as validation.
+  The only answers that have really never taken part in tuning the rules are the 24 multi-turn follow-up answers, which is too few. A reliable out-of-sample figure depends on taking, at each new run in future,
+  a random sample of the answers decided by program and giving it to the model to review, and on starting the count again whenever the rules change. This step has not been done yet.
 
-### 题目能不能少跑
+### Can fewer questions be run
 
-单项配置实验里，每个配置相对 C 的判定是"显著更好、显著更差、不显著"三者之一（配对 bootstrap，0.05）。
-下表是只看 82 道原题时的判定，以及从 172 道里随机取一半、四分之一时得到相同判定的比例（各抽 100 次）：
+In the single-change configuration experiments, the verdict for each configuration relative to C is one of "significantly better, significantly worse, not significant" (paired bootstrap, 0.05).
+The table below gives the verdict when only the 82 original questions are used, and the share of times the same verdict is reached when a random half or a random quarter of the 172 is taken (100 draws each):
 
-| 配置 | 相对 C 的变化 | 全部 172 题 | 82 道原题 | 取一半 | 取四分之一 |
+| Configuration | Change relative to C | All 172 questions | 82 original questions | Half | Quarter |
 |---|---|---|---|---|---|
-| 取 3 段 | -0.12 | 更差 | 更差 | 1.00 | 0.86 |
-| 取 8 段 | +0.08 | 更好 | 更好 | 0.99 | 0.71 |
-| 取 12 段 | +0.11 | 更好 | 更好 | 1.00 | 0.78 |
-| 切块 200–300 | -0.13 | 更差 | 更差 | 0.89 | 0.53 |
-| 切块 600–800 | -0.01 | 不显著 | 不显著 | 0.96 | 0.97 |
-| embedding 3-large | +0.10 | 更好 | 不显著 | 0.63 | 0.33 |
-| 中文查询先翻译 | +0.08 | 更好 | 不显著 | 0.90 | 0.53 |
-| LLM 重排 | +0.11 | 更好 | 更好 | 0.95 | 0.68 |
-| 回答模型 gpt-4.1 | +0.01 | 不显著 | 不显著 | 0.89 | 0.97 |
-| 回答模型 haiku | +0.09 | 更好 | 更好 | 1.00 | 0.78 |
-| 组合 | +0.23 | 更好 | 更好 | 1.00 | 0.90 |
-| 组合加按章节路由 | +0.27 | 更好 | 更好 | 1.00 | 0.99 |
+| 3 passages | -0.12 | worse | worse | 1.00 | 0.86 |
+| 8 passages | +0.08 | better | better | 0.99 | 0.71 |
+| 12 passages | +0.11 | better | better | 1.00 | 0.78 |
+| Passage size 200–300 | -0.13 | worse | worse | 0.89 | 0.53 |
+| Passage size 600–800 | -0.01 | not significant | not significant | 0.96 | 0.97 |
+| embedding 3-large | +0.10 | better | not significant | 0.63 | 0.33 |
+| Chinese queries translated first | +0.08 | better | not significant | 0.90 | 0.53 |
+| LLM reranking | +0.11 | better | better | 0.95 | 0.68 |
+| Answer model gpt-4.1 | +0.01 | not significant | not significant | 0.89 | 0.97 |
+| Answer model haiku | +0.09 | better | better | 1.00 | 0.78 |
+| Combination | +0.23 | better | better | 1.00 | 0.90 |
+| Combination plus routing by section | +0.27 | better | better | 1.00 | 0.99 |
 
-- 取一半题，大多数判定不变；效应在 0.1 左右、又主要来自改写题的配置（3-large）不稳。
-- 取四分之一，只有效应在 0.2 以上的组合类配置和两个"不显著"还稳。
-- **3-large 和中文先翻译的显著性来自改写题。** 只看原题，两者都不显著。翻译本来就只影响中文改写；
-  3-large 的提升也主要在换说法上。第 14 节说这两项"显著提升"，准确的说法是"在含改写题的题集上显著"。
-  改写题占题集的 52%，不能简单砍掉，但只在评估这类改动时才需要跑。
+- With half the questions, most verdicts do not change. The configuration whose effect is around 0.1 and comes mainly from rephrasings (3-large) is unstable.
+- With a quarter, only the combination configurations with an effect above 0.2 and the two "not significant" ones are still stable.
+- **The significance of 3-large and of translating Chinese first comes from the rephrasings.** On the original questions alone, neither is significant. Translation only ever affects the Chinese rephrasings,
+  and the gain from 3-large is also mainly on rewording. Section 14 says these two are a "significant improvement", and the accurate statement is "significant on a question set that includes rephrasings".
+  Rephrasings make up 52% of the question set and cannot simply be cut, but they only need to be run when evaluating this kind of change.
 
-### 核对第 17 节时发现的
+### Found while checking section 17
 
-引用实验用的是另一种输出格式（按论断引用并复制引文）。加上这个要求后，"完全答对"会下降：
-最终配置 0.86 → 0.84，读全文 0.99 → 0.95。第 17 节报告的引用准确率来自这个版本，不是主表里的那个版本。
-其余结论逐条对过结果文件，都对得上（失败归类 15/8/1，多轮追问 0/12 和 12/12，引文一致 99%、支持论断 91%）。
+The citation experiment used a different output format (citing claim by claim and copying a quotation). With this requirement added, "fully correct" falls:
+final configuration 0.86 → 0.84, full text 0.99 → 0.95. The citation accuracy reported in section 17 comes from this version, not the one in the main table.
+The other conclusions were checked one by one against the result files and all match (failure classification 15/8/1, multi-turn follow-ups 0/12 and 12/12, quotation match 99%, supports the claim 91%).
 
-## 20. 多文件流水线的第一次完整运行
+## 20. First full run of the multi-file pipeline
 
-`python -m rag_eval pipeline --config pipelines/corpus.json`，七份文件，级联打分。
-结果在 `runs/corpus_v1/`（不进 git）。OpenRouter 用量显示这次运行花了约 $6.4。
+`python -m rag_eval pipeline --config pipelines/corpus.json`, seven files, cascade grading.
+The results are in `runs/corpus_v1/` (not in git). OpenRouter usage shows this run cost about $6.4.
 
-### 结果
+### Results
 
-- 题目：52 道候选；标注确认去掉 16 道（事实表里没有、但第二次搜索在原文里找到了）；
-  审阅去掉 10 道；剩 26 道，开发集 11 道，测试集 15 道。测试集没有跑。
-- 开发集，完全答对（方括号里是 95% 区间）：
+- Questions: 52 candidates. Label confirmation removed 16 (not in the fact table, but the second search found them in the source text).
+  Review removed 10. That left 26: 11 development questions and 15 test questions. The test set was not run.
+- Development set, fully correct (95% intervals in square brackets):
 
-  | | 题数 | 按作业规定的基线 | 最佳配置 | 最佳配置，通用提示词 |
+  | | Questions | Baseline as the assignment specifies | Best configuration | Best configuration, general prompt |
   |---|---|---|---|---|
-  | 全部 | 11 | 0.45 [0.18, 0.73] | 0.73 [0.45, 1.00] | 0.73 [0.45, 1.00] |
+  | All | 11 | 0.45 [0.18, 0.73] | 0.73 [0.45, 1.00] | 0.73 [0.45, 1.00] |
 
-- 最佳配置相对基线的 P = 0.03，来自 3 道题（2 道拒答、1 道部分作答）。11 道题的区间太宽，下不了结论。
-- 通用提示词和原提示词逐题结果完全一样（都是 8/11）。样本太小，只能说没有看到损失。
-- 两道跨文件的题（趋势、跨期比较），最佳配置都回答"只有某一个季度的数据"：
-  取 8 段时没有从每份文件各取到内容。这是系统在多文件上的真实弱点，第 17 节的多文件实验没有这类题，所以没有暴露。
+- The best configuration against the baseline gave P = 0.03, from 3 questions (2 refusal, 1 partial answer). With 11 questions the intervals are too wide to draw a conclusion.
+- The general prompt and the original prompt gave identical results on every question (both 8/11). The sample is too small to say more than that no loss was seen.
+- On the two cross-file questions (trend, cross-period comparison), the best configuration answered "there is data for only one quarter" both times:
+  retrieving 8 passages did not bring back content from each file. This is a real weakness of the system on multiple files. The multi-file experiment in section 17 had no questions of this kind, so it did not show up there.
 
-### 钱花在哪
+### Where the money went
 
-| 环节 | 估算 | 依据 |
+| Step | Estimate | Basis |
 |---|---|---|
-| 用模型抽事实表 | 至少 $4.73 | 1,117 段，输入约 0.98M token；保留的 11,817 条事实输出至少 0.95M token；gemini 标价 |
-| 出题、标注确认、审阅 | 约 $1.6 | 总数减去上一项的余额，没有单独核算 |
-| 给 33 个回答打分 | 几美分 | 其中 18 个由程序判 |
+| Extracting the fact table with a model | at least $4.73 | 1,117 passages, about 0.98M input tokens. The 11,817 facts kept came to at least 0.95M output tokens. gemini list price |
+| Writing questions, label confirmation, review | about $1.6 | The total minus the item above, not accounted for separately |
+| Grading 33 answers | a few cents | 18 of them were scored by program |
 
-- 事实表至少占四分之三（被拒掉的事实没有算进去，实际更高）。打分只占很小一部分，级联打分在这次运行里省不了多少。
-- 事实表里 4,214 条是叙述类事实，这次的出题器只用数字类，约三分之一的抽取结果没有用上。
-- 每道可用的题约 $0.25，每道实际打了分的题约 $0.58。事实表是一次性成本，题越多摊得越薄；
-  现在每类只出 8 道，是把固定成本摊在了最少的题上。
+- The fact table took at least three quarters (rejected facts were not counted, so the real share is higher). Grading was only a small part, so cascade grading could not save much in this run.
+- 4,214 of the facts in the fact table are narrative facts. The question writer used only numeric facts this time, so about a third of the extraction went unused.
+- Each usable question cost about $0.25, and each question actually graded about $0.58. The fact table is a one-off cost, and the more questions there are, the thinner it is spread.
+  Writing only 8 questions per category spread the fixed cost over the fewest possible questions.
 
-### 题目质量
+### Question quality
 
-审阅（grok，全量，因为每类都不到 22 道）查出的错误：跨期比较 3/8，趋势 3/8，重述口径 3/4，部分作答 1/6，
-年度和缺失期间两类为 0。被去掉的 10 道的原因：拆股前后口径混用 3 道，重述类的要点写反或指标不对 3 道，
-事实表漏抽导致误标为部分作答 2 道，指标名归并把"同比变化百分比"和别的指标并在一起 2 道。
-"答案从事实表里取，所以按构造就是对的"这个前提在多文件上不成立：事实表本身有漏抽和归并错误，
-同一指标在不同文件里还有拆股前后两种口径。
+The review (grok, of every question, because every category had fewer than 22) found these errors: cross-period comparison 3/8, trend 3/8, restatement 3/4, partial answer 1/6,
+and 0 in the annual and missing-period categories. The reasons the 10 questions were removed: 3 mixed pre-split and post-split bases, 3 restatement questions had the point reversed or the wrong metric,
+2 were wrongly labelled partial answer because the fact table had missed a fact, and 2 came from metric-name merging that put "year-over-year percentage change" together with another metric.
+The premise that "the answer is taken from the fact table, so it is correct by construction" does not hold on multiple files: the fact table itself has missed facts and merging errors,
+and the same metric appears in different files on both pre-split and post-split bases.
 
-### 这次运行说明了什么
+### What this run showed
 
-1. 评测的主要成本是造标准答案，不是打分。第 19 节的级联打分解决的是较小的那一块。
-2. 用模型抽出来的事实表不能直接当标准答案，必须有审阅；审阅去掉了 28% 的题。
-3. 事实表是一次性成本。下一步是修出题器并提高每类的题量，把这笔固定成本摊到更多的题上。
+1. The main cost of evaluation is making the reference answers, not grading. The cascade grading in section 19 addressed the smaller part.
+2. A fact table extracted by a model cannot be used directly as the reference answer. It needs a review, and the review removed 28% of the questions.
+3. The fact table is a one-off cost. The next step was to fix the question writer and raise the number of questions per category, to spread this fixed cost over more questions.
 
-### 修出题器、提高题量后的重跑
+### Rerun after fixing the question writer and raising the number of questions
 
-出题器修了四类错误（拆股口径、重述类要点、漏抽导致的误标、指标名归并），每类题量提高，
-只重跑出题之后的阶段，事实表沿用。第一次运行的产物另存在 `runs/corpus_v1_first/`。
-OpenRouter 用量显示这次重跑花了约 $3.02。
+Four kinds of error were fixed in the question writer (stock-split basis, restatement points, mislabelling caused by missed facts, metric-name merging), and the number of questions per category was raised.
+Only the stages after question writing were rerun, and the fact table was reused. The output of the first run was saved separately in `runs/corpus_v1_first/`.
+OpenRouter usage shows this rerun cost about $3.02.
 
-- 题目：148 道候选；标注确认去掉 18 道；审阅去掉 10 道；剩 120 道，开发集 59 道，测试集 61 道。测试集没有跑。
-- 开发集，完全答对：
+- Questions: 148 candidates. Label confirmation removed 18. Review removed 10. That left 120: 59 development questions and 61 test questions. The test set was not run.
+- Development set, fully correct:
 
-  | | 题数 | 按作业规定的基线 | 最佳配置 | 最佳配置，通用提示词 |
+  | | Questions | Baseline as the assignment specifies | Best configuration | Best configuration, general prompt |
   |---|---|---|---|---|
-  | 全部 | 59 | 0.58 [0.46, 0.69] | 0.73 [0.61, 0.83] | 0.75 [0.63, 0.85] |
-  | 年度 | 9 | 0.67 | 0.89 | 0.89 |
-  | 跨期比较 | 12 | 0.42 | 0.58 | 0.58 |
-  | 最近一期 | 11 | 0.55 | 0.64 | 0.73 |
-  | 缺失期间（拒答） | 5 | 0.60 | 1.00 | 1.00 |
-  | 部分作答 | 11 | 0.73 | 0.91 | 0.91 |
-  | 趋势 | 10 | 0.50 | 0.50 | 0.50 |
+  | All | 59 | 0.58 [0.46, 0.69] | 0.73 [0.61, 0.83] | 0.75 [0.63, 0.85] |
+  | Annual | 9 | 0.67 | 0.89 | 0.89 |
+  | Cross-period comparison | 12 | 0.42 | 0.58 | 0.58 |
+  | Latest period | 11 | 0.55 | 0.64 | 0.73 |
+  | Missing period (refusal) | 5 | 0.60 | 1.00 | 1.00 |
+  | Partial answer | 11 | 0.73 | 0.91 | 0.91 |
+  | Trend | 10 | 0.50 | 0.50 | 0.50 |
 
-- 两个最佳配置相对基线都显著（P = 0.00）。按全部要点算是 0.56 / 0.73 / 0.75，结论相同。
-- **通用提示词没有比原提示词差。** 59 道里两者同对 43 道、同错 15 道，只有 1 道通用提示词对而原提示词错。
-  这是第 18 节提出"原提示词贴着评测题写"之后第一个有一定样本量的对比：在这批新题上，去掉题目线索没有损失。
-  注意这批题仍然是"指标乘期间"的模板题，不是独立来源的问题。
-- **趋势和跨期比较是真实的弱点。** 趋势题三个系统都是 0.50，换配置没有帮助；跨期比较最佳配置的 5 个失败里 4 个是拒答。
-  这两类都需要从多份文件各取到内容，取 8 段做不到。
-- 每道可用的题从约 $0.25 降到约 $0.03（只算这次重跑；事实表的成本已在第一次运行里付过）。
-- 级联打分：177 个回答里程序判 99 个，模型判 78 个，规则版本 0925f828fa。
+- Both best configurations were significantly better than the baseline (P = 0.00). Counted over all points the figures are 0.56 / 0.73 / 0.75, and the conclusion is the same.
+- **The general prompt was no worse than the original prompt.** Of the 59 questions, both got 43 right and both got 15 wrong, and on only 1 was the general prompt right and the original prompt wrong.
+  This is the first comparison with a reasonable sample size since section 18 raised the point that the original prompt was written close to the evaluation questions: on this new batch, removing the question cues cost nothing.
+  Note that this batch is still template questions of the form "metric times period", not questions from an independent source.
+- **Trend and cross-period comparison are real weaknesses.** All three systems scored 0.50 on trend questions, and changing the configuration did not help. Of the best configuration's 5 failures on cross-period comparison, 4 were refusals.
+  Both categories need content from each of several files, and retrieving 8 passages cannot do that.
+- The cost per usable question fell from about $0.25 to about $0.03 (counting only this rerun, since the fact table was already paid for in the first run).
+- Cascade grading: of 177 answers, 99 were scored by program and 78 by the model, rule version 0925f828fa.
 
-### 抽样验收仍然没有通过
+### Sampling acceptance still did not pass
 
-有四类题超过 22 道，第一次真正做了抽样（每类先审 22 道），但都没有通过验收，全部升级成全量审阅：
-年度 4/22 错，跨期比较 1/22，最近一期 2/22，部分作答 2/22。
-原因在验收规则本身：22 道样本里只要有 1 个错，95% 上界就是 0.22，超过 0.15 的门槛；
-按这次约 8% 的实际错误率，要抽到约 92 道才可能通过。也就是说，在出题器的错误率降到接近 0 之前，
-抽样审阅省不了审阅量。这次 10 道错题里有 8 道是同一个原因：指标是"占收入的百分比"，问法却像在问金额。
+Four categories had more than 22 questions, so sampling was really done for the first time (22 reviewed first in each category), but none passed acceptance and all were escalated to a review of every question:
+annual 4/22 wrong, cross-period comparison 1/22, latest period 2/22, partial answer 2/22.
+The cause is the acceptance rule itself: with a single error in a sample of 22, the 95% upper bound is 0.22, above the 0.15 limit.
+At this run's actual error rate of about 8%, a sample of about 92 would be needed to have a chance of passing. In other words, until the question writer's error rate is close to 0,
+sampled review does not reduce the amount of reviewing. Of the 10 wrong questions this time, 8 had the same cause: the metric was "percentage of revenue" but the wording read as if it asked for an amount.
 
-### 标注确认误删了有效的拒答题
+### Label confirmation wrongly removed valid refusal questions
 
-第 18 节给"拒答"标签加了第二次确认（换一个家族的模型在更大的范围里再找一遍）。重跑时它去掉了 25 道缺失期间题里的 15 道。
-逐条回放（只读缓存）后发现，15 道全部是这第二次确认去掉的，而且几乎都是误删：
+Section 18 added a second confirmation for the "refusal" label (a model from a different family searches again over a wider range). In the rerun it removed 15 of the 25 missing-period questions.
+Replaying each one (reading the cache only) showed that all 15 were removed by this second confirmation, and almost all were removed wrongly:
 
-- 10 道：检查模型列出一条"没有提供这个期间的数值"的候选，并把它标成"符合"。代码把任何"符合"的候选都当成找到了答案。
-- 4 道：检查模型把相邻期间的数字（例如第三季度的）当成第四季度的答案。这正是评测要测的那种错误。
-- 1 道：检查模型给出了一个带数字的全年分部收入，保留为去掉。
+- 10: the checking model listed a candidate saying "no value is given for this period" and marked it as "matching". The code treated any "matching" candidate as an answer found.
+- 4: the checking model took a figure for a neighbouring period (the third quarter, for example) as the answer for the fourth quarter. This is exactly the kind of error the evaluation is meant to test.
+- 1: the checking model gave a full-year segment revenue with a number. This one stayed removed.
 
-修复（`corpus_items.real_candidates`）：候选必须引用了段落并且带数字，而且它写明的期间要和所问期间的结束年月对得上，
-才算找到了答案。回放后 15 道里 14 道恢复为有效的拒答题。
+The fix (`corpus_items.real_candidates`): a candidate counts as an answer found only if it cites a passage and carries a number, and the period it states matches the end year and month of the period asked about.
+After the replay, 14 of the 15 were restored as valid refusal questions.
 
-### 第三次运行：补回拒答题，修题面，试按期间检索
+### Third run: refusal questions restored, question wording fixed, retrieval by period tried
 
-带着上面的修复重跑出题之后的阶段，同时出题器在指标是百分比而名字没写明时，给题面加上"占收入的百分比"
-（上一次审阅去掉的 10 道里 8 道是这个原因）。OpenRouter 用量显示花了约 $0.52。
+The stages after question writing were rerun with the fix above. In addition, when the metric is a percentage and its name does not say so, the question writer now adds "as a percentage of revenue" to the question
+(8 of the 10 removed by the previous review had this cause). OpenRouter usage shows it cost about $0.52.
 
-- 题目：148 道候选；标注确认去掉 3 道；审阅去掉 1 道；剩 144 道，开发集 70 道，测试集 74 道。测试集没有跑。
-  缺失期间题从 10 道变成 24 道。
-- 开发集，完全答对：
+- Questions: 148 candidates. Label confirmation removed 3. Review removed 1. That left 144: 70 development questions and 74 test questions. The test set was not run.
+  Missing-period questions went from 10 to 24.
+- Development set, fully correct:
 
-  | | 题数 | 基线 | 最佳配置 | 通用提示词 | 按期间检索 |
+  | | Questions | Baseline | Best configuration | General prompt | Retrieval by period |
   |---|---|---|---|---|---|
-  | 全部 | 70 | 0.59 [0.47, 0.70] | 0.74 [0.64, 0.84] | 0.76 [0.66, 0.86] | 0.70 [0.59, 0.80] |
-  | 年度 | 11 | 0.73 | 0.91 | 0.91 | 0.91 |
-  | 跨期比较 | 12 | 0.42 | 0.58 | 0.58 | 0.67 |
-  | 最近一期 | 12 | 0.50 | 0.58 | 0.67 | 0.58 |
-  | 缺失期间（拒答） | 12 | 0.67 | 1.00 | 1.00 | 1.00 |
-  | 部分作答 | 12 | 0.67 | 0.83 | 0.83 | 0.50 |
-  | 趋势 | 10 | 0.50 | 0.50 | 0.50 | 0.50 |
+  | All | 70 | 0.59 [0.47, 0.70] | 0.74 [0.64, 0.84] | 0.76 [0.66, 0.86] | 0.70 [0.59, 0.80] |
+  | Annual | 11 | 0.73 | 0.91 | 0.91 | 0.91 |
+  | Cross-period comparison | 12 | 0.42 | 0.58 | 0.58 | 0.67 |
+  | Latest period | 12 | 0.50 | 0.58 | 0.67 | 0.58 |
+  | Missing period (refusal) | 12 | 0.67 | 1.00 | 1.00 | 1.00 |
+  | Partial answer | 12 | 0.67 | 0.83 | 0.83 | 0.50 |
+  | Trend | 10 | 0.50 | 0.50 | 0.50 | 0.50 |
 
-- **拒答题补回来之后，最佳配置仍然是 1.00（12 道）。** 上一节担心误删让这一类偏容易，补回后分数没有变，这个担心没有成为事实。
-- **通用提示词仍然不比原提示词差**（0.76 对 0.74）。
-- **按期间检索没有帮助。** 这是新加的检索方式（`retrieve.PerPeriod`）：把问到多个期间的问题拆成每个期间一个查询，
-  各自检索再交替合并，思路和第 12 节的拆分问题相同，只是不带路由。趋势题仍是 0.50，跨期比较 0.58 → 0.67，
-  部分作答 0.83 → 0.50，整体 0.70，低于最佳配置的 0.74。它平均取 6.9 段，比最佳配置的 8 段还少，
-  所以不是"段落更多"的问题；失败的原因是取回的段落仍然来自错的季度文件（问 2025 财年的三个季度，取到 2024 财年的）。
-  各季度的 10-Q 内容几乎一样，只靠向量相似度分不开文件。
-- **抽样验收第一次通过。** 年度、最近一期、缺失期间、部分作答四类各抽 22 道、0 个错，上界 0.149，通过；
-  跨期比较 22 道里 1 个错，升级为全量；趋势（20 道）和重述（3 道）题数不够，全量审阅。
-  不过每类只有 24 到 25 道，抽 22 道几乎就是全量：每 100 道题实际审了 93.8 道。抽样要真正省事，每类得有上百道题。
-- 审阅只去掉 1 道（客户集中度：各期的"客户 B"不一定是同一家）。错误率从上次的约 8% 降到不到 1%，
-  主要来自题面修正。审阅本身只由一个模型完成，没有人工复核。
-- 级联打分：280 个回答里程序判 170 个，模型判 110 个。
+- **With the refusal questions restored, the best configuration still scored 1.00 (12 questions).** The previous subsection worried that the wrong removals had made this category too easy. The score did not change after they were restored, so the worry did not come true.
+- **The general prompt was still no worse than the original prompt** (0.76 against 0.74).
+- **Retrieval by period did not help.** This is a newly added way of retrieving (`retrieve.PerPeriod`): a question that asks about several periods is split into one query per period,
+  each is retrieved separately and the results are interleaved. The idea is the same as the question splitting in section 12, only without routing. Trend questions stayed at 0.50, cross-period comparison went 0.58 → 0.67,
+  partial answer 0.83 → 0.50, and the overall score was 0.70, below the best configuration's 0.74. It retrieved 6.9 passages on average, fewer than the best configuration's 8,
+  so this is not a matter of "more passages". It failed because the passages retrieved still came from the wrong quarter's file (asked about three quarters of fiscal 2025, it retrieved fiscal 2024).
+  The 10-Qs for the different quarters are almost identical in content, and vector similarity alone cannot tell the files apart.
+- **Sampling acceptance passed for the first time.** In the annual, latest period, missing period and partial answer categories, 22 questions were sampled from each with 0 errors, upper bound 0.149, which passes.
+  Cross-period comparison had 1 error in 22 and was escalated to every question. Trend (20 questions) and restatement (3 questions) had too few questions and were reviewed in full.
+  But each category has only 24 to 25 questions, so sampling 22 is almost all of them: 93.8 of every 100 questions were actually reviewed. For sampling to really save work, each category needs a hundred or more questions.
+- The review removed only 1 question (customer concentration: "Customer B" is not necessarily the same company in each period). The error rate fell from about 8% last time to under 1%,
+  mainly because of the wording fix. The review itself was done by one model only, with no human check.
+- Cascade grading: of 280 answers, 170 were scored by program and 110 by the model.
 
-### 先选文件，再在文件里检索
+### Choose the file first, then retrieve within the file
 
-按期间检索失败的原因是取到了错的季度文件，所以再加一步（`retrieve.DocRoute`，系统 `best_docroute`）：
-把每段开头的来源说明汇成一份文件清单，让回答模型把问题拆成每个期间一个查询，并为每个查询选一份文件；
-检索时只保留那份文件里的段落。段落总数仍是 8，和最佳配置的对照是干净的。
-只重跑了系统评测和报告，OpenRouter 用量显示花了约 $0.10。
+Retrieval by period failed because it retrieved from the wrong quarter's file, so one more step was added (`retrieve.DocRoute`, system `best_docroute`):
+the source description at the start of each passage is collected into a list of files, and the answering model splits the question into one query per period and chooses a file for each query.
+Retrieval keeps only passages from that file. The total number of passages is still 8, so the comparison with the best configuration is clean.
+Only the system evaluation and the report were rerun. OpenRouter usage shows it cost about $0.10.
 
-| 开发集 70 道，完全答对 | 基线 | 最佳配置 | 通用提示词 | 按期间检索 | 先选文件 |
+| Development set, 70 questions, fully correct | Baseline | Best configuration | General prompt | Retrieval by period | File first |
 |---|---|---|---|---|---|
-| 全部 | 0.59 | 0.74 | 0.76 | 0.70 | 0.89 [0.81, 0.96] |
+| All | 0.59 | 0.74 | 0.76 | 0.70 | 0.89 [0.81, 0.96] |
 
-分类（最佳配置 → 先选文件）：最近一期 0.58 → 1.00，跨期比较 0.58 → 0.83，趋势 0.50 → 0.70，
-部分作答 0.83 → 0.92，缺失期间 1.00，年度 0.91，重述 1 → 0（只有 1 道）。
-逐题看，最佳配置答错的题里它答对了 13 道，最佳配置答对的题里它答错了 3 道。
+By category (best configuration → file first): latest period 0.58 → 1.00, cross-period comparison 0.58 → 0.83, trend 0.50 → 0.70,
+partial answer 0.83 → 0.92, missing period 1.00, annual 0.91, restatement 1 → 0 (only 1 question).
+Question by question, it got 13 right that the best configuration got wrong, and got 3 wrong that the best configuration got right.
 
-要注意的地方：
+Points to note:
 
-- **这是开发集分数，而且是在开发集上改到第四个版本才得到的。** 0.89 里有多少是真的，要等测试集（74 道，还没有跑过）。
-  现在正是跑测试集的时候：只跑一次，结果才是留出分数。
-- **题面的期间写法和文件清单的写法是同一套。** 题目由模板生成（"Q1 fiscal 2025 (quarter ended Apr 28, 2024)"），
-  来源说明也是本项目按同样的格式写的，所以选文件在这批题上很容易。
-  对口语化的期间（"上个季度"、"去年同期"）能不能选对，没有测过。
-- **选文件会决定答哪种口径。** 唯一一道重述题从对变错：问 2024 财年第二季度的稀释股数，选了当季的原始文件，
-  只看到拆股前的数（2,499 百万股），没有看到后来文件里按拆股调整后的数。只有 1 道，说明不了比例。
-- 提示词指纹原来没有把检索器自己的提示词（拆分查询、选文件、重排、翻译）算进去，已补上（`capability.prompt_fingerprint`）。
+- **This is a development-set score, and it was reached only at the fourth version changed on the development set.** How much of the 0.89 is real has to wait for the test set (74 questions, not yet run).
+  This is the right moment to run the test set: only if it is run once is the result a held-out score.
+- **The periods in the questions are written the same way as in the list of files.** The questions are generated from a template ("Q1 fiscal 2025 (quarter ended Apr 28, 2024)"),
+  and the source descriptions were written by this project in the same format, so choosing the file is easy on this batch.
+  Whether it chooses correctly for periods in everyday wording ("last quarter", "the same period last year") was not tested.
+- **Choosing the file decides which basis is answered.** The only restatement question went from right to wrong: asked for diluted shares in the second quarter of fiscal 2024, it chose that quarter's original file,
+  saw only the pre-split figure (2,499 million shares), and did not see the split-adjusted figure in the later file. With only 1 question, this says nothing about a rate.
+- The prompt fingerprint had not included the retriever's own prompts (query splitting, file choice, reranking, translation). This has been added (`capability.prompt_fingerprint`).
 
-四次运行合计约 $10.0，其中事实表至少 $4.7；事实表建好之后，每改一次系统再评一遍的花费在 $0.1 到 $0.5 之间。
+The four runs together cost about $10.0, of which the fact table was at least $4.7. Once the fact table is built, each change to the system followed by another evaluation costs between $0.1 and $0.5.
 
-### 测试集：只跑了一次
+### Test set: run only once
 
-用户同意后，在提交 388752a 上跑了 `--stages test`，五个系统各 74 道题，只跑了这一次。
-这 74 道题从没被用来改过系统、提示词或评分规则，所以这是本项目第一个留出分数。OpenRouter 用量显示花了约 $0.41。
+With the user's agreement, `--stages test` was run at commit 388752a, 74 questions for each of the five systems, this one time only.
+These 74 questions had never been used to change the system, the prompts or the grading rules, so this is the project's first held-out score. OpenRouter usage shows it cost about $0.41.
 
-| 完全答对（必需要点） | 基线 | 最佳配置 | 通用提示词 | 按期间检索 | 先选文件 |
+| Fully correct (required points) | Baseline | Best configuration | General prompt | Retrieval by period | File first |
 |---|---|---|---|---|---|
-| 开发集 70 道 | 0.59 | 0.74 | 0.76 | 0.70 | 0.89 |
-| 测试集 74 道 | 0.65 [0.54, 0.76] | 0.86 [0.78, 0.93] | 0.85 [0.77, 0.93] | 0.76 [0.66, 0.85] | 0.91 [0.84, 0.97] |
+| Development set, 70 questions | 0.59 | 0.74 | 0.76 | 0.70 | 0.89 |
+| Test set, 74 questions | 0.65 [0.54, 0.76] | 0.86 [0.78, 0.93] | 0.85 [0.77, 0.93] | 0.76 [0.66, 0.85] | 0.91 [0.84, 0.97] |
 
-指纹（`runs/corpus_v1/test_runs.jsonl`，每个系统一条）：基线 061014336807，最佳配置 003a039e8657，
-通用提示词 fac921ab20ee，按期间检索 0a8d38c2a09c，先选文件 5346cf493668。
+Fingerprints (`runs/corpus_v1/test_runs.jsonl`, one entry per system): baseline 061014336807, best configuration 003a039e8657,
+general prompt fac921ab20ee, retrieval by period 0a8d38c2a09c, file first 5346cf493668.
 
-配对比较（测试集，配对自助法，分数由保存的逐题结果重算）：
+Paired comparisons (test set, paired bootstrap, scores recomputed from the saved per-question results):
 
-| 比较 | 多对 | 少对 | 结论 |
+| Comparison | More right | Fewer right | Conclusion |
 |---|---|---|---|
-| 最佳配置 对 基线 | 17 | 1 | 更好（P < 0.001） |
-| 通用提示词 对 最佳配置 | 0 | 1 | 没有差别 |
-| 按期间检索 对 最佳配置 | 1 | 9 | 更差 |
-| 先选文件 对 最佳配置 | 4 | 1 | 不显著（P(没有更好) = 0.12） |
+| Best configuration vs baseline | 17 | 1 | Better (P < 0.001) |
+| General prompt vs best configuration | 0 | 1 | No difference |
+| Retrieval by period vs best configuration | 1 | 9 | Worse |
+| File first vs best configuration | 4 | 1 | Not significant (P(not better) = 0.12) |
 
-能下的结论：
+Conclusions that can be drawn:
 
-- **最佳配置比基线好，这在留出题上成立。** 0.65 → 0.86，17 道对 1 道。
-- **通用提示词和照着题调的提示词在这批题上没有差别。** 开发集 0.76 对 0.74，测试集 0.85 对 0.86。
-  这批题不是提示词调参时看的那批（那是单文件的 172 道），所以这只说明调过的提示词在新题上没有带来额外好处，
-  不能说明单文件 172 道题上的分数没有被调参抬高。
-- **按期间检索比最佳配置差，** 开发集和测试集方向一致。
-- **先选文件的提升在测试集上不显著。** 开发集上是 0.74 → 0.89（修好 13 道，弄坏 3 道），测试集上是 0.86 → 0.91（4 道对 1 道）。
-  差距缩小的主要原因是最佳配置在测试集上本来就高（0.86，开发集 0.74），可提升的题少了；
-  先选文件自己的分数两边接近（0.89 和 0.91）。74 道题分不清 5 个百分点的差别。
-  分类看，它多对的 4 道都在最近一期（0.83 → 1.00）和部分作答（0.77 → 0.92）。
-- **重述题上先选文件是错的。** 测试集的 2 道重述题它都答错（最佳配置对 1 道），加上开发集的 1 道，3 道全错。
-  原因和开发集一样：选了当季的原始文件，看不到后来文件里重述后的数。题数太少，给不出比例，但方向没有例外。
+- **The best configuration is better than the baseline, and this holds on held-out questions.** 0.65 → 0.86, 17 questions against 1.
+- **The general prompt and the prompt tuned to the questions do not differ on this batch.** Development set 0.76 against 0.74, test set 0.85 against 0.86.
+  This batch is not the one looked at while the prompt was tuned (that was the 172 single-file questions), so this shows only that the tuned prompt brought no extra benefit on new questions.
+  It does not show that the score on the 172 single-file questions was not raised by the tuning.
+- **Retrieval by period is worse than the best configuration,** in the same direction on the development set and the test set.
+- **The gain from choosing the file first is not significant on the test set.** On the development set it was 0.74 → 0.89 (13 fixed, 3 broken), and on the test set 0.86 → 0.91 (4 questions against 1).
+  The main reason the gap narrowed is that the best configuration was already high on the test set (0.86, against 0.74 on the development set), leaving fewer questions to improve.
+  The file-first score itself is close on both sets (0.89 and 0.91). 74 questions cannot resolve a difference of 5 percentage points.
+  By category, the 4 it got right in addition were all in latest period (0.83 → 1.00) and partial answer (0.77 → 0.92).
+- **Choosing the file first is wrong on restatement questions.** It got both restatement questions in the test set wrong (the best configuration got 1 right), and with the 1 in the development set that is 3 out of 3 wrong.
+  The cause is the same as on the development set: it chose that quarter's original file and could not see the restated figure in the later file. There are too few questions to give a rate, but there was no exception to the direction.
 
-仍然要打的折扣：
+Discounts that still apply:
 
-- 测试题和开发题出自同一个出题器、同一套模板，只是随机分开。留出分数排除的是"照着这些题改系统"，
-  排除不了"系统只适合这种写法的题"。没有人写的独立测试题。
-- 先选文件的 74 个评分里 56 个由程序判、18 个由模型判；程序判的那部分没有抽样复核，也没有人工核对过评分。
-- 测试集现在已经被看过一次。之后再改系统、再跑测试集，得到的就不再是留出分数；
-  `test_runs.jsonl` 会记下每次运行的指纹，报告会写明跑过几个版本。
+- The test questions and the development questions come from the same question writer and the same templates, and were only split at random. A held-out score rules out "changing the system to fit these questions".
+  It does not rule out "the system only suits questions written this way". There are no independent test questions written by a person.
+- Of the 74 grades for the file-first system, 56 were scored by program and 18 by the model. The part scored by program was not checked by sampling, and no person has checked the grading.
+- The test set has now been looked at once. If the system is changed again and the test set is run again, the result is no longer a held-out score.
+  `test_runs.jsonl` records the fingerprint of every run, and the report states how many versions have been run.
 
-五次运行合计约 $10.4。
+The five runs together cost about $10.4.
 
-## 21. 去掉提示词和题目两边的偏向
+## 21. Removing the bias on both sides: prompts and questions
 
-回答提示和路由提示是看着 172 道题的失败案例改的（第 18 节）。这一节从两边处理：
-提示词换成不含题目线索的通用版，再出一批提示词没见过、出题方式也不同的新题。
+The answer prompt and the routing prompt were revised while looking at failure cases from the 172 questions (section 18). This section deals with it from both sides:
+the prompts were replaced with a general version that contains no question cues, and a new batch of questions was written that the prompts had not seen and that were written in a different way.
 
-### 提示词里照着题写的内容
+### What in the prompts was written to fit the questions
 
-| 提示词 | 照着题写的内容 | 对应的题 |
+| Prompt | Content written to fit the questions | The questions it matches |
 |---|---|---|
-| 回答提示（核对期间） | "指标、范围（分部、平台、行项目）、期间"三个槽位 | 读准期间、计算、部分作答题的出题方式 |
-| 回答提示（核对期间） | "把增长说成下降"的例子 | 7 道纠正前提题全部是这一种 |
-| 回答提示（核对期间） | `[Columns: ...]` 表头行 | 本项目表格解析的输出格式 |
-| 汇总提示 | "每项风险、每项诉讼、每项承诺、每个分部的结果、每条展望" | 7 道汇总题中的 5 道 |
-| 路由提示 | "所有风险、所有诉讼、所有承诺、各分部、展望、市场风险" | 7 道汇总题中的 6 道 |
-| 选章节提示 | "Legal Proceedings 指向某条附注时也选那条附注" | 其中 1 道汇总题的修法 |
-| 翻译提示 | "公司文件"、"期间" | 领域用语，不针对具体题目 |
+| Answer prompt (period check) | The three slots "metric, scope (segment, platform, line item), period" | How the reading-the-right-period, calculation and partial answer questions were written |
+| Answer prompt (period check) | The example of "describing an increase as a decrease" | All 7 correcting-the-premise questions are of this one kind |
+| Answer prompt (period check) | The `[Columns: ...]` header line | The output format of this project's table parsing |
+| Overview prompt | "every risk, every legal proceeding, every commitment, every segment's results, every outlook statement" | 5 of the 7 overview questions |
+| Routing prompt | "all risks, all legal proceedings, all commitments, each segment, outlook, market risk" | 6 of the 7 overview questions |
+| Section-selection prompt | "when Legal Proceedings points to a note, select that note as well" | The fix for 1 of the overview questions |
+| Translation prompt | "company filing", "period" | Domain wording, not aimed at specific questions |
 
-通用版（`RAG_PROMPT_SET=general`）把这些全部去掉，只描述要的行为：先弄清问的是什么和它的限定条件，
-只用符合限定条件的内容作答，问了几件事就逐件回答并说明哪件没有，前提和文档矛盾就指出来。
-这一轮补上了翻译提示的通用版，并加了一个测试（`test_general_prompts_carry_no_benchmark_cues`）：
-通用提示词里出现题目用语（risk、segment、decline、period、fiscal 等 23 个词）就失败，防止以后又改回去。
+The general version (`RAG_PROMPT_SET=general`) removes all of these and describes only the behaviour wanted: first work out what is being asked and what qualifies it,
+answer only from content that meets those qualifications, answer each thing asked in turn and say which one is not there, and point it out when the premise contradicts the document.
+In this round the general version of the translation prompt was added, along with a test (`test_general_prompts_carry_no_benchmark_cues`):
+it fails if question wording appears in the general prompts (23 words such as risk, segment, decline, period, fiscal), to stop them being changed back later.
 
-### 题目里的固定套路
+### Fixed patterns in the questions
 
-| 题型 | 题数 | 出题方式 |
+| Question type | Questions | How they were written |
 |---|---|---|
-| 纠正前提 | 7 | 7 道全部是"把上升说成下降"（Why did X fall…） |
-| 拒答 | 11 | 9 道问的是下一个季度（2024 年 10 月、2025 财年第三季度） |
-| 部分作答 | 10 | 9 道是"某指标，以及其中专门归属于某个更细范围的部分" |
-| 汇总 | 7 | 7 个主题，6 个写在路由提示里 |
+| Correcting the premise | 7 | All 7 "describe a rise as a fall" (Why did X fall…) |
+| Refusal | 11 | 9 ask about the next quarter (October 2024, the third quarter of fiscal 2025) |
+| Partial answer | 10 | 9 are "some metric, and the part of it specifically attributable to a narrower scope" |
+| Overview | 7 | 7 topics, 6 of them written into the routing prompt |
 
-所以这些题型上的高分可能只说明系统会处理这一种写法。
+So the high scores on these question types may show only that the system can handle this one way of writing them.
 
-### 通用提示词在 172 道题上
+### The general prompts on the 172 questions
 
-最终配置，只把提示词换成通用版（`scripts/debias_runs.sh`，`_final_general`）。
-这三组运行都关掉了上下文召回的诊断调用（`RAG_RECALL_MODEL=0`），它不参与完全答对的判定。
+The final configuration, with only the prompts replaced by the general version (`scripts/debias_runs.sh`, `_final_general`).
+All three groups of runs here turned off the diagnostic call for context recall (`RAG_RECALL_MODEL=0`), which plays no part in judging fully correct.
 
-| 172 道，完全答对 | 照着题调的提示词 | 通用提示词 |
+| 172 questions, fully correct | Prompts tuned to the questions | General prompts |
 |---|---|---|
-| 全部 | 0.86 | 0.86 [0.81, 0.91] |
-| 汇总（7 道） | 0.71 | 0.57 |
-| 一般查找（17 道） | 0.82 | 0.88 |
-| 其余各类 | 相同 | 相同 |
+| All | 0.86 | 0.86 [0.81, 0.91] |
+| Overview (7) | 0.71 | 0.57 |
+| General lookup (17) | 0.82 | 0.88 |
+| All other categories | Same | Same |
 
-逐题比较：通用版多对 2 道、少对 2 道，没有差别。路由方面，7 道汇总题全部被判为读整节（原提示词漏 1 道），
-另有 14 道非汇总题也被送去读整节（原提示词 4 道）：通用的说法分得更松，多花 token，没有因此答错。
+Question by question: the general version got 2 more right and 2 fewer right, no difference. On routing, all 7 overview questions were sent to read the whole section (the original prompt missed 1),
+and 14 non-overview questions were also sent to read the whole section (4 with the original prompt): the general wording draws the line more loosely and spends more tokens, but no answer went wrong because of it.
 
-**结论：把照着题写的内容全部拿掉，分数没有变。** 0.86 不是靠提示词里的题目线索得到的。
-这不等于 0.86 没有偏高：两套提示词都是在看过这批题之后写的，题目的套路也还在。这一点要靠下面的新题来回答。
+**Conclusion: with everything written to fit the questions taken out, the score did not change.** The 0.86 does not come from question cues in the prompts.
+That does not mean the 0.86 is not too high: both sets of prompts were written after seeing this batch of questions, and the patterns in the questions are still there. The new questions below are needed to answer that.
 
-### 用作业规定的 embedding（text-embedding-3-small）
+### Using the embedding the assignment specifies (text-embedding-3-small)
 
-最终配置，只把 embedding 换回作业规定的 small（`_final_small`）：
+The final configuration, with only the embedding changed back to the small model the assignment specifies (`_final_small`):
 
-| 172 道，完全答对 | 3-large | 3-small |
+| 172 questions, fully correct | 3-large | 3-small |
 |---|---|---|
-| 全部 | 0.86 | 0.85 [0.80, 0.91] |
-| 换说法（90 道） | 0.84 | 0.81 |
+| All | 0.86 | 0.85 [0.80, 0.91] |
+| Rephrasing (90) | 0.84 | 0.81 |
 
-多对 8 道、少对 9 道，没有差别。第 14 节里单独换 3-large 有 0.59 → 0.69 的提升，但那是在取 5 段、不翻译、gpt-4.1-mini 作答的基础上；
-加上取 8 段、先翻译和按章节路由之后，3-large 不再带来可测的提升。
-**所以最终配置可以保留作业规定的 embedding，偏离规定的组件从三处减到两处（解析和回答模型）。**
+8 more right and 9 fewer right, no difference. In section 14, switching to 3-large on its own gave a gain of 0.59 → 0.69, but that was on top of retrieving 5 passages, no translation, and gpt-4.1-mini answering.
+With 8 passages, translation first and routing by section added, 3-large no longer brings a measurable gain.
+**So the final configuration can keep the embedding the assignment specifies, and the components that depart from the assignment go from three to two (parsing and the answering model).**
 
-### 换成发布早于这份文件的回答模型
+### Switching to an answering model released before this filing
 
-想用更早的 haiku，但 OpenRouter 上最早的 haiku 是 claude-haiku-4.5（2025 年 10 月上架），晚于这份 10-Q（2024 年 8 月底提交）。
-改用 `openai/gpt-4o-mini-2024-07-18`：2024 年 7 月 18 日发布，不可能见过这份文件。路由、选章节、翻译也都由它来做（`_final_predoc`）。
+The plan was to use an earlier haiku, but the earliest haiku on OpenRouter is claude-haiku-4.5 (listed in October 2025), which is later than this 10-Q (filed at the end of August 2024).
+`openai/gpt-4o-mini-2024-07-18` was used instead: it was released on 18 July 2024 and cannot have seen this filing. It also did the routing, section selection and translation (`_final_predoc`).
 
-| 172 道，完全答对 | claude-haiku-5.5 | gpt-4o-mini（2024-07） |
+| 172 questions, fully correct | claude-haiku-5.5 | gpt-4o-mini (2024-07) |
 |---|---|---|
-| 全部 | 0.86 | 0.70 [0.63, 0.77] |
-| 读准期间（15） | 0.93 | 0.93 |
-| 计算变化（10） | 0.90 | 0.90 |
-| 拒答（11） | 1.00 | 1.00 |
-| 纠正前提（7） | 0.86 | 0.86 |
-| 一般查找（17） | 0.82 | 0.53 |
-| 跨段落整合（5） | 1.00 | 0.40 |
-| 部分作答（10） | 0.80 | 0.50 |
-| 汇总（7） | 0.71 | 0.14 |
-| 换说法（90） | 0.84 | 0.71 |
+| All | 0.86 | 0.70 [0.63, 0.77] |
+| Reading the right period (15) | 0.93 | 0.93 |
+| Calculating a change (10) | 0.90 | 0.90 |
+| Refusal (11) | 1.00 | 1.00 |
+| Correcting the premise (7) | 0.86 | 0.86 |
+| General lookup (17) | 0.82 | 0.53 |
+| Combining across passages (5) | 1.00 | 0.40 |
+| Partial answer (10) | 0.80 | 0.50 |
+| Overview (7) | 0.71 | 0.14 |
+| Rephrasing (90) | 0.84 | 0.71 |
 
-多对 3 道、少对 30 道，总分显著更低。但下降的位置说明问题：
-**查数、算变化、拒答、纠正前提这四类，也就是记住财报数字最可能帮上忙的题，分数完全一样。**
-下降都在需要多个要点的题上（查找、整合、部分作答、汇总），这是模型更弱、答得不全，不是少了记忆。
-这和第 18 节"改数字再测"的结论一致：数字题的回答来自上下文。
-它不能说明的是：haiku 在多要点题上的优势里有没有记忆的成分，因为换模型同时换了能力。
+3 more right and 30 fewer right, a significantly lower total. But where the drop falls is informative:
+**on looking up figures, calculating changes, refusal and correcting the premise, the four categories where remembering the filing's numbers would be most likely to help, the scores are exactly the same.**
+The drop is all on questions that need several points (lookup, combining, partial answer, overview). That is a weaker model giving incomplete answers, not a lack of memory.
+This agrees with the conclusion of "change the numbers and test again" in section 18: the answers to number questions come from the context.
+What it cannot show is whether memory plays some part in haiku's advantage on multi-point questions, because changing the model changed its ability at the same time.
 
-### unstructured 自己有没有更好的用法
+### Whether unstructured itself can be used in a better way
 
-读了已安装版本（unstructured 0.27.38）的源码，结论是：
+The source code of the installed version (unstructured 0.27.38) was read, and the conclusions are:
 
-- **没有现成的开关。** hi_res 识别表格时，单元格文字固定来自 OCR；这份 PDF 自带的文字层被传进了那个函数，但没有被用到。
-  能换的只有 OCR 引擎（Paddle 没装，Google Vision 是付费接口），都没有测。渲染分辨率默认已经是 350 DPI，不是分辨率的问题。
-- **一个小改动可以解决。** 仍然由 unstructured 做版面分析、表格检测和行列结构，只把"单元格文字从哪来"这一步
-  从 Tesseract 换成 PDF 的文字层（`RAG_PARSER=unstructured_tables`，`ingest._unstructured_tables_parse`）。
-  这是替换了 unstructured 的一个内部函数，不是纯配置；库升级后可能要跟着改。
+- **There is no ready-made switch.** When hi_res recognises a table, the cell text always comes from OCR. The PDF's own text layer is passed into that function but is not used.
+  The only thing that can be changed is the OCR engine (Paddle is not installed, Google Vision is a paid API), and neither was tested. The rendering resolution already defaults to 350 DPI, so resolution is not the problem.
+- **A small change solves it.** unstructured still does the layout analysis, the table detection and the row and column structure, and only the step "where the cell text comes from"
+  is changed from Tesseract to the PDF's text layer (`RAG_PARSER=unstructured_tables`, `ingest._unstructured_tables_parse`).
+  This replaces an internal function of unstructured and is not pure configuration. It may need changing when the library is upgraded.
 
-解析质量（`scripts/parse_quality.py`，不调用模型）：
+Parsing quality (`scripts/parse_quality.py`, no model calls):
 
-| | fast（基线） | hi_res + OCR | 自写表格解析 | unstructured + 文字层 |
+| | fast (baseline) | hi_res + OCR | Own table parsing | unstructured + text layer |
 |---|---|---|---|---|
-| 6 个关键数字和正确的行名在同一行 | 0/6 | 5/6 | 6/6 | 6/6 |
-| 利润表保留"三个月 / 六个月"两组表头 | 否 | 否 | 是 | 是 |
-| 识别出的表格行 | 0 | 289 | 370 | 350 |
-| 数字单元格里混入其他字符 | – | 46（5.4%） | 11（1.0%） | 2（0.2%） |
-| 文字层里的数字保留下来的比例 | 100% | 94.5% | 100% | 100% |
+| 6 key figures on the same row as the correct row name | 0/6 | 5/6 | 6/6 | 6/6 |
+| Income statement keeps the two header groups "three months / six months" | No | No | Yes | Yes |
+| Table rows recognised | 0 | 289 | 370 | 350 |
+| Number cells with other characters mixed in | – | 46 (5.4%) | 11 (1.0%) | 2 (0.2%) |
+| Share of the numbers in the text layer that were kept | 100% | 94.5% | 100% | 100% |
 
-hi_res 的 46 处是真的读错数字（"6,58¢"、"14,11C"）；自写解析的 11 处是"$"或"%"粘在数字上；新做法的 2 处不是错误（"8-K"、"6/7/2024"）。
-新做法的不足：比自写解析少认出 20 行表格；个别行没有被拆成单元格（数字是对的，但整行在一格里）。解析 80 页约 280 秒，只需一次。
+The 46 cases in hi_res are real misread numbers ("6,58¢", "14,11C"). The 11 in the own parsing are "$" or "%" stuck to a number. The 2 in the new approach are not errors ("8-K", "6/7/2024").
+Shortcomings of the new approach: it recognises 20 fewer table rows than the own parsing, and a few rows are not split into cells (the numbers are right, but the whole row is in one cell). Parsing the 80 pages takes about 280 seconds and is needed only once.
 
-### 新题：提示词没见过，出题方式也不同
+### New questions: not seen by the prompts, and written in a different way
 
-`python -m rag_eval.heldout build`（`rag_eval/heldout.py`），结果在 `benchmark_heldout/`。做法：
+`python -m rag_eval.heldout build` (`rag_eval/heldout.py`), with the results in `benchmark_heldout/`. The method:
 
-1. 出题之前，先把两套提示词每一条的哈希写进 `benchmark_heldout/protocol.json`。之后提示词不再改，每个系统在新题上只跑一次。
-2. 从文件的章节里随机抽 12 节（固定种子）。
-3. 出题模型（gpt-4.1）每次读一节，各写一道：查找、汇总、错误前提、只有一半能答、文档里没有。
-   每条要点必须附一句从原文逐字抄的引文。出题模型看不到系统的提示词，也看不到原来的 172 道题。
-   出题提示只描述题型，不规定写法，例如错误前提"可以是数额、原因、时间、对象、有没有发生、方向中的任何一种"。
-4. 程序检查每句引文是否真的在原文里，不在就丢掉。
-5. 审阅模型（grok-4.7，和出题、打分、作答都不同家族）每次读**整份文件**，逐题检查：要点对不对；
-   说"文档里没有"的是否真的没有（包括能不能直接算出来）；所谓的错误前提是否真的被文档否定。
+1. Before any questions were written, the hash of every prompt in both sets was written to `benchmark_heldout/protocol.json`. The prompts were not changed after that, and each system was run only once on the new questions.
+2. 12 sections were drawn at random from the sections of the file (fixed seed).
+3. The question-writing model (gpt-4.1) read one section at a time and wrote one question of each kind: lookup, overview, false premise, only half answerable, not in the document.
+   Every point had to come with a sentence copied word for word from the source text. The question-writing model could not see the system's prompts or the original 172 questions.
+   The question-writing prompt only described the question types and did not prescribe the wording. For example, a false premise "can be any of an amount, a cause, a time, a party, whether something happened, or a direction".
+4. A program checked that each quoted sentence really is in the source text, and dropped the question if not.
+5. The review model (grok-4.7, a different family from question writing, grading and answering) read the **whole file** each time and checked every question: whether the points are right,
+   whether what is said to be "not in the document" really is not there (including whether it can be calculated directly), and whether the supposed false premise really is contradicted by the document.
 
-| 题型 | 写出 | 留下 | 被丢掉的原因 |
+| Question type | Written | Kept | Reason for dropping |
 |---|---|---|---|
-| 查找 | 12 | 12 | |
-| 汇总 | 12 | 6 | 6 道有引文和原文对不上（多为表格行） |
-| 错误前提 | 12 | 11 | 1 道引文对不上 |
-| 只有一半能答 | 12 | 6 | 4 道"没有"的那一半其实文件里有或能直接算出，1 道要点的数字不对，1 道引文对不上 |
-| 文档里没有 | 12 | 10 | 1 道能算出来（回购均价 = 金额 ÷ 股数），1 道文件里其实有（利息收入） |
-| 合计 | 60 | 45 | |
+| Lookup | 12 | 12 | |
+| Overview | 12 | 6 | 6 had quotations that did not match the source text (mostly table rows) |
+| False premise | 12 | 11 | 1 quotation did not match |
+| Only half answerable | 12 | 6 | In 4 the "missing" half was in fact in the file or could be calculated directly, 1 had a wrong number in a point, 1 quotation did not match |
+| Not in the document | 12 | 10 | 1 could be calculated (average repurchase price = amount ÷ shares), 1 was in fact in the file (interest income) |
+| Total | 60 | 45 | |
 
-过程中改过一次出题提示：第一遍的 12 道错误前提题全部被审阅否掉，因为出题模型写成了不带前提的是非问句
-（"商誉下降了吗？"）。于是把这一类单独用一条说明更清楚的提示重出（`WRONG_SYSTEM`）。
-这次修改是看了出题模型写的题之后做的，当时还没有任何系统回答过这些题；其余 48 道题和审阅结论在重出前后完全相同。
+The question-writing prompt was changed once along the way: all 12 false premise questions from the first pass were rejected by the review, because the question-writing model had written yes-or-no questions with no premise
+("Did goodwill decline?"). So this category alone was written again with a prompt that explains it more clearly (`WRONG_SYSTEM`).
+This change was made after looking at the questions the question-writing model wrote, at a time when no system had yet answered them. The other 48 questions and their review verdicts were exactly the same before and after the rewrite.
 
-新题和原题在出题方式上的差别：
+How the new questions differ from the original ones in the way they were written:
 
-| 题型 | 原来的 172 道 | 新题 |
+| Question type | The original 172 | New questions |
 |---|---|---|
-| 错误前提 | 全部是"把上升说成下降" | 没回购说成回购了、还清的票据说成还在、税率高于法定税率、租约多为短期、中国收入已超过管制前等 |
-| 文档里没有 | 多为下一个季度 | 未披露的明细：某类产品的均价、参与人数、信用评级、被收购公司的名字、收益率 |
-| 只有一半能答 | "其中专门归属于某范围的部分" | 另一半是未披露的另一个指标或属性（发行日期、美国和海外的拆分） |
-| 汇总 | 风险、诉讼、承诺、分部、展望、市场风险、会计政策 | 资本回报、分部报告方式、股权激励、无形资产和商誉、现金和有价证券、所得税 |
+| False premise | All "describe a rise as a fall" | No repurchase described as a repurchase, repaid notes described as still outstanding, a tax rate above the statutory rate, leases mostly short-term, China revenue already above its level before the export controls, and so on |
+| Not in the document | Mostly the next quarter | Undisclosed details: the average price of a product category, the number of participants, the credit rating, the name of an acquired company, the yield |
+| Only half answerable | "The part specifically attributable to some scope" | The other half is a different undisclosed metric or attribute (issue date, the split between the United States and abroad) |
+| Overview | Risks, legal proceedings, commitments, segments, outlook, market risk, accounting policies | Capital return, segment reporting, stock-based compensation, intangible assets and goodwill, cash and marketable securities, income taxes |
 
-局限：题目仍由模型出、模型审，没有人写的题；只有 45 道，每类 6 到 12 道；
-新题集中在财务报表附注（12 节里 9 节是附注），没有抽到风险因素一节。
+Limitations: the questions are still written by a model and reviewed by a model, with none written by a person. There are only 45, with 6 to 12 per type.
+The new questions are concentrated in the notes to the financial statements (9 of the 12 sections are notes), and the risk factors section was not drawn.
 
-### 新题上的结果（每个系统只跑一次）
+### Results on the new questions (each system run only once)
 
-`scripts/heldout_runs.sh`。第一次运行时脚本用错了环境变量（`RAG_BENCH_DIR` 不决定题目文件，应当用 `RAG_ITEMS`），
-四组运行实际跑的是原来的题，全部命中缓存；发现后改正重跑。新题在改正之前没有被任何系统答过。
+`scripts/heldout_runs.sh`. On the first run the script used the wrong environment variable (`RAG_BENCH_DIR` does not decide the question file, `RAG_ITEMS` should have been used),
+so the four groups of runs actually ran the original questions and all hit the cache. This was found, corrected and rerun. No system had answered the new questions before the correction.
 
-| 完全答对 | 按作业规定的基线 | 最终配置（照着题调的提示词） | 最终配置（通用提示词） | 读全文 |
+| Fully correct | Baseline as the assignment specifies | Final configuration (prompts tuned to the questions) | Final configuration (general prompts) | Reading the whole document |
 |---|---|---|---|---|
-| 原来的 172 道 | 0.34 | 0.86 | 0.86 | 0.99 |
-| 新题 45 道 | 0.44 [0.29, 0.60] | 0.84 [0.73, 0.93] | 0.87 [0.76, 0.96] | 0.96 [0.89, 1.00] |
-| 查找（12） | 0.50 | 0.92 | 0.92 | 1.00 |
-| 错误前提（11） | 0.18 | 0.91 | 0.91 | 1.00 |
-| 文档里没有（10） | 0.80 | 0.90 | 1.00 | 1.00 |
-| 只有一半能答（6） | 0.33 | 0.83 | 0.83 | 1.00 |
-| 汇总（6） | 0.33 | 0.50 | 0.50 | 0.67 |
+| The original 172 | 0.34 | 0.86 | 0.86 | 0.99 |
+| New questions, 45 | 0.44 [0.29, 0.60] | 0.84 [0.73, 0.93] | 0.87 [0.76, 0.96] | 0.96 [0.89, 1.00] |
+| Lookup (12) | 0.50 | 0.92 | 0.92 | 1.00 |
+| False premise (11) | 0.18 | 0.91 | 0.91 | 1.00 |
+| Not in the document (10) | 0.80 | 0.90 | 1.00 | 1.00 |
+| Only half answerable (6) | 0.33 | 0.83 | 0.83 | 1.00 |
+| Overview (6) | 0.33 | 0.50 | 0.50 | 0.67 |
 
-配对比较（新题）：最终配置对基线多对 19 道、少对 1 道（P < 0.001）；通用提示词对原提示词多对 2 道、少对 1 道（没有差别）；
-读全文对最终配置多对 5 道、少对 0 道（P = 0.004）。
+Paired comparisons (new questions): the final configuration against the baseline got 19 more right and 1 fewer right (P < 0.001). The general prompts against the original prompts got 2 more right and 1 fewer right (no difference).
+Reading the whole document against the final configuration got 5 more right and 0 fewer right (P = 0.004).
 
-能下的结论：
+Conclusions that can be drawn:
 
-- **最终配置的分数在没见过的题上成立：0.84，原题上是 0.86。** 各系统的排序也和原题一致。
-  原来担心"换一批题会低很多"，在这 45 道题上没有出现。
-- **错误前提不是只会处理"上升说成下降"。** 新题的错误前提各不相同，两套提示词都是 0.91（原题 0.86）。
-- **路由提示确实照着题调偏了，这是唯一能看出偏向的地方。** 6 道汇总题里，原路由提示只把 1 道送去读整节，
-  通用提示送了 3 道；在原题上原提示是 7 道里 6 道。新题的汇总主题（股权激励、所得税、无形资产等）不在原提示列举的主题里，它就认不出来。
-  不过两套提示词的汇总分数都是 0.50：通用提示多认出的 2 道里有一道因此答对，
-但另一道两边都读了整节的题，通用版的汇总提示答错了。6 道题分不出好坏。
-- **汇总仍是最弱的一项，读全文也只有 0.67。** 一部分是评测的问题：出题模型给"某一节讲了什么"写的必答要点偏细，
-  有两道题两个 RAG 系统答的都是正文里的数字，而要点要的是附注里的披露细节。
-- **基线在新题上是 0.44，高于原题的 0.34。** 新题没有中文和口语改写，也没有按事实表出的读数题和计算题，两批题的构成不同，这两个数不能直接比。
-- **读全文仍然胜过 RAG**（0.96 对 0.84），和第 16 节一致。
+- **The final configuration's score holds on questions it had not seen: 0.84, against 0.86 on the original questions.** The ranking of the systems is also the same as on the original questions.
+  The earlier worry that "a different batch of questions would score much lower" did not show up on these 45 questions.
+- **False premise handling is not limited to "a rise described as a fall".** The false premises in the new questions all differ, and both sets of prompts scored 0.91 (0.86 on the original questions).
+- **The routing prompt really was tuned off course toward the questions, and this is the only place where a bias can be seen.** Of the 6 overview questions, the original routing prompt sent only 1 to read the whole section,
+  and the general prompt sent 3. On the original questions the original prompt sent 6 of 7. The overview topics in the new questions (stock-based compensation, income taxes, intangible assets and so on) are not among the topics the original prompt lists, so it does not recognise them.
+  However, both sets of prompts scored 0.50 on overview: of the 2 more that the general prompt recognised, one was answered correctly as a result,
+but on another question, where both sides read the whole section, the general version of the overview prompt answered wrongly. 6 questions cannot tell which is better.
+- **Overview is still the weakest item, and even reading the whole document reached only 0.67.** Part of this is a problem with the evaluation: the required points the question-writing model wrote for "what a section says" are too fine-grained,
+  and on two questions both RAG systems answered with figures from the body while the points asked for disclosure details in the notes.
+- **The baseline scored 0.44 on the new questions, higher than 0.34 on the original ones.** The new questions have no Chinese or colloquial rephrasing, and no figure-reading or calculation questions written from the fact table. The two batches are made up differently, so these two numbers cannot be compared directly.
+- **Reading the whole document still beats RAG** (0.96 against 0.84), in line with section 16.
 
-仍然要打的折扣：45 道题，区间宽（最终配置是 0.73 到 0.93）；题目由模型出、模型审；通用提示词也是我在看过原题之后写的，
-它不含题目线索，但不能说写的人没受影响。新题现在已经被看过一次，之后再改提示词再跑，就不再是留出分数。
+Discounts that still apply: with 45 questions the intervals are wide (0.73 to 0.93 for the final configuration). The questions are written by a model and reviewed by a model. The general prompts were also written by me after seeing the original questions.
+They contain no question cues, but it cannot be said that the person writing them was not influenced. The new questions have now been looked at once, and if the prompts are changed and run again, the result is no longer a held-out score.
 
-### 新解析方式在 172 道题上
+### The new parsing on the 172 questions
 
-和第 13 节同样的条件（dense、取 5 段、gpt-4.1-mini、核对期间的提示），只换解析方式（`_ut_slotcheck`）：
+Same conditions as section 13 (dense, 5 passages, gpt-4.1-mini, the period-check prompt), with only the parsing changed (`_ut_slotcheck`):
 
-| 解析方式 | 完全答对 |
+| Parsing | Fully correct |
 |---|---|
-| unstructured fast（作业规定，原版提示时 0.34） | – |
+| unstructured fast (as the assignment specifies, 0.34 with the original prompt) | – |
 | unstructured hi_res + OCR | 0.44 |
-| unstructured hi_res + 文字层（新） | 0.55 |
-| 自写的表格解析 | 0.59 |
+| unstructured hi_res + text layer (new) | 0.55 |
+| Own table parsing | 0.59 |
 
-新做法比 hi_res + OCR 多对 30 道、少对 10 道（P = 0.001）；和自写解析相比多对 8 道、少对 14 道，差别不显著（P = 0.12）。
-**所以想留在 unstructured 之内，这是可行的做法：分数接近自写的解析，明显好于它的两种现成用法。**
-它没有在最终配置（取 8 段、haiku、按章节路由）下测过：事实表和章节索引是按自写解析的段落编号建的，换解析要重建。
+The new approach got 30 more right and 10 fewer right than hi_res + OCR (P = 0.001). Against the own parsing it got 8 more right and 14 fewer right, a difference that is not significant (P = 0.12).
+**So for staying within unstructured, this is a workable approach: the score is close to the own parsing and clearly better than the two ready-made ways of using it.**
+It was not tested under the final configuration (8 passages, haiku, routing by section): the fact table and the section index were built on the passage numbering of the own parsing, and changing the parsing means rebuilding them.
 
-### 这一轮的花费
+### Cost of this round
 
-OpenRouter 的密钥用量从 139.16 升到 146.75，约 $7.6：三组 172 道题的运行约 $2 到 $3，出题和审阅约 $1，
-新解析的入库和评测加上那次用错变量的运行约 $1.6，新题上的四组运行约 $2。
-这比我事先估的（每组 1 美元以内）高，主要是按章节路由和读全文的调用上下文很大。
+The OpenRouter key usage rose from 139.16 to 146.75, about $7.6: the three groups of runs on the 172 questions about $2 to $3, question writing and review about $1,
+ingestion and evaluation for the new parsing plus the run with the wrong variable about $1.6, and the four groups of runs on the new questions about $2.
+This is higher than I estimated beforehand (under 1 dollar per group), mainly because the calls for routing by section and for reading the whole document have very large contexts.
 
-## 22. 不靠题目得分的复核、新系统、按位置抽样的评测（2026-12-02）
+## 22. A review that does not rely on question scores, a new system, and an evaluation sampled by position (2026-12-02)
 
-到第 21 节为止，判断每个部件该不该留，用的都是同一套题和同一套评分，而题和评分本身也需要检查。
-这一节分三步：先不看任何得分，直接检查每个部件；按机制修掉查出的缺陷；再用一套和系统无关的方式出题，重新评测。提交记录：`cd17a7f`（新系统）、`628c5da`（新评测和标题链）、
-`56870f3`（第二轮题）、`9c455c1`（测试集结果）。
+Up to section 21, whether each component should stay was judged with the same set of questions and the same grading, and the questions and the grading themselves also needed checking.
+This section has three steps: first check each component directly without looking at any score, then fix the defects found according to their mechanism, then write questions in a way that is independent of the system and evaluate again. Commits: `cd17a7f` (new system), `628c5da` (new evaluation and heading chain),
+`56870f3` (second round of questions), `9c455c1` (test set results).
 
-### 22.1 不看得分，各部件查出了什么
+### 22.1 What the checks found in each component, without looking at scores
 
-检查都由 `scripts/checks.py` 完成，不用任何题目，也不调用评分模型。
+All the checks are done by `scripts/checks.py`, using no questions and no calls to the grading model.
 
-| 部件 | 怎么查的 | 结果 |
+| Component | How it was checked | Result |
 |---|---|---|
-| 表格解析 | PDF 文字层里 235 行明确的表格行，解析后"行名 + 各列数字"是否仍连在一起 | unstructured 默认 57/235；自写表格解析 233/235；unstructured 取文字层单元格 225/235 |
-| 分块 | 表格数字行所在的块里，前面有没有列标题 | 原表格解析 273 行里 44 行没有表头；195 块里 19 块不在 300–500 token 内，最小 8 |
-| 相似度阈值 0.5 | 拿每个标题的原文去搜，本节是否被取回 | 排序没问题（92 个标题里 86 个的本节在前 5），但阈值 0.5 砍掉其中约三分之一，阈值 0.7 只剩 11 个 |
-| 换 3-large | 同上 | 它的"效果"和阈值分不开：同一个 0.5 在两个模型上不是同一把尺子 |
-| 按节路由 | 读章节索引 | 章节靠匹配 "Item N." 和 "Note N -" 切出，只适用这类文件；"Item 6. Exhibits" 一节 92 块而最多读 40 块 |
-| 回答提示 | 读提示词 | 写了解析器的 `[Columns: ...]` 格式和"指标、口径、期间"，只适合问财务数字 |
+| Table parsing | For 235 unambiguous table rows in the PDF text layer, whether "row name + the numbers in each column" are still together after parsing | unstructured default 57/235. Own table parsing 233/235. unstructured with cells from the text layer 225/235 |
+| Splitting into passages | Whether the passage containing a table's number rows has the column headers before them | In the original table parsing, 44 of 273 rows had no header. 19 of 195 passages were outside 300–500 tokens, the smallest 8 |
+| Similarity cutoff 0.5 | Search with the exact text of each heading and see whether its own section is retrieved | The ranking is fine (for 86 of 92 headings the own section is in the top 5), but the cutoff of 0.5 removes about a third of them, and a cutoff of 0.7 leaves only 11 |
+| Switching to 3-large | Same as above | Its "effect" cannot be separated from the cutoff: the same 0.5 is not the same yardstick on the two models |
+| Routing by section | Reading the section index | Sections are cut by matching "Item N." and "Note N -", which suits only this kind of file. The "Item 6. Exhibits" section has 92 passages and at most 40 are read |
+| Answer prompt | Reading the prompt | It names the parser's `[Columns: ...]` format and "metric, basis, period", which suits only questions about financial figures |
 
-阈值这一项的原因：短查询和任何段落的余弦相似度都低，三个词以内的标题和自己那一节的相似度中位数是 0.44，
-长标题是 0.65。固定阈值量出来的主要是查询长短，不是相关性。
+The reason for the cutoff result: a short query has a low cosine similarity with any passage. For headings of three words or fewer, the median similarity with their own section is 0.44,
+and for long headings it is 0.65. What a fixed cutoff measures is mainly the length of the query, not relevance.
 
-顺带查出原评测的两个问题：
+Two problems with the original evaluation were found along the way:
 
-- **文件后一半没被测到。** 第 40 页之后主要是附件（两份股权计划的条款等），占全文字符的 55%，
-  而 172 道题的 569 条证据标注只有 5 条落在这里；第 21 节的 45 道新题是 0 条。
-- **"上下文召回"这个诊断不可靠。** 它只认原样出现的数字，有 15 道题模型是用别的数字正确算出来的，
-  却被记成上下文召回为 0。前面各节凡是用它区分"检索错"和"回答错"的地方都要打折。
+- **The second half of the file was not tested.** After page 40 the file is mainly exhibits (the terms of two equity plans and so on), which make up 55% of the characters in the whole text,
+  yet only 5 of the 569 evidence labels on the 172 questions fall there. For the 45 new questions in section 21 the figure is 0.
+- **The "context recall" diagnostic is unreliable.** It recognises only numbers that appear verbatim. On 15 questions the model calculated the answer correctly from other numbers,
+  yet they were recorded as context recall 0. Wherever earlier sections used it to separate "retrieval wrong" from "answer wrong", the result has to be discounted.
 
-### 22.2 新系统
+### 22.2 The new system
 
-| 环节 | 做法 | 开关 |
+| Step | Method | Switch |
 |---|---|---|
-| 解析 | 标题、表格、页眉页脚都取 unstructured 给元素标的类型（Title、Table、Header/Footer）；单元格文字取自 PDF 文字层 | `RAG_PARSER=layout` |
-| 列标题 | 表格里第一行金额之上的多格行，不靠日期类词汇 | 同上 |
-| 分块 | 表格行所在的块里如果没有该表的表头，就补上；过小的块并入前一块或重新划分 | 同上 |
-| 检索 | 检索到哪一段，就把它所在标题下的内容一起读，最多 40 段；不再让模型凭问题猜"要不要读整节" | 检索器 `expanded` |
-| 阈值 | 相对阈值：分数不低于本次检索最高分的一定比例才保留；比例由文档自己的标题校准（这份文件是 0.80，加标题链后 0.835） | 同上 |
-| 查询翻译 | 查询用了文档里没有的文字系统才翻译，不再写死中日文 | `RAG_TRANSLATE=1` |
-| 回答提示 | 只讲一条原则（读者会拿回答代替读原文），没有逐题型的句子 | `RAG_PROMPT_SET=general` |
-| 标题链 | 每一段前面加一行它所属的各级标题；哪些是标题由 unstructured 判定，层级由 PDF 里的字号排序 | `RAG_CONTEXT=1` |
+| Parsing | Headings, tables, headers and footers all take the type unstructured assigns to the element (Title, Table, Header/Footer). Cell text comes from the PDF text layer | `RAG_PARSER=layout` |
+| Column headers | The multi-cell rows above the first row of amounts in a table, without relying on date-like words | Same as above |
+| Splitting into passages | If the passage containing table rows lacks that table's header, the header is added. Passages that are too small are merged into the previous passage or re-split | Same as above |
+| Retrieval | Whichever passage is retrieved, the content under its heading is read with it, up to 40 passages. The model no longer guesses from the question "whether to read the whole section" | Retriever `expanded` |
+| Cutoff | Relative cutoff: a passage is kept only if its score is at least a set fraction of the top score in that retrieval. The fraction is calibrated on the document's own headings (0.80 for this file, 0.835 with the heading chain) | Same as above |
+| Query translation | The query is translated only if it uses a writing system that the document does not, with Chinese and Japanese no longer hard-coded | `RAG_TRANSLATE=1` |
+| Answer prompt | States a single principle (the reader will use the answer in place of reading the source), with no sentences for particular question types | `RAG_PROMPT_SET=general` |
+| Heading chain | A line with the headings at every level that the passage belongs to is added before each passage. Which elements are headings is decided by unstructured, and the levels are ordered by font size in the PDF | `RAG_CONTEXT=1` |
 
-下文把不带标题链的叫"新系统"，带标题链的叫"新系统 + 标题链"。原来的最终配置（表格解析、3-large、路由、调过的提示词）叫"旧最终配置"。
+Below, the version without the heading chain is called the "new system" and the version with it the "new system + heading chain". The original final configuration (table parsing, 3-large, routing, tuned prompts) is called the "old final configuration".
 
-不用题目的检查结果，同一套代码原样跑在作业的 10-Q 和 NVIDIA 的 10-K（96 页）上：
+Results of the checks that use no questions, with the same code run unchanged on the assignment's 10-Q and on NVIDIA's 10-K (96 pages):
 
-| 检查 | 10-Q | 10-K |
+| Check | 10-Q | 10-K |
 |---|---|---|
-| PDF 表格行保持完整 | 225 / 235 | 255 / 273 |
-| 表格数字行所在块里有列标题 | 253 / 258 | 337 / 355 |
-| 超过 500 token 的块 | 0 | 0 |
-| 不足 300 token 的块 | 17 / 203 | 10 / 227 |
-| 没被任何小节覆盖的块 | 0 | 0 |
-| 标题的本节被取回（前 5，固定阈值 0.5） | 64 / 89 | 81 / 128 |
-| 同上（相对阈值，整节读入） | 83 / 89 | 117 / 128 |
+| PDF table rows kept intact | 225 / 235 | 255 / 273 |
+| Column headers present in the passage containing a table's number rows | 253 / 258 | 337 / 355 |
+| Passages over 500 tokens | 0 | 0 |
+| Passages under 300 tokens | 17 / 203 | 10 / 227 |
+| Passages not covered by any subsection | 0 | 0 |
+| The heading's own section retrieved (top 5, fixed cutoff 0.5) | 64 / 89 | 81 / 128 |
+| Same (relative cutoff, whole section read) | 83 / 89 | 117 / 128 |
 
-10-K 和 10-Q 是同一家公司、同一套排版，只能说明代码没有只适配一份文件，说明不了版式不同的文档。
-相对阈值那一行是在校准用的同一批标题上量的，偏乐观；有意义的是固定阈值那一行和 22.1 的排序数字。
+The 10-K and the 10-Q are from the same company with the same layout. This shows only that the code is not fitted to a single file, and says nothing about documents with a different layout.
+The relative cutoff row was measured on the same headings used for calibration and is optimistic. The meaningful figures are the fixed cutoff row and the ranking figures in 22.1.
 
-代价和没解决的地方：
+Costs and what is not solved:
 
-- 表格行完整率比自写解析低（225 对 233）。
-- 列标题里会混进第一行的行名，例如 `[Columns: ... / Revenue Jul 28, 2024 ...]`。
-- unstructured 把第二份计划的标题标成了普通文本，标题链一度把这份计划的条款都挂到第一份计划名下。
-  为此加了一条规则：比所有正文字号都大的短的未分类元素也算标题。这是我自己加的排版假设。
-- 17 个块不足 300 token：段落太长时，保持段落完整和守住 300–500 不能同时满足。
-- 翻译只能识别不同文字系统，同是拉丁字母的其他语言识别不了。
-- 每次检索读的段落是原来的两到六倍（中位数 15–30 段，原来 5–8 段）。
+- The share of table rows kept intact is lower than with the own parsing (225 against 233).
+- The row name of the first row gets mixed into the column headers, for example `[Columns: ... / Revenue Jul 28, 2024 ...]`.
+- unstructured labelled the title of the second plan as ordinary text, and for a time the heading chain attached all of that plan's terms to the name of the first plan.
+  A rule was added for this: a short unclassified element in a font larger than all body text also counts as a heading. This is a layout assumption I added myself.
+- 17 passages are under 300 tokens: when a paragraph is too long, keeping the paragraph whole and staying within 300–500 cannot both be satisfied.
+- Translation can only recognise a different writing system, and cannot recognise other languages that also use the Latin alphabet.
+- Each retrieval reads two to six times as many passages as before (median 15–30 passages, previously 5–8).
 
-### 22.3 新评测怎么做的
+### 22.3 How the new evaluation was done
 
-代码在 `rag_eval/located.py`，题目和规程在 `benchmark_located/`。
+The code is in `rag_eval/located.py`, and the questions and protocol are in `benchmark_located/`.
 
-1. **按位置抽样，不按题型。** 在 PDF 自己的文字层上随机抽位置，正文和附件分开抽、分开报告。
-   出题子代理看到的是页面图片和该位置的几行文字，写"读者会带到这里来的问题"，不预设题型。
-   它看不到任何系统的解析结果、提示词或已有题目。
-2. **锚点。** 每道题带 1–4 个从页面原样抄下的短语或数字。程序先核对锚点确实在该页上。
-3. **查证。** 另一批子代理对照页面图片和全文文字层，设法证明每道题有错（答案不对、别处有不同答案、
-   所谓"文档里没有"其实有）。
-4. **检索由程序评分。** 系统读到的段落里是否包含全部锚点。对任何解析方式都适用，不需要评分模型。
-5. **开发集和测试集。** 位置抽出后先对半分，再出题。开发集可以看、可以用来诊断；测试集只跑一次。
-   系统在出题之前固定在 `cd17a7f`。
-6. **第二轮**（在第一轮开发集结果出来后加的，同样先抽样先分组）：再抽 167 个位置把题量加大；
-   另抽 35 段"连续三页"，出"需要从这几页多处汇总"的问题（下称宽问题），检索按读到的锚点比例计分。
-7. **表格单元格探针**（`rag_eval/probes.py`）：从 PDF 的文字位置读出表格，行名加列标题就是问题，
-   单元格就是答案，检索和回答都由程序核对。
+1. **Sampled by position, not by question type.** Positions were drawn at random on the PDF's own text layer, with the body and the exhibits drawn separately and reported separately.
+   The question-writing subagents saw the page image and a few lines of text at the position, and wrote "a question a reader would bring to this place", with no question type set in advance.
+   They could not see any system's parsing output, prompts or existing questions.
+2. **Anchors.** Each question carries 1–4 phrases or numbers copied verbatim from the page. A program first checks that the anchors really are on that page.
+3. **Verification.** Another group of subagents, working from the page image and the full text layer, tried to prove each question wrong (the answer is wrong, a different answer exists elsewhere,
+   or what is said to be "not in the document" is in fact there).
+4. **Retrieval is scored by program.** Whether the passages the system read contain all the anchors. This works for any parsing and needs no grading model.
+5. **Development set and test set.** The positions were split in half after being drawn, before any questions were written. The development set can be looked at and used for diagnosis. The test set is run only once.
+   The system was fixed at `cd17a7f` before the questions were written.
+6. **Second round** (added after the first-round development set results came out, again sampled and split first): another 167 positions were drawn to increase the number of questions.
+   Another 35 runs of "three consecutive pages" were drawn for questions that "need to be put together from several places on these pages" (called broad questions below), with retrieval scored by the share of anchors read.
+7. **Table cell probes** (`rag_eval/probes.py`): tables are read from the positions of text in the PDF, the row name plus the column header is the question,
+   and the cell is the answer. Both retrieval and answer are checked by program.
 
-题量：共写出 322 道，查证后留下 316 道。
+Number of questions: 322 written in total, 316 kept after verification.
 
-| | 开发集 | 测试集 |
+| | Development set | Test set |
 |---|---|---|
-| 正文，单一位置 | 83 | 84 |
-| 附件，单一位置 | 37 | 37 |
-| 正文，宽问题 | 9 | 10 |
-| 附件，宽问题 | 8 | 8 |
-| 探针：文档里没有 | 12 | 8 |
-| 探针：前提是错的 | 12 | 8 |
-| 表格单元格探针（核实后） | 33 | 35 |
+| Body, single position | 83 | 84 |
+| Exhibits, single position | 37 | 37 |
+| Body, broad questions | 9 | 10 |
+| Exhibits, broad questions | 8 | 8 |
+| Probes: not in the document | 12 | 8 |
+| Probes: the premise is wrong | 12 | 8 |
+| Table cell probes (after checking) | 33 | 35 |
 
-参照系统：按作业规定的基线、旧最终配置、新系统、新系统 + 标题链、把整份文档交给模型、完全不给文档。
-基线的回答模型沿用 gpt-4.1-mini，其余都是 claude-haiku-5.5；所以回答的对比里基线还差了一个回答模型，检索的对比不受影响。
+Reference systems: the baseline as the assignment specifies, the old final configuration, the new system, the new system + heading chain, giving the model the whole document, and giving it no document at all.
+The baseline keeps gpt-4.1-mini as its answering model and all the others use claude-haiku-5.5. So in the comparison of answers the baseline also differs by the answering model, while the comparison of retrieval is not affected.
 
-### 22.4 开发集上的发现
+### 22.4 Findings on the development set
 
-第一轮开发集（正文 24、附件 15）完全答对：基线 11 / 9，旧最终配置 19 / 9，新系统 22 / 8，读全文 24 / 15，不给文档 2 / 0。
+First-round development set (body 24, exhibits 15), fully correct: baseline 11 / 9, old final configuration 19 / 9, new system 22 / 8, reading the whole document 24 / 15, no document 2 / 0.
 
-- **新系统答错的每一道，都是检索没取到锚点**；锚点取到的题全部答对。回答这一步不是瓶颈。
-- **附件上所有系统都差。** 新系统读了中位数 32 段，仍只取到 15 道里 8 道的锚点。
+- **Every question the new system got wrong was one where retrieval did not reach the anchors.** Every question where the anchors were retrieved was answered correctly. The answering step is not the bottleneck.
+- **All systems are poor on the exhibits.** The new system read a median of 32 passages and still reached the anchors of only 8 of 15 questions.
 
-对附件的失败逐题追查（`scripts/located_diagnose.py`）：解析、分块、阈值都排除了，10 道失败全部是排序问题，
-正确的段落排在第 8 到第 38 位。原因：问题会点名是哪份计划（"NVIDIA 2007 年股权激励计划下……"），
-而 87 个附件段落里只有 18 个提到自己属于哪份计划，检索于是被计划名拉到标题页和附件目录。
-把问题里的计划名去掉再搜，正确段落进前 5 的从 7 道变成 12 道。
+The failures on the exhibits were traced question by question (`scripts/located_diagnose.py`): parsing, splitting into passages and the cutoff were all ruled out, and all 10 failures were ranking problems,
+with the correct passage ranked between 8th and 38th. The reason: the questions name which plan they mean ("Under the NVIDIA 2007 Equity Incentive Plan ..."),
+while only 18 of the 87 exhibit passages mention which plan they belong to, so retrieval is pulled by the plan name to the title page and the exhibit index.
+Searching with the plan name removed from the question raised the number of questions with the correct passage in the top 5 from 7 to 12.
 
-修法走了两步弯路：
+The fix took two detours:
 
-- 让模型给每段写一句"它在文档哪里"：没用。模型大多只写到"Part II. Other Information"，
-  87 段里只有 40 段写出了计划名；排序没有改善（前 5 仍是 7 道，前 10 从 12 降到 8）。第二版提示跑了 18 分钟没跑完，放弃。
-- 先做了一个只验证思路的试验：手工把计划名写在每个附件段落前面，前 5 从 7 道变成 13 道。说明思路对，错在生成方式。
-- 最后的做法是标题链（22.2），不调用模型。开发集附件从 8 道变成 15 道全对。
+- Having a model write one sentence for each passage on "where it is in the document": no use. The model mostly wrote no further than "Part II. Other Information",
+  and gave the plan name for only 40 of the 87 passages. The ranking did not improve (still 7 in the top 5, and the top 10 fell from 12 to 8). A second version of the prompt ran for 18 minutes without finishing and was abandoned.
+- First, a trial was run only to test the idea: the plan name was written by hand in front of every exhibit passage, and the top 5 went from 7 to 13. This showed the idea was right and the way of generating it was wrong.
+- The final approach is the heading chain (22.2), with no model calls. The development set exhibits went from 8 to all 15 correct.
 
-**这个 15/15 是在诊断用的同一批题上得到的，偏乐观。**
+**This 15/15 was obtained on the same questions used for the diagnosis and is optimistic.**
 
-### 22.5 测试集结果（只跑一次）
+### 22.5 Test set results (run only once)
 
-检索，程序评分。单一位置是"全部锚点都读到"的题数；宽问题是读到的锚点比例的平均值。
+Retrieval, scored by program. Single position is the number of questions where "all anchors were read". Broad questions are the mean share of anchors read.
 
-| | 正文，单一位置（84） | 附件，单一位置（37） | 正文，宽（10） | 附件，宽（8） | 表格单元格（35） |
+| | Body, single position (84) | Exhibits, single position (37) | Body, wide (10) | Exhibits, wide (8) | Table cells (35) |
 |---|---|---|---|---|---|
-| 按作业规定的基线 | 51 | 15 | 0.56 | 0.33 | 21 |
-| 旧最终配置 | 67 | 27 | 0.89 | 0.71 | 30 |
-| 新系统 | 75 | 21 | 0.85 | 0.53 | 32 |
-| 新系统 + 标题链 | 70 | 36 | 0.91 | 0.88 | 22 |
+| Baseline as the assignment specifies | 51 | 15 | 0.56 | 0.33 | 21 |
+| Old final configuration | 67 | 27 | 0.89 | 0.71 | 30 |
+| New system | 75 | 21 | 0.85 | 0.53 | 32 |
+| New system + heading chain | 70 | 36 | 0.91 | 0.88 | 22 |
 
-回答，完全答对。
+Answers, fully correct.
 
-| | 正文（24） | 附件（14） | 宽问题（18） | 表格单元格（35） | 文档里没有（8） | 前提是错的（8） |
+| | Body (24) | Exhibits (14) | Broad questions (18) | Table cells (35) | Not in the document (8) | The premise is wrong (8) |
 |---|---|---|---|---|---|---|
-| 按作业规定的基线 | 17 | 8 | 0 | 10 | 4 | 2 |
-| 旧最终配置 | 24 | 9 | 9 | 29 | 8 | 8 |
-| 新系统 | 21 | 7 | 未跑 | 未跑 | 8 | 7 |
-| 新系统 + 标题链 | 20 | 14 | 14 | 20 | 8 | 8 |
-| 读全文 | 24 | 14 | 16 | 未跑 | 未跑 | 未跑 |
+| Baseline as the assignment specifies | 17 | 8 | 0 | 10 | 4 | 2 |
+| Old final configuration | 24 | 9 | 9 | 29 | 8 | 8 |
+| New system | 21 | 7 | not run | not run | 8 | 7 |
+| New system + heading chain | 20 | 14 | 14 | 20 | 8 | 8 |
+| Reading the whole document | 24 | 14 | 16 | not run | not run | not run |
 
-不给文档时，121 道单一位置测试题里模型能答对 15 道（正文 10、附件 5）。
+With no document, the model can answer 15 of the 121 single-position test questions correctly (body 10, exhibits 5).
 
-读法：
+How to read this:
 
-- **没有哪个配置全面胜出。**
-- **附件和宽问题上，标题链明显最好。** 附件检索对旧最终配置是赢 9 道、输 0 道（符号检验 P = 0.004），回答 14 道全对；
-  宽问题答对 14 道，旧最终配置 9 道，读全文 16 道。
-- **正文的单一位置题上，标题链不比旧最终配置好。** 检索赢 10 道、输 7 道（P = 0.63）；第一轮的回答是 20 对 24。
-- **表格单元格上，标题链明显更差**（检索 22 对 30，回答 20 对 29），而开发集上它是 33/33。
-  探针按表分组，每张表 4 个，整张表归开发集或测试集，所以少数几张表就能决定结果，开发集给了错误的印象。
-  核对过：每个探针的行名和数字在四个系统的解析里都在同一块中，所以这是排序失败，不是评分问题。
-  没有去查原因，因为在测试集上诊断等于把它用掉。
-- **新旧系统都远好于基线**，各列都是。
-- **答错的仍是检索没取到**：标题链版本第一轮答错的 4 道，锚点都没读到。
+- **No configuration wins across the board.**
+- **On the exhibits and on broad questions, the heading chain is clearly the best.** On exhibit retrieval against the old final configuration it won 9 and lost 0 (sign test P = 0.004), and all 14 answers were correct.
+  It answered 14 broad questions correctly, against 9 for the old final configuration and 16 for reading the whole document.
+- **On single-position questions in the body, the heading chain is no better than the old final configuration.** In retrieval it won 10 and lost 7 (P = 0.63). On first-round answers it was 20 against 24.
+- **On table cells, the heading chain is clearly worse** (retrieval 22 against 30, answers 20 against 29), while on the development set it was 33/33.
+  The probes are grouped by table, 4 per table, and a whole table goes to either the development set or the test set, so a few tables can decide the result, and the development set gave the wrong impression.
+  This was checked: for every probe the row name and the number are in the same passage in the parsing of all four systems, so this is a ranking failure and not a grading problem.
+  The cause was not investigated, because diagnosing on the test set amounts to using it up.
+- **Both the new and the old system are far better than the baseline**, in every column.
+- **Wrong answers are still cases where retrieval did not reach the anchors**: for the 4 first-round questions the heading chain version got wrong, the anchors were not read.
 
-开发集的对应数字（供对照，其中 39 道是诊断和修复用过的）：检索，正文 34 / 61 / 70 / 67（共 83），
-附件 18 / 21 / 24 / 37（共 37），正文宽问题 0.43 / 0.81 / 0.85 / 0.90，附件宽问题 0.25 / 0.55 / 0.75 / 0.98，
-表格单元格 17 / 31 / 33 / 33（共 33）。顺序同上表四行。
+The corresponding figures on the development set (for comparison, and 39 of these questions were used for diagnosis and fixing): retrieval, body 34 / 61 / 70 / 67 (of 83),
+exhibits 18 / 21 / 24 / 37 (of 37), body broad questions 0.43 / 0.81 / 0.85 / 0.90, exhibits broad questions 0.25 / 0.55 / 0.75 / 0.98,
+table cells 17 / 31 / 33 / 33 (of 33). The order is that of the four rows in the table above.
 
-### 22.6 复核和出过的错
+### 22.6 Checks and mistakes made
 
-- **一个评分错误，已修。** PDF 里存的是 "14 %"（百分号前有空格），表格类解析写成 "14%"，
-  有 3 道测试集正文题的锚点因此在三个表格类系统里永远匹配不上，而基线可以。修正后比较时忽略百分号前的空格；
-  这 3 道题变了，别的没变。上表是修正后的数；修正前是 65 / 72 / 67（基线 51 不变），保存在 `results_located/before_percent_fix/`。
-  这是看到测试结果之后改的评分规则，改的理由是它对所有系统用同一条规则。
-- **表格单元格探针的核实。** 子代理对照页面逐个核对 86 个探针：数字全部正确；18 个因为行名被截断、列标题错位或同页有同名行而排除；
-  另有 12 个只核实了数字（我导出时把负数的行名弄乱了，核对者没法核对行名和列标题）。用于计分的是 68 个。
-  报告脚本给探针算的区间偏窄：35 个探针来自大约 9 张表，不是 35 次独立试验。
-- **查证者几乎全部放行**（第二轮 202 道留 199 道）。它们确实查出过真问题，但放行率不能当作其余题目都没问题的有力证据；
-  有两个查证者说明自己对全文的搜索比要求的少。
-- **35 道单一位置题的锚点只有数字或单个词**，程序评分对它们偏松。
-- **回答模型在温度 0 下也不是确定的**：同一道题重跑两次，输出长度不同。所以"只跑一次"其实是"抽一次"，缓存让重跑返回第一次的结果。
-- **一次模型调用返回了不含 JSON 的回复**，重试三次都一样，整组运行因此中断。原因没查清（回复没被保存）。
-  已改成重试之间等待，并在失败时记录返回了什么；脚本对失败的运行重试。
-- **读全文的测试集运行本来要停掉却跑完了**：停止命令只结束了外层 shell。它的结果是正文 24、附件 14 全对。
-- 这一轮中途废弃的做法：按五种题型让子代理出的 100 道题（题型框架正是要审的对象）；照着这份 PDF 的粗体和版面常数写的标题规则；
-  让模型在大纲上选连续条目的章节选择；模型写的"所在位置"句子。
+- **One grading error, fixed.** The PDF stores "14 %" (with a space before the percent sign) and the table-based parsers write "14%",
+  so the anchors of 3 test set body questions could never match in the three table-based systems, while they could in the baseline. After the fix, the comparison ignores a space before a percent sign.
+  These 3 questions changed and nothing else did. The table above shows the figures after the fix. Before the fix they were 65 / 72 / 67 (baseline 51 unchanged), saved in `results_located/before_percent_fix/`.
+  This is a grading rule changed after seeing the test results. The reason for changing it is that it applies the same rule to all systems.
+- **Checking the table cell probes.** Subagents checked the 86 probes one by one against the page: the numbers were all correct. 18 were excluded because the row name was truncated, the column header was misaligned, or the same page had a row with the same name.
+  Another 12 had only the number checked (when exporting I garbled the row names of negative numbers, so the checkers could not check the row name and column header). 68 were used for scoring.
+  The intervals the report script computes for the probes are too narrow: the 35 probes come from about 9 tables and are not 35 independent trials.
+- **The verifiers passed almost everything** (199 of 202 kept in the second round). They did find real problems, but the pass rate cannot be taken as strong evidence that the remaining questions are all fine.
+  Two verifiers stated that they searched the full text less than was asked.
+- **The anchors of 35 single-position questions are only numbers or single words**, and scoring by program is lenient on them.
+- **The answering model is not deterministic even at temperature 0**: the same question run twice gave outputs of different lengths. So "run only once" is really "sampled once", and the cache makes a rerun return the first result.
+- **One model call returned a reply containing no JSON**, the same on all three retries, and the whole group of runs stopped because of it. The cause was not established (the reply was not saved).
+  This has been changed to wait between retries and to record what was returned on failure. The script retries failed runs.
+- **The test set run for reading the whole document was meant to be stopped but ran to the end**: the stop command ended only the outer shell. Its result was body 24 and exhibits 14, all correct.
+- Approaches abandoned partway through this round: 100 questions written by subagents according to five question types (the question-type framework was the very thing under review), heading rules written to fit this PDF's bold type and layout constants,
+  section selection in which a model picks consecutive entries from an outline, and "where it is" sentences written by a model.
 
-### 22.7 还没有解决的
+### 22.7 Not yet solved
 
-- **没有人写的题，也没有人核对过评分。** 作业要求的十个问题还没有由人来写和判分。
-- **标题链为什么在一部分表格上变差，没有查。**
-- **只在这一份文件上做完整评测**；另一份文件只跑了不用题目的检查，而且是同一种排版。
-- **读全文仍然最好**（第一轮测试题全对，宽问题 16/18）。这份文件能放进上下文，检索在这里省的是费用。
-- **正文单一位置题上，新系统相对旧最终配置的优势不显著。**
-- 没有重测的旧结论：多轮追问、引用准确性、延迟、七份文件的语料，这些都还是在旧最终配置上量的。
+- **There are no questions written by a person, and no person has checked the grading.** The ten questions the assignment requires have not yet been written and graded by a person.
+- **Why the heading chain does worse on some tables was not investigated.**
+- **The full evaluation was done on this one file only.** The other file was run only through the checks that use no questions, and it has the same layout.
+- **Reading the whole document is still the best** (all first-round test questions correct, broad questions 16/18). This file fits in the context, and what retrieval saves here is cost.
+- **On single-position questions in the body, the new system's advantage over the old final configuration is not significant.**
+- Old conclusions not retested: multi-turn follow-up questions, citation accuracy, latency and the seven-file corpus were all still measured on the old final configuration.
 
-### 22.8 费用
+### 22.8 Cost
 
-OpenRouter 用量从做这套新评测之前的 $152.48 到结束时的 $174.31。其中能对上账的：第一轮开发集运行 $3.64，
-标题链的开发集运行 $0.44，第二轮开发集的检索和回答 $1.87，测试集约 $8（含没能停下的读全文约 $2.9）。
-两次废弃的"模型写位置"试验期间用量涨了 $7.47，同一时间这台机器上有别的任务在用同一个密钥，分不清各占多少。
-出题和查证由子代理完成，不走这个密钥。
+OpenRouter usage went from $152.48 before this new evaluation was built to $174.31 at the end. The parts that can be accounted for: first-round development set runs $3.64,
+development set runs for the heading chain $0.44, second-round development set retrieval and answers $1.87, test set about $8 (including about $2.9 for the whole-document run that could not be stopped).
+Usage rose by $7.47 during the two abandoned "model writes the position" trials. Other tasks on this machine were using the same key at the same time, so the shares cannot be separated.
+Question writing and verification were done by subagents and do not go through this key.
 
-## 23. 标题链变差的原因、修正，和一批全新的测试题（2026-12-02）
+## 23. Why the heading chain made things worse, the fixes, and a batch of entirely new test questions (2026-12-02)
 
-第 22 节的结论是"没有哪个配置全面胜出"：标题链帮了附件，却让正文不见起色、表格查找变差。
-这一节查清了原因并修正，再用一批从没见过的题确认。只做检索的程序评分，没有生成回答，花费约 $0.25。
+Section 22 concluded that "no configuration wins across the board": the heading chain helped the exhibits, but left the body no better and made table lookups worse.
+This section found the causes and fixed them, then confirmed the result on a batch of questions never seen before. Only retrieval was scored, by program, with no answers generated. Cost was about $0.25.
 
-做法上的一点说明：当时最顺手的补救是"标题链只加在非表格的段落上"，那是冲着分数去的特例，没有采用。
-下面的修正都对应一个查出来的原因。
+A note on method: the handiest remedy at the time was "add the heading chain only to non-table passages". That was a special case aimed at the score, and it was not adopted.
+Each fix below corresponds to a cause that was found.
 
-为了查原因，第一轮的测试集（第 22.5 节）在计分之后被打开用于诊断，从此算作开发集；`benchmark_located/protocol.json` 里记了这一点。
+To find the causes, the first-round test set (section 22.5) was opened for diagnosis after it had been scored, and from then on it counts as a development set. `benchmark_located/protocol.json` records this.
 
-### 23.1 三个原因
+### 23.1 Three causes
 
-逐题看了标题链版本丢掉、而不带标题链的版本能取到的 12 道正文题，以及表格单元格探针里排名掉出前 5 的那些。
+The 12 body questions that the heading-chain version lost and the version without the heading chain retrieved were examined one by one, along with the table cell probes whose rank fell out of the top 5.
 
-1. **标题行对很多段落是错的。** 它写的是段落开头所在的标题。段落跨过下一个标题之后，后半段的内容就被标错了。
-   12 道里有 4 道是这种情况（例如段落开头在"Note 6"，答案在段落里才开始的"Note 7"之下）。
-2. **只有一部分段落带着公司名。** 财务报表那几页的标题是"NVIDIA Corporation and Subsidiaries Condensed Consolidated…"，
-   这些段落的标题行里于是有公司名，而每个问题都会说"NVIDIA"，它们就对所有问题都被拉高。12 道里有 7 道的前三名中出现了这类段落。
-   这和附件上的问题是同一个机制，只是方向反了。
-3. **加标题行改变了分块的位置。** 标题行原来算在 500 token 的上限里，正文能占的空间变小，块的边界就和不带标题行的版本不同了。
-   所以两个版本的差别并不只是那一行。
+1. **The context line was wrong for many passages.** It gave the heading under which the passage started. Once the passage crossed the next heading, the content of its second half was mislabelled.
+   4 of the 12 were this case (for example, the passage started in "Note 6" and the answer was under "Note 7", which only began inside the passage).
+2. **Only some passages carried the company name.** The headings on the financial statement pages read "NVIDIA Corporation and Subsidiaries Condensed Consolidated…",
+   so the context lines of those passages contained the company name, and since every question says "NVIDIA", they were pulled up for every question. In 7 of the 12, a passage of this kind appeared in the top three.
+   This is the same mechanism as the problem on the exhibits, only in the opposite direction.
+3. **Adding the context line changed where the passages were cut.** The context line used to count toward the 500-token limit, which left less room for the body text, so the passage boundaries differed from the version without the context line.
+   The two versions therefore differed by more than that one line.
 
-### 23.2 修正
+### 23.2 Fixes
 
-- 标题行列出这个段落覆盖的每一个部分，不只是开头那一个。
-- 每个段落都写明是哪份文档（`DOC_DESCRIPTION`）。
-- 300–500 token 只按文档自己的文字计算，标题行是另加的标签。两个版本于是切在完全相同的位置。
-- **每个段落索引两次**：一次是原文，一次带标题行；检索时取两者中较高的分数。道理是一个段落既可以凭它说了什么被找到，
-  也可以凭它在哪里被找到。只用带标题行的那一份时，简短的表格行查找会输给标题里恰好有那个词的段落。
+- The context line lists every part the passage covers, not only the one it starts in.
+- Every passage states which document it is from (`DOC_DESCRIPTION`).
+- The 300–500 tokens are counted on the document's own text only, and the context line is a label added on top. The two versions are therefore cut at exactly the same places.
+- **Every passage is indexed twice**: once as the original text and once with the context line. Retrieval takes the higher of the two scores. The reasoning is that a passage can be found either by what it says
+  or by where it is. With only the copy that carries the context line, short table-row lookups lost to passages whose heading happened to contain that word.
 
-在已经见过的题上（开发集加上打开后的第一轮测试集），全部锚点都读到的题数：
+On questions already seen (the development set plus the opened first-round test set), the number of questions with all anchors read:
 
-| | 正文（167） | 附件（74） | 表格单元格探针（68） |
+| | Body (167) | Exhibits (74) | Table cell probes (68) |
 |---|---|---|---|
-| 不带标题行 | 145 | 45 | 65 |
-| 标题行，第 22 节提交的版本 | 137 | 73 | 55 |
-| 标题行，修正后 | 156 | 72 | 57 |
-| 修正后，每段索引两次 | 156 | 72 | 62 |
+| Without context line | 145 | 45 | 65 |
+| Context line, the version committed in section 22 | 137 | 73 | 55 |
+| Context line, after the fixes | 156 | 72 | 57 |
+| After the fixes, each passage indexed twice | 156 | 72 | 62 |
 
-这些题是诊断时看过的，数字偏乐观。表格查找上，带标题行仍比不带略差（62 对 65），这是标题行本身的代价；
-把探针按行名是否具体分开看，这个差距在行名具体的探针上也存在，所以不只是探针出得不好。
+These questions were looked at during diagnosis, so the numbers are optimistic. On table lookups, the version with the context line was still slightly worse than the one without (62 against 65), and this is the price of the context line itself.
+When the probes were split by whether the row name is specific, the gap was also there on the probes with specific row names, so it is not only that the probes were poorly written.
 
-试过而没有采用的：在向量检索之外加上按词匹配（BM25）再融合。在见过的题上没有一致的提升，正文的宽问题还变差了。
+Tried and not adopted: adding word matching (BM25) alongside vector retrieval and fusing the two. There was no consistent gain on the seen questions, and the broad body questions got worse.
 
-### 23.3 全新的测试题
+### 23.3 Entirely new test questions
 
-修正完成、系统文件的哈希写进规程之后，才抽新的位置：正文 60 个，附件 22 个，连续三页的宽问题 14 段（正文 8、附件 6）。
-附件已经没有不和以前重叠的整块位置，所以那 22 个用了较短的区域（7 行，以前是 14 行）。
-出题和查证的方式和以前一样。写出 96 道，查证后留下 93 道。每个系统只跑一次。
+New locations were drawn only after the fixes were finished and the hashes of the system files were written into the protocol: 60 in the body, 22 in the exhibits, and 14 three-consecutive-page stretches for broad questions (8 body, 6 exhibits).
+The exhibits no longer had whole locations that did not overlap earlier ones, so those 22 used shorter regions (7 lines, where it used to be 14).
+Questions were written and verified the same way as before. 96 were written and 93 were kept after verification. Each system was run only once.
 
-检索，程序评分：
+Retrieval, scored by program:
 
-| 全部锚点都读到 | 正文（59） | 附件（21） | 正文，宽（8） | 附件，宽（5） | 读的段落数（中位数） |
+| All anchors read | Body (59) | Exhibits (21) | Body, broad (8) | Exhibits, broad (5) | Passages read (median) |
 |---|---|---|---|---|---|
-| 按作业规定的基线 | 31 | 9 | 0.39 | 0.30 | 5 |
-| 旧最终配置 | 39 | 13 | 0.83 | 0.68 | 8 |
-| 新系统，不带标题行 | 50 | 11 | 0.89 | 0.38 | 18–30 |
-| 新系统，修正后并索引两次 | 55 | 20 | 0.89 | 0.95 | 14–19 |
+| Baseline as specified by the assignment | 31 | 9 | 0.39 | 0.30 | 5 |
+| Old final configuration | 39 | 13 | 0.83 | 0.68 | 8 |
+| New system, without context line | 50 | 11 | 0.89 | 0.38 | 18–30 |
+| New system, after the fixes and indexed twice | 55 | 20 | 0.89 | 0.95 | 14–19 |
 
-宽问题两列是读到的锚点比例的平均值。80 道单一位置题上的配对比较（符号检验）：
+The two broad-question columns are the mean share of anchors read. Paired comparison on the 80 single-place questions (sign test):
 
-- 对旧最终配置：赢 26 道，输 3 道，P < 0.001。只看正文是赢 19、输 3（P < 0.001）；第 22 节里这个比较是赢 10、输 7，没有差别。
-- 对不带标题行的新系统：赢 15 道，输 1 道，P < 0.001。
-- 对基线：正文赢 25、输 1；附件赢 11、输 0。
+- Against the old final configuration: 26 wins, 3 losses, P < 0.001. On the body alone it was 19 wins, 3 losses (P < 0.001). In section 22 this comparison was 10 wins, 7 losses, no difference.
+- Against the new system without the context line: 15 wins, 1 loss, P < 0.001.
+- Against the baseline: body 25 wins, 1 loss. Exhibits 11 wins, 0 losses.
 
-所以在写出来的问题上，现在有了一个各部分都更好的系统，不再是此消彼长。
+So on written questions there is now a system that is better in every part, no longer a gain in one place paid for in another.
 
-### 23.4 这一节没有说明的
+### 23.4 What this section does not show
 
-- **只有检索，没有回答。** 之前每一道答错的题都是检索没取到，所以把检索当作代理是有依据的，但它不等于量过回答。
-- **表格查找没有在新题上重测。** 能用的表格都已经做过探针，没有没见过的表格了。见过的探针上那个小差距（62 对 65）可能还在。
-- **宽问题很少**（8 道和 5 道）。
-- **查证者有放松的地方。** 四个查证者里有三个说明，对一部分题在全文里的搜索比要求的少；它们否掉的 3 道理由都成立。
-- **附件这一轮的区域更短**，题目因此更细。
-- 仍然只有一份文件，仍然没有人写的题和人工评分。
-- 第 22 节里各系统的回答结果，用的是修正前的标题链版本；修正后的版本没有重新生成回答。
+- **Retrieval only, no answers.** Every question answered wrongly so far was one where retrieval missed, so there are grounds for using retrieval as a proxy, but it is not the same as measuring the answers.
+- **Table lookups were not retested on new questions.** Every usable table had already been made into probes, and there were no unseen tables left. The small gap on the seen probes (62 against 65) may still be there.
+- **There were few broad questions** (8 and 5).
+- **The verifiers were lenient in places.** Three of the four verifiers stated that for some questions they searched the full text less than was required. The reasons for the 3 questions they rejected all hold up.
+- **The regions in this round of exhibits were shorter**, so the questions are more fine-grained.
+- There is still only one document, and still no questions written by people and no human grading.
+- The answer results for each system in section 22 used the heading-chain version from before the fixes. Answers were not regenerated for the fixed version.
 
-## 24. 测试题上的回答，程序生成的探针，对评分的核对（2026-12-02）
+## 24. Answers on the test questions, program-generated probes, and a check of the grading (2026-12-02)
 
-第 23 节只给新测试题做了检索的程序评分。这一节补上回答，并回答两个问题：回答的评分靠不靠得住；评测能不能不靠逐题的人工或模型。
+Section 23 only scored retrieval on the new test questions by program. This section adds the answers and addresses two questions: whether the grading of answers can be relied on, and whether evaluation can do without a person or a model on every question.
 
-### 24.1 测试题上的回答
+### 24.1 Answers on the test questions
 
-修正后的系统对第 23 节的 93 道测试题作答，由评分模型对照参考要点判定。
+The fixed system answered the 93 test questions from section 23, and the grading model judged them against the reference points.
 
-| | 完全答对 | 95% 区间 | 锚点被读到 |
+| | Fully correct | 95% interval | Anchors read |
 |---|---|---|---|
-| 正文，单一位置（59） | 56 | 86%–98% | 55 |
-| 附件，单一位置（21） | 20 | 77%–99% | 20 |
-| 正文，多处汇总（8） | 5 | – | 5 |
-| 附件，多处汇总（5） | 4 | – | 4 |
+| Body, single place (59) | 56 | 86%–98% | 55 |
+| Exhibits, single place (21) | 20 | 77%–99% | 20 |
+| Body, several places (8) | 5 | – | 5 |
+| Exhibits, several places (5) | 4 | – | 4 |
 
-单一位置的 80 道题里：锚点读到且答对 75 道，读到却答错 0 道，没读到却答对 1 道，没读到也答错 4 道。
-答错的 4 道里两道回答"找不到"，一道给出当期数字并说明没有上年同期的数字，一道答了管辖法律但漏了另一半。
-多处汇总答错的 4 道里，3 道是有一部分材料没读到；1 道锚点全部读到，回答按市场平台而不是按报告分部给出收入，被判与参考要点不符。
+Of the 80 single-place questions: 75 had the anchors read and were answered correctly, 0 had them read and were answered wrongly, 1 did not have them read and was answered correctly, and 4 did not have them read and were answered wrongly.
+Of the 4 answered wrongly, two answered "not found", one gave the current-period figure and stated that there was no figure for the same period of the prior year, and one gave the governing law but left out the other half.
+Of the 4 several-places questions answered wrongly, 3 had part of the material not read. In 1 all anchors were read, and the answer gave revenue by market platform rather than by reportable segment and was judged not to match the reference points.
 
-### 24.2 参考答案和评分模型靠不靠得住
+### 24.2 Whether the reference answers and the grading model can be relied on
 
-"完全答对"依赖模型写的参考答案和模型的判定。为了核对，另由子代理为每道测试题列出"正确的回答必须给出的数字"：
-只列问题问到的、印在页面上的数字，不列只用来定位的数字，也不列需要计算才得到的数字。它们看不到任何系统的回答。
-程序确认列出的每个数字都印在该题的页面上，再检查保存下来的回答里是否原样出现。
+"Fully correct" depends on reference answers written by a model and on a model's judgment. As a check, subagents separately listed, for each test question, "the figures a correct answer must give":
+only figures the question asks for that are printed on the page, not figures used only to locate the place, and not figures that have to be calculated. They saw no system's answers.
+A program confirmed that every listed figure is printed on that question's pages, then checked whether it appears verbatim in the saved answer.
 
-| | 题数 | 程序：必须的数字都给出了 | 评分模型：完全答对 | 两者一致 |
+| | Questions | Program: all required figures given | Grading model: fully correct | The two agree |
 |---|---|---|---|---|
-| 单一位置，答案是数字 | 61 | 59 | 59 | 61 |
-| 其中不含个位数或单独年份作答案的 | 54 | 52 | 52 | 54 |
-| 多处汇总，答案含数字 | 7 | 7 | 6 | 6 |
+| Single place, answer is a figure | 61 | 59 | 59 | 61 |
+| Of these, those whose answer is not a single digit or a lone year | 54 | 52 | 52 | 54 |
+| Several places, answer contains figures | 7 | 7 | 6 | 6 |
 
-单一位置的数字题上，程序和评分模型的判定逐题一致。唯一的分歧是一道多处汇总题：数字都给出了，评分模型因为漏了一个非数字的要点判错。
-其余 25 道（19 道单一位置、6 道多处汇总）问的是规则、原因或是非，没有数字可核对，仍只有评分模型的判定。
+On the single-place figure questions, the program and the grading model agreed question by question. The only disagreement was one several-places question: the figures were all given, and the grading model marked it wrong because a non-numeric point was missing.
+The remaining 25 questions (19 single place, 6 several places) ask about rules, reasons or yes/no matters, have no figures to check, and still have only the grading model's judgment.
 
-锚点不能直接当答案的数字用。试过直接检查"锚点里的数字是否出现在回答里"，54 道里有 6 道和评分模型不一致，
-原因是有的锚点只是定位用的，并不是问题要的答案，另有两道是数字格式没匹配上。所以才单独列"必须给出的数字"。
+The anchors cannot be used directly as the answer's figures. Checking directly "whether the figures in the anchors appear in the answer" was tried, and 6 of 54 disagreed with the grading model.
+The reason is that some anchors only locate the place and are not the answer the question asks for, and in two more the number format failed to match. That is why "the figures that must be given" were listed separately.
 
-另一项不需要参考答案的检查：回答里一共出现 646 个数字，其中 622 个（96%）能在系统读到的段落里找到；
-其余的是计算得到的数（合计、差额、百分比），或者没有依据，这两种没有区分。
+Another check that needs no reference answers: 646 figures appear in the answers in total, and 622 of them (96%) can be found in the passages the system read.
+The rest are either calculated numbers (totals, differences, percentages) or unsupported, and these two kinds were not told apart.
 
-### 24.3 程序生成的探针
+### 24.3 Program-generated probes
 
-由 `python -m rag_eval.probes auto` 从 PDF 生成，出题、核对、评分都不经过模型或子代理。
+Generated from the PDF by `python -m rag_eval.probes auto`. Writing the questions, checking them and scoring them all happen without a model or a subagent.
 
-- **表格单元格**：从 PDF 的文字位置读出表格，行名加列标题是问题，单元格是答案。只保留另一种表格读取方式（unstructured）
-  在同一页上有同样行名和同样数字的单元格，并且行名在全文只对应一行数字。共 53 个。
-- **句子填空**：取一个文字块里含有金额、百分比或期限的一句话，把数字挖掉。只保留挖空后的句子在全文只出现一次的。共 56 个，其中 12 个在附件。
+- **Table cells**: tables are read from the text positions in the PDF. The row name plus the column headers is the question, and the cell is the answer. Only cells are kept for which another way of reading tables (unstructured)
+  has the same row name and the same figure on the same page, and whose row name corresponds to only one row of figures in the full text. 53 in total.
+- **Blanked figures**: a sentence in a text block that contains an amount, a percentage or a term is taken, and the figure is blanked out. Only those are kept whose blanked sentence appears once in the full text. 56 in total, 12 of them in the exhibits.
 
-**生成程序改过三处，每一处都是核对页面后发现的。** 探针每次重新生成后，都由子代理对照页面图片逐个核对。
+**The generator was changed in three places, each found by checking against the pages.** After every regeneration, subagents checked the probes one by one against images of the pages.
 
-1. *列标题不完整。* 第一版的 40 个表格探针里有 12 个缺一行表头（7 个只有期间没有日期，指向两列；5 个只有日期没有期间）。
-   原因有两个：判断一行文字是不是列标题时，要求它从第一列数字的左边缘之内开始，而日期比一列窄窄的数字宽，会从更左处开始；
-   横跨所有列的文字被一律当成表格标题，但两列的表里 "Six Months Ended" 正好横跨两列。
-   改成：列标题向左超出数字列不到一个列间距即可；横跨所有列的文字保留。
-2. *行名不够具体。* 有一个探针问 "Additions" 在某一列的数字，系统读到了那张表，却答了另一张表里 "Net additions" 的数字。
-   这个行名在全文只对应一行，但它是别的行名的一部分，问题没有说是哪张表。起初的处理是把这类探针标出来、不计入成绩；
-   这回避了问题，于是改成让问题说清楚：每个问题带上表格的名称，取 unstructured 排在该表格之前的最近一个标题或段落
-   （跳过别的表格和每页重复的页眉）。例如：In the table under "…product returns and product warranty activity consisted of the following:",
+1. *Incomplete column headers.* In the first version, 12 of the 40 table probes were missing a header row (7 had only the period without the date and pointed at two columns, 5 had only the date without the period).
+   There were two reasons. To decide whether a line of text was a column header, it was required to start within the left edge of the first column of figures, but a date is wider than a narrow column of figures and starts further left.
+   And text spanning all columns was always treated as the table title, but in a two-column table "Six Months Ended" spans exactly the two columns.
+   Changed to: a column header may extend to the left of the figure column by less than one column gap, and text spanning all columns is kept.
+2. *Row names not specific enough.* One probe asked for the figure for "Additions" in a certain column. The system read that table but gave the figure for "Net additions" from another table.
+   This row name corresponds to only one row in the full text, but it is part of other row names, and the question did not say which table. At first such probes were flagged and left out of the results.
+   That dodged the problem, so it was changed to make the question say so clearly: every question carries the name of the table, taken as the nearest heading or paragraph that unstructured places before the table
+   (skipping other tables and the page header repeated on every page). For example: In the table under "…product returns and product warranty activity consisted of the following:",
    what figure does the document report for "Additions" under "Three Months Ended Jul 30, 2023"?
-3. *居中的跨列表头。* 一张表在三列日期上方只印了一次 "Three Months Ended"，居中在中间一列上方。
-   改成：单独占一行、居中在某一列表头上方的文字，向两侧对称地延伸到没有自己上层表头的相邻列。
+3. *Centred spanning headers.* One table printed "Three Months Ended" only once above three date columns, centred above the middle column.
+   Changed to: text that sits on a line by itself, centred above one column's header, extends symmetrically on both sides to adjacent columns that have no upper header of their own.
 
-最后一版：53 个表格单元格探针和 56 个句子填空探针全部核对无误，没有需要剔除的。
+Final version: all 53 table cell probes and all 56 blanked figures probes were checked and found correct, with none needing to be removed.
 
-检索，全部锚点（行名或原句片段，加上数字）都读到的探针数：
+Retrieval, number of probes with all anchors read (the row name or a fragment of the original sentence, plus the figure):
 
-| | 表格单元格（53） | 句子填空，正文（44） | 句子填空，附件（12） |
+| | Table cells (53) | Blanked figures, body (44) | Blanked figures, exhibits (12) |
 |---|---|---|---|
-| 按作业规定的基线 | 39 | 41 | 9 |
-| 旧最终配置 | 50 | 39 | 9 |
-| 新系统，不带位置标签 | 53 | 43 | 11 |
-| 新系统，修正后 | 53 | 43 | 11 |
+| Baseline as specified by the assignment | 39 | 41 | 9 |
+| Old final configuration | 50 | 39 | 9 |
+| New system, without context line | 53 | 43 | 11 |
+| New system, after the fixes | 53 | 43 | 11 |
 
-修正后的系统对其中 60 个探针作答，按"原样给出该数字"评分：表格单元格 28 个全对，句子填空 32 个里对 31 个；
-没有一个是锚点读到了却答错的。
+The fixed system answered 60 of these probes, scored on "gives that figure verbatim": all 28 table cells were correct, and 31 of the 32 blanked figures were correct.
+None was a case of the anchors being read and the answer being wrong.
 
-问题说清楚是哪张表之后，表格查找对新旧系统都不再是难点；此前看到的失分，是问题本身没有指明表格。
-基线仍然差一截（39 对 53），因为它的解析把行名和数字拆到了不同的段落。
-句子填空对所有系统都容易，因为问题里带着原句的大部分文字；它能确认数字被原样读出，对检索质量说明不了多少。
+Once the question says which table it means, table lookups are no longer a difficulty for either the new or the old system. The losses seen earlier came from the questions themselves not naming the table.
+The baseline is still well behind (39 against 53), because its parsing split row names and figures into different passages.
+Blanked figures are easy for every system, because the question carries most of the text of the original sentence. They can confirm that a figure is read out verbatim, and say little about retrieval quality.
 
-### 24.4 十个问题
+### 24.4 Ten questions
 
-从 93 道测试题里随机抽十道（正文 6、附件 2、多处汇总 2），让基线也作答，和修正后的系统对照：基线答对 3 道，修正后的系统答对 9 道。
-两个系统都没答全的一道是需要从风险因素的几个小节汇总的问题。问答原文在 `results_located/ten_questions.md`。
+Ten of the 93 test questions were drawn at random (6 body, 2 exhibits, 2 several places) and the baseline was made to answer them too, for comparison with the fixed system: the baseline got 3 right and the fixed system got 9 right.
+The one that neither system answered completely is a question that needs to be pulled together from several subsections of the risk factors. The questions and answers are in `results_located/ten_questions.md`.
 
-### 24.5 小结
+### 24.5 Summary
 
-- 测试题上的回答成绩和检索成绩一致，答错的都是没检索到的。
-- 数字题上，评分模型的判定得到了程序的逐题印证；非数字题没有这样的印证。
-- 两种探针现在都可以自动生成，最后一版的 109 个逐个核对无误。这只在一份文件上验证过。
-- 花费：测试题的回答约 $1.1，探针的回答几次合计约 $1.5，十个问题的基线回答不到 $0.1；其余都是检索的 embedding。
+- The answer results on the test questions match the retrieval results, and the wrong answers were all ones where retrieval missed.
+- On figure questions, the grading model's judgments were confirmed question by question by the program. Non-figure questions have no such confirmation.
+- Both kinds of probe can now be generated automatically, and the 109 in the final version were checked one by one and found correct. This has only been verified on one document.
+- Cost: answers on the test questions about $1.1, answers on the probes about $1.5 over several runs, the baseline's answers to the ten questions under $0.1. Everything else was embedding for retrieval.
 
-## 25. 一句话淹没在段落里（2026-12-02）
+## 25. One sentence buried in a passage (2026-12-02)
 
-### 25.1 起因
+### 25.1 What prompted this
 
-把系统装成命令行之后，在 10-K 上手工问了一句"How many employees did the company have, and in how many countries?"，
-回答是找不到。答案"approximately 29,600 employees in 36 countries"在第 11 页，是段落 c0026 的最后一段；
-这个段落 369 token，前四段讲气候变化，"Human Capital Management"这个标题在段落中间才开始。
+After the system was packaged as a command line, one question was asked by hand on the 10-K: "How many employees did the company have, and in how many countries?"
+The answer was not found. The answer, "approximately 29,600 employees in 36 countries", is on page 11, in the last paragraph of passage c0026.
+This passage is 369 tokens, its first four paragraphs are about climate change, and the heading "Human Capital Management" only begins in the middle of the passage.
 
-| 用问题去比 | 相似度 | 名次 |
+| Question compared against | Similarity | Rank |
 |---|---|---|
-| 整个段落 | 0.334 | 10 |
-| 只比含答案的那一段 | 0.548 | 1 |
-| 整个段落，问题里把 the company 换成 NVIDIA | 0.679 | 1 |
+| The whole passage | 0.334 | 10 |
+| Only the paragraph that contains the answer | 0.548 | 1 |
+| The whole passage, with the company replaced by NVIDIA in the question | 0.679 | 1 |
 
-缓存里的向量和重新计算的完全一样，不是缓存出错。
+The vector in the cache was identical to a freshly computed one, so it was not a cache error.
 
-### 25.2 两个可能的原因，分别测
+### 25.2 Two possible causes, tested separately
 
-**问题里有没有公司名。** 开发题里有 238 道写了公司名。把公司名换成 the company 再检索：
+**Whether the question contains the company name.** 238 of the development questions name the company. The company name was replaced with the company and retrieval was run again:
 
-| | 正文，原题 | 正文，去掉公司名 | 附件，原题 | 附件，去掉公司名 |
+| | Body, original question | Body, company name removed | Exhibits, original question | Exhibits, company name removed |
 |---|---|---|---|---|
-| 改进后的系统 | 153/164 | 151 | 72/74 | 73 |
-| 去掉位置标签 | 142 | 146 | 45 | 72 |
-| 基线 | 84 | 116 | 33 | 61 |
+| Improved system | 153/164 | 151 | 72/74 | 73 |
+| Context line removed | 142 | 146 | 45 | 72 |
+| Baseline | 84 | 116 | 33 | 61 |
 
-改进后的系统总数基本不变（有 20 道题一进一出）。基线和去掉标签的版本，去掉公司名反而好得多：
-段落里大多没有公司名，问题里的公司名把检索引向封面、页眉和计划的标题页。
+The total for the improved system was essentially unchanged (20 questions moved in or out). The baseline and the version with the context line removed did much better with the company name removed:
+most passages do not contain the company name, and the company name in the question pulled retrieval toward the cover, the page headers and the title pages of the plans.
 
-**段落跨了标题。** 10-Q 的 189 个段落里有 84 个覆盖不止一个标题，10-K 的 220 个里有 119 个。
-开发题按答案所在的段落分开看，正文部分只属于一个标题的段落 82 道取回 80 道，跨标题的 82 道取回 74 道。
+**The passage crossed a heading.** 84 of the 189 passages in the 10-Q cover more than one heading, and 119 of the 220 in the 10-K.
+Splitting the development questions by the passage that holds the answer, in the body 80 of the 82 questions in passages under a single heading were retrieved, and 74 of the 82 in passages that cross headings.
 
-### 25.3 先做能看见它的探针
+### 25.3 First, a probe that can see it
 
-10-K 的句子填空探针其实已经有 7 个没取回（72/79），其中 6 个是原句照抄进问题、所在段落仍排在第 6 到第 19 位，
-此前没有去看。另 1 个取自表格的文字，是生成程序的缺陷。
+The blanked figures probes on the 10-K in fact already had 7 not retrieved (72/79). In 6 of them the original sentence was copied into the question and the passage still ranked between 6th and 19th,
+and nobody had looked at them before. The other 1 was taken from the text of a table, which is a defect in the generator.
 
-句子填空的问题带着原句，太容易。新加短问题探针（`probes.short`）：对同一批句子和数字，让模型写一个问题，
-程序保留问题里不含答案、且另一次只看原句的调用能答出该数字的那些。第一版没有限制长度，模型写出的问题又长又具体，
-改进后的系统 54 个全部取回，看不出任何东西；限制在 15 个词以内之后，10-Q 留下 38 个，10-K 留下 56 个。
+Blanked figures questions carry the original sentence and are too easy. Short questions probes were added (`probes.short`): for the same sentences and figures, a model writes a question,
+and the program keeps those where the question does not contain the answer and where a separate call that sees only the original sentence can give that figure. The first version did not limit the length, and the model wrote long, specific questions.
+The improved system retrieved all 54 and nothing could be seen from them. With the limit set to 15 words, 38 were kept for the 10-Q and 56 for the 10-K.
 
-### 25.4 段内检索单元
+### 25.4 Search units inside passages
 
-段落不变，另外给段落里的小块各建一个向量，段落的得分取它自己的两个向量和这些小块里最高的。两种切法：
-`part` 只在标题处切开，`paragraph` 按自然段切（一张表在本段内的各行连同列标题算一块，标题和它后面那一段算一块）。
-阈值的比例对每种索引重新校准。
+The passages stay the same. In addition, each small piece inside a passage gets a vector of its own, and the passage's score is the highest among its own two vectors and these pieces. There are two ways of cutting:
+`part` cuts only at headings, and `paragraph` cuts by paragraph (the rows of a table within the passage, together with the column headers, count as one piece, and a heading and the paragraph after it count as one piece).
+The ratio for the cutoff was recalibrated for each index.
 
-10-Q（当时的分块）：
+10-Q (with the passages as cut at the time):
 
-| | 标题检索 | 表格单元格 | 句子填空 | 短问题 | 开发题正文 | 开发题附件 | 测试题正文 / 附件 |
+| | Heading search | Table cells | Blanked figures | Short questions | Development questions, body | Development questions, exhibits | Test questions, body / exhibits |
 |---|---|---|---|---|---|---|---|
-| 没有单元 | 87/93 | 53/53 | 54/56 | 37/38 | 156/167 | 72/74 | 55/59，20/21 |
-| part | 89 | 53 | 56 | 38 | 157 | 72 | 55，20 |
-| paragraph | 86 | 53 | 56 | 38 | 156 | 72 | 55，20 |
+| No units | 87/93 | 53/53 | 54/56 | 37/38 | 156/167 | 72/74 | 55/59, 20/21 |
+| part | 89 | 53 | 56 | 38 | 157 | 72 | 55, 20 |
+| paragraph | 86 | 53 | 56 | 38 | 156 | 72 | 55, 20 |
 
-10-Q 上分不出两种切法。按道理选 paragraph：只在标题处切，帮不了同一标题下的长段落。然后才看 10-K：
+The two ways of cutting cannot be told apart on the 10-Q. paragraph was chosen on principle: cutting only at headings does nothing for long passages under a single heading. Only then was the 10-K looked at:
 
-| 10-K | 标题检索 | 表格单元格 | 句子填空 | 短问题 |
+| 10-K | Heading search | Table cells | Blanked figures | Short questions |
 |---|---|---|---|---|
-| 没有单元 | 113/124 | 80/80 | 72/79 | 49/56 |
+| No units | 113/124 | 80/80 | 72/79 | 49/56 |
 | part | 116 | 78 | 72 | 51 |
 | paragraph | 117 | 80 | 74 | 51 |
 
-10-K 在选定之前并不是完全没看过：25.3 里已经知道它的句子填空有 7 个没取回，早先一个粗略的按标题切的试验也没有改变这个数。
+The 10-K was not entirely unseen before the choice was made: 25.3 had already shown that 7 of its blanked figures were not retrieved, and an earlier rough trial that cut at headings had not changed that number either.
 
-### 25.5 块不以标题结尾
+### 25.5 Passages do not end with a heading
 
-分块是凑够 300 token 就收尾，标题自己算一段，所以标题可能正好落在块的末尾，正文从下一块开始。
-这样的块在 10-Q 里有 8 个，10-K 里有 7 个（不算每页重复的页眉）。在 10-K 上搜这 7 个标题的原文，
-有 3 个读不到标题下面的正文。
+A passage is closed as soon as it reaches 300 tokens, and a heading counts as a paragraph of its own, so a heading can land right at the end of a passage with its body starting in the next one.
+There were 8 such passages in the 10-Q and 7 in the 10-K (not counting the page header repeated on every page). Searching the 10-K for the exact text of these 7 headings,
+3 of them did not get the body under the heading read.
 
-规则：标题留在块尾时，和表格的列标题一样带到下一块；凑够 300 token 的那一段如果是标题，等它后面的文字进来再收尾；
-带过去之后和后面的文字放不进 500 token 时，标题留在原处。结果 10-Q 剩 4 个，10-K 剩 2 个，都是最后这种情况。
-两份文件都没有超过 500 token 的块，不足 300 token 的块数没有增加（10-Q 17 个，10-K 从 12 个到 11 个）。
+The rule: when a heading is left at the end of a passage, it is carried into the next passage, the same as the column headers of a table. If the paragraph that brings the passage to 300 tokens is a heading, the passage waits for the text after it before closing.
+If, once carried over, the heading and the text after it do not fit in 500 tokens, the heading stays where it is. As a result 4 remain in the 10-Q and 2 in the 10-K, all of this last kind.
+Neither document has a passage over 500 tokens, and the number of passages under 300 tokens did not rise (17 in the 10-Q, from 12 to 11 in the 10-K).
 
-分块的位置变了，两份文件的索引都重建，所有检索重新评分：
+The passage boundaries changed, so the indexes for both documents were rebuilt and all retrieval was scored again:
 
-| 10-Q，改动之后 | 标题检索 | 表格单元格 | 句子填空 | 短问题 | 开发题正文 | 开发题附件 | 测试题正文 / 附件 |
+| 10-Q, after the change | Heading search | Table cells | Blanked figures | Short questions | Development questions, body | Development questions, exhibits | Test questions, body / exhibits |
 |---|---|---|---|---|---|---|---|
-| 没有单元 | 88/92 | 53/53 | 55/56 | 37/38 | 158/167 | 72/74 | 53/59，20/21 |
-| paragraph | 85 | 53 | 56 | 38 | 158 | 72 | 53，20 |
+| No units | 88/92 | 53/53 | 55/56 | 37/38 | 158/167 | 72/74 | 53/59, 20/21 |
+| paragraph | 85 | 53 | 56 | 38 | 158 | 72 | 53, 20 |
 
-| 10-K，改动之后 | 标题检索 | 表格单元格 | 句子填空 | 短问题 |
+| 10-K, after the change | Heading search | Table cells | Blanked figures | Short questions |
 |---|---|---|---|---|
-| 没有单元 | 110/124 | 80/80 | 72/79 | 51/56 |
+| No units | 110/124 | 80/80 | 72/79 | 51/56 |
 | paragraph | 117 | 80 | 74 | 51 |
 
-测试题正文从 55 道变成 53 道，开发题从 156 道变成 158 道。测试题里没取回的几道，答案所在的段落排在第 6 到第 11 位：
-同一个数字在文件里写了好几处，哪一处进前 5 随块的边界变。这条规则保留，依据是它直接针对的那项检查，不是这些题的得分。
+The test questions on the body went from 55 to 53, and the development questions from 156 to 158. For the test questions not retrieved, the passage holding the answer ranked between 6th and 11th:
+the same figure is written in several places in the document, and which of them makes the top 5 shifts with the passage boundaries. The rule was kept on the strength of the check it directly targets, not the scores on these questions.
 
-### 25.6 改动之后的测试题回答
+### 25.6 Answers on the test questions after the change
 
-| | 改动之前 | 改动之后 |
+| | Before the change | After the change |
 |---|---|---|
-| 正文（59）完全答对 | 56 | 56 |
-| 附件（21）完全答对 | 20 | 20 |
-| 多处汇总（13）完全答对 | 9 | 8 |
-| 61 道数字题，程序评分正确 / 和评分模型一致 | 59 / 61 | 59 / 61 |
-| 探针作答：表格单元格 / 句子填空 | 28/28，31/32 | 28/28，32/32 |
-| 十个问题：基线 / 改进后的系统 | 3 / 9 | 3 / 9 |
+| Body (59) fully correct | 56 | 56 |
+| Exhibits (21) fully correct | 20 | 20 |
+| Several places (13) fully correct | 9 | 8 |
+| 61 figure questions, correct as scored by program / agreeing with the grading model | 59 / 61 | 59 / 61 |
+| Probe answers: table cells / blanked figures | 28/28, 31/32 | 28/28, 32/32 |
+| Ten questions: baseline / improved system | 3 / 9 | 3 / 9 |
 
-单一位置的 80 道里，答错的 4 道都是锚点没读到；有 3 道锚点没读全但答对了。没有编造的数字。
-起因的那个问题现在回答 29,600 人、36 个国家，引用第 11 页。
+Of the 80 single-place questions, the 4 answered wrongly all had anchors not read. 3 had not all anchors read and were still answered correctly. There were no made-up figures.
+The question that prompted this section is now answered with 29,600 employees and 36 countries, citing page 11.
 
-### 25.7 没有解决的
+### 25.7 Not solved
 
-- 10-K 的短问题还有 5 个没取回，句子填空还有 5 个。除了那个有缺陷的探针，都是答案所在的段落排在第 7 到第 30 位，
-  被说法相近的别处挤出了前 5。段内单元管不了这个。
-- 短问题只核对了和原句一致，没有核对全文里是否另有答案。
-- 花费：短问题的生成两份文件合计约 270 次小调用，embedding 重建几分钱；测试题回答重跑一次按上次的记录约 $1.1，
-  探针作答 60 个约 $0.4。合计约 $1.6，超过了事先说的 $1.5。
+- 5 short questions on the 10-K are still not retrieved, and 5 blanked figures. Apart from the defective probe, in all of them the passage holding the answer ranks between 7th and 30th,
+  pushed out of the top 5 by similarly worded text elsewhere. Units inside passages cannot help with this.
+- Short questions were only checked for agreement with the original sentence, not for whether the full text holds another answer.
+- Cost: generating the short questions took about 270 small calls for the two documents together, and rebuilding the embedding a few cents. Rerunning the test question answers once was about $1.1 going by the previous record,
+  and answering 60 probes about $0.4. About $1.6 in total, over the $1.5 stated in advance.
 
-### 25.8 上面留下的两个缺陷
+### 25.8 The two defects left above
 
-**探针取了表格里的文字。** 10-K 第 36 页的一个句子填空探针是"($ in millions, except per share data) Revenue $ 60,922 $ 26,974 Up ____% …"。
-这是一张表：每行除了金额还有"Up 126%"这样的文字，所以读表格的程序不认它是金额行，取句子的程序又把整个文字块当成了一句话。
-现在取句子之前先看文字块的版面：多数印刷行能按间隔分成三段以上的，是按栏排的，不取。
-10-Q 的 109 个探针一个没变，此前逐个核对的结论仍然成立。10-K 少了这一个，同页之后的抽样跟着换了 4 个句子，这 4 个都仍是正文。
-短问题随之重新生成，79 个句子留下 53 个。
+**A probe took text from a table.** One blanked figures probe on page 36 of the 10-K read "($ in millions, except per share data) Revenue $ 60,922 $ 26,974 Up ____% …".
+This is a table: besides the amounts, each row has text such as "Up 126%", so the table-reading program did not recognise it as a row of amounts, and the sentence-taking program treated the whole text block as one sentence.
+The layout of a text block is now checked before sentences are taken from it: a block where most printed lines can be split by gaps into three or more segments is set in columns and is not used.
+None of the 109 probes on the 10-Q changed, and the earlier conclusion from checking them one by one still holds. The 10-K lost this one, and the sampling after it on the same page swapped 4 sentences as a result, all 4 still in the body.
+The short questions were regenerated accordingly, and 53 of the 79 sentences were kept.
 
-| 10-K，重新生成之后 | 表格单元格 | 句子填空 | 短问题 |
+| 10-K, after regeneration | Table cells | Blanked figures | Short questions |
 |---|---|---|---|
-| 没有段内单元 | 80/80 | 73/79 | 49/53 |
-| 有段内单元 | 80 | 75 | 49 |
+| Without units inside passages | 80/80 | 73/79 | 49/53 |
+| With units inside passages | 80 | 75 | 49 |
 
-**文档说明没有和索引存在一起。** 位置标签的第一项是文档说明，建索引时用的是 `--doc` 给的那句话；之后的命令如果不再给，
-用的就是由文件名拼出的默认说明，和索引里的不一致。现在建索引时把说明写进数据目录的 `description.txt`，
-之后在同一个目录上运行的命令读它；环境变量和 `--doc` 仍然优先。
+**The document description was not stored with the index.** The first item of the context line is the document description, and when the index was built it used the sentence given with `--doc`. A later command that did not give it again
+used the default description assembled from the file name, which did not match the one in the index. Now the description is written to `description.txt` in the data directory when the index is built,
+and later commands run on the same directory read it. The environment variable and `--doc` still take precedence.
 
-## 26. 相似的段落挤掉了写着答案的段落（2026-12-03）
+## 26. Similar passages pushed out the passage that states the answer (2026-12-03)
 
-### 26.1 起因
+### 26.1 What prompted this
 
-在命令行里随手问了几个很短的问题。"ceo of nvidia"的回答是找不到：第 77、79 页的签名写着 Jen-Hsun Huang, President and
-Chief Executive Officer，但这两个段落排在第 10 和第 11 位，前 5 名是附件清单（写着"Certification of Chief Executive Officer"，
-没有名字）、封面、目录和管理层讨论。换成完整的句子问，名次不变。"highest growth area"只读了封面和目录 3 个段落，回答找不到；
-第 26 页写着数据中心收入同比增长 154%。
+A few very short questions were asked casually at the command line. The answer to "ceo of nvidia" was not found: the signatures on pages 77 and 79 read Jen-Hsun Huang, President and
+Chief Executive Officer, but these two passages ranked 10th and 11th, and the top 5 were the exhibit list (which says "Certification of Chief Executive Officer",
+with no name), the cover, the table of contents and management's discussion. Asking in a complete sentence did not change the ranks. "highest growth area" read only 3 passages from the cover and the table of contents, and the answer was not found.
+Page 26 states that Data Center revenue grew 154% year over year.
 
-### 26.2 答案所在的段落排在哪里
+### 26.2 Where the passage holding the answer ranks
 
-对已有的每一道题，看答案所在的段落在相似度排序里的名次（不调用模型）：
+For every existing question, the rank of the passage holding the answer in the similarity ordering was looked up (no model calls):
 
-| | 题数 | 前 5 | 前 8 | 前 10 | 前 15 | 前 20 | 当时读到的 |
+| | Questions | Top 5 | Top 8 | Top 10 | Top 15 | Top 20 | Read at the time |
 |---|---|---|---|---|---|---|---|
-| 10-Q 开发题，正文 | 167 | 142 | 156 | 160 | 162 | 162 | 158 |
-| 10-Q 开发题，附件 | 74 | 59 | 64 | 65 | 67 | 68 | 72 |
-| 10-K 句子填空 | 79 | 76 | 76 | 76 | 77 | 77 | 75 |
-| 10-K 短问题 | 53 | 48 | 50 | 52 | 52 | 52 | 49 |
+| 10-Q development questions, body | 167 | 142 | 156 | 160 | 162 | 162 | 158 |
+| 10-Q development questions, exhibits | 74 | 59 | 64 | 65 | 67 | 68 | 72 |
+| 10-K blanked figures | 79 | 76 | 76 | 76 | 77 | 77 | 75 |
+| 10-K short questions | 53 | 48 | 50 | 52 | 52 | 52 | 49 |
 
-没读到的大多排在第 6 到第 10 位。把它们挡在外面的是"取 5 个"，不是阈值。
+Most of those not read ranked between 6th and 10th. What kept them out was "take 5", not the cutoff.
 
-### 26.3 两种做法
+### 26.3 Two approaches
 
-**多取几个。** 取的个数和读的段落数：
+**Take more.** The number taken and the number of passages read:
 
-| 取的个数 | 开发题正文 (167) | 附件 (74) | 多处汇总 (35) | 10-K 短问题 (53) | 读的段落：中位数，九成以内 |
+| Number taken | Development questions, body (167) | Exhibits (74) | Several places (35) | 10-K short questions (53) | Passages read: median, 90th percentile |
 |---|---|---|---|---|---|
-| 5 | 158 | 72 | 32.7 | 49 | 13，25 |
-| 8 | 162 | 74 | 34.0 | 50 | 17，34 |
-| 10 | 164 | 74 | 34.4 | 51 | 20，37 |
-| 15 | 165 | 74 | 34.6 | 51 | 26，40 |
+| 5 | 158 | 72 | 32.7 | 49 | 13, 25 |
+| 8 | 162 | 74 | 34.0 | 50 | 17, 34 |
+| 10 | 164 | 74 | 34.4 | 51 | 20, 37 |
+| 15 | 165 | 74 | 34.6 | 51 | 26, 40 |
 
-有用，但是靠多读换来的，"ceo of nvidia"仍然取不回（那两个段落的分数刚好在相对阈值之下）。
+It helps, but it is bought with more reading, and "ceo of nvidia" is still not retrieved (the scores of those two passages are just below the relative cutoff).
 
-**让模型在前 20 名里挑。** 把相似度最高的 20 个段落交给 gemini-3.8-flash，问哪些段落写着回答问题所需的内容；
-挑中的段落代替前 5 名，再按原来的办法读它们所在的小节；一个也没挑中就退回原来的办法（`sections.Picked`，检索器名 `picked`）。
-先在当时没取回的题和随机抽的 60 道已取回的题上试：10-Q 没取回的 11 道取回 10 道，10-K 的 8 道取回 5 道，
-抽的 120 道没有一道丢掉，读的段落从 14 个降到 5 个左右。然后在 10-Q 的全部开发题上评：
+**Let a model pick from the top 20.** The 20 passages with the highest similarity are handed to gemini-3.8-flash, which is asked which passages state what is needed to answer the question.
+The picked passages replace the top 5, and the sections they sit in are then read in the same way as before. If none is picked, it falls back to the original method (`sections.Picked`, retriever name `picked`).
+It was first tried on the questions not retrieved at the time and on 60 randomly drawn questions that had been retrieved: 10 of the 11 not retrieved on the 10-Q were retrieved, and 5 of the 8 on the 10-K.
+None of the 120 drawn questions was lost, and the passages read fell from 14 to about 5. It was then evaluated on all the development questions of the 10-Q:
 
-| 10-Q 开发用的题 | 标题检索 | 表格单元格 | 句子填空 | 短问题 | 正文 | 附件 | 多处汇总 | 读的段落：中位数，九成以内 |
+| 10-Q questions used for development | Heading search | Table cells | Blanked figures | Short questions | Body | Exhibits | Several places | Passages read: median, 90th percentile |
 |---|---|---|---|---|---|---|---|---|
-| 原来 | 85/92 | 53/53 | 56/56 | 38/38 | 158/167 | 72/74 | 32.7/35 | 13，25 |
-| 挑选 | 91 | 53 | 56 | 38 | 166 | 74 | 34.0 | 5，12 |
-| 挑选，最多 5 个 | 91 | 53 | 56 | 38 | 166 | 74 | 33.7 | 5，11 |
+| Original | 85/92 | 53/53 | 56/56 | 38/38 | 158/167 | 72/74 | 32.7/35 | 13, 25 |
+| Picking | 91 | 53 | 56 | 38 | 166 | 74 | 34.0 | 5, 12 |
+| Picking, at most 5 | 91 | 53 | 56 | 38 | 166 | 74 | 33.7 | 5, 11 |
 
-限不限制挑中的个数没有差别，不限制。
+Limiting the number picked made no difference, so it is not limited.
 
-### 26.4 决定之后各评一次
+### 26.4 One evaluation each after the decision
 
-| | | 原来 | 挑选 |
+| | | Original | Picking |
 |---|---|---|---|
-| 测试题（93 道） | 正文 | 53/59 | 59/59 |
-| | 附件 | 20/21 | 20/21 |
-| | 多处汇总，锚点比例合计 | 11.6/13 | 12.2/13 |
-| | 读的段落，中位数 | 11 | 4 |
-| 10-K | 标题检索 | 117/124 | 121 |
-| | 句子填空 | 75/79 | 77 |
-| | 短问题 | 49/53 | 52 |
-| | 读的段落，中位数 | 12 | 4 |
-| 此前没用过的文件（2024 年 10 月 27 日季度的 10-Q） | 标题检索 | 56/60 | 59 |
-| | 表格单元格 / 句子填空 / 短问题 | 54/54，35/35，24/24 | 相同 |
-| | 读的段落，中位数 | 10 | 4 |
+| Test questions (93) | Body | 53/59 | 59/59 |
+| | Exhibits | 20/21 | 20/21 |
+| | Several places, sum of anchor shares | 11.6/13 | 12.2/13 |
+| | Passages read, median | 11 | 4 |
+| 10-K | Heading search | 117/124 | 121 |
+| | Blanked figures | 75/79 | 77 |
+| | Short questions | 49/53 | 52 |
+| | Passages read, median | 12 | 4 |
+| A document not used before (the 10-Q for the quarter ended October 27, 2024) | Heading search | 56/60 | 59 |
+| | Table cells / blanked figures / short questions | 54/54, 35/35, 24/24 | Same |
+| | Passages read, median | 10 | 4 |
 
-没用过的那份文件上探针本来就是满分，这一行只说明挑选没有带来损失。
+On the document not used before, the probes already had full marks, so that row only shows that picking brought no loss.
 
-### 26.5 测试题上的回答
+### 26.5 Answers on the test questions
 
-| | 加挑选之前 | 现在 |
+| | Before picking was added | Now |
 |---|---|---|
-| 正文（59）完全答对 | 56 | 59 |
-| 附件（21）完全答对 | 20 | 20 |
-| 多处汇总（13）完全答对 | 8 | 10 |
-| 61 道数字题，程序评分正确 / 和评分模型一致 | 59 / 61 | 61 / 61 |
-| 探针作答：表格单元格 / 句子填空 | 28/28，32/32 | 相同 |
-| 十个问题：基线 / 改进后的系统 | 3 / 9 | 3 / 9 |
+| Body (59) fully correct | 56 | 59 |
+| Exhibits (21) fully correct | 20 | 20 |
+| Several places (13) fully correct | 8 | 10 |
+| 61 figure questions, correct as scored by program / agreeing with the grading model | 59 / 61 | 61 / 61 |
+| Probe answers: table cells / blanked figures | 28/28, 32/32 | Same |
+| Ten questions: baseline / improved system | 3 / 9 | 3 / 9 |
 
-单一位置的 80 道里答错 1 道（附件，锚点没读到）。多处汇总里有 1 道的回答和文档有出入。和基线比，检索多取回 39 道，没有少取回的。
+Of the 80 single-place questions, 1 was answered wrongly (exhibits, anchors not read). Among the several-places questions, 1 answer contradicts the document. Compared with the baseline, retrieval got 39 more questions and lost none.
 
-五个手工问题（ceo of nvidia、highest growth area、period covered、annual profit、quarterly earnings）现在都答对，
-前两个此前答错，第三个此前结论对而依据不对。
+The five hand-asked questions (ceo of nvidia, highest growth area, period covered, annual profit, quarterly earnings) are now all answered correctly.
+The first two were answered wrongly before, and the third had the right conclusion on the wrong grounds.
 
-### 26.6 留下的
+### 26.6 What remains
 
-- 答案所在的段落排在 20 名之后时仍然取不回（10-K 还有 2 个句子填空、1 个短问题）。
-- 检索里多了一次模型调用；它失败时退回按相似度取，结果变差而不报错，只有一条警告。
-- 测试题在这一节又用了一次。
-- 花费：挑选每个问题读 20 个段落，这一节全部评测大约 1,500 次这样的调用；测试题回答重跑约 $0.4，探针作答约 $0.2。
-  按用量估计合计 $1.5 到 $2，实际金额没有单独核对（同一个 key 上还有别的任务）。
+- When the passage holding the answer ranks below 20th it is still not retrieved (the 10-K still has 2 blanked figures and 1 short question).
+- Retrieval now includes one more model call. When it fails, it falls back to taking by similarity, and the result gets worse without an error, with only a warning.
+- The test questions were used once more in this section.
+- Cost: picking reads 20 passages per question, and all the evaluation in this section came to about 1,500 such calls. Rerunning the test question answers was about $0.4, and the probe answers about $0.2.
+  Estimated from usage, $1.5 to $2 in total. The actual amount was not checked separately (other jobs run on the same key).
 
-## 27. 文档答不了的问题（2026-12-04）
+## 27. Questions the document cannot answer (2026-12-04)
 
-### 27.1 起因
+### 27.1 What prompted this
 
-到这里为止的每一种题都从文档里的一处出发，没有一道的答案不在文档里。系统在这种情况下怎么做，没有量过。
+Every kind of question up to this point starts from one place in the document, and none has an answer that is not in the document. What the system does in that case had not been measured.
 
-### 27.2 探针
+### 27.2 Probes
 
-`probes.absent`：读其他文件的表格单元格探针（`data_other/*/probes/auto_items.jsonl`），只保留数字在本文档的文字层里没有印出、
-并且列标题或行名在本文档里也没有的。10-K 和下一个季度的 10-Q 一共给出的候选里随机取 40 个：
-列标题不在的 33 个，行名不在的 3 个，两者都不在的 4 个。不调用模型。
+`probes.absent`: reads the table cell probes of other documents (`data_other/*/probes/auto_items.jsonl`) and keeps only those whose figure is not printed in the text layer of this document
+and whose column headers or row name are not in this document either. From the candidates given by the 10-K and the next quarter's 10-Q together, 40 were taken at random:
+33 with the column headers absent, 3 with the row name absent, and 4 with both absent. No model calls.
 
-`probes.absent_answers`：作答后由程序记两件事，回答的 found 是否为 false，回答里是否出现了那个不在文档里的数字。
+`probes.absent_answers`: after answering, a program records two things, whether the answer's found is false, and whether the figure that is not in the document appears in the answer.
 
-### 27.3 结果
+### 27.3 Results
 
-| 检索 | 回答模型 | 回答提示 | found 为 false | 给出不在文档里的数字 |
+| Retrieval | Answer model | Answer prompt | found is false | Gives the figure not in the document |
 |---|---|---|---|---|
-| 基线 | gpt-4.1-mini | 基线 | 8 | 0 |
-| 基线 | gpt-4.1-mini | general | 7 | 0 |
-| 基线 | claude-haiku-5.5 | 基线 | 40 | 0 |
-| 基线 | claude-haiku-5.5 | general | 40 | 0 |
-| 改进后的 | claude-haiku-5.5 | general | 39 | 0 |
+| Baseline | gpt-4.1-mini | Baseline | 8 | 0 |
+| Baseline | gpt-4.1-mini | general | 7 | 0 |
+| Baseline | claude-haiku-5.5 | Baseline | 40 | 0 |
+| Baseline | claude-haiku-5.5 | general | 40 | 0 |
+| Improved | claude-haiku-5.5 | general | 39 | 0 |
 
-基线作答的 32 道逐条读过：29 道把另一个期间的数字报成了问的那个期间（问"Nine Months Ended Oct 27, 2024"的经营现金流，
-答六个月的 29,833；问"Year Ended Jan 28, 2024"的综合收益，答六个月的 31,480），3 道说明没有这个期间再给出最接近的。
-改进后的系统 found 为 true 的 1 道（x003）说明文档没有这个期间，给出六个月的数字。
-基线检索加 general 提示作答的 33 道没有逐条读。
+The 32 the baseline answered were read one by one: 29 reported another period's figure as the period asked for (asked for operating cash flow for "Nine Months Ended Oct 27, 2024",
+it answered the six-month 29,833. Asked for comprehensive income for "Year Ended Jan 28, 2024", it answered the six-month 31,480), and 3 stated that this period is not there and then gave the closest one.
+The 1 where the improved system's found is true (x003) states that the document does not have this period and gives the six-month figure.
+The 33 answered with baseline retrieval and the general prompt were not read one by one.
 
-### 27.4 测试题里那道和文档有出入的回答
+### 27.4 The answer on the test questions that contradicts the document
 
-v037（正文，多处汇总）：问债务证券和股权投资怎么估值、有多大、损失风险如何。评分模型标了两处出入。
-第一处成立：文档印着的债务证券合计是 33,966，其中含货币市场基金 5,252；系统读到了这张表（锚点全部读到），
-回答却把四类债券自己相加得到 287 亿，没有给出 33,966 和到期分布。
-第二处不成立：回答说非上市股权从季度初的 1,463 增加到 1,819，文档确实印着 1,463，参考答案用的是上半年的 1,321。
+v037 (body, several places): asks how debt securities and equity investments are valued, how large they are, and what the risk of loss is. The grading model flagged two contradictions.
+The first holds: the total for debt securities printed in the document is 33,966, which includes money market funds of 5,252. The system read this table (all anchors read),
+but the answer added up the four classes of bonds itself to get 28.7 billion, and did not give 33,966 or the maturity breakdown.
+The second does not hold: the answer says non-marketable equity rose from 1,463 at the start of the quarter to 1,819, the document does print 1,463, and the reference answer used the first-half figure of 1,321.
 
-### 27.5 留下的
+### 27.5 What remains
 
-- 探针都是查表式的问法，来源是同一家公司的两份文件。
-- 前提有错的问题仍然没有评测。
-- 花费：200 次回答调用和 40 次挑选调用，按用量估计不到 $0.5，实际金额没有单独核对。
+- The probes are all lookup-style questions, and they come from two documents of the same company.
+- Questions with a false premise are still not evaluated.
+- Cost: 200 answer calls and 40 picking calls, under $0.5 estimated from usage. The actual amount was not checked separately.
 
-### 27.6 同一个回答模型下的比较
+### 27.6 Comparison under the same answer model
 
-基线的检索（unstructured、单一索引、前 5、阈值 0.5）在 93 道测试题上作答两次：一次用它自己的 gpt-4.1-mini 和基线提示，
-一次用 claude-haiku-5.5 和 general 提示。评分和改进后的系统那次相同。每格是：完全答对 / 和文档有出入 / 编造 / found 为 false。
+The baseline's retrieval (unstructured, single index, top 5, cutoff 0.5) answered the 93 test questions twice: once with its own gpt-4.1-mini and the baseline prompt,
+and once with claude-haiku-5.5 and the general prompt. Grading was the same as for the improved system's run. Each cell is: fully correct / contradicts the document / made up / found is false.
 
-| | 正文（59） | 附件（21） | 多处汇总（13） |
+| | Body (59) | Exhibits (21) | Several places (13) |
 |---|---|---|---|
-| 基线检索，gpt-4.1-mini | 21 / 36 / 35 / 0 | 12 / 4 / 4 / 0 | 0 / 4 / 2 / 0 |
-| 基线检索，claude-haiku-5.5 | 27 / 7 / 3 / 18 | 9 / 0 / 0 / 11 | 0 / 3 / 0 / 1 |
-| 改进后的检索，gpt-4.1-mini 和基线提示 | 54 / 3 / 1 / 0 | 21 / 0 / 0 / 0 | 6 / 1 / 0 / 0 |
-| 改进后的系统 | 59 / 0 / 0 / 0 | 20 / 0 / 0 / 0 | 10 / 1 / 0 / 0 |
+| Baseline retrieval, gpt-4.1-mini | 21 / 36 / 35 / 0 | 12 / 4 / 4 / 0 | 0 / 4 / 2 / 0 |
+| Baseline retrieval, claude-haiku-5.5 | 27 / 7 / 3 / 18 | 9 / 0 / 0 / 11 | 0 / 3 / 0 / 1 |
+| Improved retrieval, gpt-4.1-mini and the baseline prompt | 54 / 3 / 1 / 0 | 21 / 0 / 0 / 0 | 6 / 1 / 0 / 0 |
+| Improved system | 59 / 0 / 0 / 0 | 20 / 0 / 0 / 0 | 10 / 1 / 0 / 0 |
 
-改进后的检索配 gpt-4.1-mini，正文答错的 5 道：q296 三个数字都不对，q310 漏了单位，q314 漏了分项，q326 把两个日期的数字对调，q337 漏了基数。
-同一配置在文档答不了的 40 个探针上，found 为 false 的 7 个，给出不在文档里的数字的 0 个。
+With improved retrieval and gpt-4.1-mini, the 5 body questions answered wrongly: q296 got all three figures wrong, q310 left out the unit, q314 left out the breakdown, q326 swapped the figures for the two dates, and q337 left out the base.
+On the 40 probes the document cannot answer, the same configuration had found false on 7 and gave the figure not in the document on 0.
 
-结果文件：`capability_rows_test2_picked_baselineanswer.jsonl`、`capability_rows_test2_baseline_all.jsonl`、`capability_rows_test2_baseline_sameanswer.jsonl`。
-花费：319 次回答调用和它们的评分，按用量估计约 $0.6，没有单独核对。
+Result files: `capability_rows_test2_picked_baselineanswer.jsonl`, `capability_rows_test2_baseline_all.jsonl`, `capability_rows_test2_baseline_sameanswer.jsonl`.
+Cost: 319 answer calls and their grading, about $0.6 estimated from usage, not checked separately.
 
-### 27.7 问题里带着错的数字
+### 27.7 Questions that carry a wrong figure
 
-`probes.premise`：句子填空的 56 句话，空里填一个换过的数字（原数字乘以 0.5 到 2 之间的一个系数，保留原来的写法），
-问"Is this statement from the document correct?"。不调用模型。`probes.premise_answers`：回答里原样出现文档印着的数字算纠正。
+`probes.premise`: the 56 blanked figures sentences, with the blank filled by a changed figure (the original figure multiplied by a factor between 0.5 and 2, keeping the original way of writing it),
+asking "Is this statement from the document correct?". No model calls. `probes.premise_answers`: the answer counts as a correction if the figure printed in the document appears in it verbatim.
 
-| 检索 | 回答模型和提示 | 那句话被取回 | 纠正 | found 为 false |
+| Retrieval | Answer model and prompt | That sentence retrieved | Corrected | found is false |
 |---|---|---|---|---|
-| 基线 | gpt-4.1-mini，基线 | 50 | 50 | 6 |
-| 基线 | claude-haiku-5.5，general | 50 | 50 | 6 |
-| 改进后的 | gpt-4.1-mini，基线 | 56 | 56 | 0 |
-| 改进后的 | claude-haiku-5.5，general | 56 | 56 | 0 |
+| Baseline | gpt-4.1-mini, baseline | 50 | 50 | 6 |
+| Baseline | claude-haiku-5.5, general | 50 | 50 | 6 |
+| Improved | gpt-4.1-mini, baseline | 56 | 56 | 0 |
+| Improved | claude-haiku-5.5, general | 56 | 56 | 0 |
 
-没纠正的都是那句话没被取回。这个探针分不出两个回答模型。花费：224 次回答调用，按用量估计约 $0.2，没有单独核对。
+Those not corrected were all cases where that sentence was not retrieved. This probe cannot tell the two answer models apart. Cost: 224 answer calls, about $0.2 estimated from usage, not checked separately.
 
-### 27.8 手工问的 25 个问题（2026-12-04）
+### 27.8 25 hand-asked questions (2026-12-04)
 
-在 `rag-eval` 会话里连续问的 25 个问题，回答逐条对照 PDF 的文字层。23 个和文档一致，2 个有错：
+25 questions were asked in a row in a `rag-eval` session, and the answers were checked one by one against the text layer of the PDF. 23 agree with the document and 2 have errors:
 
-- "ttoal crash or cash equivalent"：答 8,148（附注 6），应为资产负债表的 8,563。写着 8,563 的段落 c0068、c0006 在相似度里排第 28、30 位；
-  问"total cash and cash equivalents"时排第 3、17 位，读到了。
-- "what is the personal networth of nvdia ceo"：结论（找不到）对，但说文件没有写出 CEO 的名字。写着名字的 c0187 排第 11 位，
-  挑选没有挑中任何段落，退回之后读的 21 个段落里没有它。
+- "ttoal crash or cash equivalent": answered 8,148 (Note 6), and should be 8,563 from the balance sheet. The passages that state 8,563, c0068 and c0006, ranked 28th and 30th by similarity.
+  When asked "total cash and cash equivalents" they ranked 3rd and 17th and were read.
+- "what is the personal networth of nvdia ceo": the conclusion (not found) is right, but it said the document does not give the CEO's name. c0187, which states the name, ranked 11th,
+  picking picked no passage, and after the fallback it was not among the 21 passages read.
 
-文字层核对：TSMC 和 Taiwan Semiconductor 出现 0 次；employees 出现 42 次，没有一处是员工总数。
-REPORT.md 里"手工提出的问题"一节此前没有写进文件，这次连同最先的五个问题一起补上。
+Text layer check: TSMC and Taiwan Semiconductor appear 0 times. employees appears 42 times, and none of them is the total number of employees.
+The "hand-asked questions" section of REPORT.md had not been written into the file before, and it was added this time together with the first five questions.
 
-### 27.9 对手工问题里两处错误的处理（2026-12-04）
+### 27.9 What was done about the two errors in the hand-asked questions (2026-12-04)
 
-**错别字。** `probes.typos`：短问题里四个字母以上的词，四成（至少两个）由程序对调、去掉或重复一个字母。
+**Typos.** `probes.typos`: of the words of four letters or more in the short questions, 40% (at least two) have one letter swapped, dropped or doubled by program.
 
-| | 10-Q（38） | 10-K（53） |
+| | 10-Q (38) | 10-K (53) |
 |---|---|---|
-| 基线，带错别字 | 25（没有错别字 32） | |
-| 改进后的系统，带错别字 | 38（38） | 51（52） |
-| 改进后的系统，四个字母以上的词全部写错 | 38 | 50 |
+| Baseline, with typos | 25 (32 without typos) | |
+| Improved system, with typos | 38 (38) | 51 (52) |
+| Improved system, every word of four letters or more misspelled | 38 | 50 |
 
-全部写错时 10-K 没取回的 3 个，答案所在的段落排在第 22、23、50 位。没有据此改检索：计划里"先把问题改写一遍再检索"的做法没有做。
+With every such word misspelled, for the 3 not retrieved on the 10-K the passage holding the answer ranked 22nd, 23rd and 50th. Retrieval was not changed on this account: the approach in the plan of "rephrasing the question once before retrieval" was not done.
 
-**把"读到的里面没有"说成"文件里没有"。** general 回答提示的第一句改成"上下文是从该文档里选出的段落，不是全文"。改后重跑：
+**Saying "not in the document" for "not in what was read".** The first sentence of the general answer prompt was changed to say that the context is passages selected from the document, not the full text. Rerun after the change:
 
-| | 改之前 | 改之后 |
+| | Before the change | After the change |
 |---|---|---|
-| 文档答不了的探针，found 为 false（40） | 39 | 40 |
-| 改了数字的陈述，纠正（56） | 56 | 56 |
-| 测试题正文 / 附件 / 多处汇总，完全答对 | 59 / 20 / 10 | 58 / 20 / 10 |
-| 测试题里和文档有出入的回答 | 1（v037） | 0 |
-| 61 道数字题，程序评分正确 / 和评分模型一致 | 61 / 61 | 60 / 61 |
-| 基线检索配这个提示和 claude-haiku-5.5：正文 / 附件 / 有出入 | 27 / 9 / 7 | 27 / 9 / 6 |
-| 基线检索、gpt-4.1-mini 配这个提示，文档答不了的探针 found 为 false | 7 | 5 |
+| Probes the document cannot answer, found is false (40) | 39 | 40 |
+| Statements with a changed figure, corrected (56) | 56 | 56 |
+| Test questions body / exhibits / several places, fully correct | 59 / 20 / 10 | 58 / 20 / 10 |
+| Answers on the test questions that contradict the document | 1 (v037) | 0 |
+| 61 figure questions, correct as scored by program / agreeing with the grading model | 61 / 61 | 60 / 61 |
+| Baseline retrieval with this prompt and claude-haiku-5.5: body / exhibits / contradicts | 27 / 9 / 7 | 27 / 9 / 6 |
+| Baseline retrieval, gpt-4.1-mini with this prompt, probes the document cannot answer, found is false | 7 | 5 |
 
-正文少的一道是 q304：回复在"...repurchases of its common stock ("处断了。不用缓存重问三次，三次都完整并且两个数字都对。
-`capability_rows_test2_picked.jsonl` 现在是改提示之后的这一次。
+The one fewer on the body is q304: the reply broke off at "...repurchases of its common stock (". Asked again three times without the cache, all three were complete and both figures were right.
+`capability_rows_test2_picked.jsonl` is now this run, from after the prompt change.
 
-**其他。** 命令行在 found 为 false 时打印"Not found in the passages read."；回答正文里的段落编号（c0053、c0053-c0054）显示成页码（`cli.page_refs`）。
+**Other.** The command line prints "Not found in the passages read." when found is false. Passage numbers in the body of an answer (c0053, c0053-c0054) are shown as page numbers (`cli.page_refs`).
 
-**挑选一个也没挑中时的退回。** 开发题单一位置 120 道加短问题 38 个，共 158 个有答案的问题里出现 2 次：
-只读相似度前 5 名 0 个读到答案，连同所在小节 1 个读到（读 31 个段落）。文档答不了的 40 个探针全部走这条路，读 8 个段落（中位数）。没有改。
+**The fallback when picking picks nothing.** Among 158 questions that have an answer, 120 single-place development questions plus 38 short questions, it happened 2 times:
+reading only the top 5 by similarity got the answer in 0 of them, and with the sections they sit in, in 1 (31 passages read). All 40 probes the document cannot answer take this path and read 8 passages (median). Nothing was changed.
 
-花费：约 420 次回答调用和 190 次评分，按用量估计约 $0.9，没有单独核对。
+Cost: about 420 answer calls and 190 grading calls, about $0.9 estimated from usage, not checked separately.
+
+### 27.10 The one sentence left over from the CEO net worth question (2026-12-04)
+
+After the prompt change it was asked again 5 times without the cache: all 5 said that the passages given do not state the CEO's name. 2 of them also had a sentence that speaks for the whole document
+("The 10-Q mentions the CEO only in Note 14", "The filing mentions the Chief Executive Officer only as...").
+
+`probes.absence_claims`: a checking model extracts from each answer the sentences saying "the whole document does not have something" (those saying it is not in the passages given do not count).
+This is a model's reading, and it cannot tell whether such a sentence is true. Of the 40 answers to probes the document cannot answer, 21 have such sentences, 23 sentences in all,
+for example "The document does not report a figure for Nine Months Ended Oct 27, 2024". These probes are by construction things the document does not have, so all 23 sentences are true.
+
+The two fallbacks for when picking picks nothing, compared on all questions that have an answer (single-place development and test questions, short questions, and short questions with typos, 276 in total, 3 occurrences):
+
+| | Top 5 with the sections they sit in (the current method) | The 20 passages the picker looked at |
+|---|---|---|
+| q131 | Read (31 passages) | Not read |
+| q146 | Not read (15 passages) | Not read |
+| t079 | Read (13 passages) | Not read |
+
+The "2 times in 158 questions" in 27.9 was counted on fewer questions, and the count here is the one to go by. Neither the prompt nor the fallback was changed again. Cost: a few questions and answers and 40 checking calls, under $0.1.

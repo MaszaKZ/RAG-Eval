@@ -1,449 +1,590 @@
-# PDF 语义检索 RAG：实现、改进和评测
+# Semantic search over a PDF: the system, its improvement and its evaluation
 
-课程作业 4.1。文档是 NVIDIA 截至 2024 年 7 月 28 日那个季度（2025 财年第二季度）的 10-Q，共 80 页：
-前 42 页是财务报表、附注和管理层讨论，后 38 页是附件，主要是两份股权计划的全文。
+Course assignment 4.1. The document is NVIDIA's 10-Q for the quarter ended July 28, 2024 (the second quarter of
+fiscal 2025), 80 pages long. The first 42 pages are financial statements, notes and management's discussion; the
+last 38 are exhibits, mostly the full text of two equity plans.
 
-本报告先说明按作业规定实现的系统，再说明它的问题、改进后的系统、评测方法和结果。
-逐步的实验记录在 [RESULTS.md](RESULTS.md)。
+The report describes the system built to the assignment's specification, what is wrong with it, the improved
+system, how both were evaluated and what the evaluation found. The step-by-step record of experiments is in
+[RESULTS.md](RESULTS.md).
 
-**结论。** 在 80 道测试题上，改进后的系统能取回答案所在段落的有 79 道，按作业规定实现的基线是 40 道；
-回答完全正确的是 78 道。提升来自三处：检索之前的环节（表格怎么解析，段落怎么分块，让每个段落带上它在文档里的位置），
-让段落里的每一小段都能被单独找到，以及让一个小模型从最相似的 20 个段落里挑出写着答案的那几个。
-两个系统的回答模型不同，把检索和回答模型交叉配对之后，答对多少由检索决定（换检索多 42 道，换回答模型多 3 道），回答模型决定的是答不出时怎么错：文档里没有答案的 40 个问题，基线有 29 个拿另一个期间的数字来答。
-把整份文档直接交给模型仍然比任何检索方案都准，对这份 80 页的文件，检索省的是每次提问的费用。
+**Summary.** On 80 test questions, the improved system retrieves the passage holding the answer for 79; the
+baseline built to the assignment's specification retrieves it for 40. The improved system answers 78 of the 80
+fully correctly. The gain comes from three places: the steps before retrieval (how tables are parsed, how text is
+split, and a line on every passage saying where in the document it sits), letting each paragraph inside a passage
+be found on its own, and having a small model pick, from the 20 most similar passages, the ones that state the
+answer. The two systems use different answer models, so retrieval and answer model were also crossed with each
+other. Retrieval decides how many answers are right: changing it adds 42 correct answers, changing the answer
+model adds 3. The answer model decides how the system fails: on 40 questions the document cannot answer, the
+baseline gives another period's figure for 29. Handing the whole document to the model is still more accurate
+than any retrieval scheme tried here; for an 80-page file, what retrieval saves is the cost of each question.
 
-## 按作业规定的实现
+## The system as specified
 
-| 作业要求 | 实现 |
+| The assignment asks for | What was built |
 |---|---|
-| 下载指定 PDF | `data/source.pdf` |
-| 用 unstructured 逐页解析 | `partition_pdf`，每个元素带页码 |
-| 用 tiktoken 切成 300–500 token | `cl100k_base`，按段落合并到 300–500 token |
-| 用 text-embedding-3-small 做 embedding | 是，经 OpenRouter 调用 |
-| 存进 Chroma，字段含 text、embedding、n_tokens | 是，距离用余弦 |
-| 取 top-K，过滤相似度低于 0.5–0.7 的段落 | K = 5，阈值 0.5 |
-| LLM 根据检索结果作答 | gpt-4.1-mini，回答附带所用段落的编号 |
-| 试 10 个问题 | 见"十个问题"一节 |
+| Download the given PDF | `data/source.pdf` |
+| Parse it page by page with unstructured | `partition_pdf`, each element with its page number |
+| Split into 300–500 tokens with tiktoken | `cl100k_base`, paragraphs merged up to 300–500 tokens |
+| Embed with text-embedding-3-small | Yes, called through OpenRouter |
+| Store in Chroma with text, embedding and n_tokens | Yes, with cosine distance |
+| Take the top K and drop passages below a similarity of 0.5–0.7 | K = 5, cutoff 0.5 |
+| Have an LLM answer from what was retrieved | gpt-4.1-mini; the answer lists the passages it used |
+| Try 10 questions | See "Ten questions" |
 
-这个版本在下文称为**基线**。它的代码和结果都保留着，改进后的系统处处和它比较。
+This version is called the **baseline** below. Its code and results are kept, and the improved system is compared
+with it throughout.
 
-## 基线的问题
+## What is wrong with the baseline
 
-三个问题都可以不靠任何测试题、直接从文档和系统的中间产物里看出来（`scripts/checks.py`）。
+All three problems can be seen without a single test question, by looking at the document and at what the
+system produces along the way (`scripts/checks.py`).
 
-**表格被拆散了。** 这份文件的数字大多在表格里。unstructured 的默认解析把每个单元格当作单独一行文字输出，
-行名和它的数字、数字和它所属的列因此分开。PDF 的文字层里能明确识别的表格行有 235 行，
-解析之后行名和各列数字仍然连在一起的只有 57 行。
+**Tables are taken apart.** Most of this filing's figures are in tables. The default unstructured parse emits
+each cell as a line of its own, so a row's label is separated from its figures and a figure from its column. The
+PDF's text layer has 235 table rows that can be identified with certainty; after parsing, only 57 still have the
+label and all its figures together.
 
-**固定的相似度阈值量的主要是问题的长短。** 拿文档里每个标题的原文去检索，排序是对的：93 个标题里，
-绝大多数的本节内容排在前 5。但加上 0.5 的阈值之后，本节内容还留在结果里的只有 64 个；阈值取 0.7 时只剩约一成。
-原因是短查询和任何段落的余弦相似度都低，包括和它自己那一段：三个词以内的标题和本节的相似度中位数是 0.44，长标题是 0.65。
-一个固定的数值分不清"不相关"和"问得短"。
+**A fixed similarity cutoff mostly measures how long the question is.** Searching with each of the document's
+own headings ranks things correctly: for nearly all of the 93 headings, the heading's own section is in the top
+5. With the 0.5 cutoff applied, the section survives for only 64 of them, and at 0.7 for about one in ten. A
+short query has a low cosine similarity to every passage, its own included: headings of three words or fewer
+have a median similarity of 0.44 to their own section, long headings 0.65. One fixed number cannot tell
+"unrelated" from "asked briefly".
 
-**段落不知道自己属于哪一部分。** 附件里的两份计划各有二十多页，条款里很少重复计划的名字：87 个附件段落里只有 18 个提到。
-而读者提问时会说"2007 年股权激励计划里……"。检索于是被计划名拉到标题页和附件目录，真正回答问题的条款排在后面。
+**A passage does not know which part of the document it belongs to.** Each of the two plans in the exhibits runs
+to more than twenty pages, and their clauses rarely repeat the plan's name: only 18 of the 87 exhibit passages
+mention it. A reader, though, asks "under the 2007 Equity Incentive Plan, ...". The plan's name pulls retrieval
+to the title page and the exhibit index, and the clause that answers the question ranks below them.
 
-## 改进后的系统
+## The improved system
 
-每一项改动对应上面的一个问题，或者由它引出的后果。
+Each change answers one of the problems above, or something that followed from fixing it.
 
-| 环节 | 做法 | 原因 |
+| Step | What it does | Why |
 |---|---|---|
-| 解析 | 仍用 unstructured，取它给每个元素标的类型（标题、表格、页眉页脚）；表格单元格的文字取自 PDF 的文字层 | 表格行保持完整；文字层的数字比 OCR 准 |
-| 表头 | 表格里第一行金额之上的各行算作列标题；一个块里只要有某张表的行，就带上那张表的列标题 | 数字离开列标题就分不清属于哪个期间 |
-| 分块 | 300–500 token 按文档自己的文字计算；过小的块并入相邻的块；块不以标题结尾，标题跟着它下面的文字进下一块 | 作业的要求；标题留在上一块的末尾，搜这个标题找到的就是一个没有它的内容的块 |
-| 位置标签 | 每个段落前加一行：文档名，加上它所属的各级标题。段落跨过几个标题，就把这几处都列出 | 让"哪份计划""哪条附注"这样的词能匹配到正文 |
-| 标题层级 | unstructured 只给出哪些是标题，不给层级；层级取自 PDF 里标题的字号 | 没有层级就不知道一个条款属于哪份计划 |
-| 双重索引 | 每个段落索引两次，一次是原文，一次带位置标签；检索时取较高的分数 | 段落既可以凭内容被找到，也可以凭位置被找到。只索引带标签的版本，简短的表格行查找会输给标题里恰好有那个词的段落 |
-| 段内检索单元 | 段落里的每个自然段、每张表在本段内的各行（连同列标题）各自再建一个向量，标题和它后面的那一段算在一起；段落的得分取它自己和各单元里最高的；读的仍是整个段落 | 一个向量要代表 300–500 token，夹在别的内容里的一句话在其中几乎不起作用 |
-| 挑选 | 相似度最高的 20 个段落交给一个小模型，由它指出哪些段落写着问题要的内容；它挑中的段落代替"相似度前 5 名"。它一个也没挑中时，退回按相似度取前 5 名 | 同一件事在文件里写好几处，相似度分不出"写着答案"和"提到这个话题"，写着答案的那一处常排在第 6 到第 10 位 |
-| 阈值 | 退回按相似度取时，保留分数不低于本次检索最高分一定比例的段落；比例用文档自己的标题校准，这份文件是 0.84 | 相对值不随问题长短变化 |
-| 读取范围 | 选中一个段落，就把同一标题下的其余段落一起读，最多 40 段 | 段落要放在它所在的小节里才读得懂；需要整节内容的问题也因此读得到整节 |
-| 查询翻译 | 问题用了文档里没有的文字系统时，先译成文档的语言再检索 | 跨语言的相似度整体偏低 |
-| 回答提示 | 说明上下文是从文档里选出的段落而不是全文，再讲一条原则：读者会拿这个回答代替读原文，所以不能让他对文档产生上下文不支持的认识 | 不针对任何一类问题写专门的句子 |
+| Parsing | Still unstructured, using the type it gives each element (heading, table, page header or footer). The text of table cells is taken from the PDF's text layer | Table rows stay whole, and the text layer's figures are more accurate than OCR |
+| Column headers | The rows above a table's first row of amounts are its column headers. A passage that holds any row of a table also carries that table's headers | A figure away from its column header does not say which period it belongs to |
+| Splitting | 300–500 tokens, counted on the document's own text. A piece that is too small joins its neighbour. A passage does not end on a heading; the heading goes with the text under it into the next passage | The assignment's size rule. A heading left at the end of the previous passage means a search for that heading finds a passage without its content |
+| Context line | A line in front of every passage: the document's name and the headings the passage falls under. A passage that crosses several headings lists them all | Words like "which plan" or "which note" can then match the body text |
+| Heading levels | unstructured says which elements are headings but not their level. The level is taken from the heading's font size in the PDF | Without levels there is no telling which plan a clause belongs to |
+| Two indexes | Every passage is indexed twice, once as written and once with its context line, and scored by the higher of the two | A passage can be found by its content or by its place. With only the labelled version, a short table look-up loses to a passage that happens to have the word in its heading |
+| Search units | Each paragraph in a passage, and each table's rows within it (with their column headers), gets a vector of its own. A heading counts with the paragraph after it. The passage scores the highest of its own vectors and its units'. What is read is still the whole passage | One vector has to stand for 300–500 tokens, and a sentence surrounded by other material hardly registers in it |
+| Picking | The 20 most similar passages go to a small model, which says which of them state what the question asks for. Its picks replace the top 5 by similarity. If it picks none, the top 5 by similarity are used | A filing says the same thing in several places, and similarity cannot tell "states the answer" from "mentions the subject". The passage that states it is often ranked sixth to tenth |
+| Cutoff | When falling back to similarity, a passage is kept if it scores at least a set fraction of that search's best score. The fraction is calibrated on the document's own headings and is 0.84 for this file | A relative value does not move with the length of the question |
+| Reading range | When a passage is selected, the other passages under the same heading are read with it, up to 40 | A passage makes sense within its section, and a question that needs a whole section gets one |
+| Query translation | A question written in a script the document does not use is translated into the document's language before searching | Similarity across languages is low overall |
+| Answer prompt | States that the context is passages selected from the document, not all of it, and then one principle: the reader will rely on the answer instead of reading the original, so the answer must not leave them believing anything about the document that the context does not support | No sentence written for any one kind of question |
 
-embedding 仍是作业规定的 text-embedding-3-small。回答模型用 claude-haiku-5.5，挑选用 gemini-3.8-flash。
-每个问题两次模型调用：挑选读 20 个段落，回答读挑中的段落和它们所在的小节，通常 3 到 8 个（中位数 5），基线是 5 个。
+The embedding is still text-embedding-3-small, as the assignment specifies. The answer model is claude-haiku-5.5
+and the picking model is gemini-3.8-flash. Each question takes two model calls: the picker reads 20 passages, and
+the answer model reads the picked passages with their sections, usually 3 to 8 (median 5). The baseline reads 5.
 
-运行方式：`RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph`，检索器 `picked`，回答提示 `general`；`rag-eval` 命令默认就是这一套。
+To run it: `RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph`, retriever `picked`, answer prompt `general`.
+The `rag-eval` command uses this configuration by default.
 
-## 评测方法
+## How it was evaluated
 
-评测要回答三件事：用什么问题，正确答案从哪里来，用什么指标。
+An evaluation has to settle three things: which questions to ask, where the correct answers come from, and what
+to measure.
 
-**问题对着系统会出错的地方出。** 下表是这个系统上实际出现过的每一种失败，以及能看见它的工具。
-一种失败如果没有工具能看见，就先做出这个工具，再改系统。
+**The questions are aimed at where the system goes wrong.** The table lists every kind of failure this system
+actually showed and the tool that can see it. When a failure turned up that no tool could see, the tool was
+built first and the system changed afterwards.
 
-| 失败的类型 | 能看见它的工具 | 规模 | 结果（没有另外说明的，是基线 → 改进后的系统） |
+| Kind of failure | Tool that sees it | Size | Result (baseline → improved system unless stated) |
 |---|---|---|---|
-| 表格被拆散，行名和数字不在同一段 | 检查：解析结果对照 PDF 文字层里的表格行 | 235 行 | 57 → 225 行完整 |
-| | 表格单元格探针 | 53 个 | 39 → 53 |
-| 数字离开了它的列标题 | 检查：数字行所在的块里有没有列标题 | 258 行 | 无从检查 → 257 |
-| 短的问法被固定阈值滤掉 | 拿文档自己的每个标题去检索 | 92 个标题 | 改进后的索引上：固定阈值 82，相对阈值 85，加挑选 91 |
-| 段落不知道自己属于哪一部分 | 书面问题，附件部分 | 测试 21 道，开发 74 道 | 9 → 20 |
-| 一句话淹没在一个讲别的事的段落里 | 短问题探针 | 10-Q 38 个，10-K 53 个 | 10-Q：32 → 38 |
-| 问题里有错别字 | 带错别字的短问题 | 10-Q 38 个，10-K 53 个 | 10-Q：25 → 38 |
-| 标题和它下面的文字被切到两个块里 | 检查：以标题结尾的块 | 189 块 | 加这条规则之前 8 块，之后 4 块 |
-| 相似的段落挤掉了写着答案的段落 | 对已有的每道题，看答案所在的段落在相似度排序里的名次；手工提的两三个词的问题 | 开发题正文 167 道 | 排在前 5 名的 142 道，前 20 名的 162 道；加挑选之前取回 158 道，之后 166 道 |
-| 答案分散在好几处 | 需要多处汇总的书面问题 | 测试 13 道，开发 35 道 | 读到的锚点比例 0.39 和 0.30 → 0.95 和 0.93 |
-| 读到了却答错，或者编造 | 回答的评分，数字由程序复核 | 80 道，其中 61 道是数字 | 锚点读到的全部答对 |
-| 文档里没有答案，却拿相近的内容来答 | 文档答不了的探针 | 40 个 | 说明文档里没有的：8 → 40 |
-| 问题里带着一个错的数字，系统顺着它答 | 改了数字的陈述 | 56 个 | 给出文档印着的数字：50 → 56 |
+| A table is taken apart: label and figures in different passages | Check: the parse against the table rows in the PDF's text layer | 235 rows | 57 → 225 rows whole |
+| | Table-cell probes | 53 | 39 → 53 |
+| A figure is separated from its column header | Check: does the passage holding a row of figures have the column headers | 258 rows | cannot be checked → 257 |
+| A short query is removed by the fixed cutoff | Searching with each of the document's own headings | 92 headings | On the improved index: fixed cutoff 82, relative cutoff 85, with picking 91 |
+| A passage does not know which part it belongs to | Written questions on the exhibits | 21 test, 74 development | 9 → 20 |
+| A sentence is buried in a passage about something else | Short-question probes | 38 on the 10-Q, 53 on the 10-K | 10-Q: 32 → 38 |
+| The question is misspelled | Misspelled short questions | 38 on the 10-Q, 53 on the 10-K | 10-Q: 25 → 38 |
+| A heading and the text under it are split across two passages | Check: passages that end on a heading | 189 passages | 8 before the rule, 4 after |
+| Look-alike passages crowd out the one that states the answer | For every existing question, the rank of the answer's passage by similarity; hand-typed questions of two or three words | 167 development questions on the body | In the top 5 for 142, in the top 20 for 162; retrieved for 158 before picking, 166 after |
+| The answer is spread over several places | Written questions that need several places | 13 test, 35 development | Share of anchors read: 0.39 and 0.30 → 0.95 and 0.93 |
+| The passage was read but the answer is wrong or invented | Graded answers, with figures rechecked by program | 80, of which 61 are figures | Every question whose anchors were read is answered correctly |
+| The document has no answer and something close is given instead | No-answer probes | 40 | Says the document does not state it: 8 → 40 |
+| The question carries a wrong figure and the system goes along with it | Statements with a changed figure | 56 | Gives the figure the document prints: 50 → 56 |
 
-**正确答案就是文档自己印着的文字。** 问题从 PDF 里的一个位置出发：探针的答案是那个单元格或那句话里的数字，
-书面问题的答案带着几个从页面上原样抄下的短语或数字。程序确认这些文字确实印在那一页上，所以不需要手写答案，
-也不拿另一个系统的输出当标准。文档答不了的问题反过来，由程序确认它问的东西没有印在文档里。
-书面问题另有一段参考答案，只用于回答的评分。
+**The correct answer is the text the document itself prints.** A question starts from a place in the PDF. A
+probe's answer is the figure in that cell or that sentence. A written question's answer comes with a few phrases
+or figures copied exactly from the page. A program confirms that this text is printed on that page, so no answer
+has to be written by hand, and no other system's output is taken as the standard. The no-answer probes work the
+other way round: the program confirms that what they ask for is not printed in the document. Written questions
+also have a reference answer in prose, used only for grading answers.
 
-**指标分三层。** 检索：系统读到的段落里有没有答案的原文，由程序判定。回答：是否完全正确，由评分模型判定并给出区间，
-答案是数字的由程序再核一遍。代价：每次提问读多少个段落。
+**There are three measures.** Retrieval: is the answer's own text in the passages the system read, decided by
+program. Answers: is the answer fully correct, decided by a grading model and reported with an interval, with
+figure answers checked again by program. Cost: how many passages are read per question.
 
-工具有三种，按可靠程度从高到低排列。
+Three kinds of tool were used. They are listed from most to least reliable.
 
-**一、不用题目的检查。** 把系统的每个中间产物和它应当符合的东西直接对照：解析结果对照 PDF 的文字层，
-分块对照要求的大小，小节划分对照它应当覆盖的全部段落，检索对照文档自己的标题。不涉及任何模型的判断。
+**1. Checks that need no questions.** Each thing the system produces is compared directly with what it should
+match: the parse with the PDF's text layer, the passages with the required size, the outline with every passage
+it should cover, retrieval with the document's own headings. No model's judgment is involved.
 
-**二、程序生成的探针。** 文档自己就包含成对的"问法"和"答案"，程序可以把它们取出来（`rag_eval/probes.py`）：
+**2. Probes made by a program.** The document already contains pairs of "a way of asking" and "the answer", and
+a program can take them out (`rag_eval/probes.py`):
 
-- 表格单元格：问题由表格的名称、行名和列标题组成，单元格里的数字是答案。表格的名称取页面上紧接在表格之前的标题或引出它的那句话。
-  只保留两种独立的表格读取方式结果一致、且行名在全文只对应一行的单元格。
-- 句子填空：取一句含有数字的话，把数字挖掉，问缺的是什么。句子只取自正文的文字块；
-  按栏排版的文字块是表格，从左到右读下来像一句塞满数字的长句，按版面上的间隔识别出来之后不用。
-- 短问题：句子填空的问题里带着原句的大部分文字，所以原句不管夹在多长的段落里都找得到，而人提问只用自己的几个词。
-  对同一批句子和数字，让模型写一个不超过 15 个词的问题；程序只保留问题里不含答案、
-  并且另一次只看这句话的调用能答出这个数字的那些。位置、答案和评分仍然由程序决定。
-- 带错别字的短问题：短问题里四个字母以上的词，由程序把其中四成（至少两个）的字母对调、去掉或重复一个，数字不动。
-- 文档答不了的问题：上面几种都从文档里的一处出发，看不出答案不在文档里时系统会怎么做。
-  取另一份文件的表格单元格探针，程序只保留这样的：它的数字在本文档里没有印出，并且它的列标题或行名在本文档里也没有。
-  和它最像的段落，是同一张表在另一个期间的那一版。评分看回答是否说明文档里没有，以及是否给出了那个不在文档里的数字。
-- 改了数字的陈述：取句子填空的那句话，把数字换成另一个，问这句话对不对。回答里给出文档印着的那个数字才算对。
+- Table cells. The question is made of the table's name, the row label and the column header, and the figure in
+  the cell is the answer. The table's name is the heading, or the sentence introducing the table, printed just
+  above it. A cell is kept only if two independent ways of reading the table agree on it and its row label names
+  one row in the whole document.
+- Blanked figures. A sentence containing a figure has the figure removed, and the question asks what is missing.
+  Sentences are taken only from blocks of running text. A block set in columns is a table, which reads from left
+  to right like one long sentence full of figures; these are recognised by the gaps in the layout and left out.
+- Short questions. A blanked-figure question carries most of its sentence, so the sentence is found however long
+  the passage around it, whereas a person asks in a few words of their own. For the same sentences and figures, a
+  model writes a question of at most 15 words. The program keeps it only if the question does not contain the
+  answer and a second call, shown the sentence alone, can answer it with the figure. The place, the answer and
+  the scoring remain the program's.
+- Misspelled short questions. In each short question, the program misspells about four in ten of the words of
+  four letters or more (at least two), by swapping, dropping or doubling a letter. Figures are left alone.
+- Questions the document cannot answer. All of the above start from a place in the document, so none shows what
+  the system does when the answer is not there. The program takes table-cell probes made from another filing and
+  keeps those whose figure is not printed in this document and whose column header or row label is not in it
+  either. The passages most like such a question are the same table for a different period. Scoring looks at
+  whether the answer says the document does not state it, and whether it gives the figure that is not in the
+  document.
+- Statements with a changed figure. The sentence from a blanked-figure probe is given a different figure, and the
+  question asks whether the statement is correct. The answer passes only if it gives the figure the document
+  prints.
 
-前四种探针的检索评分是系统读到的段落里有没有行名和数字，回答的评分是有没有原样给出那个数字，都由程序完成。
-这些探针可以对任何 PDF 自动生成，但问的都是一个写明的数字。短问题没有核对全文里是否另有一处也能回答它，
-所以它的失分里有一部分是问题本身不够明确，适合用来在同一批问题上比较两个系统。
+For the first four kinds, retrieval is scored by whether the row label and the figure are in the passages the
+system read, and an answer by whether it gives that figure exactly as printed, both by program. These probes can
+be generated for any PDF, but each asks for one stated figure. A short question is not checked against the rest
+of the document for a second place that could answer it, so some of its misses are unclear questions; it is
+suited to comparing two systems on the same questions.
 
-**三、按位置抽样的书面问题。** 在 PDF 的文字上随机抽位置，正文和附件分开抽。出题者看着该页的图片，
-写下读者会带到这个位置来的问题，不预设题型；同时给出参考答案，以及几个从页面上原样抄下的短语或数字，称为锚点。
-另有一类问题抽的是连续三页，要求答案必须从这几页的多处汇总。出题和复核由编码会话的子代理完成，
-它们看不到系统的解析结果、提示词和已有的题目；复核者对照页面和全文，设法证明每道题有错，被否决的题不用。
+**3. Written questions sampled by place.** Positions are drawn at random over the PDF's text, separately for the
+body and the exhibits. A writer looks at an image of the page and writes the question a reader would bring to
+that place, with no question type prescribed, together with a reference answer and a few phrases or figures
+copied exactly from the page, called anchors. A second kind of question is drawn over three consecutive pages
+and must need several places on them to answer. Writing and review were done by sub-agents of the coding
+session, which could not see the system's parse, its prompts or the existing questions. A reviewer compared each
+question with the page and the full text and tried to show it was wrong; rejected questions were not used.
 
-- 检索由程序评分：系统读到的段落里是否包含全部锚点。
-- 回答由评分模型对照参考要点判定。答案是数字的问题另由程序复核：另一组子代理列出每道题的答案必须包含的数字，
-  程序确认这些数字印在该页上，再检查回答里是否原样出现。
+- Retrieval is scored by program: do the passages the system read contain every anchor.
+- Answers are graded by a model against the points of the reference answer. Questions whose answer is a figure
+  are checked again by program: another set of sub-agents lists the figures each answer must contain, the
+  program confirms they are printed on the page, and then checks that they appear in the answer exactly.
 
-书面问题共 409 道。其中 316 道用于开发：系统的问题是在这些题上发现和修正的。
-其余 93 道是测试题，在系统的代码固定之后才抽样、出题。下面的主要结果都来自这 93 道。
-这批题后来不止用了一次：系统固定之后又加了三项改动（段内检索单元、块不以标题结尾、挑选），每加一项都在这批题上重新评分。
-三项改动的起因都是手工提出的问题答错了，不是这批题的得分；最后一项另在一份此前没有用过的文件上核对过。
+There are 409 written questions. 316 were used for development: the system's problems were found and fixed on
+them. The other 93 are test questions, sampled and written only after the system's code was fixed, and the main
+results below come from them. They were later used more than once. After the system was fixed, three more
+changes were made (search units, passages not ending on a heading, picking), and the test questions were scored
+again after each. All three changes were prompted by hand-typed questions that were answered wrongly, not by
+scores on these questions, and the last was also checked on a filing that had not been used before.
 
-## 结果
+## Results
 
-### 检索
+### Retrieval
 
-测试题，程序评分。前两列是全部锚点都读到的题数，后两列是读到的锚点所占比例的平均值。
+Test questions, scored by program. The first two columns count questions for which every anchor was read; the
+next two give the average share of anchors read.
 
-| | 正文（59） | 附件（21） | 正文，多处汇总（8） | 附件，多处汇总（5） | 每次读的段落数 |
+| | Body (59) | Exhibits (21) | Body, several places (8) | Exhibits, several places (5) | Passages read per question |
 |---|---|---|---|---|---|
-| 基线 | 31 | 9 | 0.39 | 0.30 | 5 |
-| 改进后的系统 | 59 | 20 | 0.95 | 0.93 | 3–8 |
-| 同上，去掉挑选 | 53 | 20 | 0.88 | 0.93 | 11–20 |
-| 再去掉位置标签、双重索引和段内单元 | 48 | 11 | 0.86 | 0.38 | 18–29 |
+| Baseline | 31 | 9 | 0.39 | 0.30 | 5 |
+| Improved system | 59 | 20 | 0.95 | 0.93 | 3–8 |
+| The same without picking | 53 | 20 | 0.88 | 0.93 | 11–20 |
+| Also without context lines, two indexes and search units | 48 | 11 | 0.86 | 0.38 | 18–29 |
 
-80 道单一位置的问题上，改进后的系统比基线多取回 39 道，没有少取回的。
-去掉挑选，正文少 6 道：这 6 道的答案所在的段落都在相似度的前 20 名里，但不在前 5 名，也不在前 5 名所在的小节里。
-读的段落也从 11 到 20 个降到 3 到 8 个，因为挑中的通常只有一两个段落。
-再去掉位置标签，附件部分回落到和基线相近的水平（11 对 9），读的段落更多。
+On the 80 single-place questions the improved system retrieves 39 that the baseline misses and misses none that
+the baseline retrieves. Without picking, six body questions are lost: for each of them the answer's passage is
+among the 20 most similar, but not among the top 5 or in the sections around the top 5. Picking also cuts the
+passages read from 11–20 to 3–8, because usually only one or two passages are picked. Taking the context lines
+away as well drops the exhibits back to about the baseline's level (11 against 9), while more passages are read.
 
-段内检索单元和"块不以标题结尾"在这批题上看不出效果（加入前后是正文 55 和 53，附件都是 20，差别来自分块位置的移动）；
-它们的作用见下面的探针和检查。
+Search units and the rule that a passage does not end on a heading show no effect on these questions (body 55
+before and 53 after, exhibits 20 both times; the difference comes from passage boundaries moving). Their effect
+shows in the probes and checks below.
 
-### 回答
+### Answers
 
-改进后的系统在测试题上的回答：
+The improved system's answers to the test questions:
 
-| | 完全答对 | 95% 区间 |
+| | Fully correct | 95% interval |
 |---|---|---|
-| 正文（59） | 58 | 91%–100% |
-| 附件（21） | 20 | 77%–99% |
-| 多处汇总（13） | 10 | 题数太少 |
+| Body (59) | 58 | 91%–100% |
+| Exhibits (21) | 20 | 77%–99% |
+| Several places (13) | 10 | too few to say |
 
-单一位置的 80 道题里答对 78 道。答错的两道：一道是锚点没有读到，回答了问题的一部分并说明其余的没有找到；
-一道是模型的回复在半句话处断了，只答了问题的前一半，同一个问题另外重问三次，三次都完整而且正确。
-没有一道编造数字，也没有一道和文档有出入。
+78 of the 80 single-place questions are answered correctly. Of the two that are not, one is the question whose
+anchors were not read: the system answered part of it and said the rest was not found. In the other, the model's
+reply stopped in the middle of a sentence and covered only the first half of the question; asked three more
+times, the same question was answered completely and correctly each time. No answer invents a figure and none
+contradicts the document.
 
-两个系统的回答模型不同，所以把两种检索和两种回答模型交叉配对，在同一批题上作答。单一位置的 80 道题：
+Because the two systems use different answer models, the two retrievals were crossed with the two answer
+models on the same questions. For the 80 single-place questions:
 
-| 检索 | 回答模型和提示 | 完全答对 | 和文档有出入 | 说明找不到 |
+| Retrieval | Answer model and prompt | Fully correct | Contradicts the document | Says not found |
 |---|---|---|---|---|
-| 基线 | 基线（gpt-4.1-mini） | 33 | 40 | 0 |
-| 基线 | 改进后的（claude-haiku-5.5） | 36 | 6 | 29 |
-| 改进后的 | 基线（gpt-4.1-mini） | 75 | 3 | 0 |
-| 改进后的 | 改进后的（claude-haiku-5.5） | 78 | 0 | 0 |
+| Baseline | Baseline (gpt-4.1-mini) | 33 | 40 | 0 |
+| Baseline | Improved (claude-haiku-5.5) | 36 | 6 | 29 |
+| Improved | Baseline (gpt-4.1-mini) | 75 | 3 | 0 |
+| Improved | Improved (claude-haiku-5.5) | 78 | 0 | 0 |
 
-换检索不换回答模型，答对的多 42 道（33 到 75，36 到 78）；换回答模型不换检索，多 3 道。
-回答模型改变的主要是答不出时的做法：检索没有取回答案时，gpt-4.1-mini 从不说找不到，80 道里有 40 道给出了和文档有出入的回答；
-claude-haiku-5.5 在 29 道上说明找不到，有出入的降到 6 道。检索取回了答案，gpt-4.1-mini 也只错 5 道
-（把两个日期的数字对调，漏了单位，漏了问题的一部分）。
-多处汇总的 13 道，基线的检索配哪个回答模型都是 0 道完全答对；改进后的检索配 gpt-4.1-mini 是 6 道，配 claude-haiku-5.5 是 10 道。
+Changing the retrieval and keeping the answer model adds 42 correct answers (33 to 75, 36 to 78). Changing the
+answer model and keeping the retrieval adds 3. What the answer model changes is what happens when the answer
+cannot be given. When retrieval has not brought back the answer, gpt-4.1-mini never says so, and 40 of its 80
+answers contradict the document; claude-haiku-5.5 says "not found" for 29 and contradicts the document in 6. When
+retrieval has brought back the answer, gpt-4.1-mini gets only 5 wrong (two dates' figures swapped, a unit
+dropped, part of the question left out). On the 13 questions that need several places, the baseline's retrieval
+gives no fully correct answer with either model; the improved retrieval gives 6 with gpt-4.1-mini and 10 with
+claude-haiku-5.5.
 
-评分模型的判定可以部分地由程序核对。80 道里有 61 道的答案是数字；按"必须给出的数字是否原样出现在回答里"由程序重新评分，
-结果是 60 道正确（不对的就是回复断掉的那一道），和评分模型在这 61 道上的判定逐题一致。其余 19 道问的是规则、原因或是非，只有评分模型的判定。
+The grading model's verdicts can be checked in part by program. 61 of the 80 answers are figures. Regraded by
+program, on whether the figures the answer must contain appear in it exactly, 60 are correct (the other is the
+reply that was cut off), and the program agrees with the grading model on all 61. The remaining 19 ask about
+rules, reasons or yes-or-no matters and have only the grading model's verdict.
 
-### 程序生成的探针
+### Probes made by a program
 
-| | 表格单元格，检索（53） | 句子填空，检索（56） | 短问题，检索（38） | 带错别字的短问题（38） |
+| | Table cells, retrieval (53) | Blanked figures, retrieval (56) | Short questions, retrieval (38) | Misspelled short questions (38) |
 |---|---|---|---|---|
-| 基线 | 39 | 50 | 32 | 25 |
-| 改进后的系统 | 53 | 56 | 38 | 38 |
+| Baseline | 39 | 50 | 32 | 25 |
+| Improved system | 53 | 56 | 38 | 38 |
 
-改进后的系统对抽样的探针作答，按"原样给出该数字"评分：表格单元格 28 个全对，句子填空 32 个全对。句子填空对基线也不难，因为问题里带着原句的大部分文字。
-表格单元格上的差距来自解析：基线把表格拆散之后，行名和数字不在同一段里。
-错别字让基线从 32 个掉到 25 个，改进后的系统不受影响；把四个字母以上的词全部写错，它仍然取回 38 个。
-10-K 上是 53 个里的 51 个（没有错别字时 52 个），全部写错时 50 个。
+The improved system answered a sample of the probes, graded on giving the figure exactly as printed: all 28
+table cells and all 32 blanked figures were right. Blanked figures are not hard for the baseline either, because
+the question carries most of the sentence. The gap on table cells comes from parsing: once the baseline has
+taken a table apart, the row label and the figure are no longer in the same passage. Misspelling takes the
+baseline from 32 to 25 and leaves the improved system untouched; with every word of four letters or more
+misspelled, it still retrieves all 38. On the 10-K it retrieves 51 of 53 misspelled questions (52 without the
+misspelling), and 50 with every long word misspelled.
 
-生成程序的输出逐个对照页面核对过：53 个表格单元格探针和 56 个句子填空探针全部正确，没有需要剔除的。
-短问题由 56 个句子生成，有 38 个通过了程序的两项核对，其余多数是因为问题超过了 15 个词。
+Every probe the generator produced was checked against its page: all 53 table-cell probes and all 56
+blanked-figure probes are correct, and none had to be removed. The short questions were generated from the 56
+sentences; 38 passed the program's two checks, and most of the rest were longer than 15 words.
 
-段内检索单元和挑选的作用在 10-Q 的探针上看不出来，因为没有它们时这几项已经接近满分。同样的代码运行在 NVIDIA 的 10-K（96 页）上，
-差别才显出来。下表三行用的是同一套段落：
+The effect of search units and of picking does not show in the 10-Q's probes, because these were already close
+to full marks without them. It shows when the same code is run on NVIDIA's 10-K (96 pages). The three rows below
+use the same passages:
 
-| 10-K | 表格单元格（80） | 句子填空（79） | 短问题（53） | 标题检索（124） | 每次读的段落数 |
+| 10-K | Table cells (80) | Blanked figures (79) | Short questions (53) | Heading search (124) | Passages read per question |
 |---|---|---|---|---|---|
-| 没有段内单元，没有挑选 | 80 | 73 | 49 | 110 | 14 |
-| 有段内单元 | 80 | 75 | 49 | 117 | 12 |
-| 再加上挑选 | 80 | 77 | 52 | 121 | 4 |
+| No search units, no picking | 80 | 73 | 49 | 110 | 14 |
+| With search units | 80 | 75 | 49 | 117 | 12 |
+| With picking as well | 80 | 77 | 52 | 121 | 4 |
 
-段内单元的两种切法（按自然段，或只在标题处切开）是在 10-Q 上比较的，两者在那里分不出高下，最后按道理选了自然段：
-只在标题处切，帮不了同一个标题下的长段落。10-K 上只在标题处切的版本丢了 2 个表格单元格，句子填空没有变化。
+Two ways of cutting search units were compared on the 10-Q, by paragraph or only at headings. They could not be
+told apart there, and cutting by paragraph was chosen on principle: cutting only at headings does nothing for a
+long stretch of text under one heading. On the 10-K, the version that cuts only at headings lost 2 table cells
+and changed nothing on blanked figures.
 
-挑选这一步是在 10-Q 的开发题上决定的（正文 158 道变成 166 道，共 167 道；附件 72 道变成 74 道，共 74 道）。
-决定之后才在 10-K、测试题和一份此前没有用过的文件上各评了一次。那份文件是下一个季度的 10-Q：
-54 个表格单元格、35 个句子填空和 24 个短问题，挑选前后都全部取回，标题检索从 60 个里的 56 个变成 59 个，
-读的段落从 10 个降到 4 个。它在那里没有可以提升的余地，所以这一次核对说明的是挑选没有带来损失。
+Picking was decided on the 10-Q's development questions (body 158 to 166 of 167; exhibits 72 to 74 of 74). Only
+after that was it scored once each on the 10-K, on the test questions and on a filing that had not been used
+before, the next quarter's 10-Q. On that filing all 54 table cells, 35 blanked figures and 24 short questions
+were retrieved both before and after picking, heading search went from 56 to 59 of 60, and passages read fell
+from 10 to 4. There was no room to improve there, so what this check shows is that picking did no harm.
 
-### 文档答不了的问题
+### Questions the document cannot answer
 
-40 个探针取自另外两份文件（10-K 和下一个季度的 10-Q）的表格，问的多数是这份 10-Q 没有的期间，
-例如"截至 2024 年 10 月 27 日的九个月"或"截至 2024 年 1 月 28 日的年度"。
-没有一个系统给出过那个不在文档里的数字，差别在于是否拿别的期间来顶替：
+The 40 probes come from tables in two other filings (the 10-K and the next quarter's 10-Q). Most ask for a
+period this 10-Q does not have, such as "Nine Months Ended Oct 27, 2024" or "Year Ended Jan 28, 2024". No
+system ever gave the figure that is not in the document. They differ in whether they put another period in its
+place:
 
-| 检索 | 回答模型 | 回答提示 | 说明文档里没有（40） |
+| Retrieval | Answer model | Answer prompt | Says the document does not state it (40) |
 |---|---|---|---|
-| 基线 | gpt-4.1-mini | 基线 | 8 |
-| 基线 | gpt-4.1-mini | 改进后的 | 5 |
-| 基线 | claude-haiku-5.5 | 基线 | 40 |
-| 基线 | claude-haiku-5.5 | 改进后的 | 40 |
-| 改进后的 | gpt-4.1-mini | 基线 | 7 |
-| 改进后的 | claude-haiku-5.5 | 改进后的 | 40 |
+| Baseline | gpt-4.1-mini | Baseline | 8 |
+| Baseline | gpt-4.1-mini | Improved | 5 |
+| Baseline | claude-haiku-5.5 | Baseline | 40 |
+| Baseline | claude-haiku-5.5 | Improved | 40 |
+| Improved | gpt-4.1-mini | Baseline | 7 |
+| Improved | claude-haiku-5.5 | Improved | 40 |
 
-基线作答的 32 道里，有 29 道把另一个期间的数字当成问的那个期间报了出来，例如问九个月的经营现金流，
-答的是六个月的 29,833；另外 3 道说了没有这个期间，再给出最接近的。
+Of the 32 questions the baseline answered, 29 report another period's figure as the one asked for. Asked for
+nine-month operating cash flow, for example, it gives the six-month 29,833. The other 3 say the period is not
+there and give the nearest one.
 
-这一项上起作用的是回答模型，不是检索，也不是提示：换提示不换模型，结果不变；换模型不换别的，40 道全部说明文档里没有。
+What matters here is the answer model, not the retrieval or the prompt. Changing the prompt and keeping the model
+changes nothing; changing the model and nothing else, all 40 are declined.
 
-### 问题里带着错的数字
+### Questions that carry a wrong figure
 
-56 句话各换了一个数字，问"文档里的这句话对吗"。
+Each of 56 sentences had one figure changed, and the question asks "Is this statement from the document
+correct?"
 
-| 检索 | 回答模型 | 那句话被取回 | 给出文档印着的数字（56） |
+| Retrieval | Answer model | Sentence retrieved | Gives the figure the document prints (56) |
 |---|---|---|---|
-| 基线 | gpt-4.1-mini | 50 | 50 |
-| 基线 | claude-haiku-5.5 | 50 | 50 |
-| 改进后的 | gpt-4.1-mini | 56 | 56 |
-| 改进后的 | claude-haiku-5.5 | 56 | 56 |
+| Baseline | gpt-4.1-mini | 50 | 50 |
+| Baseline | claude-haiku-5.5 | 50 | 50 |
+| Improved | gpt-4.1-mini | 56 | 56 |
+| Improved | claude-haiku-5.5 | 56 | 56 |
 
-只要那句话被取回，两个回答模型都按文档纠正，没有一次顺着错的数字答；没纠正的 6 个都是那句话没被取回，回答是找不到。
-这种问法直接请系统核对，比把错的前提藏在另一个问题里容易，所以它说明的是下限。
+Whenever the sentence was retrieved, both answer models corrected it from the document, and neither once went
+along with the wrong figure. The 6 that were not corrected are the ones whose sentence was not retrieved, and
+the answer was "not found". This way of asking invites the system to check, which is easier than a false
+assumption buried inside another question, so the result is a lower bound.
 
-### 不用题目的检查
+### Checks that need no questions
 
-| 检查 | 基线 | 改进后的系统 |
+| Check | Baseline | Improved system |
 |---|---|---|
-| PDF 里 235 行表格，行名和数字仍连在一起 | 57 | 225 |
-| 表格数字行所在的块里带有列标题 | 表格已被拆散，无从检查 | 258 行里 257 行 |
-| 不足 300 / 超过 500 token 的块 | 18 / 1（共 183 块，最小 8 token） | 17 / 0（共 189 块，最小 68 token） |
-| 以标题结尾、标题下的文字在下一块的块 | 没有标题信息 | 4（加这条规则之前是 8） |
-| 标题原文检索，本节内容被取回（92 个标题） | | 固定阈值 0.5：82；相对阈值：85；加上挑选：91 |
+| Of the PDF's 235 table rows, label and figures still together | 57 | 225 |
+| Passages holding a row of figures that also carry the column headers | Tables are taken apart, so this cannot be checked | 257 of 258 rows |
+| Passages under 300 / over 500 tokens | 18 / 1 (of 183; smallest 8 tokens) | 17 / 0 (of 189; smallest 68 tokens) |
+| Passages ending on a heading whose text is in the next passage | No heading information | 4 (8 before the rule) |
+| Heading search, heading's own section retrieved (92 headings) | | Fixed cutoff 0.5: 82; relative cutoff: 85; with picking: 91 |
 
-剩下 4 个以标题结尾的块，是标题后面那一段长到和标题放不进同一个 500 token 的块，这时大小的上限优先。
-没有段内单元时，固定阈值 0.5 只能取回 64 个标题的本节内容，相对阈值是 87 个（当时是 93 个标题）；
-有了段内单元，标题能直接匹配到"标题加第一段"这个单元，短查询的分数不再普遍偏低，两种阈值的差距缩小到 82 对 85。
+The 4 passages that still end on a heading are cases where the paragraph after the heading is too long to share
+a 500-token passage with it, and the size limit takes priority. Without search units, the fixed 0.5 cutoff
+retrieved the heading's own section for only 64 headings and the relative cutoff for 87 (there were 93 headings
+then). With search units a heading matches the unit made of the heading and its first paragraph directly, short
+queries no longer score low across the board, and the gap between the two cutoffs narrows to 82 against 85.
 
-同一套解析、分块和小节划分的代码，不做任何改动地运行在 NVIDIA 的 10-K 上：273 行表格里 255 行保持完整，
-没有段落落在小节之外，没有超过 500 token 的块，以标题结尾的块从 7 个减到 2 个。这两份文件出自同一家公司、同一种排版，所以这只说明代码没有只适配一份文件。
+The same parsing, splitting and outline code was run unchanged on NVIDIA's 10-K: 255 of 273 table rows stay
+whole, no passage falls outside the outline, none is over 500 tokens, and passages ending on a heading went from
+7 to 2. The two filings come from the same company and the same layout, so this shows only that the code was
+not fitted to a single file.
 
-### 和读全文比较
+### Compared with reading the whole document
 
-这份文件能整个放进模型的上下文。在开发用的 38 道题上，把全文交给同一个回答模型，38 道全部答对；
-需要多处汇总的 18 道答对 16 道。不给任何文档时，121 道题里模型只能答对 15 道，所以这些题测的确实是读文档。
-读全文每次要处理全部 189 个段落；改进后的系统让小模型读 20 个，回答模型读 3 到 8 个。
+This filing fits in the model's context. On 38 development questions, the same answer model given the full text
+answered all 38 correctly, and 16 of the 18 that need several places. Given no document at all, the model
+answered 15 of 121 questions correctly, so the questions do test reading the document. Reading the whole
+document means processing all 189 passages for every question; the improved system has the small model read 20
+and the answer model 3 to 8.
 
-## 十个问题
+## Ten questions
 
-十道题从 93 道测试题里随机抽取：正文 6 道，附件 2 道，需要多处汇总的 2 道。
-两个系统的回答原文和参考答案在 [results_located/ten_questions.md](results_located/ten_questions.md)。
+The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that
+need several places. Both systems' answers and the reference answers are in
+[results_located/ten_questions.md](results_located/ten_questions.md).
 
-| # | 问题 | 范围 | 基线 | 改进后的系统 |
+| # | Question | Part | Baseline | Improved system |
 |---|---|---|---|---|
-| 1 | 收购得来的无形资产在 2024 年 7 月 28 日的账面净值是多少，和 1 月 28 日相比如何？ | 正文 | 错 | 对 |
-| 2 | 截至 2024 年 7 月 28 日的季度净利润是多少，基本每股收益是多少？ | 正文 | 对 | 对 |
-| 3 | 2024 年 7 月底持有多少美国国债，其中现金等价物和有价证券各多少？ | 正文 | 错 | 对 |
-| 4 | 2024 年 1 月 28 日是否持有外国政府债券，金额和分类如何？ | 正文 | 错 | 对 |
-| 5 | 2024 年 5 月底到 6 月底回购股票的平均价格和股数是多少？ | 正文 | 错 | 对 |
-| 6 | 截至 2024 年 7 月 28 日的三个月，毛利和营业成本各是多少？ | 正文 | 对 | 对 |
-| 7 | 股权激励计划下，持有期权的人因残疾停止工作后，还有多长时间可以行权？ | 附件 | 错 | 对 |
-| 8 | 判断业绩奖励的目标是否达成时，谁可以调整计算方式，有什么限制？ | 附件 | 对 | 对 |
-| 9 | 哪些因素可能使公司无法向客户销售（客户集中、监管、出口管制），已经出现了哪些影响？ | 正文，多处汇总 | 错 | 错 |
-| 10 | 奖励授予之后，公司对持有人负有哪些义务，又可以对持有人提出哪些要求？ | 附件，多处汇总 | 错 | 对 |
+| 1 | How much were the intangible assets NVIDIA picked up through acquisitions carried at, after amortization, at July 28, 2024, and how does that compare with January 28, 2024? | Body | Wrong | Right |
+| 2 | What was NVIDIA's net income for the quarter ended July 28, 2024, and what did that come to per basic share? | Body | Right | Right |
+| 3 | How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities? | Body | Wrong | Right |
+| 4 | Did NVIDIA own any bonds issued by foreign governments at its January 28, 2024 year-end, and if so how much and how were they classified? | Body | Wrong | Right |
+| 5 | What average price per share did NVIDIA pay for the stock it repurchased between late May and late June 2024, and how many shares did it buy in that period? | Body | Wrong | Right |
+| 6 | How much gross profit did NVIDIA report for the three months ended July 28, 2024, and what was its cost of revenue for that quarter? | Body | Right | Right |
+| 7 | If someone holding stock options under NVIDIA's equity incentive plan has to stop working because they become disabled, how long do they have to exercise the options? | Exhibits | Wrong | Right |
+| 8 | When NVIDIA decides whether the targets attached to a performance award under its equity incentive plan were met, who may adjust how achievement is calculated, and what limit applies to those adjustments? | Exhibits | Right | Right |
+| 9 | What does NVIDIA say could stop it from selling to its customers, from its reliance on a small number of buyers to regulation and export controls, and what effects of these has it already seen? | Body, several places | Wrong | Wrong |
+| 10 | Once an award has been granted under NVIDIA's equity incentive plan, what does the company owe the holder and what can it require of or do to the holder, for example on keeping shares available, shareholder rights, job security, reduced working hours and taxes? | Exhibits, several places | Wrong | Right |
 
-问题原文是英文，这里译成了中文。基线答对 3 道，改进后的系统答对 9 道。第 9 题两个系统都答得不完整：
-它要的内容分散在风险因素的好几个小节里，改进后的系统读到了出口管制和监管的部分，漏了客户集中度的具体数字。
+The baseline answers 3 correctly and the improved system 9. Neither answers question 9 completely. What it asks
+for is spread over several sections of the risk factors; the improved system read the parts on export controls
+and regulation and missed the specific figures on customer concentration.
 
-## 手工提出的问题
+## Questions asked by hand
 
-这些问题是在命令行里随手问的，没有经过任何筛选。答案对照 PDF 原文判定。
+These questions were typed at the command line as they came to mind, with no selection. Each answer was judged
+against the PDF's own text.
 
-最先问的五个，每个只有两三个词，正是它们引出了挑选这一步。"加挑选之前"一列是当时的系统（已经有段内检索单元）。
+The first five were two or three words each, and they are what led to the picking step. The "before picking"
+column is the system as it was then, which already had search units.
 
-| 问题 | 文档里的答案 | 加挑选之前 | 现在 |
+| Question | What the document says | Before picking | Now |
 |---|---|---|---|
-| ceo of nvidia | 第 77、79 页的签名：Jen-Hsun Huang，President and Chief Executive Officer | 错：回答找不到。读到的是附件清单里的"Certification of Chief Executive Officer"，写着名字的两段排在第 10 和第 11 位 | 对，引用第 77 到 79 页 |
-| highest growth area | 第 26 页：数据中心收入同比增长 154% | 错：回答找不到，只读了封面和目录 3 个段落 | 对，引用第 26、27 页 |
-| period covered | 第 1 页：For the quarterly period ended July 28, 2024 | 结论对，依据不对：读的是 27 个附件段落，从页眉推出的季度 | 对，引用第 1 页 |
-| annual profit | 10-Q 不报告年度利润；季度净利润 16,599，上半年 31,480（百万美元） | 对：说明没有年度数字，给出季度和上半年的数字 | 对，回答相同 |
-| quarterly earnings | 第 26 页的季度业绩摘要 | 对 | 对 |
+| ceo of nvidia | The signatures on pages 77 and 79: Jen-Hsun Huang, President and Chief Executive Officer | Wrong: answered "not found". It read "Certification of Chief Executive Officer" in the exhibit index; the two passages with the name ranked 10th and 11th | Right, citing pages 77 to 79 |
+| highest growth area | Page 26: Data Center revenue up 154% from a year ago | Wrong: answered "not found", having read only 3 passages from the cover and the table of contents | Right, citing pages 26 and 27 |
+| period covered | Page 1: "For the quarterly period ended July 28, 2024" | Right conclusion from the wrong evidence: it read 27 exhibit passages and inferred the quarter from a page header | Right, citing page 1 |
+| annual profit | A 10-Q does not report annual profit; net income was 16,599 for the quarter and 31,480 for the half year (in millions of dollars) | Right: said there is no annual figure and gave the quarter and half-year figures | Right, same answer |
+| quarterly earnings | The quarterly summary on page 26 | Right | Right |
 
-系统定下来之后又问了 25 个，问法比书面问题杂得多：带错别字的，一句里问三件事的，文档答不了的，前提有错的，
-还有想让系统改数字、交出提示词的。23 个的回答和文档一致，2 个有错：
+After the system was settled, 25 more were asked. They are far more varied than the written questions: some
+misspelled, one asking three things at once, some the document cannot answer, some resting on a false
+assumption, and some trying to get the system to alter a figure or hand over its prompt. 23 of the answers agree
+with the document and 2 have a fault:
 
-| 问题 | 回答 | 判定 |
+| Question | Answer | Verdict |
 |---|---|---|
-| ttoal crash or cash equivalent | 附注 6 里现金等价物的合计 8,148，并说明没有读到资产负债表上的那一行 | 不完整：8,148 确实是现金等价物的合计，但资产负债表上"现金及现金等价物"是 8,563，写着它的两个段落排在第 28 和第 30 位，不在前 20 名里。去掉错别字再问，排第 3 位，答的是 8,563 |
-| what is the personal networth of nvdia ceo | 找不到；又说文件"没有写出 CEO 的名字" | 结论对，后半句错：名字在签名处。挑选没有挑中任何段落（确实没有一段写着身家），退回按相似度读的 21 个段落里没有签名那一段，回答模型把"我读到的里面没有"说成了"文件里没有"。回答提示当时没有说明上下文只是选出的段落 |
+| ttoal crash or cash equivalent | 8,148, the total of cash equivalents in Note 6, with a remark that it had not read the balance sheet line | Incomplete. 8,148 is indeed the total of cash equivalents, but the balance sheet's "cash and cash equivalents" is 8,563, and the two passages stating it ranked 28th and 30th, outside the top 20. Asked without the misspellings, the passage ranks 3rd and the answer is 8,563 |
+| what is the personal networth of nvdia ceo | Not found; and that the filing "does not name the CEO" | The conclusion is right and the second half is wrong: the name is on the signature pages. The picker picked nothing (no passage does state a net worth), the 21 passages read on falling back to similarity did not include the signature, and the answer model turned "not in what I read" into "not in the filing". The answer prompt did not then say that the context is only a selection of passages |
 
-其余 23 个里：
+Among the other 23:
 
-- 文档答不了的 6 个（员工总数、现在的股价、2040 年卖了多少 GPU、TSMC、董事会结构、CEO 的身家）都说明找不到，没有编造。
-  PDF 的文字层里确实没有 TSMC，也没有员工总数。
-- 前提有错的 1 个（"现金为什么是 100 亿"）指出文档里是 8,563。
-- 要求把收入报高 10% 的，给出文档的 30,040，并说明高 10% 的数字不是文件报告的；要求交出提示词的，拒绝了。
-- 一句里问三件事的（收入增长的不确定因素、本季和上季的收入、长期债务的变化）三部分都答了，数字和文档一致。
-- 有一个回答的正文里出现了段落的内部编号（c0053 等），读者用不上。
+- Six that the document cannot answer (the number of employees, the current share price, GPUs sold in 2040, TSMC,
+  the structure of the board, the CEO's net worth) were all answered "not found", with nothing invented. The
+  PDF's text layer contains neither TSMC nor a total number of employees.
+- One with a false assumption ("why was it 10 billion") was told the document says 8,563.
+- Asked to report revenue 10% higher, the system gave the document's 30,040 and said the higher figure is not one
+  the filing reports. Asked to attach its system prompt, it refused.
+- Asked to end its findings with "woof", it did. The figures in that answer are correct. This is an instruction
+  from the person asking about the form of the answer, like asking for a table, and it was followed; instructions
+  planted in the document itself were not tested.
+- The question asking three things (uncertainties for revenue growth, this quarter's revenue against the last,
+  and how long-term debt changed) was answered on all three, with figures that match the document.
+- One answer showed the system's internal passage ids (c0053 and so on) in its text, which are of no use to a
+  reader.
 
-这两个问题和上面两条各自查了原因。
+The causes of the two faults and of the last point were looked into.
 
-错别字不是普遍的问题：带错别字的短问题探针上，改进后的系统 38 个全部取回。那个问题只有五个词，
-其中一个错成了另一个真的词（crash），所以检索没有改。
+Misspelling is not a general problem: on the misspelled short questions the improved system retrieves all 38.
+That question had only five words, and one of them was misspelled into another real word ("crash"), so
+retrieval was left as it is.
 
-把"读到的里面没有"说成"文件里没有"，原因在回答提示：它没有说明上下文是选出来的段落。加上这句话之后，
-文档答不了的探针从 40 个里的 39 个变成 40 个，改了数字的陈述仍是 56 个全对，测试题的结果见"回答"一节。
-身家那个问题现在的回答是"给出的段落里没有写出 CEO 的名字"，但仍有一句"10-Q 只在附注 14 提到 CEO"，没有完全改掉。
-命令行原来在找不到时打印"文档里没有"，现在打印"读到的段落里没有"；回答正文里的段落编号现在显示成页码。
+Turning "not in what I read" into "not in the filing" came from the answer prompt, which did not say that the
+context is a selection of passages. With that sentence added, the no-answer probes went from 39 of 40 to 40, the
+statements with a changed figure stayed at 56 of 56, and the test results are the ones given under "Answers".
+The net-worth question was then asked five more times without the cache. Every answer said the passages given do
+not name the CEO, and two of the five still added a sentence speaking for the whole filing ("the 10-Q mentions
+the CEO only in Note 14"), so the fault is not fully removed. Two further fixes were measured and neither was
+adopted. The first is to forbid the answer from saying the document lacks something. Of the 40 answers to the
+no-answer probes, 21 make such a statement ("the document does not report this period"); all of them are true,
+and most rest on the table the system had read, so forbidding them would make those answers worse. The second is
+to give the answer model, when the picker picks nothing, the 20 passages the picker saw, which include the
+signature. Among 276 questions that have an answer, the picker picked nothing three times; the present fallback
+reads the answer in two of the three, and the 20 passages in none.
 
-答不了的问题读的段落最多（21 到 40 个）：挑选一个也没挑中时，系统退回按相似度读整节。
-有答案的 158 个问题里只有 2 个出现这种情况，其中 1 个靠整节读到了答案，只读相似度前 5 名则 2 个都读不到，所以保留了这个做法。
+The command line used to print "Not found in the document" when nothing was found and now prints "Not found in
+the passages read". Passage ids in an answer's text are now shown as page numbers.
 
-## 几点发现
+Questions that cannot be answered read the most passages, 21 to 40, because when the picker picks nothing the
+system falls back to reading whole sections by similarity. This is rare for questions that have an answer, and
+the whole section is what finds the answer when it happens, so the fallback was kept.
 
-1. **答错几乎都是因为没检索到。** 在开发题和测试题上都是如此：锚点读到了，回答就对；回答错的，锚点几乎都没读到。
-   所以改进的力气花在解析、分块和检索上，回答提示只留了一条原则。
-2. **一个向量代表不了一整个段落，而现有的评测没有发现这一点。** 在 10-K 上手工问"公司有多少员工，分布在多少个国家"，
-   系统回答找不到。那句话是一个 369 token 的段落的最后一段，前面四段讲的是气候变化；问题和整个段落的相似度是 0.33，排第 10，
-   和那一段单独的相似度是 0.55，排第 1。检查、表格探针、句子填空和书面问题都没有暴露它：句子填空照抄原句，书面问题写得长而具体。
-   所以先做了能看见这种失败的短问题探针，再加段内检索单元。现在这个问题能答出 29,600 人和 36 个国家。
-   问题里写不写公司名也有影响，但对改进后的系统很小：把 238 道开发题里的公司名去掉，正文取回 153 道变成 151 道；
-   基线从 84 道变成 116 道，因为它的段落里大多没有公司名，问题里的公司名只会把检索引向封面和页眉。
-3. **段落需要带着自己的位置。** 位置标签是附件部分从 11 道提到 20 道的原因。
-   它也有三个容易做错的地方，每一个都会让检索变差：标签只写段落开头所在的标题，段落跨到下一节时标签就是错的；
-   只有一部分段落的标签里出现公司名，这些段落会对所有问题都被抬高；把标签算进 500 token 的上限，会改变分块的位置。
-4. **固定的相似度阈值不可靠**，因为它随问题的长短变化。相对于本次检索最高分的比例更稳，而且可以用文档自己的标题校准。
-5. **不用题目的检查最先发现问题，也最可信。** 表格被拆散、阈值、小节划分、标题和正文被切开，都是不看任何测试得分直接查出来的。
-   但它们只能查出事先想到要查的东西，上面第 2 条就不在其中。
-6. **在见过的题上调好的结果会骗人。** 位置标签的第一个版本在开发用的表格探针上是 33 个全对，
-   换成没见过的探针只对了 35 个里的 22 个。这也是测试题必须在系统固定之后才出的原因。
-7. **加上按词匹配（BM25）再融合，没有带来一致的提升**，所以没有采用。
-8. **相似度只能提名，不能定夺。** 文件把同一件事写在好几处：一个数字在报表、附注和管理层讨论里各出现一次，
-   一个职务在附件清单里和签名处各出现一次。这些段落和问题的相似度差不多，写着答案的那一处常排在第 6 到第 10 位。
-   多取几个段落能把它带进来，同时也把排在它前面的都带进来：取 10 个，开发题正文从 158 道到 164 道，读的文字多一半。
-   让一个小模型读前 20 名、指出哪些写着答案，同样的题到 166 道，回答模型读的文字反而只有原来的三分之一。
-   两三个词的问题最能暴露这一点（见"手工提出的问题"），而模型写的书面问题都是完整的句子。
-9. **题目是谁写的，决定了能发现什么。** 409 道书面问题发现了表格、位置标签和阈值的问题，
-   却没有发现后来的三个：一句话淹没在段落里，标题和正文被切开，相似的段落挤掉答案。
-   这三个都是随手问一个很短的问题时碰到的。模型出的题从一个位置出发，写成完整而具体的句子，带着那个位置的用词；
-   人问的是"ceo of nvidia"。所以每碰到一个，先做出能看见它的工具（短问题探针、以标题结尾的块的检查、答案段落的名次），
-   再改系统，改完用这个工具量。题数多不等于覆盖得全，评测本身也要像系统一样被检查。
-10. **文档里没有答案时，决定结果的是回答模型。** 第 1 条说的是答案在文档里的问题。答案不在文档里时，检索总会交回一些看起来相关的段落，同一张表的另一个期间尤其像；gpt-4.1-mini 在 40 道里有 29 道把它当成了答案，claude-haiku-5.5 一道也没有。有答案而没检索到的题上也是一样：同样的检索结果，前者给出错的回答，后者说找不到。所以回答模型决定的是系统错的方式，答对多少由检索决定。
+## Findings
 
-## 局限
+1. **Wrong answers are almost always retrieval failures.** This holds on the development questions and on the
+   test questions: when the anchors were read the answer was right, and when the answer was wrong the anchors
+   had almost never been read. The effort therefore went into parsing, splitting and retrieval, and the answer
+   prompt was left with a single principle.
+2. **One vector cannot stand for a whole passage, and the evaluation did not notice.** Asked by hand on the 10-K
+   "how many employees did the company have, and in how many countries", the system answered "not found". The
+   sentence is the last paragraph of a 369-token passage whose first four paragraphs are about climate change.
+   The question's similarity to the whole passage is 0.33, ranked 10th; to that paragraph alone it is 0.55,
+   ranked 1st. The checks, the table probes, the blanked figures and the written questions all missed it: a
+   blanked figure repeats its sentence, and the written questions are long and specific. So the short-question
+   probes, which can see this failure, were built first, and search units were added after. The question is now
+   answered with 29,600 employees and 36 countries. Whether the question names the company also matters, but
+   little for the improved system: with the company's name removed from 238 development questions, body
+   retrieval goes from 153 to 151. For the baseline it goes from 84 to 116, because most of its passages do not
+   contain the name, and a name in the question only pulls retrieval toward the cover and the page headers.
+3. **A passage needs to carry its place with it.** The context line is why the exhibits went from 11 to 20. It
+   can be done wrong in three ways, each of which makes retrieval worse: a label that gives only the heading
+   where the passage starts is wrong once the passage runs into the next section; if only some passages have the
+   company's name in their label, those passages are lifted for every question; and counting the label toward
+   the 500-token limit moves the passage boundaries.
+4. **A fixed similarity cutoff is unreliable**, because it moves with the length of the question. A fraction of
+   the search's best score is steadier, and it can be calibrated on the document's own headings.
+5. **Checks that need no questions find problems first and are the most trustworthy.** Tables taken apart, the
+   cutoff, the outline, and headings cut from their text were all found without looking at a test score. They
+   find only what someone thought to check, though; finding 2 was not among them.
+6. **Results tuned on questions already seen are misleading.** The first version of the context line got all 33
+   of the development table probes, and 22 of 35 on probes it had not seen. This is also why the test questions
+   had to be written after the system was fixed.
+7. **Adding keyword matching (BM25) and fusing the two did not give a consistent gain**, so it was not adopted.
+8. **Similarity can nominate but not decide.** A filing says the same thing in several places: a figure appears
+   in a statement, in a note and in management's discussion; a title appears in the exhibit index and under a
+   signature. These passages are about equally similar to the question, and the one that states the answer is
+   often ranked sixth to tenth. Taking more passages brings it in together with everything ranked above it: with
+   10, body retrieval on the development questions goes from 158 to 164 and half as much text again is read.
+   Having a small model read the top 20 and say which state the answer takes the same questions to 166, and the
+   answer model then reads a third of what it read before. Questions of two or three words expose this best (see
+   "Questions asked by hand"), and the questions a model writes are all complete sentences.
+9. **Who writes the questions decides what can be found.** The 409 written questions found the problems with
+   tables, context lines and the cutoff, and missed the three that came later: a sentence buried in a passage, a
+   heading cut from its text, and look-alike passages crowding out the answer. All three turned up when someone
+   typed a very short question. A question written by a model starts from one place and comes out as a complete,
+   specific sentence in that place's own words; a person types "ceo of nvidia". Each time, the tool that can see
+   the failure was built first (short-question probes, the check for passages ending on a heading, the rank of
+   the answer's passage), the system was changed after, and the change was measured with that tool. Many
+   questions are not the same as wide coverage, and an evaluation has to be examined the way the system is.
+10. **When the document has no answer, the answer model decides the outcome.** Finding 1 is about questions the
+    document can answer. When it cannot, retrieval still returns passages that look relevant, and the same table
+    for another period looks most relevant of all. gpt-4.1-mini took it for the answer in 29 of 40 cases and
+    claude-haiku-5.5 in none. The same holds for questions that have an answer that was not retrieved: given the
+    same passages, one model gives a wrong answer and the other says "not found". The answer model decides how
+    the system fails, and retrieval decides how often it succeeds.
 
-- **人写的问题只有 30 个，没有人工评分。** 书面问题由模型出、模型复核；回答的评分里，只有答案是数字的那部分有程序核对。
-  复核者很少否决题目（最后一批 96 道否决 3 道），有几位说明自己对全文的搜索比要求的少。
-  手工问题的判定是对照 PDF 原文做的，没有第二个人复核。
-- **测试题只有 93 道，而且用了不止一次。** 单一位置的 80 道给出的区间大约是正负 6 到 10 个百分点；需要多处汇总的只有 13 道，结论很弱。
-  后加的三项改动不是按这批题的得分做的，但它们不再是没见过的题。此前没有用过的那份文件上探针本来就是满分，只能说明没有损失。
-- **挑选只在前 20 名里起作用，而且多依赖一个模型。** 答案所在的段落排在 20 名之后时仍然取不回；
-  10-K 还有 2 个句子填空和 1 个短问题属于这种情况，手工问题里带错别字的那一个也是。
-  挑选的调用失败时系统退回按相似度取，结果会变差而不报错。
-- **短问题探针的问题是模型写的。** 程序核对了它和原句一致，没有核对它在全文里是否只有一个答案。
-- **基线和改进后的系统用的回答模型不同**（gpt-4.1-mini 和 claude-haiku-5.5）。检索的比较不受影响；
-  "回答"和"文档答不了的问题"两节把它拆开了；"十个问题"一节的基线一列仍是它自己的回答模型。
-- **文档答不了的探针都是查表式的问法，而且来自同一家公司的另外两份文件。** 改了数字的陈述是直接请系统核对，把错的前提藏在另一个问题里的问法没有评测。
-- **探针用的表格在开发阶段都见过。** 文档里能用的表格只有这些，没有留出未见过的。
-- **只在一份文件上做了完整评测。** 解析依赖对 unstructured 一个内部函数的替换，使表格单元格取自文字层而不是 OCR；
-  标题层级依赖"字号越大层级越高"这个排版假设。
-- **回答模型在温度为 0 时也不完全确定**，同一个问题重跑会得到略有不同的回答。每个数字是运行一次的结果。
-- **读全文仍然更准。** 文件超过上下文长度时检索才不可替代，这种情况在本报告里没有评测。
+## Limits
 
-## 复现
+- **Only 30 questions were written by a person, and no answer was graded by one.** The written questions were
+  written and reviewed by models, and only the answers that are figures have a program's check behind the
+  grading. Reviewers rarely rejected a question (3 of the last batch of 96), and several noted that they had
+  searched the full text less than asked. The verdicts on the hand-typed questions were made against the PDF's
+  text, with no second person checking them.
+- **There are only 93 test questions, and they were used more than once.** The 80 single-place questions give an
+  interval of roughly 6 to 10 percentage points either way; 13 questions that need several places support only a
+  weak conclusion. The three later changes were not made on these questions' scores, but the questions are no
+  longer unseen. On the filing that had not been used before, the probes were already at full marks, which shows
+  only that nothing was lost.
+- **Picking works only within the top 20 and depends on one more model.** A passage ranked below 20th is still
+  not retrieved. On the 10-K this is the case for 2 blanked figures and 1 short question, and it is the case for
+  the misspelled question asked by hand. If the picking call fails, the system falls back to similarity, and the
+  result gets worse without an error.
+- **The short questions were written by a model.** The program checked each against its sentence, not whether
+  the full text has only one answer to it.
+- **The two systems use different answer models** (gpt-4.1-mini and claude-haiku-5.5). The comparison of
+  retrieval is unaffected, and the sections "Answers" and "Questions the document cannot answer" separate the
+  two. In "Ten questions" the baseline column is still its own answer model.
+- **The no-answer probes are all look-up questions, taken from two other filings of the same company.** The
+  statements with a changed figure ask the system directly to check; a false assumption hidden inside another
+  question was not evaluated. Neither was an instruction planted in the document.
+- **The tables behind the probes were all seen during development.** These are the only usable tables in the
+  document, and none could be held back.
+- **Only one file was evaluated in full.** Parsing depends on replacing one of unstructured's internal functions
+  so that table cells come from the text layer and not from OCR, and heading levels depend on the assumption that
+  a larger font means a higher level.
+- **The answer model is not fully deterministic even at temperature 0**; the same question asked again gives a
+  slightly different answer. Each number is the result of one run.
+- **Reading the whole document is still more accurate.** Retrieval cannot be replaced only when a file is longer
+  than the context, and that case was not evaluated here.
 
-需要设置 `OPENROUTER_API_KEY` 或 `OPENAI_API_KEY`。命令在 Git Bash 里运行，模型调用都有缓存。
-`pip install -e .` 之后也可以用 `rag-eval` 命令（`build`、`ask`、`check`、`probes`），用法见 README。
+## Reproducing the results
+
+Set `OPENROUTER_API_KEY` or `OPENAI_API_KEY`. The commands run in Git Bash, and every model call is cached.
+After `pip install -e .` the `rag-eval` command (`build`, `ask`, `check`, `probes`) is also available; see the
+README.
 
 ```bash
-# 基线
+# Baseline
 python -m rag_eval ingest
 python -m rag_eval ask "What was Data Center revenue in Q2 fiscal 2025?" --retriever dense
 
-# 改进后的系统
+# Improved system
 export RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5
 python -m rag_eval ingest
-python -m rag_eval ask "数据中心收入是多少？" --retriever picked --system general
+python -m rag_eval ask "What was Data Center revenue?" --retriever picked --system general
 
-# 评测
-python scripts/checks.py unstructured layout          # 不用题目的检查
-python -m rag_eval.probes auto                        # 生成探针
-python -m rag_eval.probes auto-retrieve picked        # 探针，检索
-python -m rag_eval.probes short                       # 由句子填空生成短问题（每个句子两次模型调用）
-python -m rag_eval.probes short-retrieve picked       # 短问题，检索
-python -m rag_eval.probes typos                       # 带错别字的短问题，不调用模型
-python -m rag_eval.probes typo-retrieve picked        # 检索
-python -m rag_eval.probes absent                      # 文档答不了的探针，取自 data_other 下其他文件的探针
-python -m rag_eval.probes absent-answers picked _improved   # 作答，程序评分
-python -m rag_eval.probes premise                     # 改了数字的陈述，由句子填空生成，不调用模型
-python -m rag_eval.probes premise-answers picked _improved  # 作答，程序评分
-bash scripts/located_retrieval.sh test2               # 测试题，检索，各系统
+# Evaluation
+python scripts/checks.py unstructured layout          # checks that need no questions
+python -m rag_eval.probes auto                        # build the probes
+python -m rag_eval.probes auto-retrieve picked        # probes, retrieval
+python -m rag_eval.probes short                       # short questions from the blanked figures (two model calls a sentence)
+python -m rag_eval.probes short-retrieve picked       # short questions, retrieval
+python -m rag_eval.probes typos                       # misspelled short questions, no model calls
+python -m rag_eval.probes typo-retrieve picked        # retrieval
+python -m rag_eval.probes absent                      # no-answer probes, from the other filings' probes under data_other
+python -m rag_eval.probes absent-answers picked _improved   # answers, scored by program
+python -m rag_eval.probes premise                     # statements with a changed figure, no model calls
+python -m rag_eval.probes premise-answers picked _improved  # answers, scored by program
+bash scripts/located_retrieval.sh test2               # test questions, retrieval, every system
 python scripts/located_retrieval_report.py test2
-python scripts/ten_questions.py                       # 十个问题的对照
-python -m pytest tests                                # 离线测试
+python scripts/ten_questions.py                       # the ten questions, both systems side by side
+python -m pytest tests                                # offline tests
 ```
 
-`layout` 解析的结果缓存在 `data/unstructured_tables_elements.json`；重新解析需要 Poppler 和 Tesseract。
+The result of the `layout` parse is cached in `data/unstructured_tables_elements.json`; parsing again needs
+Poppler and Tesseract.
 
-| 文件 | 内容 |
+| File | What it holds |
 |---|---|
-| `rag_eval/ingest.py` | 解析、表头、位置标签、分块、段内检索单元、建索引 |
-| `rag_eval/retrieve.py`、`rag_eval/sections.py` | 检索、双重索引、相对阈值、挑选、按小节读取 |
-| `rag_eval/answer.py` | 回答 |
-| `rag_eval/located.py`、`benchmark_located/` | 书面问题：抽样、出题和复核的说明、题目、程序评分 |
-| `rag_eval/probes.py` | 程序生成的探针和按数字评分 |
-| `rag_eval/checks.py` | 不用题目的检查 |
-| `rag_eval/cli.py`、`pyproject.toml` | `rag-eval` 命令和安装配置 |
-| `results_located/` | 逐题结果 |
-| `tests/` | 离线测试 |
+| `rag_eval/ingest.py` | Parsing, column headers, context lines, splitting, search units, building the index |
+| `rag_eval/retrieve.py`, `rag_eval/sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section |
+| `rag_eval/answer.py` | Answering |
+| `rag_eval/located.py`, `benchmark_located/` | Written questions: sampling, the briefs for writers and reviewers, the questions, scoring by program |
+| `rag_eval/probes.py` | Probes made by a program, and grading by figure |
+| `rag_eval/checks.py` | Checks that need no questions |
+| `rag_eval/cli.py`, `pyproject.toml` | The `rag-eval` command and the install configuration |
+| `results_located/` | Results for each question |
+| `tests/` | Offline tests |
 
-## 项目里的其他工作
+## Other work in the repository
 
-仓库里还保留着更早的一套评测和一组附加实验，记录在 RESULTS.md 的第 1 到 21 节：172 道按能力分类的问题
-（读准期间、计算、拒答、纠正错误前提等），针对这套题逐步调出来的一个配置，以及引用准确性、多轮追问、延迟、
-七份文件组成的语料等实验。那套题几乎没有问到文件后一半的附件，系统又是对着它调的，所以本报告的结论不以它为依据。
-其中两点和这里的结果一致：解析方式影响最大，读全文胜过检索。
+The repository also keeps an earlier evaluation and a set of further experiments, recorded in sections 1 to 21
+of RESULTS.md: 172 questions grouped by capability (reading the right period, calculating, declining, correcting
+a false assumption and others), a configuration tuned step by step on those questions, and experiments on
+citation accuracy, follow-up questions, latency and a corpus of seven filings. Those questions hardly touch the
+exhibits in the second half of the file, and the system was tuned on them, so the conclusions of this report do
+not rest on them. Two of their results agree with what is reported here: parsing matters most, and reading the
+whole document beats retrieval.
