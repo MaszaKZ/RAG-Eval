@@ -43,6 +43,9 @@ PARSER = os.environ.get("RAG_PARSER", "unstructured")
 # What the corpus is; judges use it to know which company and period are implied.
 # Model for question checks and the main passage judge (chosen on the dev blind set).
 CHECK_MODEL = os.environ.get("RAG_CHECK_MODEL", "google/gemini-3.8-flash")
+# Model that picks, among the passages most similar to a question, those that
+# answer it (sections.Picked). A small, cheap model: it reads 20 passages a question.
+PICK_MODEL = os.environ.get("RAG_PICK_MODEL", CHECK_MODEL)
 # What the document is, in a few words: it heads every passage's context line and
 # is named in the prompts. The index is built with it, so the build writes it
 # beside the index and later commands on the same data directory read it back;

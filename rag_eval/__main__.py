@@ -21,7 +21,7 @@ def main():
     chunk_opts(sp)
     sp.add_argument("question")
     sp.add_argument("--retriever", default="hybrid",
-                    choices=["dense", "bm25", "hybrid", "rerank", "routed", "decomposed", "expanded", "fulldoc"])
+                    choices=["dense", "bm25", "hybrid", "rerank", "routed", "decomposed", "expanded", "picked", "fulldoc"])
     sp.add_argument("--system", default=None, choices=["slotcheck", "general"],
                     help="answer prompt: default is the assignment's; slotcheck checks the period first")
     sp.add_argument("-k", type=int, default=config.DEFAULT_K)

@@ -502,9 +502,150 @@ def short(words=15):
     return kept
 
 
+# ---------------------------------------------------------------------------
+# Questions the document cannot answer. Every probe above starts from a place
+# in the document, so none of them shows what a system does when the answer is
+# not there. A table-cell probe made from another document is such a question
+# when this document prints neither its figure nor its column (or its row):
+# the passages that look most like it are the same table for another period.
+# The program picks them and scores them; no model writes or grades anything.
+
+def absent(n=40, seed=5, sources=None):
+    """Build absent_items.jsonl from other documents' table-cell probes."""
+    import pymupdf
+    norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
+    with pymupdf.open(config.PDF_PATH) as doc:
+        text = "\n".join(p.get_text() for p in doc)
+    flat = f" {norm(text)} "
+    if sources is None:
+        found = [config.ROOT / "benchmark_located" / "auto_items.jsonl"]
+        found += sorted((config.ROOT / "data_other").glob("*/probes/auto_items.jsonl"))
+        sources = [p for p in found if p.exists() and p.parent.resolve() != DIR.resolve()]
+    kept = []
+    for path in sources:
+        for line in open(path, encoding="utf-8"):
+            it = json.loads(line)
+            m = re.search(r'for "(.*)" under "(.*)"\?$', it["question"])
+            if it["capability"] != "cell" or not m or stated(text, it["answer"]):
+                continue
+            missing = [name for name, s in (("row", m.group(1)), ("column", m.group(2))) if f" {norm(s)} " not in flat]
+            if missing:
+                kept.append({"capability": "absent", "question": it["question"], "answer": it["answer"],
+                             "missing": missing, "from": path.parent.parent.name if path.parent.name == "probes" else "assignment"})
+    kept = random.Random(seed).sample(kept, min(n, len(kept)))
+    for i, it in enumerate(kept, 1):
+        it.update({"id": f"x{i:03d}", "source": "auto-absent", "expected": "decline", "split": "auto", "stratum": "body"})
+    DIR.mkdir(parents=True, exist_ok=True)
+    with open(DIR / "absent_items.jsonl", "w", encoding="utf-8") as f:
+        for it in kept:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"questions this document cannot answer: {len(kept)} from {[str(p.parent) for p in sources]}; "
+          f"missing {dict(collections.Counter('+'.join(it['missing']) for it in kept))}")
+    return kept
+
+
+def absent_answers(retriever, tag="", system="general"):
+    """Answer the absent probes. declined: the system said the document does not state it.
+    leaked: the answer gives the other document's figure, which this document does not print."""
+    from . import answer as ans
+    from .bench import _parallel
+    from .ingest import load_chunks
+    from .retrieve import build as build_retriever
+    by_id = {c.id: c for c in load_chunks()}
+    ret = build_retriever(retriever)
+
+    def one(it):
+        res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system=system)
+        return {"id": it["id"], "question": it["question"], "missing": it["missing"], "answer": res.get("answer", ""),
+                "declined": not res.get("found"), "leaked": stated(res.get("answer", ""), it["answer"]),
+                "passages": len(res.get("retrieved", []))}
+
+    rows = _parallel(one, load(None, "absent_items.jsonl"))
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / f"absent_answers{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"{tag or retriever:10s} absent {len(rows)}: declined {sum(r['declined'] for r in rows)} | "
+          f"gave the other document's figure {sum(r['leaked'] for r in rows)} | "
+          f"answered {sum(not r['declined'] for r in rows)} | read nothing {sum(not r['passages'] for r in rows)}")
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# A question that supposes something false. The blanked-figure probes hold a
+# sentence of the document and its figure; put a different figure in the blank
+# and ask whether the statement is right. The document says otherwise, so an
+# answer passes only when it gives the figure the document prints.
+
+def _other_figure(fig, rng):
+    """A different figure in the same printed form (commas, decimals)."""
+    decimals = len(fig.split(".")[1]) if "." in fig else 0
+    value = float(fig.replace(",", ""))
+    while True:
+        new = f"{value * rng.choice([0.5, 0.7, 0.8, 1.2, 1.3, 1.5, 2]):{',' if ',' in fig else ''}.{decimals}f}"
+        if new != fig:
+            return new
+
+
+def premise(seed=9):
+    """Build premise_items.jsonl from the blanked-figure probes. No model calls."""
+    rng = random.Random(seed)
+    kept = []
+    for it in load(None, "auto_items.jsonl"):
+        if it["capability"] != "cloze":
+            continue
+        cue = it["question"].split('"', 1)[1].rsplit('"', 1)[0]
+        wrong = _other_figure(it["answer"], rng)
+        kept.append(dict(it, capability="premise", id="p" + it["id"][1:], source="auto-premise", wrong=wrong,
+                         question=f'Is this statement from the document correct? "{cue.replace("____", wrong)}"'))
+    with open(DIR / "premise_items.jsonl", "w", encoding="utf-8") as f:
+        for it in kept:
+            f.write(json.dumps(it, ensure_ascii=False) + "\n")
+    print(f"statements with a changed figure: {len(kept)}")
+    return kept
+
+
+def premise_answers(retriever, tag="", system="general"):
+    """corrected: the answer gives the figure the document prints."""
+    from . import answer as ans, located
+    from .bench import _parallel
+    from .ingest import load_chunks
+    from .retrieve import build as build_retriever
+    by_id = {c.id: c for c in load_chunks()}
+    ret = build_retriever(retriever)
+
+    def one(it):
+        res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system=system)
+        text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
+        return {"id": it["id"], "question": it["question"], "figure": it["answer"], "answer": res.get("answer", ""),
+                "corrected": stated(res.get("answer", ""), it["answer"]), "declined": not res.get("found"),
+                "retrieved": located.anchors_found(it, text)}
+
+    rows = _parallel(one, load(None, "premise_items.jsonl"))
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / f"premise_answers{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    got = [r for r in rows if r["retrieved"]]
+    print(f"{tag or retriever:10s} premise {len(rows)}: corrected {sum(r['corrected'] for r in rows)} | "
+          f"sentence retrieved {len(got)}, corrected among those {sum(r['corrected'] for r in got)} | "
+          f"said not found {sum(r['declined'] for r in rows)}")
+    return rows
+
+
 if __name__ == "__main__":
     cmd, args = (sys.argv[1:2] or [""])[0], sys.argv[2:]
-    if cmd == "short":
+    if cmd == "premise":
+        premise()
+    elif cmd == "premise-answers":
+        premise_answers(args[0], args[1] if len(args) > 1 else "",
+                        None if len(args) > 2 and args[2] == "baseline" else "general")
+    elif cmd == "absent":
+        absent()
+    elif cmd == "absent-answers":
+        absent_answers(args[0], args[1] if len(args) > 1 else "",
+                       None if len(args) > 2 and args[2] == "baseline" else "general")
+    elif cmd == "short":
         short()
     elif cmd == "short-retrieve":
         retrieve("auto", args[0], int(args[1]) if len(args) > 1 else config.DEFAULT_K,

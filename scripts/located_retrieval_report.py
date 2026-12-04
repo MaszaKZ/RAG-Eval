@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, ".")
 SPLIT = (sys.argv[1:2] or ["dev"])[0]
-SYSTEMS = ["_baseline", "_oldfinal", "_candidate", "_chains"]
+SYSTEMS = ["_baseline", "_oldfinal", "_candidate", "_chains", "_picked"]
 items = {}
 for line in open("benchmark_located/items.jsonl", encoding="utf-8"):
     it = json.loads(line)

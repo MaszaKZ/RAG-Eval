@@ -360,3 +360,82 @@ def test_cli_keeps_questions_apart_from_actions():
     assert cli.action(a, "/compare") and a.compare and cli.action(a, "/compare") and not a.compare
     assert cli.action(a, "/sources") and a.sources
     assert cli.action(a, "/quit") is False
+
+
+def test_picked_reads_sections_around_the_model_picks_and_falls_back(monkeypatch):
+    from rag_eval import llm, sections
+
+    class Base:
+        def search(self, query, k):
+            return [(f"c{n}", 1.0 - n / 100) for n in range(k)]
+
+    def make():
+        r = object.__new__(sections.Picked)
+        r.base, r.depth, r.max_picks, r.max_chunks, r.ratio = Base(), 8, None, 40, 0.9
+        r.text = {f"c{n}": f"text {n}" for n in range(12)}
+        r.order = {f"c{n}": n for n in range(12)}
+        r.entries = [["c6", "c7"], ["c0"], ["c1"]]
+        r.home = {"c6": [r.entries[0]], "c7": [r.entries[0]], "c0": [r.entries[1]], "c1": [r.entries[2]]}
+        return r
+
+    seen = {}
+
+    def reply(passages):
+        def fake(system, user, model=None, temperature=0.0):
+            seen["user"] = user
+            return {"passages": passages}
+        return fake
+
+    monkeypatch.setattr(llm, "chat_json", reply([7, "2", 99, 7]))  # the 7th and 2nd candidates; 99 is not one
+    got = [c for c, _ in make().search("who signs?", 5)]
+    assert got == ["c1", "c6", "c7"]  # the picks, c6's section with it, in document order
+    assert "[8] text 7" in seen["user"] and "[9]" not in seen["user"]  # the model saw `depth` candidates
+    monkeypatch.setattr(llm, "chat_json", reply([]))  # nothing picked: the similarity hits above the cutoff
+    assert [c for c, _ in make().search("who signs?", 5)] == ["c0", "c1", "c2", "c3", "c4"]
+
+    def broken(*a, **k):
+        raise RuntimeError("no reply")
+    monkeypatch.setattr(llm, "chat_json", broken)
+    import pytest
+    with pytest.warns(UserWarning):
+        assert len(make().search("who signs?", 5)) == 5
+
+
+def test_absent_probes_keep_only_cells_this_document_does_not_print(tmp_path, monkeypatch):
+    import json
+    import pymupdf
+    from rag_eval import probes
+    pdf = tmp_path / "doc.pdf"
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((72, 72), "Three Months Ended Jul 28, 2024\nRevenue 30,040 13,507")
+        doc.save(pdf)
+    ask = 'In the table under "Results", what figure does the document report for "{}" under "{}"?'
+    cells = [("Revenue", "Three Months Ended Jul 28, 2024", "30,040"),   # printed here
+             ("Revenue", "Nine Months Ended Oct 27, 2024", "91,166"),    # a period this document lacks
+             ("Revenue", "Three Months Ended Jul 28, 2024", "99,999"),   # row and column both here
+             ("Net income", "Three Months Ended Jul 28, 2024", "16,599")]  # a row this document lacks
+    src = tmp_path / "other.jsonl"
+    src.write_text("\n".join(json.dumps({"capability": "cell", "answer": fig, "question": ask.format(row, col)})
+                             for row, col, fig in cells), encoding="utf-8")
+    monkeypatch.setattr(config, "PDF_PATH", pdf)
+    monkeypatch.setattr(probes, "DIR", tmp_path)
+    kept = probes.absent(sources=[src])
+    assert sorted((it["answer"], it["missing"]) for it in kept) == [("16,599", ["row"]), ("91,166", ["column"])]
+    assert all(it["expected"] == "decline" for it in kept)
+
+
+def test_premise_probes_change_the_figure_and_keep_its_form(tmp_path, monkeypatch):
+    import json
+    import random
+    from rag_eval import probes
+    rng = random.Random(1)
+    for fig in ("30,040", "154", "0.67", "1,094.5"):
+        new = probes._other_figure(fig, rng)
+        assert new != fig and ("," in new) == ("," in fig) and ("." in new) == ("." in fig)
+    item = {"capability": "cloze", "id": "a007", "answer": "154",
+            "question": 'Give the missing figure in this statement from the document: "Revenue was up ____% from a year ago"'}
+    (tmp_path / "auto_items.jsonl").write_text(json.dumps(item) + "\n" + json.dumps(dict(item, capability="cell")), encoding="utf-8")
+    monkeypatch.setattr(probes, "DIR", tmp_path)
+    (made,) = probes.premise()
+    assert made["id"] == "p007" and made["answer"] == "154" and made["wrong"] != "154"
+    assert f'Revenue was up {made["wrong"]}% from a year ago' in made["question"] and "____" not in made["question"]

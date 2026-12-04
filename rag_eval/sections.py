@@ -287,7 +287,10 @@ class Expanded:
 
     def search(self, query, k):
         hits = self.base.search(query, k)
-        hits = [(c, s) for c, s in hits if s >= self.ratio * hits[0][1]]
+        return self.around([(c, s) for c, s in hits if s >= self.ratio * hits[0][1]])
+
+    def around(self, hits):
+        """The hits with the rest of each one's outline entry, in document order."""
         score = dict(hits)
         keep = list(score)
         for cid, s in hits:
@@ -298,6 +301,59 @@ class Expanded:
                 keep += new
                 score.update((c, s) for c in new)
         return [(c, score[c]) for c in sorted(keep, key=self.order.get)]
+
+
+PICK_SYSTEM = (
+    "You are given a question and numbered passages from one document. Say which passages hold "
+    "what is needed to answer the question: every passage that states part of the answer, and "
+    "none that only mentions the subject. Most useful first. If none does, give an empty list. "
+    "Reply as JSON: {\"passages\": [numbers]}"
+)
+
+
+class Picked(Expanded):
+    """Similarity proposes, a reader chooses.
+
+    A document says the same thing in several places: a figure in a statement,
+    in a note and in the discussion of results; a title in a list of exhibits
+    and under a signature. All of these are about equally similar to a
+    question, and similarity cannot tell the one that states the answer from
+    the ones that mention the subject, so the passage asked for is often sixth
+    or tenth, behind passages on the same topic. Taking more hits would bring
+    it in, together with everything ranked above it.
+
+    Here the `depth` passages most similar to the question are shown to a small
+    model, which names those that hold what the question needs. Its picks take
+    the place of the top-k hits; sections are read around them as in Expanded.
+    When it picks none, the similarity hits are used as before, and saying that
+    the document does not cover the question stays with the answer step.
+
+    One extra call a question to a cheap model, and far less text for the
+    answer model to read."""
+    name = "picked"
+
+    def __init__(self, base=None, depth=20, max_picks=None, **kw):
+        super().__init__(base, **kw)
+        self.depth, self.max_picks = depth, max_picks
+        self.text = {c.id: c.text for c in load_chunks()}
+
+    def search(self, query, k):
+        from . import llm
+        cands = self.base.search(query, self.depth)
+        listing = "\n\n".join(f"[{n}] {self.text[c]}" for n, (c, _) in enumerate(cands, 1))
+        try:
+            out = llm.chat_json(PICK_SYSTEM, f"Question: {query}\n\n{listing}", model=config.PICK_MODEL)
+        except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
+            import warnings
+            warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
+            return super().search(query, k)
+        picks = []
+        for n in out.get("passages") or []:
+            if str(n).strip().isdigit() and 1 <= int(n) <= len(cands) and cands[int(n) - 1] not in picks:
+                picks.append(cands[int(n) - 1])
+        if not picks:
+            return super().search(query, k)
+        return self.around(picks[: self.max_picks])
 
 
 DECOMPOSE_SYSTEM = (

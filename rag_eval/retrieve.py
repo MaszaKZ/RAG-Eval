@@ -207,6 +207,9 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
     if name == "expanded":
         from .sections import Expanded
         return Expanded(Dense(min_tokens, max_tokens))
+    if name == "picked":
+        from .sections import Picked
+        return Picked(Dense(min_tokens, max_tokens))
     if name == "decomposed":
         from .sections import Decomposed
         return Decomposed(Dense(min_tokens, max_tokens))

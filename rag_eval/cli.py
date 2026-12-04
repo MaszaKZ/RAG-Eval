@@ -40,7 +40,7 @@ PRESETS = {
     "improved": {"env": {"RAG_PARSER": "layout", "RAG_CONTEXT": "1", "RAG_PROMPT_SET": "general",
                          "RAG_TRANSLATE": "1", "RAG_CHAT_MODEL": "anthropic/claude-haiku-5.5",
                          "RAG_UNITS": "paragraph"},
-                 "retriever": "expanded", "system": "general"},
+                 "retriever": "picked", "system": "general"},
 }
 COMMON = {"preset": "improved", "pdf": None, "data_dir": None, "doc": None, "debug": False}
 

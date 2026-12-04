@@ -1,0 +1,794 @@
+[
+ {
+  "start": 0,
+  "page": 1,
+  "size": 8.1,
+  "text": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION"
+ },
+ {
+  "start": 72,
+  "page": 1,
+  "size": 11.7,
+  "text": "FORM 10-Q"
+ },
+ {
+  "start": 356,
+  "page": 1,
+  "size": 11.7,
+  "text": "NVIDIA CORPORATION"
+ },
+ {
+  "start": 2677,
+  "page": 2,
+  "size": 8.1,
+  "text": "NVIDIA Corporation"
+ },
+ {
+  "start": 2706,
+  "page": 2,
+  "size": 8.1,
+  "text": "For the Quarter Ended October 27, 2024"
+ },
+ {
+  "start": 2745,
+  "page": 2,
+  "size": 8.1,
+  "text": "Table of Contents"
+ },
+ {
+  "start": 2763,
+  "page": 2,
+  "size": 8.1,
+  "text": "Part I : Financial Information"
+ },
+ {
+  "start": 3675,
+  "page": 2,
+  "size": 8.1,
+  "text": "Part II : Other Information"
+ },
+ {
+  "start": 3912,
+  "page": 2,
+  "size": 9.0,
+  "text": "Where You Can Find More Information"
+ },
+ {
+  "start": 5400,
+  "page": 3,
+  "size": 9.0,
+  "text": "Part I. Financial Information"
+ },
+ {
+  "start": 5430,
+  "page": 3,
+  "size": 9.0,
+  "text": "Item 1. Financial Statements (Unaudited)"
+ },
+ {
+  "start": 5471,
+  "page": 3,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Income (In millions, except per share data) (Unaudited)"
+ },
+ {
+  "start": 6733,
+  "page": 4,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Comprehensive Income (In millions) (Unaudited)"
+ },
+ {
+  "start": 7567,
+  "page": 5,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)"
+ },
+ {
+  "start": 9021,
+  "page": 6,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Shareholders' Equity For the Three Months Ended October 27, 2024 and October 29, 2023 (Unaudited)"
+ },
+ {
+  "start": 10692,
+  "page": 7,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Shareholders' Equity For the Nine Months Ended October 27, 2024 and October 29, 2023 (Unaudited)"
+ },
+ {
+  "start": 12396,
+  "page": 8,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows"
+ },
+ {
+  "start": 14763,
+  "page": 9,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Unaudited)"
+ },
+ {
+  "start": 14864,
+  "page": 9,
+  "size": 9.0,
+  "text": "Note 1 - Summary of Significant Accounting Policies"
+ },
+ {
+  "start": 14916,
+  "page": 9,
+  "size": 8.1,
+  "text": "Basis of Presentation"
+ },
+ {
+  "start": 16871,
+  "page": 9,
+  "size": 8.1,
+  "text": "Significant Accounting Policies"
+ },
+ {
+  "start": 17202,
+  "page": 9,
+  "size": 8.1,
+  "text": "Fiscal Year"
+ },
+ {
+  "start": 17417,
+  "page": 9,
+  "size": 8.1,
+  "text": "Principles of Consolidation"
+ },
+ {
+  "start": 17653,
+  "page": 9,
+  "size": 8.1,
+  "text": "Use of Estimates"
+ },
+ {
+  "start": 18545,
+  "page": 9,
+  "size": 8.1,
+  "text": "Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 18587,
+  "page": 9,
+  "size": 8.1,
+  "text": "Recent Accounting Pronouncements Not Yet Adopted"
+ },
+ {
+  "start": 19558,
+  "page": 10,
+  "size": 8.1,
+  "text": "NVIDIA CORPORATION AND SUBSIDIARIES NOTES TO CONDENSED CONSOLIDATED FINANCIAL STATEMENTS (Continued) (Unaudited)"
+ },
+ {
+  "start": 19981,
+  "page": 10,
+  "size": 9.0,
+  "text": "Note 2 - Leases"
+ },
+ {
+  "start": 21864,
+  "page": 10,
+  "size": 9.0,
+  "text": "Note 3 - Stock-Based Compensation"
+ },
+ {
+  "start": 22423,
+  "page": 11,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 22836,
+  "page": 11,
+  "size": 8.1,
+  "text": "Equity Award Activity"
+ },
+ {
+  "start": 23511,
+  "page": 11,
+  "size": 9.0,
+  "text": "Note 4 - Net Income Per Share"
+ },
+ {
+  "start": 24579,
+  "page": 11,
+  "size": 9.0,
+  "text": "Note 5 - Income Taxes"
+ },
+ {
+  "start": 24846,
+  "page": 12,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 26827,
+  "page": 12,
+  "size": 9.0,
+  "text": "Note 6 - Cash Equivalents and Marketable Securities"
+ },
+ {
+  "start": 28372,
+  "page": 13,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 30495,
+  "page": 14,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 31042,
+  "page": 14,
+  "size": 9.0,
+  "text": "Note 7 - Fair Value of Financial Assets and Liabilities and Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 32540,
+  "page": 14,
+  "size": 8.1,
+  "text": "Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 33272,
+  "page": 15,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 34147,
+  "page": 15,
+  "size": 9.0,
+  "text": "Note 8 - Amortizable Intangible Assets and Goodwill"
+ },
+ {
+  "start": 35418,
+  "page": 16,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 35531,
+  "page": 16,
+  "size": 9.0,
+  "text": "Note 9 - Balance Sheet Components"
+ },
+ {
+  "start": 38015,
+  "page": 17,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 38640,
+  "page": 17,
+  "size": 8.1,
+  "text": "Deferred Revenue"
+ },
+ {
+  "start": 39612,
+  "page": 17,
+  "size": 9.0,
+  "text": "Note 10 - Derivative Financial Instruments"
+ },
+ {
+  "start": 40963,
+  "page": 18,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 41443,
+  "page": 18,
+  "size": 9.0,
+  "text": "Note 11 - Debt"
+ },
+ {
+  "start": 41458,
+  "page": 18,
+  "size": 8.1,
+  "text": "Long-Term Debt"
+ },
+ {
+  "start": 42703,
+  "page": 18,
+  "size": 8.1,
+  "text": "Commercial Paper"
+ },
+ {
+  "start": 42871,
+  "page": 18,
+  "size": 9.0,
+  "text": "Note 12 - Commitments and Contingencies"
+ },
+ {
+  "start": 42911,
+  "page": 18,
+  "size": 8.1,
+  "text": "Purchase Obligations"
+ },
+ {
+  "start": 44023,
+  "page": 19,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 44421,
+  "page": 19,
+  "size": 8.1,
+  "text": "Accrual for Product Warranty Liabilities"
+ },
+ {
+  "start": 45444,
+  "page": 19,
+  "size": 8.1,
+  "text": "Litigation"
+ },
+ {
+  "start": 45455,
+  "page": 19,
+  "size": 8.1,
+  "text": "Securities Class Action and Derivative Lawsuits"
+ },
+ {
+  "start": 47921,
+  "page": 20,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 50997,
+  "page": 20,
+  "size": 8.1,
+  "text": "Accounting for Loss Contingencies"
+ },
+ {
+  "start": 51666,
+  "page": 20,
+  "size": 9.0,
+  "text": "Note 13 - Shareholders’ Equity"
+ },
+ {
+  "start": 51697,
+  "page": 20,
+  "size": 8.1,
+  "text": "Capital Return Program"
+ },
+ {
+  "start": 53171,
+  "page": 20,
+  "size": 9.0,
+  "text": "Note 14 - Segment Information"
+ },
+ {
+  "start": 53421,
+  "page": 21,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 56537,
+  "page": 22,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 58766,
+  "page": 23,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 58879,
+  "page": 23,
+  "size": 8.1,
+  "text": "The following table summarizes revenue by specialized markets:"
+ },
+ {
+  "start": 59419,
+  "page": 24,
+  "size": 9.0,
+  "text": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations"
+ },
+ {
+  "start": 59513,
+  "page": 24,
+  "size": 8.1,
+  "text": "Forward-Looking Statements"
+ },
+ {
+  "start": 62103,
+  "page": 24,
+  "size": 8.1,
+  "text": "Overview"
+ },
+ {
+  "start": 62112,
+  "page": 24,
+  "size": 8.1,
+  "text": "Our Company and Our Businesses"
+ },
+ {
+  "start": 62983,
+  "page": 24,
+  "size": 9.0,
+  "text": "Recent Developments, Future Objectives and Challenges"
+ },
+ {
+  "start": 63037,
+  "page": 24,
+  "size": 8.1,
+  "text": "Demand and Supply"
+ },
+ {
+  "start": 65056,
+  "page": 25,
+  "size": 8.1,
+  "text": "Product Transitions and New Product Introductions"
+ },
+ {
+  "start": 66907,
+  "page": 25,
+  "size": 8.1,
+  "text": "Global Trade"
+ },
+ {
+  "start": 71160,
+  "page": 26,
+  "size": 8.1,
+  "text": "Macroeconomic Factors"
+ },
+ {
+  "start": 71862,
+  "page": 26,
+  "size": 8.1,
+  "text": "Israel and Regional Conflicts"
+ },
+ {
+  "start": 72818,
+  "page": 26,
+  "size": 8.1,
+  "text": "Third Quarter of Fiscal Year 2025 Summary"
+ },
+ {
+  "start": 75765,
+  "page": 27,
+  "size": 8.1,
+  "text": "Financial Information by Business Segment and Geographic Data"
+ },
+ {
+  "start": 75954,
+  "page": 27,
+  "size": 9.0,
+  "text": "Critical Accounting Policies and Estimates"
+ },
+ {
+  "start": 76233,
+  "page": 27,
+  "size": 9.0,
+  "text": "Results of Operations"
+ },
+ {
+  "start": 77194,
+  "page": 27,
+  "size": 8.1,
+  "text": "Revenue"
+ },
+ {
+  "start": 77202,
+  "page": 27,
+  "size": 8.1,
+  "text": "Revenue by Reportable Segments"
+ },
+ {
+  "start": 77613,
+  "page": 28,
+  "size": 8.1,
+  "text": "Operating Income by Reportable Segments"
+ },
+ {
+  "start": 79791,
+  "page": 28,
+  "size": 8.1,
+  "text": "Concentration of Revenue"
+ },
+ {
+  "start": 81983,
+  "page": 29,
+  "size": 8.1,
+  "text": "Gross Profit and Gross Margin"
+ },
+ {
+  "start": 83614,
+  "page": 29,
+  "size": 8.1,
+  "text": "Operating Expenses"
+ },
+ {
+  "start": 84894,
+  "page": 30,
+  "size": 8.1,
+  "text": "Other Income (Expense), Net"
+ },
+ {
+  "start": 86232,
+  "page": 30,
+  "size": 8.1,
+  "text": "Income Taxes"
+ },
+ {
+  "start": 87432,
+  "page": 30,
+  "size": 9.0,
+  "text": "Liquidity and Capital Resources"
+ },
+ {
+  "start": 89030,
+  "page": 31,
+  "size": 8.1,
+  "text": "Liquidity"
+ },
+ {
+  "start": 90832,
+  "page": 31,
+  "size": 8.1,
+  "text": "Capital Return to Shareholders"
+ },
+ {
+  "start": 92529,
+  "page": 32,
+  "size": 8.1,
+  "text": "Outstanding Indebtedness and Commercial Paper Program"
+ },
+ {
+  "start": 93228,
+  "page": 32,
+  "size": 8.1,
+  "text": "Material Cash Requirements and Other Obligations"
+ },
+ {
+  "start": 94578,
+  "page": 32,
+  "size": 9.0,
+  "text": "Climate Change"
+ },
+ {
+  "start": 94801,
+  "page": 32,
+  "size": 9.0,
+  "text": "Adoption of New and Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 94948,
+  "page": 32,
+  "size": 9.0,
+  "text": "Item 3. Quantitative and Qualitative Disclosures about Market Risk"
+ },
+ {
+  "start": 95015,
+  "page": 32,
+  "size": 8.1,
+  "text": "Investment and Interest Rate Risk"
+ },
+ {
+  "start": 95415,
+  "page": 32,
+  "size": 8.1,
+  "text": "Foreign Exchange Rate Risk"
+ },
+ {
+  "start": 95826,
+  "page": 33,
+  "size": 9.0,
+  "text": "Item 4. Controls and Procedures"
+ },
+ {
+  "start": 95858,
+  "page": 33,
+  "size": 8.1,
+  "text": "Controls and Procedures"
+ },
+ {
+  "start": 95882,
+  "page": 33,
+  "size": 8.1,
+  "text": "Disclosure Controls and Procedures"
+ },
+ {
+  "start": 96651,
+  "page": 33,
+  "size": 8.1,
+  "text": "Changes in Internal Control Over Financial Reporting"
+ },
+ {
+  "start": 97345,
+  "page": 33,
+  "size": 8.1,
+  "text": "Inherent Limitations on Effectiveness of Controls"
+ },
+ {
+  "start": 98146,
+  "page": 34,
+  "size": 9.0,
+  "text": "Part II. Other Information"
+ },
+ {
+  "start": 98173,
+  "page": 34,
+  "size": 9.0,
+  "text": "Item 1. Legal Proceedings"
+ },
+ {
+  "start": 98554,
+  "page": 34,
+  "size": 9.0,
+  "text": "Item 1A. Risk Factors"
+ },
+ {
+  "start": 99588,
+  "page": 34,
+  "size": 8.1,
+  "text": "Long manufacturing lead times and uncertain supply and component availability, combined with a failure to estimate customer demand accurately, has led and could lead to mismatches between supply and demand."
+ },
+ {
+  "start": 112807,
+  "page": 36,
+  "size": 8.1,
+  "text": "Our operations could be affected by the complex laws, rules and regulations to which our business is subject, and political and other actions may adversely impact our business."
+ },
+ {
+  "start": 134374,
+  "page": 39,
+  "size": 9.0,
+  "text": "Item 2. Unregistered Sales of Equity Securities and Use of Proceeds"
+ },
+ {
+  "start": 134442,
+  "page": 39,
+  "size": 8.1,
+  "text": "Issuer Purchases of Equity Securities"
+ },
+ {
+  "start": 136696,
+  "page": 40,
+  "size": 8.1,
+  "text": "Restricted Stock Unit Share Withholding"
+ },
+ {
+  "start": 137165,
+  "page": 40,
+  "size": 9.0,
+  "text": "Item 5. Other Information"
+ },
+ {
+  "start": 137827,
+  "page": 41,
+  "size": 9.0,
+  "text": "Item 6. Exhibits"
+ },
+ {
+  "start": 140155,
+  "page": 42,
+  "size": 8.1,
+  "text": "Signature"
+ },
+ {
+  "start": 140546,
+  "page": 43,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Global Restricted Stock Unit Grant Notice Amended & Restated 2007 Equity Incentive Plan"
+ },
+ {
+  "start": 143551,
+  "page": 43,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Participant:"
+ },
+ {
+  "start": 143661,
+  "page": 44,
+  "size": 10.8,
+  "text": "Attachment I"
+ },
+ {
+  "start": 143674,
+  "page": 44,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Amended & Restated 2007 Equity Incentive Plan Global Restricted Stock Unit Agreement"
+ },
+ {
+  "start": 145136,
+  "page": 44,
+  "size": 9.0,
+  "text": "2. Vesting."
+ },
+ {
+  "start": 148563,
+  "page": 45,
+  "size": 9.0,
+  "text": "Number of Restricted Stock Units and Shares of Common Stock."
+ },
+ {
+  "start": 151025,
+  "page": 45,
+  "size": 9.0,
+  "text": "6. Date of Issuance."
+ },
+ {
+  "start": 154997,
+  "page": 46,
+  "size": 9.0,
+  "text": "9. Award not a Service Contract."
+ },
+ {
+  "start": 158126,
+  "page": 47,
+  "size": 9.0,
+  "text": "10. Responsibility for Taxes."
+ },
+ {
+  "start": 177138,
+  "page": 52,
+  "size": 9.0,
+  "text": "24. Miscellaneous."
+ },
+ {
+  "start": 181369,
+  "page": 54,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 184639,
+  "page": 54,
+  "size": 9.0,
+  "text": "EXHIBIT 31.1"
+ },
+ {
+  "start": 184652,
+  "page": 55,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 187944,
+  "page": 55,
+  "size": 9.0,
+  "text": "EXHIBIT 31.2"
+ },
+ {
+  "start": 187957,
+  "page": 56,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 188904,
+  "page": 56,
+  "size": 9.0,
+  "text": "/s/JEN-HSUN HUANG"
+ },
+ {
+  "start": 189634,
+  "page": 56,
+  "size": 9.0,
+  "text": "EXHIBIT 32.1"
+ },
+ {
+  "start": 189647,
+  "page": 57,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 191361,
+  "page": 57,
+  "size": 9.0,
+  "text": "EXHIBIT 32.2"
+ }
+]

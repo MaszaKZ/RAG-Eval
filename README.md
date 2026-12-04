@@ -6,7 +6,7 @@
 
 - **基线**：按作业规定实现。unstructured 解析，tiktoken 切成 300–500 token，text-embedding-3-small，
   Chroma（余弦），取前 5 段并过滤相似度低于 0.5 的段落，由 LLM 根据检索结果作答。
-- **改进后的系统**：表格行保持完整并带着列标题，每个段落带上它在文档里的位置，检索到一段就读它所在的小节。
+- **改进后的系统**：表格行保持完整并带着列标题，每个段落带上它在文档里的位置；相似度最高的 20 个段落由一个小模型挑出写着答案的那些，再读它们所在的小节。
   embedding 和切块大小不变。
 - **评测**：不用题目的检查、程序生成的探针、按位置抽样的书面问题。
 
@@ -79,10 +79,14 @@ rag-eval --pdf report.pdf check
 ```bash
 python scripts/checks.py unstructured layout       # 不用题目的检查，几种解析并排比较
 python -m rag_eval.probes auto                     # 从 PDF 生成探针（表格单元格、句子填空）
-python -m rag_eval.probes auto-retrieve expanded   # 探针：检索，程序评分
-python -m rag_eval.probes auto-answers expanded    # 探针：回答，按数字是否原样给出评分
+python -m rag_eval.probes auto-retrieve picked     # 探针：检索，程序评分
+python -m rag_eval.probes auto-answers picked      # 探针：回答，按数字是否原样给出评分
 python -m rag_eval.probes short                    # 由句子填空生成不超过 15 个词的短问题
-python -m rag_eval.probes short-retrieve expanded  # 短问题：检索，程序评分
+python -m rag_eval.probes short-retrieve picked    # 短问题：检索，程序评分
+python -m rag_eval.probes absent                   # 文档答不了的问题：取自其他文件的表格探针
+python -m rag_eval.probes absent-answers picked _improved   # 作答，看是否说明文档里没有
+python -m rag_eval.probes premise                  # 问题里带着错的数字：由句子填空生成
+python -m rag_eval.probes premise-answers picked _improved  # 作答，看是否给出文档印着的数字
 bash scripts/located_retrieval.sh test2            # 书面测试题：各系统的检索，程序评分
 python scripts/located_retrieval_report.py test2
 python scripts/ten_questions.py                    # 作业要求的十个问题，两个系统的回答对照
@@ -100,6 +104,7 @@ python scripts/ten_questions.py                    # 作业要求的十个问题
 | `RAG_PROMPT_SET` | 回答提示：`general` 是只讲一条原则的版本 | `tuned` |
 | `RAG_TRANSLATE` | `1`：问题用了文档里没有的文字系统时先翻译 | 关 |
 | `RAG_CHAT_MODEL`、`RAG_EMBED_MODEL` | 回答模型和 embedding 模型 | `gpt-4.1-mini`、`text-embedding-3-small` |
+| `RAG_PICK_MODEL` | 改进后的系统里从前 20 个段落中挑选的模型 | `google/gemini-3.8-flash` |
 | `RAG_THRESHOLD` | 基线的固定相似度阈值 | `0.5` |
 | `RAG_PDF`、`RAG_DATA_DIR` | 换一份文档运行，产物放在另一个目录 | `data/source.pdf`、`data` |
 
@@ -108,7 +113,7 @@ python scripts/ten_questions.py                    # 作业要求的十个问题
 | 路径 | 内容 |
 |---|---|
 | `rag_eval/ingest.py` | 解析、表头、位置标签、分块、段内检索单元、建索引 |
-| `rag_eval/retrieve.py`、`rag_eval/sections.py` | 检索、双重索引、相对阈值、按小节读取 |
+| `rag_eval/retrieve.py`、`rag_eval/sections.py` | 检索、双重索引、相对阈值、挑选、按小节读取 |
 | `rag_eval/answer.py` | 回答 |
 | `rag_eval/located.py` | 书面问题：抽样、组装、程序评分 |
 | `rag_eval/probes.py` | 程序生成的探针和按数字评分 |

@@ -28,7 +28,7 @@ def rows(tag):
 def main():
     ids = json.load(open("benchmark_located/ten_questions.json"))
     items = {it["id"]: it for it in located.load("test2")}
-    base, new = rows("_test2_ten_baseline"), rows("_test2_units")
+    base, new = rows("_test2_ten_baseline"), rows("_test2_picked")
     mark = lambda r: "对" if cap._full(r, items) else "错"  # noqa: E731
     out = ["# 十个问题：按作业规定的基线和改进后的系统", "",
            "由 `scripts/ten_questions.py` 从保存的结果生成。十道题从 93 道测试题里随机抽取（种子 10）：",

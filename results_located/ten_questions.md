@@ -15,15 +15,7 @@ The intangible assets NVIDIA picked up through acquisitions, carried at net of a
 
 **改进后的系统（对）：**
 
-Acquisition-related intangible assets were carried at $776 million, net of accumulated amortization, at July 28, 2024. At January 28, 2024 they were carried at $922 million, so the net carrying amount fell by $146 million.
-
-The components were:
-- July 28, 2024: gross carrying amount $2,752 million, accumulated amortization $(1,976) million, net $776 million.
-- January 28, 2024: gross carrying amount $2,642 million, accumulated amortization $(1,720) million, net $922 million.
-
-The filing does not break out acquisitions as a separate item, so it does not state how much was added through acquisitions during the period. Amortization expense for all intangible assets was $146 million in the second quarter and $289 million in the first half of fiscal 2025.
-
-If you want the total for all amortizable intangibles, which also includes patents and licensed technology, the net figure is $952 million at July 28, 2024, down from $1,112 million at January 28, 2024.
+Acquisition-related intangible assets were carried at a net amount of $776 million at July 28, 2024, compared with $922 million at January 28, 2024, a decrease of $146 million. The filing does not break out how much was added through acquisitions in the period, so the change cannot be attributed to new acquisitions versus amortization from the balances alone. For context, patents and licensed technology were $176 million net at July 28, 2024 (vs. $190 million at January 28, 2024), and total net intangible assets were $952 million (vs. $1,112 million).
 
 ## 2. What was NVIDIA's net income for the quarter ended July 28, 2024, and what did that come to per basic share?
 
@@ -37,7 +29,7 @@ NVIDIA's net income for the quarter ended July 28, 2024, was $16,599 million. Th
 
 **改进后的系统（对）：**
 
-NVIDIA's net income for the second quarter of fiscal 2025 (three months ended July 28, 2024) was $16,599 million ($16.6 billion). Basic net income per share for that quarter was $0.68, calculated on 24,578 million basic weighted average shares.
+NVIDIA's net income for the quarter (three months) ended July 28, 2024 was $16,599 million, and basic net income per share was $0.68 (diluted was $0.67). For the six months ended July 28, 2024, net income was $31,480 million and basic net income per share was $1.28.
 
 ## 3. How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities?
 
@@ -51,7 +43,7 @@ As of July 28, 2024, NVIDIA held U.S. Treasury debt with an estimated fair value
 
 **改进后的系统（对）：**
 
-At July 28, 2024, NVIDIA's U.S. Treasury debt securities had an estimated fair value of $14,083 million (about $14.1 billion), with an amortized cost of $14,051 million, a gross unrealized gain of $42 million, and a gross unrealized loss of $10 million. Of the $14,083 million fair value, $2,132 million was reported as cash equivalents and $11,951 million as marketable securities. The Level 2 fair value table also shows $14,083 million for this category.
+NVIDIA reported $14,083 million (about $14.1 billion) in debt securities issued by the U.S. Treasury at July 28, 2024, measured at estimated fair value. Of that, $2,132 million was reported as cash equivalents and $11,951 million as marketable securities (these sum to the total). The amortized cost was $14,051 million, with $42 million of unrealized gains and $10 million of unrealized losses. The figure covers only the Treasury debt reported within cash equivalents and marketable securities, per the Note 6 table.
 
 ## 4. Did NVIDIA own any bonds issued by foreign governments at its January 28, 2024 year-end, and if so how much and how were they classified?
 
@@ -65,7 +57,7 @@ Yes, NVIDIA owned bonds issued by foreign governments at its January 28, 2024 ye
 
 **改进后的系统（对）：**
 
-Yes. At January 28, 2024, NVIDIA held $174 million of foreign government bonds, all at amortized cost and estimated fair value of $174 million, with no unrealized gains or losses. Of that, $60 million was reported in cash equivalents and $114 million in marketable securities. They were Level 2 fair value assets and were grouped with the debt securities whose fair value changes are recorded in other comprehensive income. The 10-Q does not identify the issuing governments or break out their maturities separately. By July 28, 2024, the foreign government bonds line shows no balance ("—").
+Yes. At January 28, 2024, NVIDIA held foreign government bonds with an amortized cost and estimated fair value of $174 million, with no unrealized gains or losses. Of that amount, $60 million was reported in cash equivalents and $114 million in marketable securities. The bonds were Level 2 fair value assets and were part of the total marketable securities with fair value changes recorded in other comprehensive income. The fair value table shows no foreign government bonds at July 28, 2024.
 
 ## 5. What average price per share did NVIDIA pay for the stock it repurchased between late May and late June 2024, and how many shares did it buy in that period?
 
@@ -79,7 +71,7 @@ Between late May and late June 2024, NVIDIA repurchased 31.5 million shares for 
 
 **改进后的系统（对）：**
 
-The 10-Q's share repurchase table reports that for the period May 27, 2024 through June 23, 2024, NVIDIA repurchased 14.7 million shares at an average price paid of $121.36 per share. The table's approximate dollar value remaining under the program after that period was $10.6 billion. The filing's period ends June 23, not June 30, and the next reported period (June 24 through July 28, 2024) is outside the window you asked about.
+NVIDIA's repurchase table reports that for the period May 27, 2024 to June 23, 2024, it bought 14.7 million shares at an average price paid of $121.36 per share. All 14.7 million shares were purchased as part of the publicly announced program. The filing's period is May 27 to June 23, 2024, the closest match to 'late May to late June'.
 
 ## 6. How much gross profit did NVIDIA report for the three months ended July 28, 2024, and what was its cost of revenue for that quarter?
 
@@ -93,7 +85,7 @@ For the three months ended July 28, 2024, NVIDIA reported a gross profit of $22,
 
 **改进后的系统（对）：**
 
-For the three months ended July 28, 2024, NVIDIA reported gross profit of $22,574 million and cost of revenue of $7,466 million, on revenue of $30,040 million. The gross profit and cost of revenue figures are in the Condensed Consolidated Statements of Income, and the reported gross margin for the quarter was 75.1%.
+For the three months ended July 28, 2024, NVIDIA reported gross profit of $22,574 million. Its cost of revenue for that quarter was $7,466 million. These figures are in millions, as stated in the income statement header, and they reconcile to revenue of $30,040 million ($30,040 - $7,466 = $22,574).
 
 ## 7. If someone holding stock options under NVIDIA's equity incentive plan has to stop working because they become disabled, how long do they have to exercise the options?
 
@@ -107,7 +99,7 @@ If a participant holding stock options under NVIDIA's equity incentive plan has 
 
 **改进后的系统（对）：**
 
-Under Section 5(i) of the Amended and Restated 2007 Equity Incentive Plan, if a participant's Continuous Service terminates because of Disability, the participant may exercise the option or SAR only to the extent it was exercisable at termination, and only within the period ending on the earlier of (i) 12 months after termination of Continuous Service or (ii) the expiration of the option's term in the Award Agreement. Any option not exercised within that period terminates. This is subject to any different terms in the applicable Award Agreement or other agreement with the Company, which are not included in the excerpt.
+Under Section 5(i) of NVIDIA's Amended and Restated 2007 Equity Incentive Plan, if a participant's Continuous Service terminates because of Disability, the participant may exercise the Option or SAR only to the extent it was exercisable as of the termination date, and only until the earlier of (i) 12 months after the termination of Continuous Service or (ii) the expiration of the option's term in the Award Agreement. If the option is not exercised in that window, it terminates. This default applies except where the Award Agreement or another agreement between the participant and the Company provides otherwise. The excerpt does not define "Disability." If the participant dies after a disability-related termination, Section 5(j) generally allows the estate or designated person to exercise within 18 months of death, subject to the option's term, which can extend the period past 12 months.
 
 ## 8. When NVIDIA decides whether the targets attached to a performance award under its equity incentive plan were met, who may adjust how achievement is calculated, and what limit applies to those adjustments?
 
@@ -121,7 +113,7 @@ When NVIDIA decides whether the targets attached to a performance award under it
 
 **改进后的系统（对）：**
 
-The Committee may adjust how achievement of Performance Goals is calculated. For awards not intended to qualify as "performance-based compensation" under Section 162(m), the Board may do so instead. The Plan says the Committee (or the Board, for non-162(m) awards) is "authorized to appropriately make adjustments in the method of calculating the attainment of Performance Goals" for a Performance Period. The adjustments are limited to the listed categories, such as excluding stock-based compensation, restructuring charges, and the effects of acquisitions, and so on. The limit is that any such adjustment "must be objectively determinable to the extent that the Award is intended to qualify as 'performance-based compensation' under Section 162(m)." Separately, the Committee (or the Board, for non-162(m) awards) conclusively determines the measure of whether and to what degree Performance Goals were attained, in its sole discretion. The context does not state a dollar or share cap on these adjustments.
+The Committee (a committee of one or more Directors to whom the Board has delegated authority) may make these adjustments. For awards not intended to qualify as performance-based compensation under Section 162(m) of the Code, the Board holds this authority instead. The Plan's definition of Performance Goals authorizes it to 'appropriately make adjustments in the method of calculating the attainment of Performance Goals.' The limit is that any such adjustments 'must be objectively determinable' to the extent the award is intended to qualify as performance-based compensation under Section 162(m). The adjustments are also confined to 18 listed categories (e.g., excluding stock-based compensation, restructuring charges, exchange rate effects). The catch-all category (18), allowing 'any other adjustments selected by the Board,' applies only to awards not intended to qualify under Section 162(m). The context states no further limit.
 
 ## 9. What does NVIDIA say could stop it from selling to its customers, from its reliance on a small number of buyers to regulation and export controls, and what effects of these has it already seen?
 
@@ -135,20 +127,19 @@ NVIDIA states that its ability to sell to customers could be stopped or negative
 
 **改进后的系统（错）：**
 
-**What could stop NVIDIA from selling to customers:**
+**Could stop NVIDIA from selling to customers (concentration):** NVIDIA says its revenue depends on a limited number of partners, distributors and customers, and its revenue "could be adversely affected if we lose or are prevented from selling to any of these customers." For Q2 FY2025, direct Customers A, B, C and D represented 14%, 11%, 11% and 10% of total revenue. Indirect Customers B and E were each estimated at 10% or more. NVIDIA also notes that most sales are on a purchase-order basis, so customers can cancel, change or delay orders with little notice and no penalty. Other risks it names include changes in partners' business models or ownership, customers developing their own solutions or buying from competitors, and "our inability to sell to a customer due to U.S. or other countries' trade restrictions."
 
-- **Concentration:** NVIDIA says it receives a significant amount of revenue from a limited number of partners and distributors, and has a concentration of sales to customers who buy directly or indirectly from it. Its revenue could be adversely affected if it loses or is prevented from selling to any of these customers. It also says that being unable to sell to a customer because of U.S. or other countries' trade restrictions, or difficulties collecting receivables, would likely harm its financial condition and results of operations.
-- **Regulation and export controls:** NVIDIA cites government actions such as tariffs, import or export regulations (including deemed export restrictions), trade and economic sanctions, quotas, and restrictions on doing business with entities on the U.S. Entity List. It says these could affect its ability to ship products, serve customers, and fulfill contracts. It also says additional unilateral or multilateral export controls, including on AI technologies, could prohibit exports to any or all customers in one or more markets, including China. It further says new AI-related restrictions could limit downstream customers' ability to acquire, deploy, and use systems containing its products. Separately, it notes that its supply depends on Taiwan, and new restrictions affecting supply from Taiwan would hurt its business.
+**Could stop NVIDIA from selling (regulation and export controls):** NVIDIA says U.S. and other governments' export controls, licensing requirements, sanctions and trade restrictions could prevent it from shipping products or serving customers in China, the Middle East and other markets. It also warns that the U.S. government may change export rules at any time, that it may be unable to sell inventory of newly restricted products, and that it could be "effectively excluded from all or part of the China market." Possible further measures include chip tracking and throttling requirements, and controls on networking products. China's government may also restrict sales or use of NVIDIA products.
 
 **Effects NVIDIA says it has already seen:**
+- It has not received licenses to ship the restricted A100, A800, H100, H800 and L40S products to China, and the NAC process has not resulted in approvals for exports to Chinese customers.
+- It stopped direct sales to Russia and closed its Russian business operations in fiscal 2023. The war in Ukraine has also affected EMEA sales.
+- It transitioned some operations, including certain testing, validation, and supply and distribution operations, out of China and Hong Kong.
+- Export controls and the possibility of more have negatively impacted demand for its products, and benefit competitors.
+- It says its competitive position "has been harmed" by export controls and that licensing requirements have disadvantaged it against certain competitors.
+- Export controls have encouraged some customers outside China to design out U.S. semiconductors, and overseas governments have encouraged customers to buy from competitors.
 
-- **Russia:** After the war in Ukraine, U.S. and other sanctions and export controls blocked its products, services and support from entering Russia, Belarus, and certain regions of Ukraine. In fiscal 2023 it stopped direct sales to Russia and closed its Russian business operations. The war has also affected EMEA sales.
-- **China and other markets:** U.S. licensing requirements restrict exports of certain chips (including A100 and H100) and some networking products to China. NVIDIA says it has not received licenses to ship the restricted products to China. Licensing requirements also apply to certain Country Group D1, D4 and D5 destinations, including Saudi Arabia, the UAE and Vietnam, and to some Middle East customers. NVIDIA says the license process is time-consuming and the NAC process has not resulted in approvals for exports to customers in China. It also says the licensing requirements have already disadvantaged it against certain competitors.
-- **Operations:** Following the export controls, NVIDIA moved some testing, validation, and supply and distribution operations out of China and Hong Kong.
-- **Demand and competition:** NVIDIA says export controls have negatively impacted demand for its products, which benefits competitors. It says its competitive position has been harmed. It also says excessive or shifting controls have already encouraged customers outside China to design U.S. semiconductors out of their products, and have encouraged overseas governments to ask customers to buy from competitors instead of NVIDIA.
-- **Other government actions:** China's government has announced restrictions relating to certain sales of products containing Micron components, a supplier of NVIDIA's. NVIDIA also says regulators in several jurisdictions have sent it requests for information, and China's regulators have inquired about its China sales and its fulfillment of Mellanox acquisition commitments.
-
-NVIDIA also says that additional export controls could lead to excess inventory or related supply charges. It describes this as a possible consequence, not something it has already reported.
+The excerpts do not quantify these effects in revenue or dollar terms.
 
 ## 10. Once an award has been granted under NVIDIA's equity incentive plan, what does the company owe the holder and what can it require of or do to the holder, for example on keeping shares available, shareholder rights, job security, reduced working hours and taxes?
 
@@ -162,31 +153,29 @@ Once an award has been granted under NVIDIA's equity incentive plan, the company
 
 **改进后的系统（对）：**
 
-The excerpts describe the Company's covenants and the holder's position under the plan, but they do not say what an award's vesting or payment terms are, since those sit in individual award agreements.
+The excerpt gives the company some obligations and many discretionary rights. It does not describe every term, since Award Agreements can vary.
 
-**What the Company owes the holder**
-- **Keeping shares available:** During the terms of the Stock Awards, the Company "will keep available at all times the number of shares of Common Stock reasonably required to satisfy such Stock Awards." This is a covenant to keep shares reasonably required, not a guarantee of any particular share count.
-- **Securities law:** The Company "will seek" any regulatory authority needed to grant awards and issue shares. It need not register the plan or awards under the Securities Act, or seek approval where the cost is unreasonable relative to the benefit, as the Company determines in its sole discretion. If it cannot obtain necessary authority after reasonable efforts at reasonable cost, it is relieved of liability for failing to issue shares until that authority is obtained.
-- **Certain vesting on death:** For Performance Stock Awards, if service ends due to death, the award is deemed earned at 100% of target and fully vested, with shares issued promptly. For Other Stock Awards, death of the participant causes full vesting as of the termination date.
-- **No tax or timing advice:** The Company has no duty to advise on the time or manner of exercise, to warn of pending expiration or termination, or to minimize the holder's tax consequences.
+**What the company owes or commits to:**
+- **Keeping shares available:** During the terms of Stock Awards, the Company will keep available at all times the number of shares of Common Stock reasonably required to satisfy them.
+- **Securities-law efforts:** The Company will seek required regulatory authority to grant awards and issue shares. It is not required to register the Plan or awards under the Securities Act, or to seek approval where the cost is unreasonable relative to the benefit, as the Company determines in its sole discretion. If it cannot obtain authority that its counsel deems necessary after reasonable efforts at reasonable cost, it is relieved of liability for failing to issue shares until that authority is obtained.
+- **Death of a holder:** For Performance Stock Awards, if Continuous Service ends by death, the award is deemed earned at 100% of target, fully vested as of the date of death, and shares are issued promptly. Other Stock Awards become fully vested on termination of Continuous Service due to death.
 
-**Shareholder rights**
-- A participant is not treated as a holder of, and does not have holder rights in, the underlying shares until (i) all requirements for exercise or issuance under the award are met and (ii) issuance is entered in the Company's books and records.
-- Dividends or dividend equivalents may be paid or credited as set in the award agreement, but not before the shares vest. Credited amounts are subject to the award's vesting conditions and are forfeited if the shares are forfeited or repurchased.
+**Shareholder rights:** A participant is not treated as a holder of, or given holder rights in, shares subject to an award until (i) all requirements for exercise or issuance under the award are satisfied and (ii) the issuance is entered in the Company's books and records.
 
-**Job security**
-- Nothing in the plan or any award gives a participant a right to continue service in the same capacity. It does not affect the Company's or an affiliate's right to terminate employment, consultant service, or director service, with or without notice or cause, subject to applicable law and any employment contract.
+**Job security:** Nothing in the Plan or any award confers a right to continue service in the current capacity. The Company or an Affiliate may still terminate employment with or without notice and with or without cause (subject to applicable local law and any employment contract), and may terminate Consultant or Director service under the applicable agreement or bylaws.
 
-**Reduced working hours**
-- If a participant's regular time commitment is reduced after grant (for example, full-time to part-time), the Board may, in its sole discretion and subject to local law, reduce the shares or cash subject to the portion of the award scheduled to vest or pay after the change, extend the vesting or payment schedule, or do both. Any reduced portion gives the participant no right.
+**Reduced working hours:** If a participant's regular time commitment is reduced after grant (for example, full-time to part-time), the Board may in its sole discretion, subject to local law, reduce the unvested shares or cash subject to the award, extend the vesting or payment schedule, or do both. A reduced portion gives the participant no further right.
 
-**What the Company can require or do to the holder**
-- **Tax withholding:** The Company may satisfy withholding obligations, unless the award agreement prohibits it, by requiring a cash tender, withholding shares (up to the maximum tax required by law or an amount needed to avoid liability classification), withholding cash from cash-settled awards, withholding from other amounts payable, or other methods in the award agreement. It may also withhold from compensation paid.
-- **Investment assurances:** As a condition of exercising or acquiring stock, the Company may require written assurances of the participant's financial knowledge and experience and that the shares are acquired for the participant's own account, unless the issuance is registered or counsel determines the requirement is unnecessary. Transfer-restricting legends may be placed on certificates.
-- **Clawback:** Awards are subject to recoupment under any required clawback policy, Dodd-Frank, or other applicable law. The Board may also impose additional clawback or reacquisition rights in an award agreement, including reacquisition of previously acquired shares upon Cause.
-- **Deferrals and Section 409A:** The Board may allow deferral of delivery or payment, and the plan is to be interpreted to be exempt from or comply with Section 409A, including a six-month delay for specified employees on separation from service.
-- **Forfeiture and reversion:** Shares forfeited or repurchased under vesting conditions revert to the reserve, and awards settled in cash also return shares to the reserve.
-- **Board discretion:** Determinations made by the Board in good faith are final and binding. The Board may adjust outstanding awards for capitalization changes. Option or SAR repricing and cash-out of underwater options are restricted unless stockholders approve within 12 months.
-- **ISO limit:** Incentive stock options exceeding the $100,000 annual exercisability limit, or otherwise non-compliant, are treated as nonstatutory options.
+**Taxes:**
+- The Company may, in its sole discretion, satisfy tax withholding by requiring a cash payment, withholding shares (not above the maximum legally required amount, or any amount needed to avoid liability classification for accounting), withholding cash from cash-settled awards, withholding from other amounts payable, or other methods in the award agreement. It may also withhold from any compensation paid. The Company may use these means in combination.
+- The Company has no duty to advise on the timing or manner of exercise, or to warn of pending termination or expiration. Neither the Company nor its Affiliates must minimize the holder's tax consequences.
+- Deferrals are permitted where the Board allows, and must comply with Section 409A. For a publicly traded company's specified employee, separation-related payments of deferred compensation generally cannot be paid for six months after separation or death, unless the award agreement provides otherwise.
+
+**Other company powers:**
+- **Performance awards:** The Committee (or Board, for awards not intended to be performance-based under Section 162(m)) conclusively determines performance periods, goals and attainment in its sole discretion. For 162(m) awards, the Committee may reduce or eliminate the benefit after goals are met.
+- **Clawback:** Awards are subject to recoupment under required clawback policies (exchange listing standards, Dodd-Frank, or other law). The Board may also add clawback or recovery terms in an award agreement, including a reacquisition right over previously acquired shares upon Cause.
+- **Incentive stock options:** Amounts exceeding the $100,000 annual first-exercisable limit, or otherwise not complying with ISO rules, are treated as nonstatutory options.
+- **Investment assurances:** The Company may require knowledge-and-experience assurances or purchaser representatives, and investment-intent assurances, as a condition of exercise or acquisition, unless the shares are registered or counsel determines the requirement is unnecessary. It may also place transfer-restricting legends.
+- **Capitalization adjustments:** On a Capitalization Adjustment, the Board adjusts the plan's share limits and outstanding awards' share numbers and prices, and its determination is final and binding.
 
 合计：基线答对 3 道，改进后的系统答对 9 道。
