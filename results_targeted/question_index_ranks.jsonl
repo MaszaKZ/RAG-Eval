@@ -1,0 +1,1272 @@
+{"set": "targeted: short", "id": "s057", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s057", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s057", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s057", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s069", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s069", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s069", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s069", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s077", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s077", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s077", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s077", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s078", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s078", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s078", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s078", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s079", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s079", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s079", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s079", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s083", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s083", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s083", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s083", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s087", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s087", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s087", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s087", "index": "with", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s100", "index": "without", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s100", "index": "without", "k": 20, "found": true}
+{"set": "targeted: short", "id": "s100", "index": "with", "k": 5, "found": true}
+{"set": "targeted: short", "id": "s100", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k001", "index": "without", "k": 5, "found": false}
+{"set": "targeted: keywords", "id": "k001", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k001", "index": "with", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k001", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k002", "index": "without", "k": 5, "found": false}
+{"set": "targeted: keywords", "id": "k002", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k002", "index": "with", "k": 5, "found": false}
+{"set": "targeted: keywords", "id": "k002", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k004", "index": "without", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k004", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k004", "index": "with", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k004", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k005", "index": "without", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k005", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k005", "index": "with", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k005", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k006", "index": "without", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k006", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k006", "index": "with", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k006", "index": "with", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k007", "index": "without", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k007", "index": "without", "k": 20, "found": true}
+{"set": "targeted: keywords", "id": "k007", "index": "with", "k": 5, "found": true}
+{"set": "targeted: keywords", "id": "k007", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r001", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r001", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r001", "index": "with", "k": 5, "found": false}
+{"set": "targeted: reworded", "id": "r001", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r002", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r002", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r002", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r002", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r003", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r003", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r003", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r003", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r004", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r004", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r004", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r004", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r005", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r005", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r005", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r005", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r006", "index": "without", "k": 5, "found": false}
+{"set": "targeted: reworded", "id": "r006", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r006", "index": "with", "k": 5, "found": false}
+{"set": "targeted: reworded", "id": "r006", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r007", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r007", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r007", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r007", "index": "with", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r008", "index": "without", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r008", "index": "without", "k": 20, "found": true}
+{"set": "targeted: reworded", "id": "r008", "index": "with", "k": 5, "found": true}
+{"set": "targeted: reworded", "id": "r008", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t054", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t054", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t054", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t054", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t064", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t064", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t064", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t064", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t066", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t066", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t066", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t066", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t073", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t073", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t073", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t073", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t075", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t075", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t075", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t075", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t081", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t081", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t081", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t081", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t093", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t093", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t093", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t093", "index": "with", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t109", "index": "without", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t109", "index": "without", "k": 20, "found": true}
+{"set": "targeted: typos", "id": "t109", "index": "with", "k": 5, "found": true}
+{"set": "targeted: typos", "id": "t109", "index": "with", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m001", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m001", "index": "without", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m001", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m001", "index": "with", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m002", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m002", "index": "without", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m002", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m002", "index": "with", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m003", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m003", "index": "without", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m003", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m003", "index": "with", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m004", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m004", "index": "without", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m004", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m004", "index": "with", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m006", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m006", "index": "without", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m006", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m006", "index": "with", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m007", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m007", "index": "without", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m007", "index": "with", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m007", "index": "with", "k": 20, "found": false}
+{"set": "targeted: multi", "id": "m008", "index": "without", "k": 5, "found": false}
+{"set": "targeted: multi", "id": "m008", "index": "without", "k": 20, "found": true}
+{"set": "targeted: multi", "id": "m008", "index": "with", "k": 5, "found": true}
+{"set": "targeted: multi", "id": "m008", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a004", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a004", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a004", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a004", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a037", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a037", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a037", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a037", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a048", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a048", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a048", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a048", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a049", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a049", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "a049", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "a049", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q074", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q074", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q074", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q074", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q078", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q078", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q078", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q078", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q207", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q207", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q207", "index": "with", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q207", "index": "with", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q359", "index": "without", "k": 5, "found": true}
+{"set": "targeted: context", "id": "q359", "index": "without", "k": 20, "found": true}
+{"set": "targeted: context", "id": "q359", "index": "with", "k": 5, "found": false}
+{"set": "targeted: context", "id": "q359", "index": "with", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v037", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v037", "index": "without", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v037", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v037", "index": "with", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v038", "index": "without", "k": 5, "found": true}
+{"set": "targeted: many", "id": "v038", "index": "without", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v038", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v038", "index": "with", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v040", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v040", "index": "without", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v040", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v040", "index": "with", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v042", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v042", "index": "without", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v042", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v042", "index": "with", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v043", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v043", "index": "without", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v043", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v043", "index": "with", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v044", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v044", "index": "without", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v044", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v044", "index": "with", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v045", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v045", "index": "without", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v045", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v045", "index": "with", "k": 20, "found": false}
+{"set": "targeted: many", "id": "v049", "index": "without", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v049", "index": "without", "k": 20, "found": true}
+{"set": "targeted: many", "id": "v049", "index": "with", "k": 5, "found": false}
+{"set": "targeted: many", "id": "v049", "index": "with", "k": 20, "found": false}
+{"set": "short questions (all)", "id": "s054", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s054", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s054", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s054", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s055", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s055", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s055", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s055", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s056", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s056", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s056", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s056", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s057", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s057", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s057", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s057", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s058", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s058", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s058", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s058", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s059", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s059", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s059", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s059", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s060", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s060", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s060", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s060", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s061", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s061", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s061", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s061", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s064", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s064", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s064", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s064", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s066", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s066", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s066", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s066", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s067", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s067", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s067", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s067", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s069", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s069", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s069", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s069", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s070", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s070", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s070", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s070", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s071", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s071", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s071", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s071", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s073", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s073", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s073", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s073", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s075", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s075", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s075", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s075", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s076", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s076", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s076", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s076", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s077", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s077", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s077", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s077", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s078", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s078", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s078", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s078", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s079", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s079", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s079", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s079", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s080", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s080", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s080", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s080", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s081", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s081", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s081", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s081", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s082", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s082", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s082", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s082", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s083", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s083", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s083", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s083", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s084", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s084", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s084", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s084", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s086", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s086", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s086", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s086", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s087", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s087", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s087", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s087", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s088", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s088", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s088", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s088", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s091", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s091", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s091", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s091", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s092", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s092", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s092", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s092", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s093", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s093", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s093", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s093", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s094", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s094", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s094", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s094", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s098", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s098", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s098", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s098", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s100", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s100", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s100", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s100", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s101", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s101", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s101", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s101", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s103", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s103", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s103", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s103", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s108", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s108", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s108", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s108", "index": "with", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s109", "index": "without", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s109", "index": "without", "k": 20, "found": true}
+{"set": "short questions (all)", "id": "s109", "index": "with", "k": 5, "found": true}
+{"set": "short questions (all)", "id": "s109", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t054", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t054", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t054", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t054", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t055", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t055", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t055", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t055", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t056", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t056", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t056", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t056", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t057", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t057", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t057", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t057", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t058", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t058", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t058", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t058", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t059", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t059", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t059", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t059", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t060", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t060", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t060", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t060", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t061", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t061", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t061", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t061", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t064", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t064", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t064", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t064", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t066", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t066", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t066", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t066", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t067", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t067", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t067", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t067", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t069", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t069", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t069", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t069", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t070", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t070", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t070", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t070", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t071", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t071", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t071", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t071", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t073", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t073", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t073", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t073", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t075", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t075", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t075", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t075", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t076", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t076", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t076", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t076", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t077", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t077", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t077", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t077", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t078", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t078", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t078", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t078", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t079", "index": "without", "k": 5, "found": false}
+{"set": "misspelled (all)", "id": "t079", "index": "without", "k": 20, "found": false}
+{"set": "misspelled (all)", "id": "t079", "index": "with", "k": 5, "found": false}
+{"set": "misspelled (all)", "id": "t079", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t080", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t080", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t080", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t080", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t081", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t081", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t081", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t081", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t082", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t082", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t082", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t082", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t083", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t083", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t083", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t083", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t084", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t084", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t084", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t084", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t086", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t086", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t086", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t086", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t087", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t087", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t087", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t087", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t088", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t088", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t088", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t088", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t091", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t091", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t091", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t091", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t092", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t092", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t092", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t092", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t093", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t093", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t093", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t093", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t094", "index": "without", "k": 5, "found": false}
+{"set": "misspelled (all)", "id": "t094", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t094", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t094", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t098", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t098", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t098", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t098", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t100", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t100", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t100", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t100", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t101", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t101", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t101", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t101", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t103", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t103", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t103", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t103", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t108", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t108", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t108", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t108", "index": "with", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t109", "index": "without", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t109", "index": "without", "k": 20, "found": true}
+{"set": "misspelled (all)", "id": "t109", "index": "with", "k": 5, "found": true}
+{"set": "misspelled (all)", "id": "t109", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a001", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a001", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a001", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a001", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a002", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a002", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a002", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a002", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a003", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a003", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a003", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a003", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a004", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a004", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a004", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a004", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a005", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a005", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a005", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a005", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a006", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a006", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a006", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a006", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a007", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a007", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a007", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a007", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a008", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a008", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a008", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a008", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a009", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a009", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a009", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a009", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a010", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a010", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a010", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a010", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a011", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a011", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a011", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a011", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a012", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a012", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a012", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a012", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a013", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a013", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a013", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a013", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a014", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a014", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a014", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a014", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a015", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a015", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a015", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a015", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a016", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a016", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a016", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a016", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a017", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a017", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a017", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a017", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a018", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a018", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a018", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a018", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a019", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a019", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a019", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a019", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a020", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a020", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a020", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a020", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a021", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a021", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a021", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a021", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a022", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a022", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a022", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a022", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a023", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a023", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a023", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a023", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a024", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a024", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a024", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a024", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a025", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a025", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a025", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a025", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a026", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a026", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a026", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a026", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a027", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a027", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a027", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a027", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a028", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a028", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a028", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a028", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a029", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a029", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a029", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a029", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a030", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a030", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a030", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a030", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a031", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a031", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a031", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a031", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a032", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a032", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a032", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a032", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a033", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a033", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a033", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a033", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a034", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a034", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a034", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a034", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a035", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a035", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a035", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a035", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a036", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a036", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a036", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a036", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a037", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a037", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a037", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a037", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a038", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a038", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a038", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a038", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a039", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a039", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a039", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a039", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a040", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a040", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a040", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a040", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a041", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a041", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a041", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a041", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a042", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a042", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a042", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a042", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a043", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a043", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a043", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a043", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a044", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a044", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a044", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a044", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a045", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a045", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a045", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a045", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a046", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a046", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a046", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a046", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a047", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a047", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a047", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a047", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a048", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a048", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a048", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a048", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a049", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a049", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a049", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a049", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a050", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a050", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a050", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a050", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a051", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a051", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a051", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a051", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a052", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a052", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a052", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a052", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a053", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a053", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a053", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a053", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a054", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a054", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a054", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a054", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a055", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a055", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a055", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a055", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a056", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a056", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a056", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a056", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a057", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a057", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a057", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a057", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a058", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a058", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a058", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a058", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a059", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a059", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a059", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a059", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a060", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a060", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a060", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a060", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a061", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a061", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a061", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a061", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a062", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a062", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a062", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a062", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a063", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a063", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a063", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a063", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a064", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a064", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a064", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a064", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a065", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a065", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a065", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a065", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a066", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a066", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a066", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a066", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a067", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a067", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a067", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a067", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a068", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a068", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a068", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a068", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a069", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a069", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a069", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a069", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a070", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a070", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a070", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a070", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a071", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a071", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a071", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a071", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a072", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a072", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a072", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a072", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a073", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a073", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a073", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a073", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a074", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a074", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a074", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a074", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a075", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a075", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a075", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a075", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a076", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a076", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a076", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a076", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a077", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a077", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a077", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a077", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a078", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a078", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a078", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a078", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a079", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a079", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a079", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a079", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a080", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a080", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a080", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a080", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a081", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a081", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a081", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a081", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a082", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a082", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a082", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a082", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a083", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a083", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a083", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a083", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a084", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a084", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a084", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a084", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a085", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a085", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a085", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a085", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a086", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a086", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a086", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a086", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a087", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a087", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a087", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a087", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a088", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a088", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a088", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a088", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a089", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a089", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a089", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a089", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a090", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a090", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a090", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a090", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a091", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a091", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a091", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a091", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a092", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a092", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a092", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a092", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a093", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a093", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a093", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a093", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a094", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a094", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a094", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a094", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a095", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a095", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a095", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a095", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a096", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a096", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a096", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a096", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a097", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a097", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a097", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a097", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a098", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a098", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a098", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a098", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a099", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a099", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a099", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a099", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a100", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a100", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a100", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a100", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a101", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a101", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a101", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a101", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a102", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a102", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a102", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a102", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a103", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a103", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a103", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a103", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a104", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a104", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a104", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a104", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a105", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a105", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a105", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a105", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a106", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a106", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a106", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a106", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a107", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a107", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a107", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a107", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a108", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a108", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a108", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a108", "index": "with", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a109", "index": "without", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a109", "index": "without", "k": 20, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a109", "index": "with", "k": 5, "found": true}
+{"set": "table cells and blanked figures (all)", "id": "a109", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q283", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q283", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q283", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q283", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q284", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q284", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q284", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q284", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q285", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q285", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q285", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q285", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q286", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q286", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q286", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q286", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q287", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q287", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q287", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q287", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q288", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q288", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q288", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q288", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q289", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q289", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q289", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q289", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q290", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q290", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q290", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q290", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q291", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q291", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q291", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q291", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q292", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q292", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q292", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q292", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q293", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q293", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q293", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q293", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q294", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q294", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q294", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q294", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q295", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q295", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q295", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q295", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q296", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q296", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q296", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q296", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q297", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q297", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q297", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q297", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q298", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q298", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q298", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q298", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q299", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q299", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q299", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q299", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q301", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q301", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q301", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q301", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q302", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q302", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q302", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q302", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q303", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q303", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q303", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q303", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q304", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q304", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q304", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q304", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q305", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q305", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q305", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q305", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q306", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q306", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q306", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q306", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q307", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q307", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q307", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q307", "index": "with", "k": 20, "found": false}
+{"set": "written, one place (newest round)", "id": "q308", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q308", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q308", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q308", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q309", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q309", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q309", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q309", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q310", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q310", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q310", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q310", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q311", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q311", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q311", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q311", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q312", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q312", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q312", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q312", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q313", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q313", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q313", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q313", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q314", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q314", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q314", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q314", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q315", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q315", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q315", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q315", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q316", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q316", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q316", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q316", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q317", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q317", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q317", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q317", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q318", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q318", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q318", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q318", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q319", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q319", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q319", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q319", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q320", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q320", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q320", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q320", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q321", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q321", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q321", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q321", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q322", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q322", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q322", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q322", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q323", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q323", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q323", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q323", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q324", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q324", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q324", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q324", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q325", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q325", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q325", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q325", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q326", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q326", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q326", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q326", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q327", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q327", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q327", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q327", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q328", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q328", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q328", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q328", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q329", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q329", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q329", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q329", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q330", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q330", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q330", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q330", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q331", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q331", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q331", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q331", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q332", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q332", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q332", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q332", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q333", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q333", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q333", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q333", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q334", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q334", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q334", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q334", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q335", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q335", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q335", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q335", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q336", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q336", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q336", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q336", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q337", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q337", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q337", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q337", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q338", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q338", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q338", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q338", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q339", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q339", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q339", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q339", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q340", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q340", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q340", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q340", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q341", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q341", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q341", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q341", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q342", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q342", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q342", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q342", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q357", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q357", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q357", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q357", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q358", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q358", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q358", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q358", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q359", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q359", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q359", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q359", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q360", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q360", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q360", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q360", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q361", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q361", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q361", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q361", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q362", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q362", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q362", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q362", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q363", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q363", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q363", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q363", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q364", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q364", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q364", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q364", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q365", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q365", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q365", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q365", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q366", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q366", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q366", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q366", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q367", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q367", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q367", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q367", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q368", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q368", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q368", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q368", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q369", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q369", "index": "without", "k": 20, "found": false}
+{"set": "written, one place (newest round)", "id": "q369", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q369", "index": "with", "k": 20, "found": false}
+{"set": "written, one place (newest round)", "id": "q371", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q371", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q371", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q371", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q372", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q372", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q372", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q372", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q373", "index": "without", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q373", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q373", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q373", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q374", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q374", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q374", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q374", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q375", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q375", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q375", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q375", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q376", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q376", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q376", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q376", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q377", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q377", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q377", "index": "with", "k": 5, "found": false}
+{"set": "written, one place (newest round)", "id": "q377", "index": "with", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q378", "index": "without", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q378", "index": "without", "k": 20, "found": true}
+{"set": "written, one place (newest round)", "id": "q378", "index": "with", "k": 5, "found": true}
+{"set": "written, one place (newest round)", "id": "q378", "index": "with", "k": 20, "found": true}

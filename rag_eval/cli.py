@@ -63,7 +63,7 @@ def parser():
 
     p = argparse.ArgumentParser(prog="rag-eval", description=__doc__, parents=[common],
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = p.add_subparsers(dest="cmd", metavar="{ask,info,build,check,probes}")
+    sub = p.add_subparsers(dest="cmd", metavar="{ask,info,build,check,probes,targeted}")
 
     sp = sub.add_parser("ask", parents=[common], help="answer questions",
                         description="Answer questions from the document. With no question and no file, "
@@ -88,6 +88,8 @@ def parser():
                     help="also answer N sampled probes (one model call each), graded by exact match")
     sp.add_argument("--short", action="store_true",
                     help="also word the sentence probes as short questions (two small model calls each) and score them")
+    sub.add_parser("targeted", parents=[common],
+                   help="score the system on the questions that each target one bottleneck")
     return p
 
 
@@ -314,6 +316,8 @@ def info(a):
     line = f"built        yes: {len(chunks)} passages of {lo}-{hi} tokens, pages 1-{chunks[-1].page_end}"
     if config.UNITS and ingest.units_path(lo, hi).exists():
         line += f"; {sum(1 for _ in open(ingest.units_path(lo, hi), encoding='utf-8'))} search units"
+    if config.QUESTIONS and ingest.questions_path(lo, hi).exists():
+        line += f"; {sum(1 for _ in open(ingest.questions_path(lo, hi), encoding='utf-8'))} indexed questions"
     print(line)
     if config.PARSER == "layout" and sections._path().exists():
         cut = json.loads(sections.cutoff_path().read_text(encoding="utf-8")) if sections.cutoff_path().exists() else {}
@@ -359,6 +363,16 @@ def probes(a):
         pr.answers(preset["retriever"], a.answers, tag=f"_{a.preset}", system=preset["system"])
 
 
+def targeted(a):
+    from . import targeted as tg
+    built(a)
+    if not tg.load():
+        raise Stop(f"No targeted questions in {tg.DIR}. Build them first: python -m rag_eval.targeted build "
+                   "(then the writing and checking steps its brief files describe, and assemble).")
+    preset = PRESETS[a.preset]
+    tg.run(preset["retriever"], f"_{a.preset}", preset["system"])
+
+
 def main(argv=None):
     a = parser().parse_args(argv)
     for name, default in COMMON.items():
@@ -371,7 +385,7 @@ def main(argv=None):
     try:
         settings(a)
         {"ask": lambda: ask(a, base_env), "info": lambda: info(a), "build": lambda: build(a),
-         "check": lambda: check(a), "probes": lambda: probes(a)}[a.cmd]()
+         "check": lambda: check(a), "probes": lambda: probes(a), "targeted": lambda: targeted(a)}[a.cmd]()
     except Stop as e:
         sys.exit(f"rag-eval: {e}")
     except KeyboardInterrupt:

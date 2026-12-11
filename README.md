@@ -11,8 +11,8 @@ The repository holds two systems and an evaluation:
 - **Improved system**: table rows stay whole and carry their column headers, and every passage carries its place
   in the document. A small model picks, from the 20 most similar passages, the ones that state the answer, and
   the sections around them are read. The embedding and the passage size are unchanged.
-- **Evaluation**: checks that need no questions, probes made by a program, and written questions sampled by
-  place in the document.
+- **Evaluation**: checks that need no questions, probes made by a program, written questions sampled by
+  place in the document, and a small set in which each question is aimed at one known bottleneck.
 
 On 80 test questions, the improved system retrieves the passage holding the answer for 79 and the baseline for
 40; the improved system answers 78 fully correctly. The method, all results and the limits are in
@@ -62,6 +62,7 @@ rag-eval build                                  # parse, split and index
 rag-eval check                                  # checks that need no questions
 rag-eval probes --answers 30                    # build the probes, score retrieval, and score answers for 30 of them
 rag-eval probes --short                         # also build the short-question probes and score retrieval
+rag-eval targeted                               # the questions aimed at each bottleneck, scored for this system
 ```
 
 Another document:
@@ -102,6 +103,10 @@ python -m rag_eval.probes premise-answers picked _improved  # answers: does it g
 bash scripts/located_retrieval.sh test2            # written test questions: retrieval for every system, scored by program
 python scripts/located_retrieval_report.py test2
 python scripts/ten_questions.py                    # the assignment's ten questions, both systems' answers side by side
+python -m rag_eval.targeted run picked _improved   # 85 questions, each aimed at one bottleneck
+python scripts/targeted_report.py _baseline _improved   # the table by bottleneck
+python scripts/question_index.py                   # retrieval with and without questions indexed beside each passage
+python scripts/cost_speed.py report baseline improved whole_document   # measured cost and speed per question
 ```
 
 How the written questions are sampled, written and reviewed is described at the top of `rag_eval/located.py`.
@@ -114,11 +119,13 @@ The briefs given to the writers and reviewers are in `benchmark_located/`.
 | `RAG_PARSER` | The parse: `unstructured` (baseline) or `layout` (improved system) | `unstructured` |
 | `RAG_CONTEXT` | `1`: put a context line on every passage and build the two indexes | off |
 | `RAG_UNITS` | `paragraph`: each paragraph in a passage, and each table's rows, gets a vector of its own, and the passage is found by the highest score among them (`part`: cut only at headings) | off |
+| `RAG_QUESTIONS` | `1`: also index questions a small model writes for each passage, and find a passage through them. Tested and not adopted (RESULTS section 29) | off |
 | `RAG_PROMPT_SET` | The answer prompt: `general` is the version with a single principle | `tuned` |
 | `RAG_TRANSLATE` | `1`: translate a question written in a script the document does not use | off |
 | `RAG_CHAT_MODEL`, `RAG_EMBED_MODEL` | The answer model and the embedding model | `gpt-4.1-mini`, `text-embedding-3-small` |
 | `RAG_PICK_MODEL` | The model that picks among the top 20 passages in the improved system | `google/gemini-3.8-flash` |
 | `RAG_THRESHOLD` | The baseline's fixed similarity cutoff | `0.5` |
+| `RAG_RUN_TAG` | A name for the run; every call really made is recorded under it in `data/usage.jsonl` with its tokens, charge and seconds | none |
 | `RAG_PDF`, `RAG_DATA_DIR` | Run on another document, with its files in another directory | `data/source.pdf`, `data` |
 
 ## Layout
@@ -131,8 +138,10 @@ The briefs given to the writers and reviewers are in `benchmark_located/`.
 | `rag_eval/located.py` | Written questions: sampling, assembly, scoring by program |
 | `rag_eval/probes.py` | Probes made by a program, and grading by figure |
 | `rag_eval/checks.py` | Checks that need no questions |
+| `rag_eval/targeted.py` | Questions aimed at each bottleneck: sampling, briefs for the writers, checks, scoring |
 | `rag_eval/cli.py` | The `rag-eval` command |
 | `scripts/` | Scripts that run the evaluation and summarise results |
+| `benchmark_targeted/`, `results_targeted/` | The bottleneck questions and their results; cost and speed |
 | `benchmark_located/` | Written questions, probes, the briefs for writers and reviewers, the protocol |
 | `results_located/` | Results for each question, and the ten questions with both systems' answers |
 | `data/` | The PDF and what parsing and splitting produce |

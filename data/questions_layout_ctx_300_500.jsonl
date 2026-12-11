@@ -1,0 +1,919 @@
+{"id": "c0000:q0", "chunk": "c0000", "text": "What stock exchange lists Nvidia and under what ticker?"}
+{"id": "c0000:q1", "chunk": "c0000", "text": "Where is NVIDIA's corporate headquarters located?"}
+{"id": "c0000:q2", "chunk": "c0000", "text": "What state is Nvidia incorporated in?"}
+{"id": "c0000:q3", "chunk": "c0000", "text": "What is the par value per share of NVIDIA's common stock?"}
+{"id": "c0000:q4", "chunk": "c0000", "text": "Nvidia investor relations phone number"}
+{"id": "c0001:q0", "chunk": "c0001", "text": "How many outstanding shares of common stock did Nvidia report as of August 23, 2024?"}
+{"id": "c0001:q1", "chunk": "c0001", "text": "What is Nvidia's filer classification under SEC regulations?"}
+{"id": "c0001:q2", "chunk": "c0001", "text": "Is Nvidia considered a shell company?"}
+{"id": "c0001:q3", "chunk": "c0001", "text": "par value of nvidia common stock"}
+{"id": "c0001:q4", "chunk": "c0001", "text": "Has Nvidia complied with Rule 405 by submitting all required Interactive Data Files in the past year?"}
+{"id": "c0002:q0", "chunk": "c0002", "text": "Where can I find the risk factors section in NVIDIA's Form 10-Q for the quarter ended July 28, 2024?"}
+{"id": "c0002:q1", "chunk": "c0002", "text": "What financial statements are included under Item 1 of NVIDIA's second quarter 10-Q filing?"}
+{"id": "c0002:q2", "chunk": "c0002", "text": "Which comparative balance sheet date is presented alongside July 28, 2024, in NVIDIA's Q2 report?"}
+{"id": "c0002:q3", "chunk": "c0002", "text": "What page covers unregistered sales of equity securities in NVIDIA's July 2024 quarterly filing?"}
+{"id": "c0002:q4", "chunk": "c0002", "text": "What items are contained in Part II of NVIDIA's Form 10-Q for the period ended July 28, 2024?"}
+{"id": "c0003:q0", "chunk": "c0003", "text": "Which social media accounts does NVIDIA use to comply with Regulation FD disclosure requirements?"}
+{"id": "c0003:q1", "chunk": "c0003", "text": "nvidia public disclosure channels material financial news"}
+{"id": "c0003:q2", "chunk": "c0003", "text": "Are posts on NVIDIA's corporate blogs and social media pages considered part of its Form 10-Q filing?"}
+{"id": "c0003:q3", "chunk": "c0003", "text": "Where can investors check for updates to NVIDIA's list of approved social media disclosure channels?"}
+{"id": "c0004:q0", "chunk": "c0004", "text": "What was Nvidia's total revenue for the three months ended July 28, 2024?"}
+{"id": "c0004:q1", "chunk": "c0004", "text": "Nvidia research and development spending first six months 2024"}
+{"id": "c0004:q2", "chunk": "c0004", "text": "How much gross profit did NVIDIA generate during the quarter ending July 28, 2024?"}
+{"id": "c0004:q3", "chunk": "c0004", "text": "NVDA operating income six months ended July 28 2024"}
+{"id": "c0004:q4", "chunk": "c0004", "text": "What was NVIDIA's interest expense for the three months ended July 28, 2024?"}
+{"id": "c0005:q0", "chunk": "c0005", "text": "What was NVIDIA's net income for the quarter ended July 28, 2024?"}
+{"id": "c0005:q1", "chunk": "c0005", "text": "NVIDIA diluted EPS first six months fiscal 2025"}
+{"id": "c0005:q2", "chunk": "c0005", "text": "How much income tax expense did NVIDIA incur in the three months ending July 28, 2024?"}
+{"id": "c0005:q3", "chunk": "c0005", "text": "What was NVIDIA's income before taxes for the six-month period ended July 28, 2024?"}
+{"id": "c0005:q4", "chunk": "c0005", "text": "How many diluted weighted-average shares were used to calculate Nvidia's per share earnings in Q2 fiscal 2025?"}
+{"id": "c0006:q0", "chunk": "c0006", "text": "What was NVIDIA's total comprehensive income for the three months ended July 28, 2024?"}
+{"id": "c0006:q1", "chunk": "c0006", "text": "How much cash and cash equivalents did Nvidia have on its balance sheet as of July 28, 2024?"}
+{"id": "c0006:q2", "chunk": "c0006", "text": "What was Nvidia's net income for the six months ended July 28, 2024 compared to the prior-year period?"}
+{"id": "c0006:q3", "chunk": "c0006", "text": "Nvidia marketable securities balance July 28 2024"}
+{"id": "c0006:q4", "chunk": "c0006", "text": "What was the net change in unrealized gains on available-for-sale securities for the quarter ending July 28, 2024?"}
+{"id": "c0007:q0", "chunk": "c0007", "text": "What was the value of NVIDIA's total assets as of July 28, 2024?"}
+{"id": "c0007:q1", "chunk": "c0007", "text": "NVIDIA inventory value July 2024 balance sheet"}
+{"id": "c0007:q2", "chunk": "c0007", "text": "How much did NVIDIA carry in long-term debt at the end of the second quarter of fiscal 2025?"}
+{"id": "c0007:q3", "chunk": "c0007", "text": "Did NVIDIA have any outstanding short-term debt as of July 28, 2024?"}
+{"id": "c0007:q4", "chunk": "c0007", "text": "nvidia total liabilities balance sheet 2024"}
+{"id": "c0008:q0", "chunk": "c0008", "text": "What was NVIDIA's total shareholders' equity as of July 28, 2024?"}
+{"id": "c0008:q1", "chunk": "c0008", "text": "What was NVIDIA's net income for the three months ended July 28, 2024?"}
+{"id": "c0008:q2", "chunk": "c0008", "text": "How much were NVIDIA's total liabilities and shareholders' equity at the end of the second quarter of fiscal 2025?"}
+{"id": "c0008:q3", "chunk": "c0008", "text": "How many shares of common stock did NVIDIA issue from stock plans during the quarter ended July 28, 2024?"}
+{"id": "c0008:q4", "chunk": "c0008", "text": "What was Nvidia's retained earnings balance on January 28, 2024?"}
+{"id": "c0009:q0", "chunk": "c0009", "text": "What was NVIDIA's dividend payout per common share for the quarter ending July 28, 2024?"}
+{"id": "c0009:q1", "chunk": "c0009", "text": "nvidia share repurchases cost and share count three months ended july 2024"}
+{"id": "c0009:q2", "chunk": "c0009", "text": "How much did NVIDIA record in stock-based compensation for the quarter ended July 28, 2024?"}
+{"id": "c0009:q3", "chunk": "c0009", "text": "nvidia total shareholders equity balance as of July 28 2024"}
+{"id": "c0009:q4", "chunk": "c0009", "text": "How much was paid for tax withholding related to the vesting of restricted stock units during the quarter ended July 28, 2024?"}
+{"id": "c0010:q0", "chunk": "c0010", "text": "What was Nvidia's net income for the six-month period ended July 28, 2024?"}
+{"id": "c0010:q1", "chunk": "c0010", "text": "How much cash dividend per share was declared and paid by Nvidia in the quarter ended July 30, 2023?"}
+{"id": "c0010:q2", "chunk": "c0010", "text": "What was Nvidia's total stockholders' equity at the start of the fiscal year on January 28, 2024?"}
+{"id": "c0010:q3", "chunk": "c0010", "text": "How many shares did Nvidia buy back in the three months ending July 30, 2023?"}
+{"id": "c0010:q4", "chunk": "c0010", "text": "NVDA stock-based compensation Q2 fiscal 2024"}
+{"id": "c0011:q0", "chunk": "c0011", "text": "How much did NVIDIA spend on share repurchases in the first six months of fiscal 2025?"}
+{"id": "c0011:q1", "chunk": "c0011", "text": "What was NVIDIA's total shareholders' equity as of July 28, 2024?"}
+{"id": "c0011:q2", "chunk": "c0011", "text": "nvda per share cash dividend six months ended july 2024"}
+{"id": "c0011:q3", "chunk": "c0011", "text": "How much stock-based compensation did NVIDIA recognize during the six months ended July 28, 2024?"}
+{"id": "c0011:q4", "chunk": "c0011", "text": "How many shares of common stock were outstanding on July 28, 2024?"}
+{"id": "c0012:q0", "chunk": "c0012", "text": "What was NVIDIA's net income for the six months ended July 28, 2024?"}
+{"id": "c0012:q1", "chunk": "c0012", "text": "How much did NVIDIA spend on common stock repurchases during the six months ended July 30, 2023?"}
+{"id": "c0012:q2", "chunk": "c0012", "text": "What was the total shareholders' equity balance reported by NVIDIA as of July 30, 2023?"}
+{"id": "c0012:q3", "chunk": "c0012", "text": "How much cash dividend per share did NVIDIA declare and pay during the six months ended July 30, 2023?"}
+{"id": "c0012:q4", "chunk": "c0012", "text": "nvidia stock based compensation six months ended july 30 2023"}
+{"id": "c0013:q0", "chunk": "c0013", "text": "What was NVIDIA's net cash provided by operating activities for the six months ended July 28, 2024?"}
+{"id": "c0013:q1", "chunk": "c0013", "text": "How much did Nvidia spend on capital expenditures, including property, equipment, and intangible assets?"}
+{"id": "c0013:q2", "chunk": "c0013", "text": "Nvidia stock-based compensation expense six months ended July 2024"}
+{"id": "c0013:q3", "chunk": "c0013", "text": "How much did Nvidia spend on acquisitions net of cash acquired during the first two quarters of fiscal 2025?"}
+{"id": "c0013:q4", "chunk": "c0013", "text": "Purchases of marketable securities cash flow NVDA"}
+{"id": "c0014:q0", "chunk": "c0014", "text": "How much cash did NVIDIA spend on repurchasing its common stock during the period ending July 28, 2024?"}
+{"id": "c0014:q1", "chunk": "c0014", "text": "nvidia dividend payments July 2024 cash flow"}
+{"id": "c0014:q2", "chunk": "c0014", "text": "What was the total net cash used in financing activities for the period ended July 28, 2024?"}
+{"id": "c0014:q3", "chunk": "c0014", "text": "How much debt did NVIDIA repay in the period ending July 28, 2024?"}
+{"id": "c0014:q4", "chunk": "c0014", "text": "What was NVIDIA's ending balance of cash, cash equivalents, and restricted cash as of July 28, 2024?"}
+{"id": "c0015:q0", "chunk": "c0015", "text": "How much net cash did NVIDIA pay for income taxes for the period ending July 28, 2024?"}
+{"id": "c0015:q1", "chunk": "c0015", "text": "What accounting rules and SEC regulations governed the preparation of Nvidia's interim financial statements?"}
+{"id": "c0015:q2", "chunk": "c0015", "text": "Where was the January 28, 2024 consolidated balance sheet derived from in this quarterly filing?"}
+{"id": "c0015:q3", "chunk": "c0015", "text": "What types of adjustments were included by management to ensure a fair presentation of operations and financial position?"}
+{"id": "c0016:q0", "chunk": "c0016", "text": "What was the record date and distribution schedule for NVIDIA's mid-2024 stock split?"}
+{"id": "c0016:q1", "chunk": "c0016", "text": "How many shares of common stock did Nvidia authorize following its ten-for-one split?"}
+{"id": "c0016:q2", "chunk": "c0016", "text": "How does Nvidia determine the end date and length of its fiscal year?"}
+{"id": "c0016:q3", "chunk": "c0016", "text": "Have there been any major changes to Nvidia's accounting policies since the January 28, 2024 Form 10-K?"}
+{"id": "c0016:q4", "chunk": "c0016", "text": "Which entities are included in Nvidia's condensed consolidated financial statements?"}
+{"id": "c0017:q0", "chunk": "c0017", "text": "What areas of NVIDIA's business require management to make accounting estimates and assumptions?"}
+{"id": "c0017:q1", "chunk": "c0017", "text": "When will NVIDIA adopt the FASB's November 2023 standard on segment expense disclosures?"}
+{"id": "c0017:q2", "chunk": "c0017", "text": "Nvidia implementation timeline for new income tax disclosure rules"}
+{"id": "c0017:q3", "chunk": "c0017", "text": "What new requirements were introduced by the FASB in December 2023 regarding income taxes?"}
+{"id": "c0017:q4", "chunk": "c0017", "text": "Has Nvidia determined the financial statement impact of newly issued accounting pronouncements on operating segments and taxes?"}
+{"id": "c0018:q0", "chunk": "c0018", "text": "nvidia q2 2025 operating lease expense"}
+{"id": "c0018:q1", "chunk": "c0018", "text": "What value of operating leases does NVIDIA expect to enter into or commence during fiscal year 2025?"}
+{"id": "c0018:q2", "chunk": "c0018", "text": "How much were NVIDIA's long-term operating lease liabilities as of July 28, 2024?"}
+{"id": "c0018:q3", "chunk": "c0018", "text": "When are NVIDIA's existing operating lease commitments scheduled to expire?"}
+{"id": "c0018:q4", "chunk": "c0018", "text": "What are NVIDIA's total undiscounted future minimum lease payments under non-cancelable operating leases?"}
+{"id": "c0019:q0", "chunk": "c0019", "text": "What was the weighted average remaining lease term and discount rate for Nvidia's operating leases as of July 28, 2024?"}
+{"id": "c0019:q1", "chunk": "c0019", "text": "How much operating cash flow did NVIDIA use for operating leases in the first six months of fiscal 2025?"}
+{"id": "c0019:q2", "chunk": "c0019", "text": "What types of equity awards are included in NVIDIA's stock-based compensation expense?"}
+{"id": "c0019:q3", "chunk": "c0019", "text": "nvidia non-cash operating lease assets obtained lease obligations Q2 2025"}
+{"id": "c0019:q4", "chunk": "c0019", "text": "How does NVIDIA account for stock-based compensation in inventory and cost of revenue?"}
+{"id": "c0020:q0", "chunk": "c0020", "text": "How much total stock-based compensation expense did NVIDIA report for the three months ended July 28, 2024?"}
+{"id": "c0020:q1", "chunk": "c0020", "text": "What was NVIDIA's aggregate unearned stock-based compensation expense as of July 28, 2024?"}
+{"id": "c0020:q2", "chunk": "c0020", "text": "Over what time period does NVIDIA expect to recognize its remaining unearned equity award compensation?"}
+{"id": "c0020:q3", "chunk": "c0020", "text": "How many RSUs and PSUs were granted in the first six months of fiscal 2025?"}
+{"id": "c0020:q4", "chunk": "c0020", "text": "NVIDIA outstanding RSU and PSU share count as of July 28 2024"}
+{"id": "c0021:q0", "chunk": "c0021", "text": "What was NVIDIA's diluted earnings per share for the quarter ended July 28, 2024?"}
+{"id": "c0021:q1", "chunk": "c0021", "text": "Nvidia diluted weighted average share count Q2 2024"}
+{"id": "c0021:q2", "chunk": "c0021", "text": "How much net income did Nvidia generate in the first six months of fiscal 2025?"}
+{"id": "c0021:q3", "chunk": "c0021", "text": "How many anti-dilutive equity awards were excluded from NVIDIA's diluted EPS computation in the second quarter of fiscal 2025?"}
+{"id": "c0021:q4", "chunk": "c0021", "text": "dilutive impact of outstanding equity awards nvidia 6 months ended july 2024"}
+{"id": "c0022:q0", "chunk": "c0022", "text": "What method does NVIDIA use to compute diluted net income per share?"}
+{"id": "c0022:q1", "chunk": "c0022", "text": "NVIDIA Q2 fiscal 2025 effective tax rate"}
+{"id": "c0022:q2", "chunk": "c0022", "text": "Why did NVIDIA's effective tax rate increase in fiscal 2025 compared to the previous year?"}
+{"id": "c0022:q3", "chunk": "c0022", "text": "What factors kept NVIDIA's effective tax rate below the 21% U.S. federal statutory rate in the first half of fiscal 2025?"}
+{"id": "c0022:q4", "chunk": "c0022", "text": "Could NVIDIA release any valuation allowances on deferred tax assets in the near future?"}
+{"id": "c0023:q0", "chunk": "c0023", "text": "Does Nvidia anticipate any significant changes to its uncertain tax positions over the next 12 months?"}
+{"id": "c0023:q1", "chunk": "c0023", "text": "What was the fair value of NVIDIA's holdings in corporate debt securities as of July 28, 2024?"}
+{"id": "c0023:q2", "chunk": "c0023", "text": "How much money market fund investments did Nvidia report at the end of the July 2024 quarter?"}
+{"id": "c0023:q3", "chunk": "c0023", "text": "Nvidia US Treasury securities amortized cost July 2024"}
+{"id": "c0023:q4", "chunk": "c0023", "text": "What amount of U.S. government agency debt securities was classified as marketable securities rather than cash equivalents?"}
+{"id": "c0024:q0", "chunk": "c0024", "text": "Where does NVIDIA recognize fair value adjustments for its publicly-held equity securities?"}
+{"id": "c0024:q1", "chunk": "c0024", "text": "nvidia unrealized gains on public equity investments Q2 fiscal 2025"}
+{"id": "c0024:q2", "chunk": "c0024", "text": "What was the total estimated fair value of NVIDIA's cash equivalents and marketable securities?"}
+{"id": "c0024:q3", "chunk": "c0024", "text": "Under which balance sheet line item does Nvidia classify investments in non-affiliated public companies?"}
+{"id": "c0024:q4", "chunk": "c0024", "text": "How much of Nvidia's certificates of deposit were classified as cash equivalents versus marketable securities?"}
+{"id": "c0025:q0", "chunk": "c0025", "text": "What was the total estimated fair value of Nvidia's marketable securities as of January 28, 2024?"}
+{"id": "c0025:q1", "chunk": "c0025", "text": "How much did Nvidia hold in corporate debt securities at the end of January 2024?"}
+{"id": "c0025:q2", "chunk": "c0025", "text": "Nvidia US treasury holdings amortized cost Jan 28 2024"}
+{"id": "c0025:q3", "chunk": "c0025", "text": "How much money market fund balance did Nvidia report as cash equivalents at the end of fiscal 2024?"}
+{"id": "c0025:q4", "chunk": "c0025", "text": "What was the total unrealized loss on NVIDIA's marketable securities as of January 28, 2024?"}
+{"id": "c0026:q0", "chunk": "c0026", "text": "What was the total gross unrealized loss on NVIDIA's marketable debt securities as of July 28, 2024?"}
+{"id": "c0026:q1", "chunk": "c0026", "text": "nvda corporate debt securities in unrealized loss position fair value july 2024"}
+{"id": "c0026:q2", "chunk": "c0026", "text": "How much in debt securities had been in a continuous unrealized loss position for 12 months or longer at the end of the second quarter of fiscal 2025?"}
+{"id": "c0026:q3", "chunk": "c0026", "text": "What was the fair value of U.S. Treasury debt securities with unrealized losses held by NVIDIA on January 28, 2024?"}
+{"id": "c0026:q4", "chunk": "c0026", "text": "Gross unrealized losses on U.S. government agency debt held by Nvidia as of July 28, 2024"}
+{"id": "c0027:q0", "chunk": "c0027", "text": "What caused NVIDIA's gross unrealized losses on fixed income securities as of July 2024?"}
+{"id": "c0027:q1", "chunk": "c0027", "text": "nvda debt securities maturity schedule amortized cost"}
+{"id": "c0027:q2", "chunk": "c0027", "text": "What was the total fair value of Nvidia's debt securities maturing in one to five years as of July 28, 2024?"}
+{"id": "c0027:q3", "chunk": "c0027", "text": "How does NVIDIA determine the fair value of its financial instruments?"}
+{"id": "c0027:q4", "chunk": "c0027", "text": "How often does Nvidia review the fair value classification of its financial assets and liabilities?"}
+{"id": "c0028:q0", "chunk": "c0028", "text": "How much did NVIDIA hold in U.S. Treasury debt securities as of July 28, 2024?"}
+{"id": "c0028:q1", "chunk": "c0028", "text": "What pricing category level is assigned to NVIDIA's money market funds in its fair value measurements?"}
+{"id": "c0028:q2", "chunk": "c0028", "text": "fair value of nvidia corporate debt securities july 2024"}
+{"id": "c0028:q3", "chunk": "c0028", "text": "What was the fair value of NVIDIA's 2.85% Notes due 2030 at the end of the quarter?"}
+{"id": "c0028:q4", "chunk": "c0028", "text": "Did NVIDIA hold any foreign government bonds as of July 28, 2024?"}
+{"id": "c0029:q0", "chunk": "c0029", "text": "Where on the balance sheet does NVIDIA report its investments in non-marketable equity securities?"}
+{"id": "c0029:q1", "chunk": "c0029", "text": "How are gains and losses from privately held equity investments recorded in NVIDIA's financial statements?"}
+{"id": "c0029:q2", "chunk": "c0029", "text": "Under what method does NVIDIA value its non-marketable equity securities?"}
+{"id": "c0029:q3", "chunk": "c0029", "text": "What was the estimated fair value of NVIDIA's 3.50% notes due in 2050 as of July 28, 2024?"}
+{"id": "c0029:q4", "chunk": "c0029", "text": "In which balance sheet line item were publicly-held equity securities from non-affiliated entities classified during Q2 of fiscal 2025?"}
+{"id": "c0030:q0", "chunk": "c0030", "text": "What was the total balance of NVIDIA's investments in non-affiliated entities at the end of July 2024?"}
+{"id": "c0030:q1", "chunk": "c0030", "text": "How much in cumulative gross unrealized gains did Nvidia hold on non-marketable equity securities as of July 28, 2024?"}
+{"id": "c0030:q2", "chunk": "c0030", "text": "Nvidia acquisition-related intangible assets net carrying amount July 2024"}
+{"id": "c0030:q3", "chunk": "c0030", "text": "What was the accumulated amortization for NVIDIA's patents and licensed technology as of July 28, 2024?"}
+{"id": "c0030:q4", "chunk": "c0030", "text": "How much did Nvidia report in net additions to non-marketable equity securities for the six months ended July 28, 2024?"}
+{"id": "c0031:q0", "chunk": "c0031", "text": "What is the projected amortization expense for NVIDIA's intangible assets in fiscal 2026?"}
+{"id": "c0031:q1", "chunk": "c0031", "text": "nvidia customer accounts receivable concentration Q2 2025"}
+{"id": "c0031:q2", "chunk": "c0031", "text": "How much amortization expense did Nvidia record on intangible assets during the first half of fiscal year 2025?"}
+{"id": "c0031:q3", "chunk": "c0031", "text": "Why did goodwill increase during the first six months of fiscal 2025 and which segment did it affect?"}
+{"id": "c0031:q4", "chunk": "c0031", "text": "Nvidia net carrying value of intangible assets July 2024"}
+{"id": "c0032:q0", "chunk": "c0032", "text": "What was the value of Nvidia's total inventories as of July 28, 2024?"}
+{"id": "c0032:q1", "chunk": "c0032", "text": "How much did Nvidia record for inventory provisions in the second quarter of fiscal year 2025?"}
+{"id": "c0032:q2", "chunk": "c0032", "text": "What were Nvidia's short-term prepaid supply and capacity agreements as of July 28, 2024?"}
+{"id": "c0032:q3", "chunk": "c0032", "text": "Nvidia investments in non-affiliated entities July 2024 balance"}
+{"id": "c0032:q4", "chunk": "c0032", "text": "What components make up Nvidia's long-term other assets?"}
+{"id": "c0033:q0", "chunk": "c0033", "text": "What was the total value of NVIDIA's accrued and other current liabilities as of July 28, 2024?"}
+{"id": "c0033:q1", "chunk": "c0033", "text": "How much did Nvidia record in cost of revenue for excess inventory purchase obligations during Q2 of fiscal 2025?"}
+{"id": "c0033:q2", "chunk": "c0033", "text": "What types of obligations and services make up NVIDIA's deferred revenue balance?"}
+{"id": "c0033:q3", "chunk": "c0033", "text": "nvidia customer advances balance as of July 2024"}
+{"id": "c0033:q4", "chunk": "c0033", "text": "How much did Nvidia report in taxes payable at the end of Q2 fiscal 2025 compared to fiscal year-end 2024?"}
+{"id": "c0034:q0", "chunk": "c0034", "text": "What was NVIDIA's total other long-term liabilities balance as of July 28, 2024?"}
+{"id": "c0034:q1", "chunk": "c0034", "text": "Nvidia additions to deferred revenue first half fiscal 2025"}
+{"id": "c0034:q2", "chunk": "c0034", "text": "How much revenue was recognized in the first six months of fiscal 2025 that was part of the prior year-end deferred revenue?"}
+{"id": "c0034:q3", "chunk": "c0034", "text": "For customer contracts longer than one year, what percentage of unearned revenue is expected to be recognized over the next twelve months?"}
+{"id": "c0034:q4", "chunk": "c0034", "text": "What specific liabilities make up NVIDIA's long-term income tax payable balance?"}
+{"id": "c0035:q0", "chunk": "c0035", "text": "How does Nvidia record gains and losses on foreign currency contracts designated as cash flow hedges?"}
+{"id": "c0035:q1", "chunk": "c0035", "text": "Where are fair value changes recorded for NVIDIA's non-designated foreign exchange derivative contracts?"}
+{"id": "c0035:q2", "chunk": "c0035", "text": "nvidia foreign currency forward contracts notional value july 2024"}
+{"id": "c0035:q3", "chunk": "c0035", "text": "What is the maximum maturity period for Nvidia's designated foreign exchange contracts as of July 28, 2024?"}
+{"id": "c0035:q4", "chunk": "c0035", "text": "Were Nvidia's cash flow hedges deemed effective during the first six months of fiscal year 2025?"}
+{"id": "c0036:q0", "chunk": "c0036", "text": "What was the carrying value of NVIDIA's 3.50% Notes due in 2050 as of July 28, 2024?"}
+{"id": "c0036:q1", "chunk": "c0036", "text": "What is the effective interest rate on NVIDIA's senior notes maturing in 2060?"}
+{"id": "c0036:q2", "chunk": "c0036", "text": "NVDA remaining term 2.85% notes due 2030"}
+{"id": "c0036:q3", "chunk": "c0036", "text": "Did NVIDIA still have a carrying balance on its 0.584% notes due in 2024 by July 28, 2024?"}
+{"id": "c0036:q4", "chunk": "c0036", "text": "What is the effective interest rate on NVIDIA's 3.20% Notes Due 2026?"}
+{"id": "c0037:q0", "chunk": "c0037", "text": "What was the balance of NVIDIA's commercial paper program as of July 28, 2024?"}
+{"id": "c0037:q1", "chunk": "c0037", "text": "Why did NVIDIA's inventory purchases and long-term supply and capacity obligations increase in fiscal 2025?"}
+{"id": "c0037:q2", "chunk": "c0037", "text": "nvidia multi-year cloud service agreement commitments"}
+{"id": "c0037:q3", "chunk": "c0037", "text": "Which note did NVIDIA pay off during the second quarter of fiscal 2025?"}
+{"id": "c0037:q4", "chunk": "c0037", "text": "What were NVIDIA's total inventory and supply purchase obligations at the end of Q2 fiscal 2025?"}
+{"id": "c0038:q0", "chunk": "c0038", "text": "What was the total amount of NVIDIA's future purchase commitments as of July 28, 2024?"}
+{"id": "c0038:q1", "chunk": "c0038", "text": "How much does Nvidia anticipate paying for purchase obligations in fiscal year 2026?"}
+{"id": "c0038:q2", "chunk": "c0038", "text": "Nvidia warranty liabilities balance as of July 28 2024"}
+{"id": "c0038:q3", "chunk": "c0038", "text": "How much was utilized for product warranty claims during the first six months of fiscal 2025?"}
+{"id": "c0038:q4", "chunk": "c0038", "text": "Has Nvidia accrued any financial liabilities for its intellectual property indemnification agreements?"}
+{"id": "c0039:q0", "chunk": "c0039", "text": "What specific allegations were made against NVIDIA in the In Re NVIDIA Corporation Securities Litigation?"}
+{"id": "c0039:q1", "chunk": "c0039", "text": "What damages and relief did the plaintiffs demand in the securities class action filed against NVIDIA?"}
+{"id": "c0039:q2", "chunk": "c0039", "text": "How did the Ninth Circuit Court of Appeals rule on the district court's dismissal of NVIDIA's securities litigation?"}
+{"id": "c0039:q3", "chunk": "c0039", "text": "When did NVIDIA file for a writ of certiorari with the Supreme Court regarding its securities class action?"}
+{"id": "c0039:q4", "chunk": "c0039", "text": "nvidia crypto mining gpu demand lawsuit initial dismissal"}
+{"id": "c0040:q0", "chunk": "c0040", "text": "When are the Supreme Court oral arguments scheduled for NVIDIA's petition?"}
+{"id": "c0040:q1", "chunk": "c0040", "text": "NVIDIA Consolidated Derivative Litigation case status"}
+{"id": "c0040:q2", "chunk": "c0040", "text": "What specific allegations are brought against NVIDIA directors and officers in the derivative lawsuit?"}
+{"id": "c0040:q3", "chunk": "c0040", "text": "What remedies and damages are plaintiffs seeking in NVIDIA's pending derivative action?"}
+{"id": "c0040:q4", "chunk": "c0040", "text": "Has the derivative lawsuit involving NVIDIA's cryptocurrency GPU demand statements been reopened?"}
+{"id": "c0041:q0", "chunk": "c0041", "text": "What specific claims are alleged against NVIDIA's executives in the Lipchitz and Nelson derivative lawsuits?"}
+{"id": "c0041:q1", "chunk": "c0041", "text": "what relief are plaintiffs seeking in the nvidia cryptocurrency derivative suits"}
+{"id": "c0041:q2", "chunk": "c0041", "text": "Why are the shareholder derivative actions against NVIDIA's directors and officers currently stayed?"}
+{"id": "c0041:q3", "chunk": "c0041", "text": "Horanic v. Huang filing date and court"}
+{"id": "c0041:q4", "chunk": "c0041", "text": "Are the derivative lawsuits concerning GPU demand and crypto mining currently active?"}
+{"id": "c0042:q0", "chunk": "c0042", "text": "Did Nvidia record any contingent liability accruals for legal matters as of July 28, 2024?"}
+{"id": "c0042:q1", "chunk": "c0042", "text": "How much money did Nvidia spend repurchasing its own stock during the first half of fiscal 2025?"}
+{"id": "c0042:q2", "chunk": "c0042", "text": "How much additional share repurchase capacity did Nvidia's board authorize in August 2024?"}
+{"id": "c0042:q3", "chunk": "c0042", "text": "What was the remaining common stock repurchase authorization at the end of the second quarter of fiscal 2025?"}
+{"id": "c0042:q4", "chunk": "c0042", "text": "What is the stated goal of Nvidia's share buyback program?"}
+{"id": "c0043:q0", "chunk": "c0043", "text": "How much did Nvidia spend on share repurchases between July 29, 2024 and August 26, 2024?"}
+{"id": "c0043:q1", "chunk": "c0043", "text": "What was NVIDIA's post-split quarterly cash dividend per share announced in June 2024?"}
+{"id": "c0043:q2", "chunk": "c0043", "text": "How much cash did NVIDIA return via dividends in the first half of fiscal year 2025?"}
+{"id": "c0043:q3", "chunk": "c0043", "text": "Who serves as the chief operating decision maker at NVIDIA?"}
+{"id": "c0043:q4", "chunk": "c0043", "text": "Which products and solutions are included in NVIDIA's Compute & Networking segment?"}
+{"id": "c0044:q0", "chunk": "c0044", "text": "Which products and software offerings are included in NVIDIA's Graphics segment?"}
+{"id": "c0044:q1", "chunk": "c0044", "text": "What types of expenses fall under the All Other category in Nvidia's segment reporting?"}
+{"id": "c0044:q2", "chunk": "c0044", "text": "How does NVIDIA assign operating expenses across its business segments?"}
+{"id": "c0044:q3", "chunk": "c0044", "text": "Does Nvidia report total assets for each of its business segments?"}
+{"id": "c0044:q4", "chunk": "c0044", "text": "Why doesn't NVIDIA separately present depreciation and amortization expense by segment?"}
+{"id": "c0045:q0", "chunk": "c0045", "text": "What was the revenue from Nvidia's Compute & Networking segment for the three months ended July 28, 2024?"}
+{"id": "c0045:q1", "chunk": "c0045", "text": "nvidia graphics segment operating income six months ended july 28 2024"}
+{"id": "c0045:q2", "chunk": "c0045", "text": "How much stock-based compensation expense was included in the All Other segment reconciliation for the second quarter of fiscal 2025?"}
+{"id": "c0045:q3", "chunk": "c0045", "text": "What was Nvidia's total consolidated revenue for the six months ended July 28, 2024?"}
+{"id": "c0045:q4", "chunk": "c0045", "text": "How much operating loss was recorded in the All Other category during the three months ended July 30, 2023?"}
+{"id": "c0046:q0", "chunk": "c0046", "text": "How does NVIDIA determine which geographic area its revenue is assigned to?"}
+{"id": "c0046:q1", "chunk": "c0046", "text": "What was NVIDIA's revenue from customers billed in the United States in Q2 fiscal 2025?"}
+{"id": "c0046:q2", "chunk": "c0046", "text": "Why might NVIDIA's reported revenue for Singapore differ from actual product shipments there?"}
+{"id": "c0046:q3", "chunk": "c0046", "text": "How much revenue did Nvidia generate from Taiwan during the six months ended July 28, 2024?"}
+{"id": "c0046:q4", "chunk": "c0046", "text": "Nvidia acquisition related and other costs reconciling items three months ended July 28 2024"}
+{"id": "c0047:q0", "chunk": "c0047", "text": "How much revenue did Nvidia generate from China and Hong Kong in the quarter ending July 28, 2024?"}
+{"id": "c0047:q1", "chunk": "c0047", "text": "What was NVIDIA's total revenue for the three months ended July 28, 2024?"}
+{"id": "c0047:q2", "chunk": "c0047", "text": "Which direct customers accounted for at least 10 percent of Nvidia's total revenue?"}
+{"id": "c0047:q3", "chunk": "c0047", "text": "How does Nvidia define direct versus indirect customers in its financial reporting?"}
+{"id": "c0047:q4", "chunk": "c0047", "text": "Which operating segment accounted for sales to Nvidia's 10% or greater customers?"}
+{"id": "c0048:q0", "chunk": "c0048", "text": "What was NVIDIA's Data Center revenue for the quarter ended July 28, 2024?"}
+{"id": "c0048:q1", "chunk": "c0048", "text": "Nvidia gaming revenue Q2 FY2025"}
+{"id": "c0048:q2", "chunk": "c0048", "text": "Which individual customers contributed at least 10% of NVIDIA's total revenue in the first half of fiscal 2025?"}
+{"id": "c0048:q3", "chunk": "c0048", "text": "How much revenue did NVIDIA generate from its Automotive and Professional Visualization markets in the three months ended July 28, 2024?"}
+{"id": "c0048:q4", "chunk": "c0048", "text": "How much of NVIDIA's Data Center market revenue came specifically from Networking versus Compute during Q2 fiscal 2025?"}
+{"id": "c0049:q0", "chunk": "c0049", "text": "What was NVIDIA's total revenue for the three months ended July 28, 2024?"}
+{"id": "c0049:q1", "chunk": "c0049", "text": "Nvidia total revenue first six months of fiscal 2025 vs 2024"}
+{"id": "c0049:q2", "chunk": "c0049", "text": "What terms indicate that a statement in NVIDIA's Form 10-Q is forward-looking?"}
+{"id": "c0049:q3", "chunk": "c0049", "text": "Does NVIDIA commit to updating its forward-looking statements if new information becomes available?"}
+{"id": "c0049:q4", "chunk": "c0049", "text": "Where can investors find a detailed discussion of the risks that could impact NVIDIA's future performance?"}
+{"id": "c0050:q0", "chunk": "c0050", "text": "What are NVIDIA's two main operating segments?"}
+{"id": "c0050:q1", "chunk": "c0050", "text": "What was NVIDIA's original business focus before expanding into other fields?"}
+{"id": "c0050:q2", "chunk": "c0050", "text": "What application areas and industries does NVIDIA target with its GPU platforms?"}
+{"id": "c0050:q3", "chunk": "c0050", "text": "nvidia business segments 10-q"}
+{"id": "c0050:q4", "chunk": "c0050", "text": "Where should investors look to find the company's detailed risk disclosures referenced in the MD&A?"}
+{"id": "c0051:q0", "chunk": "c0051", "text": "What factors drove NVIDIA's revenue growth in Q2 fiscal 2025?"}
+{"id": "c0051:q1", "chunk": "c0051", "text": "When is the Blackwell architecture production ramp scheduled to start?"}
+{"id": "c0051:q2", "chunk": "c0051", "text": "What change was made to the Blackwell GPU to enhance production yields?"}
+{"id": "c0051:q3", "chunk": "c0051", "text": "How is NVIDIA addressing supply and capacity constraints for future product demand?"}
+{"id": "c0051:q4", "chunk": "c0051", "text": "Where is NVIDIA headquartered and what is its state of incorporation?"}
+{"id": "c0052:q0", "chunk": "c0052", "text": "How frequently does Nvidia target releasing new Data Center GPU architectures?"}
+{"id": "c0052:q1", "chunk": "c0052", "text": "Why did Nvidia alter the Blackwell GPU mask?"}
+{"id": "c0052:q2", "chunk": "c0052", "text": "Did low-yield Blackwell chips affect Nvidia's Q2 fiscal 2025 profit margins?"}
+{"id": "c0052:q3", "chunk": "c0052", "text": "Nvidia risks of annual product release cadence"}
+{"id": "c0052:q4", "chunk": "c0052", "text": "How does the rapid release of new products impact customer buying behavior according to Nvidia?"}
+{"id": "c0053:q0", "chunk": "c0053", "text": "Which Nvidia products fall under the US export licensing rules based on performance thresholds?"}
+{"id": "c0053:q1", "chunk": "c0053", "text": "Has Nvidia been granted licenses to ship its restricted AI chips to China?"}
+{"id": "c0053:q2", "chunk": "c0053", "text": "nvidia export license requirements middle east"}
+{"id": "c0053:q3", "chunk": "c0053", "text": "How do US trade regulations apply to foreign customers whose parent companies are based in Country Group D5?"}
+{"id": "c0053:q4", "chunk": "c0053", "text": "When did the US government first begin requiring export licenses for A100 and H100 chips to China and Russia?"}
+{"id": "c0054:q0", "chunk": "c0054", "text": "How did Nvidia respond to US export restrictions affecting shipments to China?"}
+{"id": "c0054:q1", "chunk": "c0054", "text": "China data center sales performance Q2 FY2025"}
+{"id": "c0054:q2", "chunk": "c0054", "text": "How does Nvidia's Data Center revenue share from China compare to levels before the October 2023 export controls?"}
+{"id": "c0054:q3", "chunk": "c0054", "text": "Can Nvidia guarantee that the US government will approve export licenses for restricted products?"}
+{"id": "c0054:q4", "chunk": "c0054", "text": "What risks could further US export control changes pose to Nvidia's market access in China and the Middle East?"}
+{"id": "c0055:q0", "chunk": "c0055", "text": "Where is NVIDIA's supply chain primarily concentrated?"}
+{"id": "c0055:q1", "chunk": "c0055", "text": "Does NVIDIA adjust its product prices to match short-term cost fluctuations?"}
+{"id": "c0055:q2", "chunk": "c0055", "text": "How many employees does NVIDIA have in Israel and what are their primary responsibilities?"}
+{"id": "c0055:q3", "chunk": "c0055", "text": "Has the ongoing conflict in Israel disrupted NVIDIA's networking supply chain?"}
+{"id": "c0055:q4", "chunk": "c0055", "text": "nvidia employee military call-ups impact on operations"}
+{"id": "c0056:q0", "chunk": "c0056", "text": "What was Nvidia's diluted earnings per share in Q2 of fiscal 2025?"}
+{"id": "c0056:q1", "chunk": "c0056", "text": "What are the four primary markets targeted by Nvidia's computing platforms?"}
+{"id": "c0056:q2", "chunk": "c0056", "text": "How much revenue did Nvidia generate in the second quarter of fiscal 2025?"}
+{"id": "c0056:q3", "chunk": "c0056", "text": "What was Nvidia's gross margin for the quarter ended July 28, 2024?"}
+{"id": "c0056:q4", "chunk": "c0056", "text": "NVDA Q2 2025 operating income and year-over-year change"}
+{"id": "c0057:q0", "chunk": "c0057", "text": "What proportion of Data Center revenue did cloud service providers account for in the second quarter of fiscal 2025?"}
+{"id": "c0057:q1", "chunk": "c0057", "text": "When is NVIDIA scheduled to begin ramping Blackwell production?"}
+{"id": "c0057:q2", "chunk": "c0057", "text": "NVIDIA Q2 fiscal 2025 networking revenue and growth"}
+{"id": "c0057:q3", "chunk": "c0057", "text": "Why did NVIDIA make changes to the Blackwell GPU mask?"}
+{"id": "c0057:q4", "chunk": "c0057", "text": "What is NVIDIA's shipment outlook for Hopper architecture in the second half of fiscal year 2025?"}
+{"id": "c0058:q0", "chunk": "c0058", "text": "nvidia q2 fiscal 2025 data center revenue"}
+{"id": "c0058:q1", "chunk": "c0058", "text": "Why did Nvidia's gross margin decrease compared to the previous quarter?"}
+{"id": "c0058:q2", "chunk": "c0058", "text": "What percentage of NVIDIA's Data Center sales is generated by inference?"}
+{"id": "c0058:q3", "chunk": "c0058", "text": "What drove the year-over-year revenue increase in NVIDIA's Automotive business?"}
+{"id": "c0058:q4", "chunk": "c0058", "text": "Why did Nvidia's operating expenses surge by 48% from a year ago?"}
+{"id": "c0059:q0", "chunk": "c0059", "text": "How much revenue did NVIDIA generate from its Gaming business in the second quarter of fiscal 2025?"}
+{"id": "c0059:q1", "chunk": "c0059", "text": "How many games are currently supported on GeForce NOW?"}
+{"id": "c0059:q2", "chunk": "c0059", "text": "Nvidia Pro Visualization revenue Q2 FY2025"}
+{"id": "c0059:q3", "chunk": "c0059", "text": "What was the year-over-year growth rate for NVIDIA's automotive revenue in Q2 fiscal 2025?"}
+{"id": "c0059:q4", "chunk": "c0059", "text": "Have there been any material updates to NVIDIA's critical accounting policies and estimates?"}
+{"id": "c0060:q0", "chunk": "c0060", "text": "What was NVIDIA's gross profit as a percentage of revenue for the three months ended July 28, 2024?"}
+{"id": "c0060:q1", "chunk": "c0060", "text": "nvidia operating income margin Q2 2024 compared to Q2 2023"}
+{"id": "c0060:q2", "chunk": "c0060", "text": "How much of NVIDIA's revenue went toward research and development in the six months ended July 28, 2024?"}
+{"id": "c0060:q3", "chunk": "c0060", "text": "nvidia SG&A as percentage of revenue three months ended July 28 2024"}
+{"id": "c0060:q4", "chunk": "c0060", "text": "What proportion of NVIDIA's revenue was consumed by total operating expenses in the quarter ending July 28, 2024?"}
+{"id": "c0061:q0", "chunk": "c0061", "text": "What was NVIDIA's net income margin for the three months ended July 28, 2024?"}
+{"id": "c0061:q1", "chunk": "c0061", "text": "Nvidia Compute & Networking revenue Q2 2024"}
+{"id": "c0061:q2", "chunk": "c0061", "text": "How much did Nvidia make from its Graphics segment in the first six months of fiscal 2025?"}
+{"id": "c0061:q3", "chunk": "c0061", "text": "What was the year-over-year percentage growth in Nvidia's total revenue for the second quarter?"}
+{"id": "c0061:q4", "chunk": "c0061", "text": "Nvidia income before taxes percentage of revenue six months ended July 2024"}
+{"id": "c0062:q0", "chunk": "c0062", "text": "What was the operating income for Nvidia's Compute & Networking segment in the second quarter of fiscal 2025?"}
+{"id": "c0062:q1", "chunk": "c0062", "text": "What drove the year-over-year increase in GPU computing revenue during Q2 fiscal 2025?"}
+{"id": "c0062:q2", "chunk": "c0062", "text": "How much operating income did Nvidia's Graphics business generate in the first six months of fiscal 2025?"}
+{"id": "c0062:q3", "chunk": "c0062", "text": "Why did networking revenue increase during the first half of fiscal year 2025?"}
+{"id": "c0062:q4", "chunk": "c0062", "text": "Nvidia total operating income Q2 2024 vs Q2 2023"}
+{"id": "c0063:q0", "chunk": "c0063", "text": "What drove the growth in NVIDIA's Graphics revenue during the first half of fiscal year 2025?"}
+{"id": "c0063:q1", "chunk": "c0063", "text": "Why did operating loss for the All Other category increase in Q2 fiscal 2025?"}
+{"id": "c0063:q2", "chunk": "c0063", "text": "How does NVIDIA determine revenue by geographic location?"}
+{"id": "c0063:q3", "chunk": "c0063", "text": "What percentage of total revenue came from outside the US in the second quarter of fiscal 2025?"}
+{"id": "c0063:q4", "chunk": "c0063", "text": "Who does NVIDIA classify as direct versus indirect customers?"}
+{"id": "c0064:q0", "chunk": "c0064", "text": "What percentage of NVIDIA's revenue came from its largest direct customer in the second quarter of fiscal 2025?"}
+{"id": "c0064:q1", "chunk": "c0064", "text": "Which operating segment accounted for the sales to NVIDIA's major 10% or greater direct customers?"}
+{"id": "c0064:q2", "chunk": "c0064", "text": "nvidia indirect customers 10 percent revenue Q2 2025"}
+{"id": "c0064:q3", "chunk": "c0064", "text": "How does NVIDIA estimate the revenue it attributes to indirect customers?"}
+{"id": "c0064:q4", "chunk": "c0064", "text": "How does NVIDIA calculate its gross profit?"}
+{"id": "c0065:q0", "chunk": "c0065", "text": "What was NVIDIA's gross margin in the second quarter of fiscal 2025 compared to the prior year?"}
+{"id": "c0065:q1", "chunk": "c0065", "text": "Why did Nvidia's gross margin increase during the first half of fiscal year 2025?"}
+{"id": "c0065:q2", "chunk": "c0065", "text": "What caused the rise in NVIDIA's inventory provisions in the second quarter of fiscal 2025?"}
+{"id": "c0065:q3", "chunk": "c0065", "text": "How much did inventory provisions impact Nvidia's gross margin in Q2 fiscal 2025?"}
+{"id": "c0065:q4", "chunk": "c0065", "text": "How much was released from previously reserved inventory during the first half of fiscal 2025?"}
+{"id": "c0066:q0", "chunk": "c0066", "text": "What are Nvidia's gross margin expectations for the full fiscal year 2025?"}
+{"id": "c0066:q1", "chunk": "c0066", "text": "What drove the increase in Nvidia's R&D expenses in the second quarter of fiscal 2025?"}
+{"id": "c0066:q2", "chunk": "c0066", "text": "Nvidia total operating expenses Q2 FY 2025"}
+{"id": "c0066:q3", "chunk": "c0066", "text": "How is Nvidia's Data Center mix expected to change in the second half of fiscal year 2025?"}
+{"id": "c0066:q4", "chunk": "c0066", "text": "How much did Nvidia spend on SG&A during the first six months of fiscal 2025?"}
+{"id": "c0067:q0", "chunk": "c0067", "text": "What is Nvidia's expected operating expense growth rate for fiscal year 2025?"}
+{"id": "c0067:q1", "chunk": "c0067", "text": "Why did NVIDIA's selling, general, and administrative costs rise in the second quarter of fiscal 2025?"}
+{"id": "c0067:q2", "chunk": "c0067", "text": "Nvidia Q2 2025 interest income drivers"}
+{"id": "c0067:q3", "chunk": "c0067", "text": "What components make up Nvidia's interest expense?"}
+{"id": "c0067:q4", "chunk": "c0067", "text": "What does NVIDIA include in the 'Other, net' line of its non-operating income?"}
+{"id": "c0068:q0", "chunk": "c0068", "text": "How much income tax expense did NVIDIA record in the second quarter of fiscal 2025?"}
+{"id": "c0068:q1", "chunk": "c0068", "text": "Why did NVIDIA's effective tax rate increase compared to the prior year?"}
+{"id": "c0068:q2", "chunk": "c0068", "text": "Does NVIDIA expect to release any valuation allowances on deferred tax assets soon?"}
+{"id": "c0068:q3", "chunk": "c0068", "text": "NVDA marketable securities balance July 2024"}
+{"id": "c0068:q4", "chunk": "c0068", "text": "What was NVIDIA's cash and cash equivalents balance as of July 28, 2024 compared to January 28, 2024?"}
+{"id": "c0069:q0", "chunk": "c0069", "text": "What was NVIDIA's total balance of cash, cash equivalents, and marketable securities as of July 28, 2024?"}
+{"id": "c0069:q1", "chunk": "c0069", "text": "Why did Nvidia's operating cash flow increase during the first half of fiscal year 2025?"}
+{"id": "c0069:q2", "chunk": "c0069", "text": "What criteria does NVIDIA's investment policy mandate for its portfolio securities?"}
+{"id": "c0069:q3", "chunk": "c0069", "text": "What caused the rise in NVIDIA's cash used in investing activities during the first six months of fiscal 2025?"}
+{"id": "c0069:q4", "chunk": "c0069", "text": "NVDA financing cash flow increase drivers H1 FY2025"}
+{"id": "c0070:q0", "chunk": "c0070", "text": "How much cash, cash equivalents, and marketable securities did NVIDIA hold as of July 28, 2024?"}
+{"id": "c0070:q1", "chunk": "c0070", "text": "Does Nvidia expect to have enough cash to cover its operating needs and share buybacks over the next year?"}
+{"id": "c0070:q2", "chunk": "c0070", "text": "What types of financial instruments make up Nvidia's marketable securities portfolio?"}
+{"id": "c0070:q3", "chunk": "c0070", "text": "How much of NVIDIA's cash held outside the United States has unaccrued tax liabilities if repatriated?"}
+{"id": "c0071:q0", "chunk": "c0071", "text": "How much did Nvidia spend on stock buybacks during the first half of fiscal 2025?"}
+{"id": "c0071:q1", "chunk": "c0071", "text": "Nvidia August 2024 share repurchase authorization increase"}
+{"id": "c0071:q2", "chunk": "c0071", "text": "What did Nvidia increase its quarterly dividend per share to following the stock split?"}
+{"id": "c0071:q3", "chunk": "c0071", "text": "Why does NVIDIA repurchase its common stock?"}
+{"id": "c0071:q4", "chunk": "c0071", "text": "When are payments typically due from Nvidia's customers under standard terms?"}
+{"id": "c0072:q0", "chunk": "c0072", "text": "How much stock did Nvidia buy back under its Rule 10b5-1 trading plan between late April and late August 2024?"}
+{"id": "c0072:q1", "chunk": "c0072", "text": "What impact did the Inflation Reduction Act excise tax have on Nvidia's share repurchases in Q2 fiscal 2025?"}
+{"id": "c0072:q2", "chunk": "c0072", "text": "Does Nvidia have any outstanding debt maturing within the next 12 months as of July 2024?"}
+{"id": "c0072:q3", "chunk": "c0072", "text": "nvidia commercial paper program limit and balance July 2024"}
+{"id": "c0072:q4", "chunk": "c0072", "text": "What was the total net carrying amount of Nvidia's long-term debt as of the end of the second quarter of fiscal 2025?"}
+{"id": "c0073:q0", "chunk": "c0073", "text": "What was the balance of NVIDIA's unrecognized tax benefits as of July 28, 2024?"}
+{"id": "c0073:q1", "chunk": "c0073", "text": "Why is Nvidia unable to project the annual timing of payments for its tax liabilities and penalties?"}
+{"id": "c0073:q2", "chunk": "c0073", "text": "Has climate change or sustainability regulation had a material impact on Nvidia's financial performance?"}
+{"id": "c0073:q3", "chunk": "c0073", "text": "Nvidia contractual obligations updates since FY 2024 10-K"}
+{"id": "c0074:q0", "chunk": "c0074", "text": "Did NVIDIA adopt any new accounting standards during the fiscal quarter?"}
+{"id": "c0074:q1", "chunk": "c0074", "text": "Have there been any material changes to Nvidia's investment and interest rate risk since the last Form 10-K?"}
+{"id": "c0074:q2", "chunk": "c0074", "text": "Nvidia foreign currency risk changes since January 2024"}
+{"id": "c0074:q3", "chunk": "c0074", "text": "What conclusion did management reach regarding the effectiveness of Nvidia's disclosure controls and procedures as of July 28, 2024?"}
+{"id": "c0075:q0", "chunk": "c0075", "text": "Did Nvidia make any material changes to its internal control over financial reporting in Q2 of fiscal 2025?"}
+{"id": "c0075:q1", "chunk": "c0075", "text": "When did Nvidia begin upgrading its ERP software and how is the rollout being handled?"}
+{"id": "c0075:q2", "chunk": "c0075", "text": "What level of assurance do Nvidia's internal controls provide against error and fraud?"}
+{"id": "c0075:q3", "chunk": "c0075", "text": "Where in the quarterly filing can investors find information about recent updates to Nvidia's legal proceedings?"}
+{"id": "c0076:q0", "chunk": "c0076", "text": "Have there been any major changes to NVIDIA's risk factors since its previous quarterly and annual filings?"}
+{"id": "c0076:q1", "chunk": "c0076", "text": "Does NVIDIA own its manufacturing facilities or rely on outside contractors?"}
+{"id": "c0076:q2", "chunk": "c0076", "text": "Does NVIDIA have guaranteed supply agreements for wafers and component capacity?"}
+{"id": "c0076:q3", "chunk": "c0076", "text": "What historical problems has NVIDIA faced when failing to accurately forecast customer demand?"}
+{"id": "c0076:q4", "chunk": "c0076", "text": "Why are NVIDIA's product deliveries and production subject to non-linear fluctuations?"}
+{"id": "c0077:q0", "chunk": "c0077", "text": "What is the longest order lead time NVIDIA has experienced during supply chain shortages?"}
+{"id": "c0077:q1", "chunk": "c0077", "text": "nvidia deposits and premiums to secure capacity impact on product costs"}
+{"id": "c0077:q2", "chunk": "c0077", "text": "Can NVIDIA cut back on its supply commitments if sales or revenues decline?"}
+{"id": "c0077:q3", "chunk": "c0077", "text": "Why does NVIDIA's platform strategy increase the risk of component shortages affecting product sales?"}
+{"id": "c0077:q4", "chunk": "c0077", "text": "What factors contribute to NVIDIA underestimating or overestimating customer demand for its products?"}
+{"id": "c0078:q0", "chunk": "c0078", "text": "What factors does NVIDIA identify that could cause a mismatch between product supply and customer demand?"}
+{"id": "c0078:q1", "chunk": "c0078", "text": "How is NVIDIA attempting to secure enough production capacity to meet its future demand estimates?"}
+{"id": "c0078:q2", "chunk": "c0078", "text": "What financial risks does NVIDIA face if its inventory or manufacturing commitments turn out to be higher than actual demand?"}
+{"id": "c0078:q3", "chunk": "c0078", "text": "supply chain risks from adding new contract manufacturers nvidia"}
+{"id": "c0078:q4", "chunk": "c0078", "text": "Can customer energy constraints and data center capacity limits impact demand for NVIDIA's offerings?"}
+{"id": "c0079:q0", "chunk": "c0079", "text": "How often does Nvidia aim to introduce a new Data Center GPU architecture?"}
+{"id": "c0079:q1", "chunk": "c0079", "text": "What modification was made to the Blackwell GPU to help production yields?"}
+{"id": "c0079:q2", "chunk": "c0079", "text": "What caused Nvidia's gross margins to drop in the second quarter of fiscal year 2025?"}
+{"id": "c0079:q3", "chunk": "c0079", "text": "How does customer anticipation of new architectural transitions affect demand for existing Nvidia products?"}
+{"id": "c0079:q4", "chunk": "c0079", "text": "Across which business segments does Nvidia actively transition its product architectures?"}
+{"id": "c0080:q0", "chunk": "c0080", "text": "How does releasing new products more frequently affect customer purchase timing and supply chain costs for NVIDIA?"}
+{"id": "c0080:q1", "chunk": "c0080", "text": "Why does relying on OEMs, ODMs, and distributors make it difficult for NVIDIA to predict product demand?"}
+{"id": "c0080:q2", "chunk": "c0080", "text": "What risks does NVIDIA face if it underestimates customer demand for its products?"}
+{"id": "c0080:q3", "chunk": "c0080", "text": "nvidia data center component shortage revenue impact"}
+{"id": "c0080:q4", "chunk": "c0080", "text": "What challenges does NVIDIA encounter when transitioning between different product architectures?"}
+{"id": "c0081:q0", "chunk": "c0081", "text": "What risks or financial consequences does NVIDIA face if it overestimates customer demand?"}
+{"id": "c0081:q1", "chunk": "c0081", "text": "Why has Nvidia been forced to raise prices on some of its products?"}
+{"id": "c0081:q2", "chunk": "c0081", "text": "How do non-cancellable supplier purchase commitments affect NVIDIA's financial performance?"}
+{"id": "c0081:q3", "chunk": "c0081", "text": "Can Nvidia accurately determine how much of its revenue is driven specifically by generative AI?"}
+{"id": "c0081:q4", "chunk": "c0081", "text": "What does NVIDIA state regarding the long-term demand trajectory for generative AI in its Data Center business?"}
+{"id": "c0082:q0", "chunk": "c0082", "text": "Nvidia supply chain exposure to China Taiwan tensions"}
+{"id": "c0082:q1", "chunk": "c0082", "text": "What impact did the Ethereum 2.0 merge have on demand for Nvidia GPUs?"}
+{"id": "c0082:q2", "chunk": "c0082", "text": "How does the resale of used mining cards affect the pricing and demand for new GPUs?"}
+{"id": "c0082:q3", "chunk": "c0082", "text": "In what ways do unauthorized gray market resellers hurt Nvidia's business?"}
+{"id": "c0082:q4", "chunk": "c0082", "text": "What types of unexpected events can cause extended lead times in Nvidia's supply chain?"}
+{"id": "c0083:q0", "chunk": "c0083", "text": "What risks does NVIDIA face if third-party developers stop creating software for its platforms?"}
+{"id": "c0083:q1", "chunk": "c0083", "text": "Why is NVIDIA dependent on content providers and publishers for GeForce NOW?"}
+{"id": "c0083:q2", "chunk": "c0083", "text": "How could customer concentration impact NVIDIA's financial performance?"}
+{"id": "c0083:q3", "chunk": "c0083", "text": "causes of supply and demand mismatches nvidia"}
+{"id": "c0084:q0", "chunk": "c0084", "text": "What percentage of Nvidia's revenue came from its top direct customers in Q2 fiscal 2025?"}
+{"id": "c0084:q1", "chunk": "c0084", "text": "Can Nvidia's customers cancel or alter orders without paying penalties?"}
+{"id": "c0084:q2", "chunk": "c0084", "text": "How dependent is Nvidia on indirect customers for its total sales?"}
+{"id": "c0084:q3", "chunk": "c0084", "text": "What risks do channel partner credit limits pose if product shipments are weighted toward the end of a quarter?"}
+{"id": "c0084:q4", "chunk": "c0084", "text": "Which operating segment accounted for the bulk of sales to Nvidia's largest individual customers?"}
+{"id": "c0085:q0", "chunk": "c0085", "text": "What impact could trade restrictions preventing sales to customers have on NVIDIA's financial performance?"}
+{"id": "c0085:q1", "chunk": "c0085", "text": "How would difficulties collecting accounts receivable affect NVIDIA's business?"}
+{"id": "c0085:q2", "chunk": "c0085", "text": "Could regulatory requirements and complex laws impact NVIDIA's operations?"}
+{"id": "c0085:q3", "chunk": "c0085", "text": "NVIDIA political actions business risk"}
+{"id": "c0086:q0", "chunk": "c0086", "text": "Which international regulatory bodies are scrutinizing NVIDIA's position in the AI market?"}
+{"id": "c0086:q1", "chunk": "c0086", "text": "French Competition Authority nvidia investigation"}
+{"id": "c0086:q2", "chunk": "c0086", "text": "What specific details have government regulators requested from NVIDIA regarding its GPU sales and foundation models?"}
+{"id": "c0086:q3", "chunk": "c0086", "text": "When was the European Union AI Act adopted and when will it be implemented?"}
+{"id": "c0086:q4", "chunk": "c0086", "text": "What penalties could NVIDIA face if its workers or contractors violate compliance laws?"}
+{"id": "c0087:q0", "chunk": "c0087", "text": "What risks does NVIDIA face if proposed legislation in California or other jurisdictions goes into effect?"}
+{"id": "c0087:q1", "chunk": "c0087", "text": "Can Nvidia face penalties for export control violations that happen without its knowledge?"}
+{"id": "c0087:q2", "chunk": "c0087", "text": "In what ways could national security and trade protection policies affect Nvidia's customer and shipping operations?"}
+{"id": "c0087:q3", "chunk": "c0087", "text": "How could changes in import and export regulations affect the timing of NVIDIA shipments?"}
+{"id": "c0087:q4", "chunk": "c0087", "text": "U.S. Entity List impact on business operations"}
+{"id": "c0088:q0", "chunk": "c0088", "text": "nvidia exit russia operations"}
+{"id": "c0088:q1", "chunk": "c0088", "text": "Has the war in Ukraine affected NVIDIA's revenue in the EMEA region?"}
+{"id": "c0088:q2", "chunk": "c0088", "text": "Which territories were cut off from receiving NVIDIA products and services due to geopolitical sanctions?"}
+{"id": "c0088:q3", "chunk": "c0088", "text": "How are government concerns over artificial intelligence misuse impacting NVIDIA's ability to sell hardware for large language models?"}
+{"id": "c0089:q0", "chunk": "c0089", "text": "How could future export restrictions affect NVIDIA's manufacturing and warehousing facilities?"}
+{"id": "c0089:q1", "chunk": "c0089", "text": "Could U.S. export controls on AI chips put NVIDIA at a competitive disadvantage against rivals?"}
+{"id": "c0089:q2", "chunk": "c0089", "text": "nvidia ai cloud services export control risks"}
+{"id": "c0089:q3", "chunk": "c0089", "text": "What restrictions might downstream customers face when using or reselling NVIDIA products?"}
+{"id": "c0089:q4", "chunk": "c0089", "text": "Do AI export controls affect customers and cloud providers operating outside of China?"}
+{"id": "c0090:q0", "chunk": "c0090", "text": "How could expanding export restrictions give an advantage to NVIDIA's competitors?"}
+{"id": "c0090:q1", "chunk": "c0090", "text": "What inventory issues might NVIDIA face if export controls reduce product demand?"}
+{"id": "c0090:q2", "chunk": "c0090", "text": "How might export regulations disrupt NVIDIA's research and development roadmap?"}
+{"id": "c0090:q3", "chunk": "c0090", "text": "nvidia Mellanox acquisition commitments China regulatory inquiry"}
+{"id": "c0090:q4", "chunk": "c0090", "text": "What risks does NVIDIA face if foreign governments like China retaliate against international trade restrictions?"}
+{"id": "c0091:q0", "chunk": "c0091", "text": "Which Nvidia chips were impacted by the updated US export licensing rules introduced in October 2023?"}
+{"id": "c0091:q1", "chunk": "c0091", "text": "Has Nvidia been granted US government licenses to ship its restricted processors to China?"}
+{"id": "c0091:q2", "chunk": "c0091", "text": "Middle East export restrictions nvidia A100 H100"}
+{"id": "c0091:q3", "chunk": "c0091", "text": "What criteria trigger US export licensing requirements for future Nvidia integrated circuits?"}
+{"id": "c0091:q4", "chunk": "c0091", "text": "Besides China and Russia, what country groups or destinations face export restrictions on Nvidia's advanced hardware?"}
+{"id": "c0092:q0", "chunk": "c0092", "text": "What business activities has NVIDIA relocated outside of China and Hong Kong because of export regulations?"}
+{"id": "c0092:q1", "chunk": "c0092", "text": "NVIDIA Data Center products not requiring US government export license"}
+{"id": "c0092:q2", "chunk": "c0092", "text": "Have any export approvals been granted for shipments to China under the Notified Advanced Computing process?"}
+{"id": "c0092:q3", "chunk": "c0092", "text": "How do export license requirements for D1 and D4 countries negatively impact NVIDIA compared to its competitors?"}
+{"id": "c0093:q0", "chunk": "c0093", "text": "How could expanding US export controls affect Nvidia's long-term competitive position?"}
+{"id": "c0093:q1", "chunk": "c0093", "text": "Where are the competing semiconductor suppliers located that could gain business due to US licensing rules?"}
+{"id": "c0093:q2", "chunk": "c0093", "text": "What issues might Nvidia still face even if the US government approves its export license applications?"}
+{"id": "c0093:q3", "chunk": "c0093", "text": "nvidia export controls impact on pre-sale and post-sale technical support"}
+{"id": "c0093:q4", "chunk": "c0093", "text": "What alternative options might Chinese customers pursue in response to US export license restrictions?"}
+{"id": "c0094:q0", "chunk": "c0094", "text": "What measures might the U.S. government mandate to stop unauthorized overseas use or clustering of GPUs?"}
+{"id": "c0094:q1", "chunk": "c0094", "text": "Can restrictions on Nvidia data center GPUs hurt demand for its networking hardware?"}
+{"id": "c0094:q2", "chunk": "c0094", "text": "Where are a substantial portion of Nvidia's products warehoused and distributed from?"}
+{"id": "c0094:q3", "chunk": "c0094", "text": "Why might foreign customers decide to design out U.S. semiconductors from their systems?"}
+{"id": "c0094:q4", "chunk": "c0094", "text": "impact of expanding export restrictions to gaming GPUs"}
+{"id": "c0095:q0", "chunk": "c0095", "text": "How could shifting U.S. export controls hurt demand for NVIDIA products in regions outside of China?"}
+{"id": "c0095:q1", "chunk": "c0095", "text": "Why does the ongoing implementation of trade controls make investment in U.S. semiconductor development riskier?"}
+{"id": "c0095:q2", "chunk": "c0095", "text": "What regulatory measures taken by China could harm NVIDIA's gaming segment?"}
+{"id": "c0095:q3", "chunk": "c0095", "text": "Has China placed limitations on products using components from any of NVIDIA's suppliers?"}
+{"id": "c0095:q4", "chunk": "c0095", "text": "China data center accelerator efficiency standards Action Plan risks"}
+{"id": "c0096:q0", "chunk": "c0096", "text": "How could new trade or supply restrictions involving Taiwan affect NVIDIA's business?"}
+{"id": "c0096:q1", "chunk": "c0096", "text": "How much did Nvidia spend on share buybacks in the second quarter of fiscal 2025?"}
+{"id": "c0096:q2", "chunk": "c0096", "text": "nvidia remaining stock repurchase authorization July 28 2024"}
+{"id": "c0096:q3", "chunk": "c0096", "text": "How much cash did NVIDIA pay out in dividends during the first half of fiscal 2025?"}
+{"id": "c0096:q4", "chunk": "c0096", "text": "Under what terms and methods is Nvidia permitted to execute its stock repurchase program?"}
+{"id": "c0097:q0", "chunk": "c0097", "text": "How much additional share repurchase authorization did NVIDIA's board approve in August 2024?"}
+{"id": "c0097:q1", "chunk": "c0097", "text": "nvidia q2 fiscal 2025 total share repurchases"}
+{"id": "c0097:q2", "chunk": "c0097", "text": "What was the remaining balance available for NVIDIA stock buybacks as of August 26, 2024?"}
+{"id": "c0097:q3", "chunk": "c0097", "text": "How much stock did NVIDIA withhold to cover employee tax obligations on vesting RSUs during the first half of fiscal 2025?"}
+{"id": "c0097:q4", "chunk": "c0097", "text": "Did Nvidia repurchase shares under a 10b5-1 plan after the close of Q2 2025?"}
+{"id": "c0098:q0", "chunk": "c0098", "text": "How many unregistered shares of stock did NVIDIA issue to employees of acquired companies during the second quarter of fiscal 2025?"}
+{"id": "c0098:q1", "chunk": "c0098", "text": "Which executive at NVIDIA terminated a Rule 10b5-1 stock trading plan in July 2024?"}
+{"id": "c0098:q2", "chunk": "c0098", "text": "How many shares were actually sold under Ajay Puri's trading arrangement before it was cancelled?"}
+{"id": "c0098:q3", "chunk": "c0098", "text": "Under what Securities Act exemptions did Nvidia issue unregistered common stock for acquisitions?"}
+{"id": "c0098:q4", "chunk": "c0098", "text": "When was the amendment to Nvidia's Restated Certificate of Incorporation filed?"}
+{"id": "c0099:q0", "chunk": "c0099", "text": "Which exhibit in NVIDIA's filing corresponds to the Amended and Restated 2007 Equity Incentive Plan?"}
+{"id": "c0099:q1", "chunk": "c0099", "text": "Under what exhibit number is the CEO certification required by Rule 13a-14(a) included?"}
+{"id": "c0099:q2", "chunk": "c0099", "text": "What exhibit covers NVIDIA's Amended and Restated 2012 Employee Stock Purchase Plan?"}
+{"id": "c0099:q3", "chunk": "c0099", "text": "Which exhibit number designates the Rule 13a-14(b) certification by the Chief Financial Officer?"}
+{"id": "c0099:q4", "chunk": "c0099", "text": "Why is the Inline XBRL Instance Document not displayed separately in the Interactive Data File?"}
+{"id": "c0100:q0", "chunk": "c0100", "text": "Who is the authorized officer that signed NVIDIA's Form 10-Q for the period ended July 28, 2024?"}
+{"id": "c0100:q1", "chunk": "c0100", "text": "How can shareholders obtain copies of filing exhibits not included directly in the report?"}
+{"id": "c0100:q2", "chunk": "c0100", "text": "What date was NVIDIA's Q2 fiscal 2025 quarterly report formally signed?"}
+{"id": "c0100:q3", "chunk": "c0100", "text": "Are the certifications in Exhibits 32.1 and 32.2 deemed filed under Section 18 of the Exchange Act?"}
+{"id": "c0100:q4", "chunk": "c0100", "text": "nvidia investor relations Santa Clara mailing address"}
+{"id": "c0101:q0", "chunk": "c0101", "text": "When is Nvidia's 2007 Equity Incentive Plan scheduled to terminate?"}
+{"id": "c0101:q1", "chunk": "c0101", "text": "When was the 2007 Equity Incentive Plan first approved by Nvidia stockholders?"}
+{"id": "c0101:q2", "chunk": "c0101", "text": "Nvidia equity incentive plan most recent amendment date by board of directors"}
+{"id": "c0101:q3", "chunk": "c0101", "text": "On what date did the Compensation Committee originally approve the 2007 Equity Incentive Plan?"}
+{"id": "c0101:q4", "chunk": "c0101", "text": "When did shareholders approve the 2022 amendment and restatement of Nvidia's equity incentive plan?"}
+{"id": "c0102:q0", "chunk": "c0102", "text": "When does NVIDIA's Amended and Restated 2007 Equity Incentive Plan expire?"}
+{"id": "c0102:q1", "chunk": "c0102", "text": "When was the 2007 Equity Incentive Plan most recently amended and restated by NVIDIA's Board of Directors?"}
+{"id": "c0102:q2", "chunk": "c0102", "text": "nvidia 2007 equity incentive plan termination date"}
+{"id": "c0102:q3", "chunk": "c0102", "text": "On what date did NVIDIA stockholders approve the amended equity plan submitted in 2020?"}
+{"id": "c0102:q4", "chunk": "c0102", "text": "When did the Compensation Committee amend the 2007 Equity Incentive Plan in 2022?"}
+{"id": "c0103:q0", "chunk": "c0103", "text": "Which prior equity incentive programs were succeeded by the 2007 Plan?"}
+{"id": "c0103:q1", "chunk": "c0103", "text": "What happens to unused shares from previous stock plans when the 2007 equity plan takes effect?"}
+{"id": "c0103:q2", "chunk": "c0103", "text": "How does NVIDIA handle expired or unexercised stock awards from its prior plans?"}
+{"id": "c0103:q3", "chunk": "c0103", "text": "NVIDIA 2007 equity plan foreign transition reserve details"}
+{"id": "c0103:q4", "chunk": "c0103", "text": "Do options granted under previous equity plans become governed by the 2007 plan terms?"}
+{"id": "c0104:q0", "chunk": "c0104", "text": "Who is eligible to receive grants under NVIDIA's Amended and Restated 2007 Equity Incentive Plan?"}
+{"id": "c0104:q1", "chunk": "c0104", "text": "What types of awards can be issued under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0104:q2", "chunk": "c0104", "text": "What stated objectives does NVIDIA hope to achieve through its equity incentive plan?"}
+{"id": "c0104:q3", "chunk": "c0104", "text": "How does NVIDIA's 2007 Equity Incentive Plan address Section 162(m) transition relief for performance-based compensation?"}
+{"id": "c0105:q0", "chunk": "c0105", "text": "Who is responsible for administering NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0105:q1", "chunk": "c0105", "text": "Under what specific circumstances is the Board allowed to accelerate the vesting or exercise of an award?"}
+{"id": "c0105:q2", "chunk": "c0105", "text": "Can the administration of the 2007 Equity Incentive Plan be delegated to a committee?"}
+{"id": "c0105:q3", "chunk": "c0105", "text": "What authority does the Board have regarding the interpretation and resolution of controversies under the equity incentive plan?"}
+{"id": "c0105:q4", "chunk": "c0105", "text": "board powers determine award terms equity incentive plan"}
+{"id": "c0106:q0", "chunk": "c0106", "text": "When is stockholder approval required to make changes to NVIDIA's equity incentive plan?"}
+{"id": "c0106:q1", "chunk": "c0106", "text": "What happens to outstanding awards if NVIDIA suspends or terminates the 2007 Equity Incentive Plan?"}
+{"id": "c0106:q2", "chunk": "c0106", "text": "Can NVIDIA modify its equity plan in a way that materially impairs existing awards without participant consent?"}
+{"id": "c0106:q3", "chunk": "c0106", "text": "Does the board have the authority to suspend or end the 2007 Equity Incentive Plan at any time?"}
+{"id": "c0106:q4", "chunk": "c0106", "text": "Can the board amend the equity plan to ensure compliance with Section 409A or tax rules?"}
+{"id": "c0107:q0", "chunk": "c0107", "text": "Under what circumstances can NVIDIA alter an equity award without getting the participant's consent?"}
+{"id": "c0107:q1", "chunk": "c0107", "text": "When is written consent from a participant required before their equity award terms can be amended?"}
+{"id": "c0107:q2", "chunk": "c0107", "text": "Does NVIDIA's board have the authority to amend award agreements to make terms more favorable to participants?"}
+{"id": "c0107:q3", "chunk": "c0107", "text": "What regulatory or tax requirements might prompt NVIDIA to submit an equity plan amendment for stockholder approval?"}
+{"id": "c0108:q0", "chunk": "c0108", "text": "Can sub-plans be adopted for employees located outside the United States under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0108:q1", "chunk": "c0108", "text": "NVIDIA equity plan delegation of administration to committee and subcommittee"}
+{"id": "c0108:q2", "chunk": "c0108", "text": "Can the Board take back administrative authority it previously delegated under the equity incentive plan?"}
+{"id": "c0108:q3", "chunk": "c0108", "text": "What are the committee composition requirements for compliance with Rule 16b-3 under the plan?"}
+{"id": "c0108:q4", "chunk": "c0108", "text": "Who is permitted to grant stock awards to individuals not subject to Section 16 of the Exchange Act?"}
+{"id": "c0109:q0", "chunk": "c0109", "text": "Can a delegated individual grant equity awards to themselves under Nvidia's 2007 plan?"}
+{"id": "c0109:q1", "chunk": "c0109", "text": "Nvidia equity plan delegation fair market value restrictions"}
+{"id": "c0109:q2", "chunk": "c0109", "text": "Are interpretations and determinations made by the Board regarding Nvidia's equity plan final and binding?"}
+{"id": "c0109:q3", "chunk": "c0109", "text": "Can the board delegate the power to grant stock awards to company officers?"}
+{"id": "c0109:q4", "chunk": "c0109", "text": "What agreement form is typically used when stock awards are issued through delegated authority under NVIDIA's equity plan?"}
+{"id": "c0110:q0", "chunk": "c0110", "text": "Can NVIDIA repricing or exchange underwater stock options without shareholder approval?"}
+{"id": "c0110:q1", "chunk": "c0110", "text": "Are dividend equivalents paid out on unvested equity awards under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0110:q2", "chunk": "c0110", "text": "What happens to credited dividends if an employee fails to meet vesting requirements on their stock grant?"}
+{"id": "c0110:q3", "chunk": "c0110", "text": "What stockholder approval timeline is required before the board can cancel out-of-the-money SARs for cash?"}
+{"id": "c0110:q4", "chunk": "c0110", "text": "NVDA equity plan rules on dividends and dividend equivalents"}
+{"id": "c0111:q0", "chunk": "c0111", "text": "What is the maximum number of common stock shares that can be issued under NVIDIA's Amended and Restated 2007 Equity Incentive Plan?"}
+{"id": "c0111:q1", "chunk": "c0111", "text": "How many shares were added to NVIDIA's 2007 equity plan reserve to reflect the June 2024 10-for-1 stock split?"}
+{"id": "c0111:q2", "chunk": "c0111", "text": "Do shares issued in connection with a merger or acquisition reduce the 2007 Plan Reserve?"}
+{"id": "c0111:q3", "chunk": "c0111", "text": "NVIDIA 2007 equity incentive plan 2022 annual meeting share increase"}
+{"id": "c0111:q4", "chunk": "c0111", "text": "How did the July 2021 4-for-1 stock split affect the number of shares reserved under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0112:q0", "chunk": "c0112", "text": "Under what conditions do shares return to the available reserve under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0112:q1", "chunk": "c0112", "text": "How was the initial share reserve for the 2007 equity plan adjusted following the September 2007 stock split?"}
+{"id": "c0112:q2", "chunk": "c0112", "text": "What happens to the shares tied to a stock award if it is settled in cash instead of equity?"}
+{"id": "c0112:q3", "chunk": "c0112", "text": "Do forfeited or repurchased shares become available for subsequent grant under NVIDIA's equity plan?"}
+{"id": "c0113:q0", "chunk": "c0113", "text": "Are shares withheld to cover tax obligations returned to the share reserve under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0113:q1", "chunk": "c0113", "text": "What happens to the available pool of shares when an award is net exercised?"}
+{"id": "c0113:q2", "chunk": "c0113", "text": "Can shares repurchased on the open market using option exercise proceeds be reissued under the plan?"}
+{"id": "c0113:q3", "chunk": "c0113", "text": "Does tendering already-owned stock to satisfy an award's purchase price make those shares available for future grants?"}
+{"id": "c0113:q4", "chunk": "c0113", "text": "How does paying out a stock appreciation right in common stock impact future share availability?"}
+{"id": "c0114:q0", "chunk": "c0114", "text": "What is the maximum aggregate number of incentive stock options that can be issued under NVIDIA's 2007 Plan?"}
+{"id": "c0114:q1", "chunk": "c0114", "text": "How many shares can a single participant receive in performance stock awards during a fiscal year?"}
+{"id": "c0114:q2", "chunk": "c0114", "text": "What is the annual cap on performance cash awards for an individual participant under the equity incentive plan?"}
+{"id": "c0114:q3", "chunk": "c0114", "text": "From what sources does NVIDIA obtain the common stock issued under the 2007 Equity Incentive Plan?"}
+{"id": "c0114:q4", "chunk": "c0114", "text": "How is a performance stock award counted against participant limits if it is granted in the form of an option?"}
+{"id": "c0115:q0", "chunk": "c0115", "text": "Who is eligible to be granted Incentive Stock Options under Nvidia's equity plan?"}
+{"id": "c0115:q1", "chunk": "c0115", "text": "Can directors and outside consultants receive stock awards under the 2007 Equity Incentive Plan?"}
+{"id": "c0115:q2", "chunk": "c0115", "text": "What special exercise price and term limits apply to incentive stock options given to ten percent stockholders?"}
+{"id": "c0115:q3", "chunk": "c0115", "text": "Under what circumstances can individuals providing service solely to a parent company receive stock awards?"}
+{"id": "c0115:q4", "chunk": "c0115", "text": "maximum expiration period for ISO granted to 10 percent shareholder"}
+{"id": "c0116:q0", "chunk": "c0116", "text": "What requirements must be met for a consultant to receive an equity award under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0116:q1", "chunk": "c0116", "text": "What happens if an option designated as an Incentive Stock Option fails to qualify under applicable tax rules?"}
+{"id": "c0116:q2", "chunk": "c0116", "text": "How does NVIDIA categorize stock options when they are granted under the equity plan?"}
+{"id": "c0116:q3", "chunk": "c0116", "text": "Do all options and stock appreciation rights granted under NVIDIA's equity plan need to have the exact same terms?"}
+{"id": "c0117:q0", "chunk": "c0117", "text": "What is the maximum expiration period for stock options granted under NVIDIA's equity plan?"}
+{"id": "c0117:q1", "chunk": "c0117", "text": "Under what circumstances can an option or SAR be granted with an exercise price below fair market value?"}
+{"id": "c0117:q2", "chunk": "c0117", "text": "In what units are stock appreciation rights denominated under NVIDIA's 2007 plan?"}
+{"id": "c0117:q3", "chunk": "c0117", "text": "What are the baseline rules for setting the strike price of options and SARs at NVIDIA?"}
+{"id": "c0117:q4", "chunk": "c0117", "text": "Who has the authority to restrict or select the payment methods used to exercise options?"}
+{"id": "c0118:q0", "chunk": "c0118", "text": "How can participants pay the exercise price for options under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0118:q1", "chunk": "c0118", "text": "How does a net exercise arrangement work for nonstatutory stock options?"}
+{"id": "c0118:q2", "chunk": "c0118", "text": "What determines the payout amount when a participant exercises a stock appreciation right?"}
+{"id": "c0118:q3", "chunk": "c0118", "text": "In what forms can stock appreciation right distributions be settled?"}
+{"id": "c0118:q4", "chunk": "c0118", "text": "What must a participant submit to exercise an outstanding SAR?"}
+{"id": "c0119:q0", "chunk": "c0119", "text": "What general restrictions apply to transferring stock options and SARs under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0119:q1", "chunk": "c0119", "text": "Can stock options be transferred pursuant to a divorce or marital settlement agreement?"}
+{"id": "c0119:q2", "chunk": "c0119", "text": "What effect does transferring an Incentive Stock Option under a domestic relations order have on its tax status?"}
+{"id": "c0119:q3", "chunk": "c0119", "text": "Who is entitled to exercise a deceased participant's options or SARs if no beneficiary was designated?"}
+{"id": "c0119:q4", "chunk": "c0119", "text": "NVIDIA equity plan beneficiary designation rules upon death"}
+{"id": "c0120:q0", "chunk": "c0120", "text": "What happens to a participant's unvested stock options or SARs if they die while in continuous service?"}
+{"id": "c0120:q1", "chunk": "c0120", "text": "How long does an employee have to exercise vested stock options after leaving NVIDIA under normal circumstances?"}
+{"id": "c0120:q2", "chunk": "c0120", "text": "Can the vesting of options or stock appreciation rights be tied to performance goals under NVIDIA's equity incentive plan?"}
+{"id": "c0120:q3", "chunk": "c0120", "text": "NVIDIA 2007 Equity Incentive Plan post-termination exercise window"}
+{"id": "c0120:q4", "chunk": "c0120", "text": "What occurs if a former participant fails to exercise their options within the post-termination deadline?"}
+{"id": "c0121:q0", "chunk": "c0121", "text": "How long does an employee have to exercise stock options if they leave NVIDIA because of a disability?"}
+{"id": "c0121:q1", "chunk": "c0121", "text": "What happens under NVIDIA's equity plan if exercising an option after leaving would cause Section 16(b) short-swing liability?"}
+{"id": "c0121:q2", "chunk": "c0121", "text": "Under what circumstances is the post-termination exercise window extended for options or SARs?"}
+{"id": "c0121:q3", "chunk": "c0121", "text": "Who has the authority to make determinations regarding option termination date extensions under the 2007 Equity Incentive Plan?"}
+{"id": "c0121:q4", "chunk": "c0121", "text": "nvidia stock options expiration after disability termination"}
+{"id": "c0122:q0", "chunk": "c0122", "text": "How long does an estate or beneficiary have to exercise stock options after an employee dies under NVIDIA's equity plan?"}
+{"id": "c0122:q1", "chunk": "c0122", "text": "What happens to stock options and SARs if an employee is fired for cause?"}
+{"id": "c0122:q2", "chunk": "c0122", "text": "Who is permitted to exercise stock options on behalf of a deceased participant?"}
+{"id": "c0122:q3", "chunk": "c0122", "text": "Does vesting accelerate if a former employee dies after their service has already ended?"}
+{"id": "c0122:q4", "chunk": "c0122", "text": "Nvidia equity plan deadline to exercise options following death of participant"}
+{"id": "c0123:q0", "chunk": "c0123", "text": "When are non-exempt employees first allowed to exercise their stock options under NVIDIA's equity incentive plan?"}
+{"id": "c0123:q1", "chunk": "c0123", "text": "Under what conditions can non-exempt employees exercise vested options or SARs earlier than six months after the grant date?"}
+{"id": "c0123:q2", "chunk": "c0123", "text": "Why does the equity plan restrict non-exempt employees from exercising stock options for at least six months?"}
+{"id": "c0123:q3", "chunk": "c0123", "text": "non-exempt employee option exercise exceptions death disability"}
+{"id": "c0123:q4", "chunk": "c0123", "text": "Do the exercise timing rules for non-exempt workers apply to other types of stock awards besides options and SARs?"}
+{"id": "c0124:q0", "chunk": "c0124", "text": "What happens to restricted stock awards under NVIDIA's equity plan if a participant dies?"}
+{"id": "c0124:q1", "chunk": "c0124", "text": "nvidia restricted stock award acceptable forms of consideration"}
+{"id": "c0124:q2", "chunk": "c0124", "text": "How does NVIDIA hold shares of restricted stock before vesting restrictions lapse?"}
+{"id": "c0124:q3", "chunk": "c0124", "text": "Must all restricted stock award agreements have identical terms under NVIDIA's 2007 equity plan?"}
+{"id": "c0125:q0", "chunk": "c0125", "text": "What happens to unvested restricted stock shares if an employee's continuous service terminates?"}
+{"id": "c0125:q1", "chunk": "c0125", "text": "Can a participant transfer their rights to acquire restricted stock under NVIDIA's equity plan?"}
+{"id": "c0125:q2", "chunk": "c0125", "text": "Do all Restricted Stock Unit Award Agreements need to have identical terms and conditions?"}
+{"id": "c0125:q3", "chunk": "c0125", "text": "Who determines the consideration an employee must pay to receive shares from an RSU award?"}
+{"id": "c0125:q4", "chunk": "c0125", "text": "Nvidia equity plan acceptable forms of payment for RSU share delivery"}
+{"id": "c0126:q0", "chunk": "c0126", "text": "What happens to a participant's unvested RSUs if they pass away while working at the company?"}
+{"id": "c0126:q1", "chunk": "c0126", "text": "In what forms of payment can Restricted Stock Unit Awards be settled under the 2007 equity plan?"}
+{"id": "c0126:q2", "chunk": "c0126", "text": "Can the delivery of common stock be delayed until after an RSU has already vested?"}
+{"id": "c0126:q3", "chunk": "c0126", "text": "What is the standard rule for unvested RSUs when an employee's continuous service terminates?"}
+{"id": "c0127:q0", "chunk": "c0127", "text": "What happens to a participant's Performance Stock Awards if they pass away while working at NVIDIA?"}
+{"id": "c0127:q1", "chunk": "c0127", "text": "Can NVIDIA choose to pay out Performance Stock Awards in cash instead of shares?"}
+{"id": "c0127:q2", "chunk": "c0127", "text": "Who has the authority to decide if performance goals have been met under NVIDIA's equity plan?"}
+{"id": "c0127:q3", "chunk": "c0127", "text": "Are employees allowed to defer payment on their Performance Cash Awards?"}
+{"id": "c0127:q4", "chunk": "c0127", "text": "What form of payment can be used to distribute Performance Cash Awards?"}
+{"id": "c0128:q0", "chunk": "c0128", "text": "Can Performance Cash Awards be settled in common stock under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0128:q1", "chunk": "c0128", "text": "By what date must performance goals be set to qualify as performance-based compensation under Section 162(m)?"}
+{"id": "c0128:q2", "chunk": "c0128", "text": "What certification is required before Section 162(m) performance-based compensation can be paid?"}
+{"id": "c0128:q3", "chunk": "c0128", "text": "Does the committee have the authority to reduce or eliminate award payouts even if performance goals are met?"}
+{"id": "c0129:q0", "chunk": "c0129", "text": "What happens to a participant's Other Stock Awards under NVIDIA's equity plan if they pass away?"}
+{"id": "c0129:q1", "chunk": "c0129", "text": "Who holds the authority to decide who receives Other Stock Awards and their specific terms?"}
+{"id": "c0129:q2", "chunk": "c0129", "text": "What is NVIDIA's obligation regarding the availability of common stock needed to satisfy outstanding awards?"}
+{"id": "c0129:q3", "chunk": "c0129", "text": "Under what circumstances is NVIDIA excused from liability if it cannot issue shares under the equity incentive plan?"}
+{"id": "c0129:q4", "chunk": "c0129", "text": "Is NVIDIA strictly required to register its equity incentive plan or awards under the Securities Act?"}
+{"id": "c0130:q0", "chunk": "c0130", "text": "Is NVIDIA obligated to warn an equity award holder before their award expires or terminates?"}
+{"id": "c0130:q1", "chunk": "c0130", "text": "How does the company allocate cash proceeds generated from the sale of common stock under awards?"}
+{"id": "c0130:q2", "chunk": "c0130", "text": "When is an equity incentive grant officially deemed completed?"}
+{"id": "c0130:q3", "chunk": "c0130", "text": "Which document controls if there is a clerical error discrepancy between an Award Agreement and board minutes?"}
+{"id": "c0130:q4", "chunk": "c0130", "text": "Does the company have a duty to help participants minimize the tax liability of their stock awards?"}
+{"id": "c0131:q0", "chunk": "c0131", "text": "When does an equity award recipient officially obtain stockholder rights under NVIDIA's incentive plan?"}
+{"id": "c0131:q1", "chunk": "c0131", "text": "Does receiving a stock award guarantee continued employment or service with NVIDIA?"}
+{"id": "c0131:q2", "chunk": "c0131", "text": "what happens to unvested stock if an employee switches from full time to part time at nvidia"}
+{"id": "c0131:q3", "chunk": "c0131", "text": "Can NVIDIA's board modify or extend the vesting schedule of an award if a worker reduces their hours?"}
+{"id": "c0132:q0", "chunk": "c0132", "text": "What happens under Nvidia's equity incentive plan if an employee's exercisable incentive stock options exceed $100,000 in a calendar year?"}
+{"id": "c0132:q1", "chunk": "c0132", "text": "How does NVIDIA determine which options become nonstatutory stock options if the annual ISO limit is surpassed?"}
+{"id": "c0132:q2", "chunk": "c0132", "text": "What kind of written investment assurances can Nvidia demand from participants prior to exercising an award?"}
+{"id": "c0132:q3", "chunk": "c0132", "text": "When are participants exempt from providing investment representations before exercising their stock awards?"}
+{"id": "c0132:q4", "chunk": "c0132", "text": "nvidia 2007 equity incentive plan stock certificate transfer restriction legends"}
+{"id": "c0133:q0", "chunk": "c0133", "text": "What methods can NVIDIA use to satisfy tax withholding obligations on equity awards?"}
+{"id": "c0133:q1", "chunk": "c0133", "text": "What limit applies when the company withholds common stock to cover taxes on an award?"}
+{"id": "c0133:q2", "chunk": "c0133", "text": "nvda equity plan electronic delivery definition"}
+{"id": "c0133:q3", "chunk": "c0133", "text": "Can a participant defer the delivery of stock or cash from their equity award?"}
+{"id": "c0133:q4", "chunk": "c0133", "text": "Does the board have the authority to allow deferred award distributions while an employee is still providing services?"}
+{"id": "c0134:q0", "chunk": "c0134", "text": "How does NVIDIA's 2007 Equity Incentive Plan ensure awards comply with or are exempt from Section 409A?"}
+{"id": "c0134:q1", "chunk": "c0134", "text": "What occurs if an award agreement leaves out required terms for Section 409A compliance?"}
+{"id": "c0134:q2", "chunk": "c0134", "text": "NVIDIA equity plan 6-month delay rule specified employees separation from service"}
+{"id": "c0134:q3", "chunk": "c0134", "text": "Under what circumstances can a specified employee receive deferred compensation distributions prior to the end of the mandatory six-month post-separation period?"}
+{"id": "c0134:q4", "chunk": "c0134", "text": "When are delayed deferred compensation amounts paid out once the six-month waiting period ends?"}
+{"id": "c0135:q0", "chunk": "c0135", "text": "Under what legal regulations or policies are awards in NVIDIA's 2007 Equity Incentive Plan subject to clawback?"}
+{"id": "c0135:q1", "chunk": "c0135", "text": "Can the Board reclaim stock or cash from participants if they are terminated for cause?"}
+{"id": "c0135:q2", "chunk": "c0135", "text": "How does NVIDIA handle outstanding stock awards and share limits during a capitalization adjustment?"}
+{"id": "c0135:q3", "chunk": "c0135", "text": "Who has the final authority to adjust stock awards when changes in common stock occur?"}
+{"id": "c0136:q0", "chunk": "c0136", "text": "What happens to outstanding stock awards if NVIDIA undergoes a liquidation or dissolution?"}
+{"id": "c0136:q1", "chunk": "c0136", "text": "nvidia equity plan notice period before award termination in dissolution"}
+{"id": "c0136:q2", "chunk": "c0136", "text": "Can the Board accelerate equity award vesting if the company dissolves?"}
+{"id": "c0136:q3", "chunk": "c0136", "text": "Treatment of stock awards by an acquiring company in a corporate transaction"}
+{"id": "c0136:q4", "chunk": "c0136", "text": "Is a surviving corporation allowed to assume or substitute only a portion of an outstanding stock award?"}
+{"id": "c0137:q0", "chunk": "c0137", "text": "What happens to unassumed stock awards held by active employees if NVIDIA undergoes a corporate transaction?"}
+{"id": "c0137:q1", "chunk": "c0137", "text": "When does vesting accelerate for unassumed awards before a transaction if the Board does not set a date?"}
+{"id": "c0137:q2", "chunk": "c0137", "text": "Do unexercised stock awards expire upon the completion of a corporate transaction if the acquirer does not assume them?"}
+{"id": "c0137:q3", "chunk": "c0137", "text": "How are company repurchase rights affected if stock awards are not assumed or substituted in a corporate transaction?"}
+{"id": "c0137:q4", "chunk": "c0137", "text": "Who is considered a Current Participant under the corporate transaction provisions of the 2007 Equity Incentive Plan?"}
+{"id": "c0138:q0", "chunk": "c0138", "text": "What happens to unassumed equity awards held by former participants in the event of a corporate transaction?"}
+{"id": "c0138:q1", "chunk": "c0138", "text": "How much advance notice is required before unexercised stock awards of non-current participants terminate in a corporate transaction?"}
+{"id": "c0138:q2", "chunk": "c0138", "text": "Can an acquiring company choose to assume only a fraction of an outstanding stock award during a change in control?"}
+{"id": "c0138:q3", "chunk": "c0138", "text": "Does vesting accelerate for non-current participants if their stock awards are not assumed during a corporate transaction?"}
+{"id": "c0138:q4", "chunk": "c0138", "text": "Nvidia equity plan change in control assignment of repurchase rights to successor"}
+{"id": "c0139:q0", "chunk": "c0139", "text": "What happens to unassumed equity awards held by current participants if NVIDIA undergoes a change in control?"}
+{"id": "c0139:q1", "chunk": "c0139", "text": "If the board does not set a date for accelerated vesting before an acquisition, when do unassumed awards vest by default?"}
+{"id": "c0139:q2", "chunk": "c0139", "text": "How does a change in control affect unassumed stock awards held by individuals who are no longer active participants?"}
+{"id": "c0139:q3", "chunk": "c0139", "text": "Are NVIDIA's reacquisition or repurchase rights preserved if stock awards are not assumed in a change in control transaction?"}
+{"id": "c0140:q0", "chunk": "c0140", "text": "How much advance notice must NVIDIA give stock award holders before unexercised awards terminate in a change in control?"}
+{"id": "c0140:q1", "chunk": "c0140", "text": "Under what circumstances can equity award vesting accelerate in connection with a change in control?"}
+{"id": "c0140:q2", "chunk": "c0140", "text": "When does NVIDIA's 2007 Equity Incentive Plan automatically expire?"}
+{"id": "c0140:q3", "chunk": "c0140", "text": "Can the company still grant equity awards if the Board suspends the plan?"}
+{"id": "c0140:q4", "chunk": "c0140", "text": "Does a change in control terminate NVIDIA's right to reacquire or repurchase stock awards?"}
+{"id": "c0141:q0", "chunk": "c0141", "text": "Which state's laws govern the interpretation and validity of NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0141:q1", "chunk": "c0141", "text": "What types of compensation qualify as an \"Award\" under NVIDIA's equity incentive plan?"}
+{"id": "c0141:q2", "chunk": "c0141", "text": "How does NVIDIA's 2007 Equity Incentive Plan define an Affiliate?"}
+{"id": "c0141:q3", "chunk": "c0141", "text": "Does the conversion of convertible securities count as a Capitalization Adjustment under NVIDIA's equity plan?"}
+{"id": "c0141:q4", "chunk": "c0141", "text": "NVIDIA 2007 equity plan definition of award agreement"}
+{"id": "c0142:q0", "chunk": "c0142", "text": "What constitutes a termination for \"Cause\" under NVIDIA's 2007 Equity Incentive Plan if no other agreement defines it?"}
+{"id": "c0142:q1", "chunk": "c0142", "text": "How does NVIDIA's equity incentive plan determine the definition of \"Cause\" for a participant who has an existing equity agreement?"}
+{"id": "c0142:q2", "chunk": "c0142", "text": "Does failing to perform employment duties due to a disability count as termination for Cause under NVIDIA's equity plan?"}
+{"id": "c0142:q3", "chunk": "c0142", "text": "NVIDIA 2007 Equity Incentive Plan breach of confidentiality agreement cause for termination"}
+{"id": "c0142:q4", "chunk": "c0142", "text": "What types of criminal offenses or legal violations trigger a termination for Cause under Nvidia's equity plan?"}
+{"id": "c0143:q0", "chunk": "c0143", "text": "What percentage of voting securities must an entity acquire to trigger a Change in Control under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0143:q1", "chunk": "c0143", "text": "Does an equity investment intended primarily to provide financing for the company trigger a Change in Control?"}
+{"id": "c0143:q2", "chunk": "c0143", "text": "What happens under NVIDIA's equity plan if a shareholder's ownership exceeds 50% solely because the company repurchased its own stock?"}
+{"id": "c0143:q3", "chunk": "c0143", "text": "Under what circumstances does acquiring additional shares after a company buyback result in a Change in Control?"}
+{"id": "c0144:q0", "chunk": "c0144", "text": "What voting power percentage must existing stockholders retain after a merger to avoid triggering a transaction event under the 2007 Equity Incentive Plan?"}
+{"id": "c0144:q1", "chunk": "c0144", "text": "Under what conditions does a sale or transfer of substantially all of NVIDIA's consolidated assets meet the plan's definition?"}
+{"id": "c0144:q2", "chunk": "c0144", "text": "What exception applies when NVIDIA leases or disposes of substantially all company assets to another entity under the equity plan?"}
+{"id": "c0144:q3", "chunk": "c0144", "text": "How does a change in the composition of NVIDIA's Board of Directors factor into the plan's definitions?"}
+{"id": "c0144:q4", "chunk": "c0144", "text": "NVIDIA 2007 equity plan merger stockholder voting power threshold"}
+{"id": "c0145:q0", "chunk": "c0145", "text": "How is voting power calculated when assessing whether a Change in Control has occurred under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0145:q1", "chunk": "c0145", "text": "Does a transaction conducted purely to change the company's domicile trigger a Change in Control?"}
+{"id": "c0145:q2", "chunk": "c0145", "text": "Can NVIDIA's Board modify the definition of Change in Control for Section 409A compliance without participant consent?"}
+{"id": "c0145:q3", "chunk": "c0145", "text": "Under what circumstances is a newly appointed director considered a member of the Incumbent Board?"}
+{"id": "c0145:q4", "chunk": "c0145", "text": "Does stockholder approval of a merger automatically count as a Change in Control if the transaction hasn't closed yet?"}
+{"id": "c0146:q0", "chunk": "c0146", "text": "Who qualifies as a consultant under Nvidia's 2007 equity incentive plan?"}
+{"id": "c0146:q1", "chunk": "c0146", "text": "Does serving as a board director make someone a consultant under NVIDIA's equity plan?"}
+{"id": "c0146:q2", "chunk": "c0146", "text": "Nvidia equity plan Committee definition"}
+{"id": "c0146:q3", "chunk": "c0146", "text": "Where is NVIDIA Corporation incorporated according to its equity plan documents?"}
+{"id": "c0146:q4", "chunk": "c0146", "text": "What specific tax law does the term \"Code\" refer to in Nvidia's equity incentive plan?"}
+{"id": "c0147:q0", "chunk": "c0147", "text": "What counts as Continuous Service under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0147:q1", "chunk": "c0147", "text": "Does switching roles from employee to consultant terminate continuous service?"}
+{"id": "c0147:q2", "chunk": "c0147", "text": "What happens to an employee's continuous service if their entity is no longer an affiliate?"}
+{"id": "c0147:q3", "chunk": "c0147", "text": "Who decides whether an approved leave of absence interrupts continuous service?"}
+{"id": "c0147:q4", "chunk": "c0147", "text": "How does a leave of absence impact stock award vesting at NVIDIA?"}
+{"id": "c0148:q0", "chunk": "c0148", "text": "What constitutes a Corporate Transaction under NVIDIA's Amended and Restated 2007 Equity Incentive Plan?"}
+{"id": "c0148:q1", "chunk": "c0148", "text": "What percentage of outstanding securities must be sold to trigger a Corporate Transaction for equity awards granted on or after the 2012 Annual Meeting?"}
+{"id": "c0148:q2", "chunk": "c0148", "text": "Who determines whether a sale involves substantially all of NVIDIA's consolidated assets under the 2007 Equity Plan?"}
+{"id": "c0148:q3", "chunk": "c0148", "text": "Under what circumstances does a merger where NVIDIA is the surviving corporation qualify as a Corporate Transaction?"}
+{"id": "c0148:q4", "chunk": "c0148", "text": "Section 409A requirements for corporate transaction definition nvidia equity plan"}
+{"id": "c0149:q0", "chunk": "c0149", "text": "What was the effective date of NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0149:q1", "chunk": "c0149", "text": "Nvidia equity plan definition of disability"}
+{"id": "c0149:q2", "chunk": "c0149", "text": "Are members of the board of directors considered employees under the 2007 Equity Incentive Plan?"}
+{"id": "c0149:q3", "chunk": "c0149", "text": "What specific plan is referred to as the Directors' Plan?"}
+{"id": "c0149:q4", "chunk": "c0149", "text": "How does the equity incentive plan determine who qualifies as a Covered Employee?"}
+{"id": "c0150:q0", "chunk": "c0150", "text": "How is an Exchange Act Person defined under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0150:q1", "chunk": "c0150", "text": "Which entities or individuals are excluded from being an Exchange Act Person?"}
+{"id": "c0150:q2", "chunk": "c0150", "text": "How is the fair market value of common stock calculated when it is traded on an established stock exchange?"}
+{"id": "c0150:q3", "chunk": "c0150", "text": "If common stock is traded on multiple exchanges, which market's price is used to determine fair market value?"}
+{"id": "c0150:q4", "chunk": "c0150", "text": "Are underwriters holding shares during a public offering considered Exchange Act Persons under the equity plan?"}
+{"id": "c0151:q0", "chunk": "c0151", "text": "How is fair market value determined under the equity plan if there is no closing stock price on the determination date?"}
+{"id": "c0151:q1", "chunk": "c0151", "text": "How does the Board establish fair market value for common stock if no market exists for it?"}
+{"id": "c0151:q2", "chunk": "c0151", "text": "What qualifies as a Full Value Award under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0151:q3", "chunk": "c0151", "text": "What criteria determine whether a board member is classified as a Non-Employee Director?"}
+{"id": "c0151:q4", "chunk": "c0151", "text": "What defines an Incentive Stock Option under NVIDIA's equity plan?"}
+{"id": "c0152:q0", "chunk": "c0152", "text": "How does NVIDIA's 2007 Equity Incentive Plan define an Officer?"}
+{"id": "c0152:q1", "chunk": "c0152", "text": "What qualifies as a Nonstatutory Stock Option under the plan?"}
+{"id": "c0152:q2", "chunk": "c0152", "text": "Option Agreement definition Nvidia equity plan"}
+{"id": "c0152:q3", "chunk": "c0152", "text": "What criteria must a board member meet to be considered an Outside Director under NVIDIA's equity incentive plan?"}
+{"id": "c0152:q4", "chunk": "c0152", "text": "What is meant by an 'Other Stock Award' under the plan terms?"}
+{"id": "c0153:q0", "chunk": "c0153", "text": "How does NVIDIA's 2007 Equity Incentive Plan determine whether an entity or person has ownership of securities?"}
+{"id": "c0153:q1", "chunk": "c0153", "text": "Who is considered a Participant under NVIDIA's equity incentive plan?"}
+{"id": "c0153:q2", "chunk": "c0153", "text": "What is the definition of a Performance Cash Award in NVIDIA's equity compensation plan?"}
+{"id": "c0153:q3", "chunk": "c0153", "text": "NVIDIA equity plan criteria for outside director under Section 162(m)"}
+{"id": "c0154:q0", "chunk": "c0154", "text": "Who is responsible for choosing the performance criteria used to set goals under Nvidia's 2007 Equity Incentive Plan?"}
+{"id": "c0154:q1", "chunk": "c0154", "text": "nvidia equity plan performance criteria list"}
+{"id": "c0154:q2", "chunk": "c0154", "text": "Can human capital metrics like workforce diversity and employee retention be used as performance goals under Nvidia's equity plan?"}
+{"id": "c0154:q3", "chunk": "c0154", "text": "What exclusions or inclusions can Nvidia apply to earnings metrics when evaluating performance goals?"}
+{"id": "c0154:q4", "chunk": "c0154", "text": "What cash flow and liquidity metrics are eligible for establishing performance targets in Nvidia's incentive plan?"}
+{"id": "c0155:q0", "chunk": "c0155", "text": "Who has the authority to define how performance criteria are calculated under NVIDIA's equity incentive plan?"}
+{"id": "c0155:q1", "chunk": "c0155", "text": "Can performance goals under NVIDIA's 2007 Equity Incentive Plan be measured against peer companies or market indices?"}
+{"id": "c0155:q2", "chunk": "c0155", "text": "Can stock-based compensation expenses be excluded when determining whether performance goals have been met?"}
+{"id": "c0155:q3", "chunk": "c0155", "text": "How are legal settlements treated when calculating performance goal attainment under NVIDIA's equity plan?"}
+{"id": "c0155:q4", "chunk": "c0155", "text": "What requirement applies to performance goal calculation adjustments for awards intended to qualify under Section 162(m)?"}
+{"id": "c0156:q0", "chunk": "c0156", "text": "What types of M&A and divestiture-related costs can be excluded when evaluating performance goals under NVIDIA's 2007 Equity Incentive Plan?"}
+{"id": "c0156:q1", "chunk": "c0156", "text": "How does NVIDIA handle divested businesses when assessing whether performance goals were met during a performance period?"}
+{"id": "c0156:q2", "chunk": "c0156", "text": "Under NVIDIA's equity plan, what adjustments are made for stock splits, share repurchases, and other changes in outstanding common stock?"}
+{"id": "c0156:q3", "chunk": "c0156", "text": "Can large charitable donations and other non-operational events be excluded from performance measure calculations at NVIDIA?"}
+{"id": "c0156:q4", "chunk": "c0156", "text": "NVIDIA 2007 Equity Incentive Plan tax rate adjustment exclusions"}
+{"id": "c0157:q0", "chunk": "c0157", "text": "How does NVIDIA define a Performance Period under its equity incentive plan?"}
+{"id": "c0157:q1", "chunk": "c0157", "text": "Can performance periods have overlapping durations under Nvidia's 2007 Equity Incentive Plan?"}
+{"id": "c0157:q2", "chunk": "c0157", "text": "Which earlier incentive plans are classified as Prior Plans in NVIDIA's 2007 equity plan?"}
+{"id": "c0157:q3", "chunk": "c0157", "text": "nvidia restricted stock award agreement definition"}
+{"id": "c0157:q4", "chunk": "c0157", "text": "What constitutes a Performance Stock Award under Nvidia's equity compensation rules?"}
+{"id": "c0158:q0", "chunk": "c0158", "text": "What does a Restricted Stock Unit Award entitle a recipient to receive under NVIDIA's equity plan?"}
+{"id": "c0158:q1", "chunk": "c0158", "text": "Can an RSU award under NVIDIA's 2007 plan be settled in cash?"}
+{"id": "c0158:q2", "chunk": "c0158", "text": "What types of grants are classified as a Stock Award?"}
+{"id": "c0158:q3", "chunk": "c0158", "text": "NVIDIA equity incentive plan SAR definition"}
+{"id": "c0158:q4", "chunk": "c0158", "text": "What document sets out the specific terms and conditions for a Stock Appreciation Right grant?"}
+{"id": "c0159:q0", "chunk": "c0159", "text": "How does NVIDIA define a subsidiary under its equity incentive plan?"}
+{"id": "c0159:q1", "chunk": "c0159", "text": "What criteria determine if an individual is considered a Ten Percent Stockholder?"}
+{"id": "c0159:q2", "chunk": "c0159", "text": "nvidia stock award agreement definition"}
+{"id": "c0159:q3", "chunk": "c0159", "text": "When was NVIDIA's 2012 Employee Stock Purchase Plan most recently amended and restated by the Board of Directors?"}
+{"id": "c0159:q4", "chunk": "c0159", "text": "When did stockholders initially approve NVIDIA's 2012 Employee Stock Purchase Plan?"}
+{"id": "c0160:q0", "chunk": "c0160", "text": "Which prior plan is NVIDIA's 2012 Employee Stock Purchase Plan designed to succeed?"}
+{"id": "c0160:q1", "chunk": "c0160", "text": "Can employees still be granted stock purchase rights under the 1998 Plan after the 2012 ESPP becomes effective?"}
+{"id": "c0160:q2", "chunk": "c0160", "text": "What happens to unused shares remaining in the 1998 ESPP reserve on the effective date?"}
+{"id": "c0160:q3", "chunk": "c0160", "text": "How does NVIDIA handle forfeited or returning shares from outstanding 1998 Plan grants?"}
+{"id": "c0160:q4", "chunk": "c0160", "text": "Are stock purchase rights issued prior to the effective date still subject to the terms of the 1998 Plan?"}
+{"id": "c0161:q0", "chunk": "c0161", "text": "What are the two main components of NVIDIA's Employee Stock Purchase Plan?"}
+{"id": "c0161:q1", "chunk": "c0161", "text": "Why does NVIDIA include a Non-423 Component in its employee stock plan?"}
+{"id": "c0161:q2", "chunk": "c0161", "text": "What business purposes does NVIDIA seek to achieve through its ESPP?"}
+{"id": "c0161:q3", "chunk": "c0161", "text": "Can NVIDIA offer different terms to different participating companies under the 423 Component?"}
+{"id": "c0161:q4", "chunk": "c0161", "text": "How does the administration of the Non-423 Component compare to the 423 Component in NVIDIA's stock purchase plan?"}
+{"id": "c0162:q0", "chunk": "c0162", "text": "What happens to an employee's accumulated payroll deductions if they transfer from a Section 423 subsidiary to a non-423 entity under NVIDIA's ESPP?"}
+{"id": "c0162:q1", "chunk": "c0162", "text": "When does an employee who moves from a Non-423 entity to a 423 Corporation stop participating in the Non-423 Component of the plan?"}
+{"id": "c0162:q2", "chunk": "c0162", "text": "Who is responsible for administering NVIDIA's Amended and Restated 2012 Employee Stock Purchase Plan?"}
+{"id": "c0162:q3", "chunk": "c0162", "text": "Can the terms and provisions of offerings under the ESPP differ from one another?"}
+{"id": "c0162:q4", "chunk": "c0162", "text": "What powers does the Board hold regarding which subsidiaries or corporations participate in the 423 and Non-423 components?"}
+{"id": "c0163:q0", "chunk": "c0163", "text": "What authority does the Board have to modify or interpret rules under NVIDIA's employee stock purchase plan?"}
+{"id": "c0163:q1", "chunk": "c0163", "text": "How does NVIDIA handle ESPP eligibility and participation for employees located outside the United States?"}
+{"id": "c0163:q2", "chunk": "c0163", "text": "Who resolves disputes or controversies related to purchase rights in NVIDIA's stock purchase plan?"}
+{"id": "c0163:q3", "chunk": "c0163", "text": "NVIDIA ESPP corporate affiliates eligibility designation"}
+{"id": "c0163:q4", "chunk": "c0163", "text": "Can NVIDIA terminate or suspend its employee stock purchase plan at any time?"}
+{"id": "c0164:q0", "chunk": "c0164", "text": "Can the board delegate the management and administration of the ESPP to a committee?"}
+{"id": "c0164:q1", "chunk": "c0164", "text": "Can the Board take back administrative authority over the ESPP after delegating it?"}
+{"id": "c0164:q2", "chunk": "c0164", "text": "Are good faith determinations and interpretations made by the Board under the ESPP subject to review?"}
+{"id": "c0164:q3", "chunk": "c0164", "text": "who holds final authority on policy decisions for NVIDIA employee stock purchase plan administration"}
+{"id": "c0164:q4", "chunk": "c0164", "text": "Does a committee administering the ESPP have the power to delegate responsibilities to a subcommittee?"}
+{"id": "c0165:q0", "chunk": "c0165", "text": "What is the total maximum number of common shares authorized for issuance under NVIDIA's Amended and Restated 2012 Employee Stock Purchase Plan?"}
+{"id": "c0165:q1", "chunk": "c0165", "text": "How many shares were added to NVIDIA's ESPP share reserve due to the June 2024 10-for-1 stock split?"}
+{"id": "c0165:q2", "chunk": "c0165", "text": "NVIDIA 2012 ESPP returning shares maximum limit"}
+{"id": "c0165:q3", "chunk": "c0165", "text": "How many shares were contributed to the 2012 ESPP pool from the July 2021 4-for-1 stock split?"}
+{"id": "c0165:q4", "chunk": "c0165", "text": "Under the 2012 Employee Stock Purchase Plan, what is the cap on shares transferred from the 1998 Plan's Available Reserve?"}
+{"id": "c0166:q0", "chunk": "c0166", "text": "What happens to Nvidia ESPP shares if an employee's purchase right expires without being completely used?"}
+{"id": "c0166:q1", "chunk": "c0166", "text": "Where does the stock issued under Nvidia's Employee Stock Purchase Plan come from?"}
+{"id": "c0166:q2", "chunk": "c0166", "text": "What is the maximum duration permitted for an offering period under Nvidia's ESPP?"}
+{"id": "c0166:q3", "chunk": "c0166", "text": "Which purchase rights are exercised first if an employee holds multiple active grants under the plan?"}
+{"id": "c0166:q4", "chunk": "c0166", "text": "Nvidia ESPP offering term limit"}
+{"id": "c0167:q0", "chunk": "c0167", "text": "What happens under Nvidia's ESPP if the stock price on the first day of a new purchase period drops below the original offering date price?"}
+{"id": "c0167:q1", "chunk": "c0167", "text": "maximum continuous employment requirement for Nvidia ESPP eligibility"}
+{"id": "c0167:q2", "chunk": "c0167", "text": "What weekly work hours or annual months criteria can the Board establish to qualify for purchase rights under the ESPP?"}
+{"id": "c0167:q3", "chunk": "c0167", "text": "Can workers who become eligible midway through an existing offering still participate?"}
+{"id": "c0167:q4", "chunk": "c0167", "text": "Which entities' employees are allowed to be granted purchase rights under NVIDIA's 2012 ESPP?"}
+{"id": "c0168:q0", "chunk": "c0168", "text": "What stock ownership percentage disqualifies an employee from participating in the NVIDIA ESPP?"}
+{"id": "c0168:q1", "chunk": "c0168", "text": "ESPP maximum annual purchase limit fair market value"}
+{"id": "c0168:q2", "chunk": "c0168", "text": "How does being hired or becoming eligible shortly before an offering ends affect an employee's stock purchase rights?"}
+{"id": "c0168:q3", "chunk": "c0168", "text": "Are outstanding stock options counted toward the 5 percent ownership limit for ESPP eligibility?"}
+{"id": "c0168:q4", "chunk": "c0168", "text": "When is fair market value determined for the $25,000 annual calendar year cap on purchase rights?"}
+{"id": "c0169:q0", "chunk": "c0169", "text": "Can NVIDIA exclude highly compensated employees from participating in its employee stock purchase plan?"}
+{"id": "c0169:q1", "chunk": "c0169", "text": "What is the maximum percentage of eligible earnings an employee can contribute under NVIDIA's ESPP?"}
+{"id": "c0169:q2", "chunk": "c0169", "text": "How are shares allocated if total participant purchases exceed the maximum limits set for an ESPP offering?"}
+{"id": "c0169:q3", "chunk": "c0169", "text": "Who establishes the purchase dates for exercising rights under NVIDIA's stock purchase plan?"}
+{"id": "c0169:q4", "chunk": "c0169", "text": "NVIDIA ESPP share purchase caps and limits"}
+{"id": "c0170:q0", "chunk": "c0170", "text": "How is the share purchase price calculated under NVIDIA's employee stock purchase plan?"}
+{"id": "c0170:q1", "chunk": "c0170", "text": "Can employees contribute to the ESPP using cash, check, or wire transfer instead of payroll deductions?"}
+{"id": "c0170:q2", "chunk": "c0170", "text": "Where are employee contributions held prior to stock purchases under the ESPP?"}
+{"id": "c0170:q3", "chunk": "c0170", "text": "What happens to my accumulated contributions if I withdraw from an ongoing ESPP offering?"}
+{"id": "c0170:q4", "chunk": "c0170", "text": "Does withdrawing from an NVIDIA ESPP offering prevent an employee from participating in future offerings?"}
+{"id": "c0171:q0", "chunk": "c0171", "text": "What happens to accumulated ESPP contributions if an employee leaves NVIDIA?"}
+{"id": "c0171:q1", "chunk": "c0171", "text": "Does NVIDIA pay interest on money held for employee stock purchases?"}
+{"id": "c0171:q2", "chunk": "c0171", "text": "can ESPP purchase rights be transferred"}
+{"id": "c0171:q3", "chunk": "c0171", "text": "How does NVIDIA handle leftover contribution funds after the final purchase date of an ESPP offering?"}
+{"id": "c0171:q4", "chunk": "c0171", "text": "Does NVIDIA allow fractional shares to be issued under its Employee Stock Purchase Plan?"}
+{"id": "c0172:q0", "chunk": "c0172", "text": "How long can a purchase date be delayed under Nvidia's ESPP if the shares are not covered by an effective registration statement?"}
+{"id": "c0172:q1", "chunk": "c0172", "text": "What happens to employee contributions if ESPP shares cannot be issued even after the maximum allowable purchase date delay?"}
+{"id": "c0172:q2", "chunk": "c0172", "text": "nvidia espp requirements before purchase rights can be exercised"}
+{"id": "c0172:q3", "chunk": "c0172", "text": "Under what circumstances is Nvidia relieved of liability if it fails to grant purchase rights or issue stock under the ESPP?"}
+{"id": "c0173:q0", "chunk": "c0173", "text": "Does NVIDIA allow participants to designate a beneficiary for their ESPP shares or contributions?"}
+{"id": "c0173:q1", "chunk": "c0173", "text": "What happens to an employee's ESPP contributions if they die without naming a beneficiary?"}
+{"id": "c0173:q2", "chunk": "c0173", "text": "Who receives a deceased participant's stock if no executor or administrator is appointed?"}
+{"id": "c0173:q3", "chunk": "c0173", "text": "Nvidia ESPP capitalization adjustments"}
+{"id": "c0173:q4", "chunk": "c0173", "text": "Whose decision is final regarding adjustments to ESPP purchase prices and share limits during a capitalization change?"}
+{"id": "c0174:q0", "chunk": "c0174", "text": "What happens to outstanding purchase rights in NVIDIA's ESPP if an acquiring company chooses not to assume or substitute them?"}
+{"id": "c0174:q1", "chunk": "c0174", "text": "When are accumulated contributions used to buy shares if a corporate transaction occurs under the 2012 ESPP?"}
+{"id": "c0174:q2", "chunk": "c0174", "text": "Who has the authority to make amendments to NVIDIA's Employee Stock Purchase Plan?"}
+{"id": "c0174:q3", "chunk": "c0174", "text": "Under what circumstances is stockholder approval required to modify the ESPP?"}
+{"id": "c0174:q4", "chunk": "c0174", "text": "Does expanding employee eligibility or increasing available shares under the ESPP require shareholder approval?"}
+{"id": "c0175:q0", "chunk": "c0175", "text": "Can NVIDIA's board suspend or terminate the employee stock purchase plan at will?"}
+{"id": "c0175:q1", "chunk": "c0175", "text": "Are existing purchase rights protected if the company amends or ends the ESPP?"}
+{"id": "c0175:q2", "chunk": "c0175", "text": "Under what circumstances can NVIDIA modify an employee's outstanding purchase rights without their consent?"}
+{"id": "c0175:q3", "chunk": "c0175", "text": "Can new purchase rights be issued while the employee stock purchase plan is suspended?"}
+{"id": "c0175:q4", "chunk": "c0175", "text": "How are Non-423 Component purchase rights for U.S. taxpayers structured to remain exempt from Section 409A?"}
+{"id": "c0176:q0", "chunk": "c0176", "text": "Is NVIDIA liable if an employee stock purchase right fails to comply with or be exempt from Section 409A?"}
+{"id": "c0176:q1", "chunk": "c0176", "text": "Does NVIDIA guarantee favorable tax treatment for employees participating in its ESPP?"}
+{"id": "c0176:q2", "chunk": "c0176", "text": "What exception does the plan seek to use to remain exempt from Section 409A rules?"}
+{"id": "c0176:q3", "chunk": "c0176", "text": "Can NVIDIA take corporate actions that result in adverse tax consequences for ESPP participants?"}
+{"id": "c0177:q0", "chunk": "c0177", "text": "What is the deadline for stockholder approval of NVIDIA's ESPP after it is adopted by the Board?"}
+{"id": "c0177:q1", "chunk": "c0177", "text": "At what point does an employee participating in the ESPP gain the legal rights of a shareholder?"}
+{"id": "c0177:q2", "chunk": "c0177", "text": "How does NVIDIA treat the proceeds received from ESPP share purchases?"}
+{"id": "c0177:q3", "chunk": "c0177", "text": "Which state's laws govern NVIDIA's Employee Stock Purchase Plan?"}
+{"id": "c0177:q4", "chunk": "c0177", "text": "Does participating in NVIDIA's ESPP affect an employee's at-will status or guarantee continued employment?"}
+{"id": "c0178:q0", "chunk": "c0178", "text": "What qualifies as the 423 Component under NVIDIA's Employee Stock Purchase Plan?"}
+{"id": "c0178:q1", "chunk": "c0178", "text": "How does NVIDIA's ESPP define a Capitalization Adjustment?"}
+{"id": "c0178:q2", "chunk": "c0178", "text": "Does the conversion of convertible securities count as a Capitalization Adjustment under NVIDIA's stock plan?"}
+{"id": "c0178:q3", "chunk": "c0178", "text": "nvidia espp affiliate definition"}
+{"id": "c0178:q4", "chunk": "c0178", "text": "Who is eligible to serve on the Committee administering the NVIDIA stock purchase plan?"}
+{"id": "c0179:q0", "chunk": "c0179", "text": "Under what circumstances can an employee make direct payments into their ESPP account instead of using payroll deductions?"}
+{"id": "c0179:q1", "chunk": "c0179", "text": "What events qualify as a Corporate Transaction under NVIDIA's 2012 Employee Stock Purchase Plan?"}
+{"id": "c0179:q2", "chunk": "c0179", "text": "What percentage of outstanding securities must be sold or disposed of to trigger a Corporate Transaction under the ESPP?"}
+{"id": "c0179:q3", "chunk": "c0179", "text": "How does Section 409A of the Internal Revenue Code limit what qualifies as a Corporate Transaction in the plan?"}
+{"id": "c0179:q4", "chunk": "c0179", "text": "ESPP definition of contributions"}
+{"id": "c0180:q0", "chunk": "c0180", "text": "What conditions established the effective date for NVIDIA's 2012 Employee Stock Purchase Plan?"}
+{"id": "c0180:q1", "chunk": "c0180", "text": "Can board members qualify as employees under NVIDIA's ESPP solely through their directorship?"}
+{"id": "c0180:q2", "chunk": "c0180", "text": "How does NVIDIA define a Designated 423 Corporation versus a Designated Non-423 Corporation?"}
+{"id": "c0180:q3", "chunk": "c0180", "text": "NVIDIA ESPP definition of employee"}
+{"id": "c0180:q4", "chunk": "c0180", "text": "What requirements must a worker satisfy to be considered an Eligible Employee under the plan?"}
+{"id": "c0181:q0", "chunk": "c0181", "text": "How is the Fair Market Value of common stock calculated under NVIDIA's ESPP?"}
+{"id": "c0181:q1", "chunk": "c0181", "text": "What stock price is used for the ESPP fair market value if the market was closed or had no closing price on the determination date?"}
+{"id": "c0181:q2", "chunk": "c0181", "text": "NVIDIA ESPP Non-423 Component meaning"}
+{"id": "c0181:q3", "chunk": "c0181", "text": "How does NVIDIA's Employee Stock Purchase Plan define an Offering?"}
+{"id": "c0181:q4", "chunk": "c0181", "text": "Where are the specific terms and conditions for an ESPP offering set forth?"}
+{"id": "c0182:q0", "chunk": "c0182", "text": "How is a Participant defined under NVIDIA's Employee Stock Purchase Plan?"}
+{"id": "c0182:q1", "chunk": "c0182", "text": "What does Offering Date Price mean in the NVIDIA ESPP?"}
+{"id": "c0182:q2", "chunk": "c0182", "text": "NVIDIA ESPP Purchase Period definition"}
+{"id": "c0182:q3", "chunk": "c0182", "text": "On what date are purchase rights actually exercised to buy shares under NVIDIA's stock purchase plan?"}
+{"id": "c0182:q4", "chunk": "c0182", "text": "Who qualifies as an Officer under the NVIDIA Employee Stock Purchase Plan?"}
+{"id": "c0183:q0", "chunk": "c0183", "text": "How is a \"Trading Day\" defined under NVIDIA's 2012 Employee Stock Purchase Plan?"}
+{"id": "c0183:q1", "chunk": "c0183", "text": "What statute does \"Securities Act\" refer to in NVIDIA's amended ESPP?"}
+{"id": "c0183:q2", "chunk": "c0183", "text": "What does Jen-Hsun Huang certify regarding the accuracy of NVIDIA's Form 10-Q report?"}
+{"id": "c0183:q3", "chunk": "c0183", "text": "Who is responsible for maintaining NVIDIA's disclosure controls and internal control over financial reporting according to the quarterly certification?"}
+{"id": "c0184:q0", "chunk": "c0184", "text": "What purpose do the company's disclosure controls and procedures serve according to the certifying officers?"}
+{"id": "c0184:q1", "chunk": "c0184", "text": "What standard of assurance must internal control over financial reporting provide regarding financial statements?"}
+{"id": "c0184:q2", "chunk": "c0184", "text": "What types of quarterly changes in internal controls over financial reporting must be disclosed in the SEC filing?"}
+{"id": "c0184:q3", "chunk": "c0184", "text": "To whom must certifying officers disclose significant deficiencies and material weaknesses in internal controls?"}
+{"id": "c0184:q4", "chunk": "c0184", "text": "As of what date is the effectiveness of disclosure controls and procedures evaluated?"}
+{"id": "c0185:q0", "chunk": "c0185", "text": "When did NVIDIA's CEO sign the quarterly report certification for the period ended July 28, 2024?"}
+{"id": "c0185:q1", "chunk": "c0185", "text": "What specific assurances does Colette Kress provide regarding the accuracy of NVIDIA's Form 10-Q?"}
+{"id": "c0185:q2", "chunk": "c0185", "text": "What responsibilities do NVIDIA's certifying officers have regarding disclosure controls and internal controls over financial reporting?"}
+{"id": "c0185:q3", "chunk": "c0185", "text": "How do NVIDIA's disclosure controls and procedures ensure material company information reaches executive management?"}
+{"id": "c0185:q4", "chunk": "c0185", "text": "Who are the certifying officers named in NVIDIA's Form 10-Q Exhibit 31 certifications?"}
+{"id": "c0186:q0", "chunk": "c0186", "text": "What accounting framework must NVIDIA's financial statements follow according to its internal control design objectives?"}
+{"id": "c0186:q1", "chunk": "c0186", "text": "certifying officers report internal control deficiencies to whom"}
+{"id": "c0186:q2", "chunk": "c0186", "text": "What quarterly changes to internal controls over financial reporting need to be disclosed in the 10-Q?"}
+{"id": "c0186:q3", "chunk": "c0186", "text": "Under what circumstances must fraud be reported to the company's auditors and board audit committee?"}
+{"id": "c0186:q4", "chunk": "c0186", "text": "evaluation of disclosure controls and procedures timeline"}
+{"id": "c0187:q0", "chunk": "c0187", "text": "Who is NVIDIA's Chief Financial Officer signing the Q2 fiscal 2025 regulatory certifications?"}
+{"id": "c0187:q1", "chunk": "c0187", "text": "What does NVIDIA's CEO certify regarding the company's financial condition and operating results in Form 10-Q?"}
+{"id": "c0187:q2", "chunk": "c0187", "text": "Under what statutory rules does Jen-Hsun Huang provide his executive certification for the quarter ended July 28, 2024?"}
+{"id": "c0187:q3", "chunk": "c0187", "text": "How does NVIDIA handle the signed original of the Section 906 written statement required under 18 U.S.C. Section 1350?"}
+{"id": "c0188:q0", "chunk": "c0188", "text": "Who is NVIDIA's Chief Financial Officer that signed the Section 1350 certification for the quarter ended July 28, 2024?"}
+{"id": "c0188:q1", "chunk": "c0188", "text": "What date was the CFO certification for Nvidia's Q2 fiscal 2025 Form 10-Q signed?"}
+{"id": "c0188:q2", "chunk": "c0188", "text": "Are Section 906 certifications considered filed with the SEC or incorporated by reference into other filings?"}
+{"id": "c0188:q3", "chunk": "c0188", "text": "What does NVIDIA's CFO certify regarding the financial condition and results in the quarterly report?"}
+{"id": "c0188:q4", "chunk": "c0188", "text": "Does NVIDIA retain signed originals of its executive certifications under Section 906?"}

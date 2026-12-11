@@ -35,6 +35,10 @@ CONTEXT = os.environ.get("RAG_CONTEXT", "") == "1"
 # Search units inside a passage (see ingest.chunk_layout): "paragraph", "part" (cut at
 # headings only) or "" for none. The passages themselves are the same in every case.
 UNITS = os.environ.get("RAG_UNITS", "")
+# Index, beside each passage, questions a reader might ask that the passage answers
+# (see ingest.index_questions). A passage is then also found through its questions.
+QUESTIONS = os.environ.get("RAG_QUESTIONS", "") == "1"
+QUESTIONS_PER_PASSAGE = int(os.environ.get("RAG_QUESTIONS_N", "5"))
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser), "tables" (PyMuPDF with table rows kept whole),
 # or "layout" (unstructured's Title and Table elements, with every table row's column

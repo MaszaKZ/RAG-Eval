@@ -1,0 +1,21 @@
+{
+ "system": "baseline",
+ "retriever": "dense",
+ "n": 12,
+ "median_s": 2.4,
+ "p10_s": 1.9,
+ "p90_s": 4.1,
+ "tokens_in": 1891,
+ "tokens_out": 92,
+ "cost_per_1000": 0.89,
+ "by_model": {
+  "text-embedding-3-small": {
+   "calls": 12,
+   "cost": 0.0
+  },
+  "gpt-4.1-mini": {
+   "calls": 12,
+   "cost": 0.0107
+  }
+ }
+}

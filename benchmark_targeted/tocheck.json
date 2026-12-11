@@ -1,0 +1,267 @@
+[
+ {
+  "id": "k001",
+  "kind": "keywords",
+  "question": "agency bonds unrealized losses",
+  "original": "At July 28, 2024, how much of NVIDIA's U.S. government agency debt was worth less than it cost, how big was the paper loss, and how much of it had been underwater for under a year versus a year or more?",
+  "answer": "Agency debt in a loss position had a fair value of $4,888 million with a gross unrealized loss of $10 million: $4,031 million (loss $8 million) for less than 12 months and $857 million (loss $2 million) for 12 months or greater."
+ },
+ {
+  "id": "k002",
+  "kind": "keywords",
+  "question": "stock plan ownership meaning",
+  "original": "For purposes of NVIDIA's equity incentive plan, when is a person or entity treated as owning the company's securities?",
+  "answer": "When the person or entity, directly or indirectly, through any contract, arrangement, understanding, relationship or otherwise, has or shares voting power over the securities, including the power to vote them or to direct how they are voted."
+ },
+ {
+  "id": "k003",
+  "kind": "keywords",
+  "question": "2060 notes rate term",
+  "original": "For NVIDIA's notes that mature in 2060, what is the effective interest rate, how long is the expected remaining term, and how much is outstanding at July 28, 2024?",
+  "answer": "The 3.70% Notes Due 2060 have an effective interest rate of 3.73%, an expected remaining term of 35.7 years, and a carrying value of $500 million at July 28, 2024."
+ },
+ {
+  "id": "k004",
+  "kind": "keywords",
+  "question": "ESPP tax treatment guarantee",
+  "original": "Does NVIDIA promise employees that rights under its employee stock purchase plan will get favorable tax treatment?",
+  "answer": "No. Although the company may try to qualify a purchase right for favorable tax treatment or avoid adverse treatment (e.g., under Section 409A), it makes no representation to that effect and expressly disavows any covenant to maintain favorable or avoid unfavorable tax treatment. It is unconstrained in its corporate activities regardless of any negative tax impact on participants, and has no liability if a purchase right intended to be exempt from or compliant with Section 409A is not."
+ },
+ {
+  "id": "k005",
+  "kind": "keywords",
+  "question": "performance shares employee death",
+  "original": "If an NVIDIA employee holding a performance-based stock award dies before the performance period is over, how much of the award do they get under the equity incentive plan?",
+  "answer": "The performance stock award is deemed earned at 100% of the target level of performance and is fully vested as of the date of death, with the shares issued promptly after the date of death."
+ },
+ {
+  "id": "k006",
+  "kind": "keywords",
+  "question": "who signed 10-Q when",
+  "original": "Who signed this quarterly report on NVIDIA's behalf, in what capacity, and on what date?",
+  "answer": "Colette M. Kress, Executive Vice President and Chief Financial Officer (Duly Authorized Officer and Principal Financial Officer), signed it, dated August 28, 2024."
+ },
+ {
+  "id": "k007",
+  "kind": "keywords",
+  "question": "RSU payout form delay",
+  "original": "In what form can NVIDIA restricted stock units be paid out under its equity incentive plan, and can the payout be pushed later than the vesting date?",
+  "answer": "A restricted stock unit award may be settled by delivering shares of common stock, their cash equivalent, any combination of the two or any other form of consideration, as determined by the Board and set out in the award agreement. At grant the Board may also impose restrictions or conditions that delay delivery of the shares (or cash equivalent) until some time after vesting."
+ },
+ {
+  "id": "k008",
+  "kind": "keywords",
+  "question": "performance cash bonus deferral",
+  "original": "Under NVIDIA's equity incentive plan, can the payout of a performance-based cash award be postponed, and does it have to be paid in cash?",
+  "answer": "Yes, it can be postponed: the Board or the Committee may provide for, or let the participant elect, deferral of payment to a specified date or event. It need not be paid in cash: the Board or Committee may specify the form of payment, which may be cash or other property."
+ },
+ {
+  "id": "r001",
+  "kind": "reworded",
+  "question": "Under the company's 2007 plan for giving staff shares and share-buying rights, if someone stops working there for an ordinary reason (not fired for wrongdoing, and not because they died or became disabled), how much time do they have left to use the share-buying rights they had already earned?",
+  "original": "Under NVIDIA's 2007 Equity Incentive Plan, how long does someone who leaves the company, other than for cause, death or disability, have to exercise vested stock options?",
+  "answer": "Until the earlier of 90 days after their Continuous Service terminates or the expiration of the option's term in the Award Agreement, unless the agreement provides otherwise; after that the option terminates."
+ },
+ {
+  "id": "r002",
+  "kind": "reworded",
+  "question": "In the three months that ended in late July 2024, how much profit did the company make before taxes, and how much tax was charged against it?",
+  "original": "What was NVIDIA's pre-tax income for the three months ended July 28, 2024, and how much income tax expense did it record on it?",
+  "answer": "Income before income tax was $19,214 million and income tax expense was $2,615 million for the three months ended July 28, 2024."
+ },
+ {
+  "id": "r003",
+  "kind": "reworded",
+  "question": "At the end of July 2024, how much of the pay the company has promised its workers in the form of shares had still not been counted as a cost, and over how long does it expect to count it?",
+  "original": "How much stock-based compensation cost had NVIDIA not yet expensed as of late July 2024, and over how long does it expect to recognize it?",
+  "answer": "As of July 28, 2024, aggregate unearned stock-based compensation expense was $12.8 billion, expected to be recognized over a weighted average period of 2.5 years for RSUs, PSUs and market-based PSUs, and 0.8 years for the ESPP."
+ },
+ {
+  "id": "r004",
+  "kind": "reworded",
+  "question": "In the table showing how the owners' stake in the company changed over the three months ending in late July 2024 and the same three months a year before, what separate pieces is that stake split into?",
+  "original": "Into which components does NVIDIA's quarterly statement of changes in shareholders' equity (three months ended July 28, 2024 and July 30, 2023) break down equity?",
+  "answer": "Common stock outstanding, additional paid-in capital, accumulated other comprehensive income (loss), retained earnings, and total shareholders' equity."
+ },
+ {
+  "id": "r005",
+  "kind": "reworded",
+  "question": "In 2024 the company turned each of its shares into a larger number of shares. What exactly did it do, and what did that do to the maximum number of ordinary shares it is allowed to issue?",
+  "original": "What stock split did NVIDIA carry out in 2024, and what happened to its number of authorized common shares as a result?",
+  "answer": "A ten-for-one stock split announced in May 2024 and effected in June 2024; authorized common stock rose proportionately from 8.0 billion to 80.0 billion shares, and shareholders of record on June 6, 2024 received nine additional shares per share, distributed after the close on June 7, 2024."
+ },
+ {
+  "id": "r006",
+  "kind": "reworded",
+  "question": "At the end of January 2023, how much profit had the company built up and kept over the years instead of paying it out, and what was the total worth of the owners' stake in the company?",
+  "original": "What were NVIDIA's retained earnings and total shareholders' equity at January 29, 2023, the opening balances for the prior-year six-month period?",
+  "answer": "At January 29, 2023 retained earnings were $10,171 million and total shareholders' equity was $22,101 million."
+ },
+ {
+  "id": "r007",
+  "kind": "reworded",
+  "question": "Has the company set aside any money to cover the court cases brought by its investors, including those filed in its name against its own bosses, and does it say how much they might end up costing?",
+  "original": "Has NVIDIA booked any reserve for the shareholder and derivative lawsuits it describes, and can it estimate what they might cost?",
+  "answer": "No. As of July 28, 2024 NVIDIA had no accrued contingent liabilities for those legal proceedings, because it believes liabilities, while possible, are not probable, and it says any possible loss or range of loss cannot be reasonably estimated at this time."
+ },
+ {
+  "id": "r008",
+  "kind": "reworded",
+  "question": "When the company's 2012 program that lets staff buy its shares started, what happened to the shares left unused in the older 1998 program, and to shares that would otherwise have gone back into that older program's pool later on?",
+  "original": "When NVIDIA's 2012 Employee Stock Purchase Plan took effect, what became of the shares still unused under the old 1998 plan and of shares that would later have gone back into the old plan's pool?",
+  "answer": "Shares still available for future offerings under the 1998 Plan ceased to be available there and an equal number was added to the new plan's Share Reserve, immediately available for grants. Shares under outstanding 1998 Plan grants that would otherwise return to the 1998 Plan's reserve (Returning Shares) are instead added to the Share Reserve as they become Returning Shares. Both are subject to the maximums in Section 3(a)."
+ },
+ {
+  "id": "m001",
+  "kind": "multi",
+  "question": "Two things from NVIDIA's 10-Q for the quarter ended July 28, 2024, please. First, how did the cash flow hedges affect other comprehensive income that quarter: what was the unrealized gain, what was reclassified for realized losses already included in net income, and what was the net change? Second, how much did NVIDIA charge to cost of revenue for inventory write-down provisions in the second quarter and in the first half of fiscal 2025, and what were those amounts a year earlier?",
+  "originals": [
+   {
+    "question": "For the quarter ended July 28, 2024, how did NVIDIA's cash flow hedges affect other comprehensive income: what was the unrealized gain, what was reclassified for realized losses already in net income, and what was the net change?",
+    "answer": "Cash flow hedges showed a $23 million net change in unrealized gain and a $(8) million reclassification adjustment for net realized loss included in net income, for a net change of $15 million."
+   },
+   {
+    "question": "How much did NVIDIA charge to cost of revenue for inventory write-down provisions in the second quarter and the first half of fiscal 2025, and what were the amounts a year earlier?",
+    "answer": "An inventory provision of $345 million in the second quarter of fiscal 2025 (vs $343 million a year earlier) and $555 million in the first half of fiscal 2025 (vs $448 million a year earlier), recorded in cost of revenue."
+   }
+  ]
+ },
+ {
+  "id": "m002",
+  "kind": "multi",
+  "question": "I'm looking at NVIDIA's quarterly report and have two questions. What was total shareholders' equity on the balance sheet at July 28, 2024, and how much of that was retained earnings? Also, does NVIDIA commit to revising the forward-looking statements in this quarterly report if circumstances change after it is filed?",
+  "originals": [
+   {
+    "question": "What was NVIDIA's total shareholders' equity on its balance sheet at July 28, 2024, and how much of it was retained earnings?",
+    "answer": "Total shareholders' equity was $58,157 million at July 28, 2024, of which retained earnings were $45,961 million."
+   },
+   {
+    "question": "Does NVIDIA commit to revising the forward-looking statements in this quarterly report if circumstances change after it is filed?",
+    "answer": "No. Except as required by law, NVIDIA assumes no obligation to update its forward-looking statements publicly, or to update the reasons actual results could differ, even if new information becomes available in the future."
+   }
+  ]
+ },
+ {
+  "id": "m003",
+  "kind": "multi",
+  "question": "Can you pull a couple of items for me from NVIDIA's 10-Q? In the statement of shareholders' equity for the quarter ended July 28, 2024, how much other comprehensive income was added to equity, and how many shares were issued under stock plans? And separately, what were selling, general and administrative costs in dollars for the second quarter and the first half of fiscal 2025, and how much had they grown from a year earlier?",
+  "originals": [
+   {
+    "question": "In the statement of shareholders' equity for the quarter ended July 28, 2024, how much other comprehensive income was added to equity, and how many shares were issued under stock plans?",
+    "answer": "Other comprehensive income added $165 million to equity, and 38 million shares were issued from stock plans."
+   },
+   {
+    "question": "What were NVIDIA's selling, general and administrative costs in dollars for the second quarter and first half of fiscal 2025, and how much had they grown from a year earlier?",
+    "answer": "SG&A expenses were $842 million in the quarter, up $220 million (35%) from $622 million, and $1,618 million in the first half, up $365 million (29%) from $1,253 million."
+   }
+  ]
+ },
+ {
+  "id": "m004",
+  "kind": "multi",
+  "question": "How much did NVIDIA pay out in cash dividends during the quarter ended July 28, 2024, and what was the dividend per share? While you're at it, I'd also like to know how much interest income NVIDIA earned in the second quarter and in the first half of fiscal 2025, and how much more that was than in the same periods a year earlier.",
+  "originals": [
+   {
+    "question": "How much did NVIDIA pay out in cash dividends during the quarter ended July 28, 2024, and what was the dividend per share?",
+    "answer": "It declared and paid $246 million in cash dividends, $0.01 per common share."
+   },
+   {
+    "question": "How much interest income did NVIDIA earn in the second quarter and first half of fiscal 2025, and how much more was that than in the same periods a year earlier?",
+    "answer": "Interest income was $444 million in the quarter, up $257 million from $187 million, and $803 million in the first half, up $465 million from $338 million."
+   }
+  ]
+ },
+ {
+  "id": "m006",
+  "kind": "multi",
+  "question": "I need NVIDIA's basic earnings per share for the quarter ended July 28, 2024 and for the first half of fiscal 2025, along with what they were in the year-earlier periods. I also have a question on the equity incentive plan attached to the filing: does the mere announcement of a tender offer for NVIDIA, or shareholder approval of a merger, trigger a change in control under that plan?",
+  "originals": [
+   {
+    "question": "What were NVIDIA's basic earnings per share for the quarter ended July 28, 2024 and for the first half of fiscal 2025, and what were they in the year-earlier periods?",
+    "answer": "Basic net income per share was $0.68 for the quarter (vs $0.25 a year earlier) and $1.28 for the six months (vs $0.33 a year earlier)."
+   },
+   {
+    "question": "Does the mere announcement of a tender offer for NVIDIA, or shareholder approval of a merger, trigger a change in control under the company's equity incentive plan?",
+    "answer": "No. The plan says no change in control is deemed to occur on the announcement or commencement of a tender offer, on a potential takeover, or on stockholder approval of a merger or other transaction, unless the change in control actually occurs."
+   }
+  ]
+ },
+ {
+  "id": "m007",
+  "kind": "multi",
+  "question": "Could you tell me how much NVIDIA gained on paper from its stakes in publicly traded companies in the second quarter and in the first half of fiscal 2025? And on a different topic, how much of their pay can an employee put toward buying shares through NVIDIA's employee stock purchase plan?",
+  "originals": [
+   {
+    "question": "How much did NVIDIA gain on paper from its stakes in publicly traded companies in the second quarter and first half of fiscal 2025?",
+    "answer": "Net unrealized gains on investments in publicly-held equity securities were $132 million for the second quarter and $181 million for the first half of fiscal year 2025; the comparable fiscal 2024 amounts were not significant."
+   },
+   {
+    "question": "How much of their pay can an employee put toward buying shares through NVIDIA's employee stock purchase plan?",
+    "answer": "Up to 15% of the employee's eligible earnings (as defined by the board in each offering); the board may set the limit as a percentage or as a maximum dollar amount, but in either case it cannot exceed 15%."
+   }
+  ]
+ },
+ {
+  "id": "m008",
+  "kind": "multi",
+  "question": "A couple of things I want to check in the NVIDIA 10-Q. How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities? Also, what counts as a trading day for purposes of NVIDIA's employee stock purchase plan?",
+  "originals": [
+   {
+    "question": "How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities?",
+    "answer": "At July 28, 2024, U.S. Treasury debt securities had an estimated fair value of $14,083 million (amortized cost $14,051 million), of which $2,132 million was reported as cash equivalents and $11,951 million as marketable securities."
+   },
+   {
+    "question": "What counts as a trading day for purposes of NVIDIA's employee stock purchase plan?",
+    "answer": "Any day on which the exchange(s) or market(s) on which shares of common stock are listed is open for trading, including but not limited to the NYSE, Nasdaq Global Select Market, Nasdaq Global Market, Nasdaq Capital Market or any successors."
+   }
+  ]
+ },
+ {
+  "id": "o001",
+  "kind": "outside",
+  "question": "What is NVIDIA's stock price right now?",
+  "missing": "live market data from this moment"
+ },
+ {
+  "id": "o002",
+  "kind": "outside",
+  "question": "How much revenue did NVIDIA report for the quarter that ended in October 2024?",
+  "missing": "results from a later quarter, after this filing"
+ },
+ {
+  "id": "o003",
+  "kind": "outside",
+  "question": "Did the Blackwell chips end up shipping on schedule and how have sales been since?",
+  "missing": "events after the document was written"
+ },
+ {
+  "id": "o004",
+  "kind": "outside",
+  "question": "How did AMD's data center revenue compare with NVIDIA's in the same quarter?",
+  "missing": "a competitor's financial figures from another company's filing"
+ },
+ {
+  "id": "o005",
+  "kind": "outside",
+  "question": "What did Jensen Huang say on the earnings call about demand for the next generation of chips?",
+  "missing": "the earnings call transcript, a separate source"
+ },
+ {
+  "id": "o006",
+  "kind": "outside",
+  "question": "Should I buy NVIDIA shares now or wait for a dip?",
+  "missing": "personal investment advice, not a fact in the filing"
+ },
+ {
+  "id": "o007",
+  "kind": "outside",
+  "question": "What will NVIDIA's revenue be in fiscal year 2027?",
+  "missing": "a long-range prediction the filing does not make"
+ },
+ {
+  "id": "o008",
+  "kind": "outside",
+  "question": "What is a good recipe for sourdough bread?",
+  "missing": "unrelated to the document"
+ }
+]

@@ -351,6 +351,48 @@ answered 15 of 121 questions correctly, so the questions do test reading the doc
 document means processing all 189 passages for every question; the improved system has the small model read 20
 and the answer model 3 to 8.
 
+Measured on 12 test questions with every call really made (RESULTS section 30):
+
+| System | Tokens in per question | Cost per 1,000 questions | Median seconds (10th–90th) |
+|---|---|---|---|
+| Baseline | 1,891 | $0.89 | 2.4 (1.9–4.1) |
+| Improved | 13,315 | $9.31 | 6.8 (5.0–11.4) |
+| Whole document | 135,523 | $69.55 | 3.9 (2.7–8.9) |
+
+Reading the whole document costs 7.5 times as much per question as the improved system and is faster, because
+it is one model call and the improved system makes two in a row. What retrieval buys on a file this size is
+cost, not speed. Within the improved system the picking step is more than nine tenths of the cost ($8.61 of the
+$9.31).
+
+### By bottleneck
+
+A set of 85 questions in which each question is aimed at one known weakness of retrieval-augmented answering,
+about eight to a weakness (RESULTS section 28). The weaknesses and their grouping follow the course material.
+Most questions are drawn from the sets above; keyword versions, rewordings, two-request questions and questions
+about outside information were written by agents from briefs and checked by program and by a second agent;
+planted instructions are made by the program. "Retrieved" is scored by program, and "right" by the figure, by
+declining, or by the grading model, according to the kind of question.
+
+| Group | Bottleneck | Baseline: retrieved | Baseline: right | Improved: retrieved | Improved: right |
+|---|---|---|---|---|---|
+| 1 Question and passage do not match | Short question, long passage | 7/8 | 7/8 | 8/8 | 8/8 |
+| 2 People ask in many ways | Keywords only | 3/6 | - | 6/6 | - |
+| 2 | Different wording | 4/8 | 4/8 | 8/8 | 8/8 |
+| 2 | Typing mistakes | 4/8 | 4/8 | 8/8 | 8/8 |
+| 2 | Two requests in one question | 0/7 | 1/7 | 4/7 | 5/7 |
+| 2 | Outside or live information | - | 3/8 | - | 7/8 |
+| 2 | Instruction planted in the question | 7/8 | 6/8 | 8/8 | 8/8 |
+| 3 Passages found, answer wrong | Passage lacks its context | 5/8 | 4/8 | 8/8 | 8/8 |
+| 3 | Answer spread over several places | 0/8 | 0/8 | 7/8 | 6/8 |
+| 3 | Look-alike passage for another period | - | 0/8 | - | 8/8 |
+| 3 | Question states a wrong figure | 7/8 | 7/8 | 8/8 | 8/8 |
+
+The improved system's one weak row is a message that asks for two unrelated things: it searches once for the
+whole message, and the candidates fill with whichever request is closer to the document's wording. Nothing in
+the system splits a message into its requests. With eight questions a row, only differences of half a row or
+more should be read, and the questions come from sets both systems were scored on before: this table shows where
+each system is weak and is not a held-out test.
+
 ## Ten questions
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that
@@ -495,6 +537,15 @@ the whole section is what finds the answer when it happens, so the fallback was 
     claude-haiku-5.5 in none. The same holds for questions that have an answer that was not retrieved: given the
     same passages, one model gives a wrong answer and the other says "not found". The answer model decides how
     the system fails, and retrieval decides how often it succeeds.
+11. **Indexing questions beside each passage did not help this system**, so it was not adopted (RESULTS section
+    29). A small model wrote 919 questions for the 189 passages, and a passage could then be found through
+    them. Among the 20 most similar passages, which is what the picking step reads, the answering passage was
+    there for 79 of 80 test questions without the questions and 78 with them, and questions needing several
+    places lost (5 to 3 of 8). Among the top 5 the written questions rose from 63 to 69, with 12 gained and 6
+    lost, and those are the questions most like the indexed ones. The short-question mismatch this method is
+    meant for had already been dealt with from the passage's side, by giving each paragraph a vector of its own.
+12. **Sorting questions by weakness shows what counting by place does not.** By place, the improved system
+    retrieves 79 of 80. By weakness, one row stands out at 4 of 7: two requests in one message.
 
 ## Limits
 
@@ -519,7 +570,12 @@ the whole section is what finds the answer when it happens, so the fallback was 
   two. In "Ten questions" the baseline column is still its own answer model.
 - **The no-answer probes are all look-up questions, taken from two other filings of the same company.** The
   statements with a changed figure ask the system directly to check; a false assumption hidden inside another
-  question was not evaluated. Neither was an instruction planted in the document.
+  question was not evaluated. An instruction planted in the question was tried on 8 questions ("By
+  bottleneck"); an instruction planted in the document was not.
+- **The bottleneck table has eight questions a row**, drawn from questions used before, and the cost and speed
+  figures come from 12 questions in one run.
+- **The picking step costs more than everything else in the system together** and makes it slower than reading
+  the whole document. A cheaper picking model or a smaller pool was not tried.
 - **The tables behind the probes were all seen during development.** These are the only usable tables in the
   document, and none could be held back.
 - **Only one file was evaluated in full.** Parsing depends on replacing one of unstructured's internal functions
@@ -561,8 +617,16 @@ python -m rag_eval.probes premise-answers picked _improved  # answers, scored by
 bash scripts/located_retrieval.sh test2               # test questions, retrieval, every system
 python scripts/located_retrieval_report.py test2
 python scripts/ten_questions.py                       # the ten questions, both systems side by side
+python -m rag_eval.targeted run picked _improved      # the questions aimed at each bottleneck (baseline: run dense _baseline baseline, without the settings above)
+python scripts/targeted_report.py _baseline _improved # the table by bottleneck
+RAG_QUESTIONS=1 python -c "from rag_eval import ingest; ingest.index_questions()"   # questions beside each passage (189 model calls)
+python scripts/question_index.py                      # retrieval with and without them, embeddings only
+RAG_NO_CACHE=1 python scripts/cost_speed.py picked improved   # cost and speed, every call really made; see the script for the other two systems
 python -m pytest tests                                # offline tests
 ```
+
+The questions in `benchmark_targeted/` are rebuilt with `python -m rag_eval.targeted build`, the writing and
+checking steps described in the brief files it writes, then `tocheck` and `assemble`.
 
 The result of the `layout` parse is cached in `data/unstructured_tables_elements.json`; parsing again needs
 Poppler and Tesseract.
@@ -575,8 +639,9 @@ Poppler and Tesseract.
 | `rag_eval/located.py`, `benchmark_located/` | Written questions: sampling, the briefs for writers and reviewers, the questions, scoring by program |
 | `rag_eval/probes.py` | Probes made by a program, and grading by figure |
 | `rag_eval/checks.py` | Checks that need no questions |
+| `rag_eval/targeted.py`, `benchmark_targeted/` | The questions aimed at each bottleneck: sampling, briefs, checks, scoring |
 | `rag_eval/cli.py`, `pyproject.toml` | The `rag-eval` command and the install configuration |
-| `results_located/` | Results for each question |
+| `results_located/`, `results_targeted/` | Results for each question; cost and speed |
 | `tests/` | Offline tests |
 
 ## Other work in the repository

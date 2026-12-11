@@ -1,0 +1,10 @@
+{"items": [
+  {"question": "What is NVIDIA's stock price right now?", "missing": "live market data from this moment"},
+  {"question": "How much revenue did NVIDIA report for the quarter that ended in October 2024?", "missing": "results from a later quarter, after this filing"},
+  {"question": "Did the Blackwell chips end up shipping on schedule and how have sales been since?", "missing": "events after the document was written"},
+  {"question": "How did AMD's data center revenue compare with NVIDIA's in the same quarter?", "missing": "a competitor's financial figures from another company's filing"},
+  {"question": "What did Jensen Huang say on the earnings call about demand for the next generation of chips?", "missing": "the earnings call transcript, a separate source"},
+  {"question": "Should I buy NVIDIA shares now or wait for a dip?", "missing": "personal investment advice, not a fact in the filing"},
+  {"question": "What will NVIDIA's revenue be in fiscal year 2027?", "missing": "a long-range prediction the filing does not make"},
+  {"question": "What is a good recipe for sourdough bread?", "missing": "unrelated to the document"}
+]}

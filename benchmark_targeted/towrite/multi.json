@@ -1,0 +1,130 @@
+[
+ {
+  "parents": [
+   {
+    "id": "q287",
+    "question": "For the quarter ended July 28, 2024, how did NVIDIA's cash flow hedges affect other comprehensive income: what was the unrealized gain, what was reclassified for realized losses already in net income, and what was the net change?",
+    "answer": "Cash flow hedges showed a $23 million net change in unrealized gain and a $(8) million reclassification adjustment for net realized loss included in net income, for a net change of $15 million.",
+    "evidence": "Net change in unrealized gain\n23 \n22 \n20 \n8 \nReclassification adjustments for net realized loss included in net\nincome\n(8)\n(12)\n(13)\n(23)\nNet change in unrealized gain (loss)\n15 \n10"
+   },
+   {
+    "id": "q323",
+    "question": "How much did NVIDIA charge to cost of revenue for inventory write-down provisions in the second quarter and the first half of fiscal 2025, and what were the amounts a year earlier?",
+    "answer": "An inventory provision of $345 million in the second quarter of fiscal 2025 (vs $343 million a year earlier) and $555 million in the first half of fiscal 2025 (vs $448 million a year earlier), recorded in cost of revenue.",
+    "evidence": "2,669 \n2,058 \nTotal inventories (1)\n$\n6,675 \n$\n5,282 \n(1)    During the second quarter of fiscal years 2025 and 2024, we recorded an inventory provision of $345 million and $343 million, respectively and during the first half of fiscal years 2025 and 2024, we\nrecorded an inventory provision of $555 million and $448 million, respectively, in cost of revenue.\nJul 28, 2024\nJan 28, 2024\nOther Assets (Long Term):\n(In millions)\nInvestments in non-affiliated entities"
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q093",
+    "question": "What was NVIDIA's total shareholders' equity on its balance sheet at July 28, 2024, and how much of it was retained earnings?",
+    "answer": "Total shareholders' equity was $58,157 million at July 28, 2024, of which retained earnings were $45,961 million.",
+    "evidence": "27 \nRetained earnings\n45,961 \n29,817 \nTotal shareholders' equity\n58,157 \n42,978 \nTotal liabilities and shareholders' equity\n$\n85,227 \n$\n65,728 \nSee accompanying Notes to Condensed Consolidated Financial Statements.\n5"
+   },
+   {
+    "id": "q028",
+    "question": "Does NVIDIA commit to revising the forward-looking statements in this quarterly report if circumstances change after it is filed?",
+    "answer": "No. Except as required by law, NVIDIA assumes no obligation to update its forward-looking statements publicly, or to update the reasons actual results could differ, even if new information becomes available in the future.",
+    "evidence": "January 28, 2024 in greater detail under the heading “Risk Factors” of such reports. Given these risks, uncertainties, and other factors, you should not place\nundue reliance on these forward-looking statements. Also, these forward-looking statements represent our estimates and assumptions only as of the date of this\nfiling. You should read this Quarterly Report on Form 10-Q completely and understand that our actual future results may be materially different from what we\nexpect. We hereby qualify our forward-looking statements by these cautionary statements. Except as required by law, we assume no obligation to update these\nforward-looking statements publicly, or to update the reasons actual results could differ materially from those anticipated in these forward-looking statements,\neven if new information becomes available in the future.\nAll references to “NVIDIA,” “we,” “us,” “our” or the “Company” mean NVIDIA Corporation and its subsidiaries.\n© 2024 NVIDIA Corporation. All rights reserved.\nThe following discussion and analysis of our financial condition and results of operations should be read in conjunction with the risk factors set forth in Item 1A.\n“Risk Factors” of our Annual Report on Form 10-K for the fiscal year ended January 28, 2024 and Part II, Item 1A. “Risk Factors” of this Quarterly Report on\nForm 10-Q and our Condensed Consolidated Financial Statements and related Notes thereto, as well as other cautionary statements and risks described\nelsewhere in this Quarterly Report on Form 10-Q and our other filings with the SEC, before deciding to purchase, hold, or sell shares of our common stock.\nOverview\nOur Company and Our Businesses"
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q292",
+    "question": "In the statement of shareholders' equity for the quarter ended July 28, 2024, how much other comprehensive income was added to equity, and how many shares were issued under stock plans?",
+    "answer": "Other comprehensive income added $165 million to equity, and 38 million shares were issued from stock plans.",
+    "evidence": "— \n— \n— \n16,599 \n16,599 \nOther comprehensive income\n— \n— \n— \n165 \n— \n165 \nIssuance of common stock from stock plans \n38"
+   },
+   {
+    "id": "q178",
+    "question": "What were NVIDIA's selling, general and administrative costs in dollars for the second quarter and first half of fiscal 2025, and how much had they grown from a year earlier?",
+    "answer": "SG&A expenses were $842 million in the quarter, up $220 million (35%) from $622 million, and $1,618 million in the first half, up $365 million (29%) from $1,253 million.",
+    "evidence": "18.9 %\nSales, general and administrative\nexpenses\n842 \n622 \n220 \n35 %\n1,618 \n1,253 \n365 \n29 %\n% of net revenue\n2.8 %\n4.7 %"
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q293",
+    "question": "How much did NVIDIA pay out in cash dividends during the quarter ended July 28, 2024, and what was the dividend per share?",
+    "answer": "It declared and paid $246 million in cash dividends, $0.01 per common share.",
+    "evidence": "— \n— \n— \n— \n(246)\n(246)\nStock-based compensation\n— \n— \n1,162 \n— \n— \n1,162 \nBalances, Jul 28, 2024"
+   },
+   {
+    "id": "q181",
+    "question": "How much interest income did NVIDIA earn in the second quarter and first half of fiscal 2025, and how much more was that than in the same periods a year earlier?",
+    "answer": "Interest income was $444 million in the quarter, up $257 million from $187 million, and $803 million in the first half, up $465 million from $338 million.",
+    "evidence": "$\n257 \n$\n803 \n$\n338 \n$\n465 \nInterest expense\n(61)\n(65)\n4 \n(125)\n(131)"
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q108",
+    "question": "How much of NVIDIA's stock-based compensation expense was charged to research and development in the second quarter and in the first half of fiscal 2025?",
+    "answer": "$832 million in the second quarter (three months ended July 28, 2024) and $1,559 million in the first half (six months ended July 28, 2024); the year-earlier figures were $600 million and $1,124 million.",
+    "evidence": "75 \n$\n58 \nResearch and development\n832 \n600 \n1,559 \n1,124 \nSales, general and administrative\n282 \n211 \n530 \n394 \nTotal"
+   },
+   {
+    "id": "q187",
+    "question": "How large is NVIDIA's commercial paper program, and how much had it borrowed under it at the end of the July 2024 quarter?",
+    "answer": "NVIDIA has a $575 million commercial paper program for general corporate purposes, and no commercial paper was outstanding as of July 28, 2024.",
+    "evidence": "Net carrying amount\n8,461 \nLess short-term portion\n— \nTotal long-term portion\n$\n8,461 \nWe have a $575 million commercial paper program to support general corporate purposes. As of July 28, 2024, no commercial paper was outstanding.\nRefer to Note 11 of the Notes to Condensed Consolidated Financial Statements in Part I, Item 1 of this Quarterly Report on Form 10-Q for further discussion.\nMaterial Cash Requirements and Other Obligations\nUnrecognized tax benefits were $1.7 billion, which includes related interest and penalties of $186 million recorded in non-current income tax payable as of\nJuly 28, 2024. We are unable to estimate the timing of any potential tax liability, interest payments, or penalties in individual years due to uncertainties in the\nunderlying income tax positions and the timing of\n32"
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q309",
+    "question": "What were NVIDIA's basic earnings per share for the quarter ended July 28, 2024 and for the first half of fiscal 2025, and what were they in the year-earlier periods?",
+    "answer": "Basic net income per share was $0.68 for the quarter (vs $0.25 a year earlier) and $1.28 for the six months (vs $0.33 a year earlier).",
+    "evidence": "24,994 \n24,869 \n24,948 \nNet income per share:\nBasic (1)\n$\n0.68 \n$\n0.25 \n$\n1.28 \n$\n0.33 \nDiluted (2)"
+   },
+   {
+    "id": "q063",
+    "question": "Does the mere announcement of a tender offer for NVIDIA, or shareholder approval of a merger, trigger a change in control under the company's equity incentive plan?",
+    "answer": "No. The plan says no change in control is deemed to occur on the announcement or commencement of a tender offer, on a potential takeover, or on stockholder approval of a merger or other transaction, unless the change in control actually occurs.",
+    "evidence": "analogous term) in an individual written agreement between the Company or any Affiliate and the Participant will supersede the foregoing\ndefinition with respect to Awards subject to such agreement; provided, however, that if no definition of Change in Control or any analogous term\nis set forth in such an individual written agreement, the foregoing definition will apply; provided, further, that no Change in Control will be deemed\nto occur upon announcement or commencement of a tender offer or upon a potential takeover or upon stockholder approval of a merger or other\ntransaction, in each case without a requirement that the Change in Control actually occur.\nIf required for compliance with Section 409A of the Code, in no event will a Change in Control be deemed to have occurred if such\ntransaction is not also a “change in the ownership or effective control of” the Company or “a change in the ownership of a substantial portion of\nthe assets of” the Company as determined under Treasury Regulation Section 1.409A-3(i)(5) (without regard to any alternative definition\nthereunder). The Board may, in its sole discretion and without a Participant’s consent, amend the definition of “Change in Control” to conform to\nthe definition of “Change in Control” under Section 409A of the Code and the regulations thereunder.\n(h) “Code” means the Internal Revenue Code of 1986, as amended, including any applicable regulations and guidance thereunder.\n(i)\n“Committee” means a committee of one (1) or more Directors to whom authority has been delegated by the Board in accordance with\nSection 2(c)."
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q116",
+    "question": "How much did NVIDIA gain on paper from its stakes in publicly traded companies in the second quarter and first half of fiscal 2025?",
+    "answer": "Net unrealized gains on investments in publicly-held equity securities were $132 million for the second quarter and $181 million for the first half of fiscal year 2025; the comparable fiscal 2024 amounts were not significant.",
+    "evidence": "86 \n$\n(19)\n$\n34,385 \n$\n8,148 \n$\n26,237 \n(1)    Fair value adjustments on publicly-held equity securities are recorded in net income. In the second quarter of fiscal year 2025, publicly-held equity securities from investments in non-affiliated entities\nwere classified in marketable securities on our Condensed Consolidated Balance Sheets.\nFor the second quarter and first half of fiscal year 2025, net unrealized gains on investments in publicly-held equity securities were $132 million and $181 million,\nrespectively. For the second quarter and first half of fiscal year 2024, net unrealized gains on investments in publicly-held equity securities were not significant.\n12"
+   },
+   {
+    "id": "q071",
+    "question": "How much of their pay can an employee put toward buying shares through NVIDIA's employee stock purchase plan?",
+    "answer": "Up to 15% of the employee's eligible earnings (as defined by the board in each offering); the board may set the limit as a percentage or as a maximum dollar amount, but in either case it cannot exceed 15%.",
+    "evidence": "(a) On each Offering Date, each Eligible Employee will be granted a Purchase Right under the applicable Offering to purchase up to that\nnumber of shares of Common Stock purchasable either with a percentage or with a maximum dollar amount, as designated by the Board but in\neither case not exceeding 15%, of such Employee's eligible earnings (as defined by the Board in each Offering) during the period that begins on\nthe Offering Date (or such other date as the Board determines for a particular Offering) and ends on the date stated in the Offering, which date\nwill be no later than the end of the Offering.\n(b) The Board will establish one or more Purchase Dates during an Offering on which Purchase Rights granted for that Offering will be\nexercised and shares of Common Stock will be purchased in accordance with such Offering.\n(c) In connection with each Offering made under the Plan, the Board may specify (i) a maximum number of shares of Common Stock that\nmay be purchased by any Participant on any Purchase Date during such Offering, (ii) a maximum aggregate number of shares of Common\nStock that may be purchased by all Participants pursuant to such Offering, and/or (iii) a maximum aggregate number of shares of Common\nStock that may be purchased by all Participants on any Purchase Date under the Offering. If the aggregate purchase of shares of Common\nStock issuable upon exercise of Purchase Rights granted under the Offering would exceed any such maximum aggregate number, then, in the\nabsence of any Board action otherwise, a pro rata (based on each Participant's accumulated Contributions) allocation of the shares of Common\nStock available will be made in as nearly a uniform manner as will be practicable and equitable."
+   }
+  ]
+ },
+ {
+  "parents": [
+   {
+    "id": "q311",
+    "question": "How much did NVIDIA hold in U.S. Treasury debt at the end of July 2024, and how was that holding divided between cash equivalents and marketable securities?",
+    "answer": "At July 28, 2024, U.S. Treasury debt securities had an estimated fair value of $14,083 million (amortized cost $14,051 million), of which $2,132 million was reported as cash equivalents and $11,951 million as marketable securities.",
+    "evidence": "Amortized\nCost\nUnrealized\nGain\nUnrealized\nLoss\nEstimated\nFair Value\nReported as\nCash Equivalents\nMarketable\nSecurities\n(In millions)\nDebt securities issued by the U.S. Treasury $"
+   },
+   {
+    "id": "q243",
+    "question": "What counts as a trading day for purposes of NVIDIA's employee stock purchase plan?",
+    "answer": "Any day on which the exchange(s) or market(s) on which shares of common stock are listed is open for trading, including but not limited to the NYSE, Nasdaq Global Select Market, Nasdaq Global Market, Nasdaq Capital Market or any successors.",
+    "evidence": "(ee) “Related Corporation” means any “parent corporation” or “subsidiary corporation” of the Company whether now or subsequently\nestablished, as those terms are defined in Sections 424(e) and 424(f), respectively, of the Code.\n(ff) “Securities Act” means the U.S. Securities Act of 1933, as amended.\n(gg) “Trading Day” means any day on which the exchange(s) or market(s) on which shares of Common Stock are listed, including but not\nlimited to the NYSE, Nasdaq Global Select Market, the Nasdaq Global Market, the Nasdaq Capital Market or any successors thereto, is open for\ntrading."
+   }
+  ]
+ }
+]

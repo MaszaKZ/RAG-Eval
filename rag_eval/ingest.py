@@ -818,15 +818,17 @@ def load_chunks(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
 
 
 def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, plain=False,
-                   units=False):
+                   units=False, questions=False):
     """plain=True: the second index kept when RAG_CONTEXT=1, of the same chunks
     without their context line (see Dense). units=True: the search units inside
-    the chunks (RAG_UNITS, see chunk_layout)."""
+    the chunks (RAG_UNITS, see chunk_layout). questions=True: questions the chunks
+    answer (RAG_QUESTIONS, see index_questions)."""
     import chromadb
     db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
     # Chroma defaults to L2 distance; the assignment asks for cosine.
     return db.get_or_create_collection(collection_name(min_tokens, max_tokens)
-                                       + ("_units_" + config.UNITS if units else "_plain" if plain else ""),
+                                       + ("_questions" if questions else "_units_" + config.UNITS if units
+                                          else "_plain" if plain else ""),
                                        metadata={"hnsw:space": "cosine"})
 
 
@@ -864,6 +866,55 @@ def index_units(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
                    metadatas=[{"chunk": r["chunk"]} for r in rows[s:s + 1000]])
     print(f"stored {col.count()} unit vectors ({config.UNITS}) for "
           f"{sum(bool(t) for t in units.values())} of {len(chunks)} chunks in {col.name}")
+
+
+QUESTION_SYSTEM = (
+    "You are given one passage of {doc}. Write the questions that readers would bring to this "
+    "document and that this passage answers. Readers have not seen the passage: they use their "
+    "own words, which are often not the passage's, and they ask in different ways, some in a full "
+    "sentence, some in a few words typed into a search box. Write up to {n} questions, each about "
+    "something different that the passage states, and vary how they are asked. Do not put the "
+    "answer in a question. If the passage states nothing a reader would ask about, write none. "
+    'Reply as JSON: {{"questions": ["...", ...]}}'
+)
+
+
+def questions_path(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    return config.DATA / f"questions{_sfx()}_{min_tokens}_{max_tokens}.jsonl"
+
+
+def index_questions(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    """Write and embed questions that each stored chunk answers (RAG_QUESTIONS). A user's
+    question is short and a chunk is long, so the two are far apart even when the chunk
+    holds the answer; a question is close to another question. Each written question
+    points to its chunk, and the chunk is found through it (see Dense)."""
+    from . import llm
+    from .bench import _parallel
+    chunks = load_chunks(min_tokens, max_tokens)
+    system = QUESTION_SYSTEM.format(doc=config.DOC_DESCRIPTION, n=config.QUESTIONS_PER_PASSAGE)
+
+    def one(c):
+        got = llm.chat_json(system, c.text, model=config.CHECK_MODEL).get("questions") or []
+        return [q.strip() for q in got if isinstance(q, str) and q.strip()][:config.QUESTIONS_PER_PASSAGE]
+
+    rows = [{"id": f"{c.id}:q{n}", "chunk": c.id, "text": q}
+            for c, qs in zip(chunks, _parallel(one, chunks)) for n, q in enumerate(qs)]
+    with open(questions_path(min_tokens, max_tokens), "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    import chromadb
+    db = chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    name = collection_name(min_tokens, max_tokens) + "_questions"
+    if name in [c.name if hasattr(c, "name") else c for c in db.list_collections()]:
+        db.delete_collection(name)
+    col = get_collection(min_tokens, max_tokens, questions=True)
+    vectors = llm.embed([r["text"] for r in rows])
+    for s in range(0, len(rows), 1000):
+        col.upsert(ids=[r["id"] for r in rows[s:s + 1000]], embeddings=vectors[s:s + 1000],
+                   documents=[r["text"] for r in rows[s:s + 1000]],
+                   metadatas=[{"chunk": r["chunk"]} for r in rows[s:s + 1000]])
+    print(f"stored {col.count()} question vectors for {len({r['chunk'] for r in rows})} of {len(chunks)} "
+          f"chunks in {col.name}")
 
 
 def strip_context(text):
@@ -994,4 +1045,6 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         print(f"stored {plain.count()} vectors in collection {plain.name}")
     if config.UNITS and config.PARSER == "layout":
         index_units(min_tokens, max_tokens)
+    if config.QUESTIONS and embed:
+        index_questions(min_tokens, max_tokens)
     return chunks

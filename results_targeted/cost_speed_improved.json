@@ -1,0 +1,25 @@
+{
+ "system": "improved",
+ "retriever": "picked",
+ "n": 12,
+ "median_s": 6.8,
+ "p10_s": 5.0,
+ "p90_s": 11.4,
+ "tokens_in": 13315,
+ "tokens_out": 1028,
+ "cost_per_1000": 9.31,
+ "by_model": {
+  "text-embedding-3-small": {
+   "calls": 12,
+   "cost": 0.0
+  },
+  "google/gemini-3.8-flash": {
+   "calls": 12,
+   "cost": 0.1033
+  },
+  "anthropic/claude-haiku-5.5": {
+   "calls": 12,
+   "cost": 0.0083
+  }
+ }
+}

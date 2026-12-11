@@ -45,6 +45,38 @@ def _key(*parts):
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
 
 
+USAGE_PATH = config.ROOT / "data" / "usage.jsonl"
+
+
+def _record(kind, model, resp, seconds):
+    """One line per call that was really made (a cached call makes none): tokens in and out,
+    the provider's charge when it reports one, and how long the call took. RAG_RUN_TAG names
+    the run, so the cost and speed of one experiment can be added up afterwards."""
+    usage = getattr(resp, "usage", None)
+    row = {"time": round(time.time(), 1), "run": os.environ.get("RAG_RUN_TAG", ""), "kind": kind, "model": model,
+           "in": getattr(usage, "prompt_tokens", None), "out": getattr(usage, "completion_tokens", None),
+           "cost": getattr(usage, "cost", None), "seconds": round(seconds, 2)}
+    try:
+        with _lock, open(USAGE_PATH, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row) + "\n")
+    except OSError:
+        pass  # the record is a convenience; a call must not fail for it
+
+
+def usage(run=None):
+    """Totals of the recorded calls, for one run or for all: per model, calls, tokens, cost, seconds."""
+    out = {}
+    if USAGE_PATH.exists():
+        for line in open(USAGE_PATH, encoding="utf-8"):
+            r = json.loads(line)
+            if run is None or r["run"] == run:
+                t = out.setdefault(r["model"], {"calls": 0, "in": 0, "out": 0, "cost": 0.0, "seconds": 0.0})
+                t["calls"] += 1
+                for k in ("in", "out", "cost", "seconds"):
+                    t[k] += r[k] or 0
+    return out
+
+
 def _openrouter():
     return not os.environ.get("OPENAI_API_KEY") and bool(os.environ.get("OPENROUTER_API_KEY"))
 
@@ -78,11 +110,26 @@ def embed(texts, model=None, batch_size=128):
             out[i] = hit
     for s in range(0, len(missing), batch_size):
         idx = missing[s:s + batch_size]
+        began = time.time()
         resp = client().embeddings.create(model=_remote(model), input=[texts[i] for i in idx])
+        _record("embed", model, resp, time.time() - began)
         for i, d in zip(idx, resp.data):
             out[i] = d.embedding
             _put(_key("embed", model, texts[i]), d.embedding)
     return out
+
+
+def _limited(call, waits=(20, 40, 60, 60, 60, 60)):
+    """Make a call; when the provider says its requests-per-minute limit is reached, wait for
+    the minute to pass and ask again. The client's own retries come too quickly for a limit
+    counted per minute."""
+    from openai import RateLimitError
+    for wait in waits:
+        try:
+            return call()
+        except RateLimitError:
+            time.sleep(wait)
+    return call()
 
 
 def chat_json(system, user, model=None, temperature=0.0):
@@ -96,12 +143,14 @@ def chat_json(system, user, model=None, temperature=0.0):
     for attempt, wait in enumerate(waits):
         if wait:
             time.sleep(wait)
-        resp = client().chat.completions.create(
+        began = time.time()
+        resp = _limited(lambda: client().chat.completions.create(
             model=_remote(model),
             temperature=temperature,
             response_format={"type": "json_object"},
             messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        )
+        ))
+        _record("chat", model, resp, time.time() - began)
         choice = resp.choices[0] if resp.choices else None
         text = (choice.message.content or "") if choice else ""
         try:

@@ -215,7 +215,8 @@ class Routed:
 
 def cutoff_path():
     # The cutoff belongs to an index: with search units the scores are different.
-    return config.DATA / _path().name.replace("sections_", f"cutoff_{config.UNITS}_" if config.UNITS else "cutoff_")
+    tag = (f"{config.UNITS}_" if config.UNITS else "") + ("questions_" if config.QUESTIONS else "")
+    return config.DATA / _path().name.replace("sections_", f"cutoff_{tag}")
 
 
 def calibrate_cutoff(dense, keep=0.95):

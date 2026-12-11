@@ -292,6 +292,14 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
                        str(config.TRANSLATE_QUERIES)]
     if config.CONTEXT:
         parts.append("heading chains, each chunk indexed with and without them")
+    # Added only when in use, so fingerprints recorded before these existed stay the same.
+    if retriever == "picked":
+        parts += [sec.PICK_SYSTEM, config.PICK_MODEL]
+    if config.UNITS:
+        parts.append("units " + config.UNITS)
+    if config.QUESTIONS:
+        from .ingest import QUESTION_SYSTEM
+        parts += [QUESTION_SYSTEM, str(config.QUESTIONS_PER_PASSAGE), config.CHECK_MODEL]
     return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:12]
 
 

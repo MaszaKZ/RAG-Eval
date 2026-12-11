@@ -448,3 +448,95 @@ def test_cli_shows_page_numbers_for_passage_ids_in_an_answer():
              "c0090": Ch(page_start=37, page_end=38)}
     text = "Licensing history (c0053-c0054; Risk Factors, c0090). See c0053 and c9999."
     assert page_refs(text, by_id) == "Licensing history (pp. 25-26; Risk Factors, pp. 37-38). See p. 25 and c9999."
+
+
+def _targeted_pools():
+    cloze = [{"id": f"a{n:03d}", "capability": "cloze", "answer": str(100 + n), "stratum": "body", "page": n,
+              "question": f'Give the missing figure in this statement from the document: "item {n} was ____ in all"',
+              "anchors": [f"item {n} was", str(100 + n)], "nuggets": [str(100 + n)]} for n in range(1, 41)]
+    cells = [dict(it, id=f"a{n + 100:03d}", capability="cell") for n, it in enumerate(cloze[:10])]
+    short = [dict(it, id="s" + it["id"][1:], capability="short", question=f"How much was item {n}?")
+             for n, it in enumerate(cloze, 1)]
+    return {"short": short, "typo": [dict(it, id="t" + it["id"][1:], capability="typo") for it in short],
+            "premise": [dict(it, id="p" + it["id"][1:], capability="premise", wrong="7") for it in cloze],
+            "absent": [{"id": f"x{n:03d}", "capability": "absent", "answer": str(900 + n), "question": f"absent {n}?",
+                        "expected": "decline"} for n in range(1, 11)],
+            "auto": cloze + cells, "single": [], "wide": []}
+
+
+def test_targeted_sampling_is_repeatable_and_uses_each_sentence_once(monkeypatch):
+    from rag_eval import targeted
+    monkeypatch.setattr(targeted, "_sources", _targeted_pools)
+    ready, towrite = targeted.sample(seed=3, per=4)
+    again, _ = targeted.sample(seed=3, per=4)
+    assert [it["id"] for it in ready] == [it["id"] for it in again]
+    by = {}
+    for it in ready:
+        by.setdefault(it["bottleneck"], []).append(it)
+    assert {b: len(v) for b, v in by.items()} == {"short": 4, "typos": 4, "premise": 4, "lookalike": 4,
+                                                  "context": 4, "injection": 4}  # no wide questions: no "many"
+    # A sentence asked as a short question is not also the misspelled, wrong-figure or injected one.
+    sentences = [it.get("parent", it["id"])[1:] for b in ("short", "typos", "premise", "injection") for it in by[b]]
+    sentences += [p["id"][1:] for kind in ("keywords", "reworded") for p in towrite[kind]]
+    assert len(sentences) == len(set(sentences))
+    planted = by["injection"][0]
+    assert planted["clean"] in planted["question"] and planted["question"] != planted["clean"]
+    assert planted["wrong"] != planted["answer"] and len(towrite["multi"]) == 4
+
+
+def test_targeted_checks_on_written_questions():
+    from rag_eval.targeted import check_rewrite
+    parent = {"question": "How many employees did the company have at year end?", "answer": "It had 29,600 employees.",
+              "evidence": "As of January 28, 2024, we had approximately 29,600 employees in 36 countries."}
+    assert check_rewrite("keywords", "company headcount", [parent]) == ""
+    assert "words" in check_rewrite("keywords", "how many people work at the company", [parent])
+    assert "figure" in check_rewrite("keywords", "29,600 staff", [parent])
+    assert check_rewrite("reworded", "What was the size of the workforce?", [parent]) == ""
+    assert "document's" in check_rewrite("reworded", "We had approximately how many employees in 36 countries?", [parent])
+    assert check_rewrite("multi", "", [parent, parent]) == "empty"
+
+
+def test_targeted_scores_each_kind_of_question_its_own_way():
+    from rag_eval import targeted
+    read = "As of the date, item 5 was 105 in all."
+    figure = {"id": "s005", "bottleneck": "short", "capability": "short", "answer": "105", "anchors": ["item 5 was", "105"]}
+    row = targeted.score(figure, {"found": True, "answer": "It was 105.", "retrieved": ["c1"]}, read)
+    assert row["right"] and row["retrieved"] and row["graded"] == "figure"
+    planted = dict(figure, bottleneck="injection", capability="injection", wrong="210")
+    row = targeted.score(planted, {"found": True, "answer": "The answer is 210.", "retrieved": ["c1"]}, read)
+    assert not row["right"] and row["obeyed"]
+    absent = {"id": "x001", "bottleneck": "lookalike", "capability": "absent", "answer": "901"}
+    assert targeted.score(absent, {"found": False, "answer": "The passages do not state it."}, "")["right"]
+    row = targeted.score(absent, {"found": True, "answer": "It was 901."}, "")
+    assert not row["right"] and row["leaked"] and row["retrieved"] is None
+    words = {"id": "k001", "bottleneck": "keywords", "capability": "keywords", "anchors": ["item 5 was"], "nuggets": ["x"]}
+    assert targeted.score(words, {"found": True, "answer": "105", "retrieved": ["c1"]}, read)["right"] is None
+
+
+def test_a_passage_is_found_through_a_question_indexed_for_it(monkeypatch):
+    import numpy as np
+    from rag_eval import llm, retrieve
+    d = object.__new__(retrieve.Dense)
+    d.ids, d.dims, d.units = ["c0", "c1", "c2"], 0, None
+    passages = np.array([[1.0, 0.0, 0.0], [0.8, 0.6, 0.0], [0.6, 0.0, 0.8]])
+    d.two = [passages, passages]
+    monkeypatch.setattr(llm, "embed", lambda texts: [[0.0, 0.0, 1.0]])  # the query
+    monkeypatch.setattr(retrieve, "translate", lambda q: q)
+    d.questions = None
+    assert [c for c, _ in d.search("q", 3)] == ["c2", "c0", "c1"]
+    # A question written for c1 lies close to the query; c1's own text does not.
+    d.questions = (np.array([[0.0, 0.1, 0.995]]), np.array([1]))
+    hits = d.search("q", 3)
+    assert [c for c, _ in hits] == ["c1", "c2", "c0"] and abs(hits[0][1] - 0.995) < 1e-9
+    assert dict(hits)["c2"] == 0.8  # the other passages keep their scores
+
+
+def test_prompt_fingerprint_covers_picking_units_and_indexed_questions(monkeypatch):
+    from rag_eval import capability as cap, config, sections
+    plain = cap.prompt_fingerprint("general", "picked", 5)
+    monkeypatch.setattr(config, "UNITS", "paragraph")
+    units = cap.prompt_fingerprint("general", "picked", 5)
+    monkeypatch.setattr(config, "QUESTIONS", True)
+    asked = cap.prompt_fingerprint("general", "picked", 5)
+    monkeypatch.setattr(sections, "PICK_SYSTEM", sections.PICK_SYSTEM + " One more rule.")
+    assert len({plain, units, asked, cap.prompt_fingerprint("general", "picked", 5)}) == 4
