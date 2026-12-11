@@ -333,9 +333,9 @@ class Picked(Expanded):
     answer model to read."""
     name = "picked"
 
-    def __init__(self, base=None, depth=20, max_picks=None, **kw):
+    def __init__(self, base=None, depth=None, max_picks=None, **kw):
         super().__init__(base, **kw)
-        self.depth, self.max_picks = depth, max_picks
+        self.depth, self.max_picks = depth or config.PICK_DEPTH, max_picks
         self.text = {c.id: c.text for c in load_chunks()}
 
     def search(self, query, k):
@@ -357,12 +357,65 @@ class Picked(Expanded):
         return self.around(picks[: self.max_picks])
 
 
+def picked_over(multi, dirs, depth=20):
+    """The picking step over several documents searched as one (retrieve.Multi): the `depth`
+    most similar passages of all the documents together go to the small model, and sections
+    are read around its picks inside the document each pick is in."""
+    from pathlib import Path
+    r = object.__new__(Picked)
+    r.base, r.depth, r.max_picks, r.max_chunks = multi, depth, None, MAX_SECTION_CHUNKS
+    r.text = {cid: c.text for cid, c in multi.chunks.items()}
+    r.order = {cid: n for n, cid in enumerate(multi.chunks)}
+    r.entries, ratios, keep = [], [], config.DATA
+    try:
+        for label, d in dirs.items():
+            config.DATA = Path(d)
+            r.entries += [[f"{label}:{c}" for c in sec["chunks"]] for sec in load_sections()]
+            ratios.append(json.loads(cutoff_path().read_text(encoding="utf-8"))["ratio"])
+    finally:
+        config.DATA = keep
+    r.ratio = min(ratios)  # used only when nothing is picked
+    r.home = {}
+    for chunks in r.entries:
+        for c in chunks:
+            r.home.setdefault(c, []).append(chunks)
+    return r
+
+
 DECOMPOSE_SYSTEM = (
     "Split a question about {doc} into the separate pieces of information it asks for, as "
     "self-contained search questions (one to four), each keeping the period and scope it "
     "needs. A question that asks for one thing stays as one. "
     'Reply as JSON: {{"parts": ["...", ...]}}'
 )
+
+
+class SplitPicked(Picked):
+    """Picking, one request at a time. A message that asks for two unrelated things is
+    searched once by Picked, and the candidates fill with whichever request is closer to the
+    document's wording. Here the message is first split into the separate things it asks for
+    (DECOMPOSE_SYSTEM); each is searched and picked for on its own, and what was found for
+    each is read together. A message that asks for one thing is handled exactly as by Picked."""
+    name = "split"
+
+    def __init__(self, base=None, **kw):
+        super().__init__(base, **kw)
+        self.parts, self._lock = {}, threading.Lock()
+
+    def search(self, query, k):
+        from . import llm
+        out = llm.chat_json(DECOMPOSE_SYSTEM.format(doc=config.DOC_DESCRIPTION), query, model=config.CHAT_MODEL)
+        parts = [p for p in (out.get("parts") or []) if isinstance(p, str) and p.strip()][:4] or [query]
+        if len(parts) == 1:
+            return super().search(query, k)
+        with self._lock:
+            self.parts[query] = parts  # the answer step lists them, so none is skipped
+        score = {}
+        for part in parts:
+            for c, s in super().search(part, k):
+                if c in score or len(score) < self.max_chunks:
+                    score[c] = max(s, score.get(c, 0.0))
+        return [(c, score[c]) for c in sorted(score, key=self.order.get)]
 
 
 class Decomposed(Routed):

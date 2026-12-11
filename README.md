@@ -107,6 +107,7 @@ python -m rag_eval.targeted run picked _improved   # 85 questions, each aimed at
 python scripts/targeted_report.py _baseline _improved   # the table by bottleneck
 python scripts/question_index.py                   # retrieval with and without questions indexed beside each passage
 python scripts/cost_speed.py report baseline improved whole_document   # measured cost and speed per question
+python scripts/several_filings.py                  # three filings searched as one (add `answers` for picking and answers)
 ```
 
 How the written questions are sampled, written and reviewed is described at the top of `rag_eval/located.py`.
@@ -123,7 +124,8 @@ The briefs given to the writers and reviewers are in `benchmark_located/`.
 | `RAG_PROMPT_SET` | The answer prompt: `general` is the version with a single principle | `tuned` |
 | `RAG_TRANSLATE` | `1`: translate a question written in a script the document does not use | off |
 | `RAG_CHAT_MODEL`, `RAG_EMBED_MODEL` | The answer model and the embedding model | `gpt-4.1-mini`, `text-embedding-3-small` |
-| `RAG_PICK_MODEL` | The model that picks among the top 20 passages in the improved system | `google/gemini-3.8-flash` |
+| `RAG_PICK_MODEL` | The model that picks among the top 20 passages in the improved system. The reported results used `google/gemini-3.8-flash`; the default was changed afterwards (RESULTS section 33) | `anthropic/claude-haiku-5.5` |
+| `RAG_PICK_DEPTH` | How many of the most similar passages the picking step is shown | `20` |
 | `RAG_THRESHOLD` | The baseline's fixed similarity cutoff | `0.5` |
 | `RAG_RUN_TAG` | A name for the run; every call really made is recorded under it in `data/usage.jsonl` with its tokens, charge and seconds | none |
 | `RAG_PDF`, `RAG_DATA_DIR` | Run on another document, with its files in another directory | `data/source.pdf`, `data` |

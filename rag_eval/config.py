@@ -49,7 +49,12 @@ PARSER = os.environ.get("RAG_PARSER", "unstructured")
 CHECK_MODEL = os.environ.get("RAG_CHECK_MODEL", "google/gemini-3.8-flash")
 # Model that picks, among the passages most similar to a question, those that
 # answer it (sections.Picked). A small, cheap model: it reads 20 passages a question.
-PICK_MODEL = os.environ.get("RAG_PICK_MODEL", CHECK_MODEL)
+# Until 2026-12-10 this was the checking model (google/gemini-3.8-flash); results recorded
+# before then are reproduced by setting RAG_PICK_MODEL to it. The change is measured in
+# RESULTS section 33: the same retrieval within noise at a sixth of the charge.
+PICK_MODEL = os.environ.get("RAG_PICK_MODEL", "anthropic/claude-haiku-5.5")
+# How many of the most similar passages the picking step is shown.
+PICK_DEPTH = int(os.environ.get("RAG_PICK_DEPTH", "20"))
 # What the document is, in a few words: it heads every passage's context line and
 # is named in the prompts. The index is built with it, so the build writes it
 # beside the index and later commands on the same data directory read it back;

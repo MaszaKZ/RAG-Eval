@@ -221,6 +221,9 @@ def build(name, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_
     if name == "picked":
         from .sections import Picked
         return Picked(Dense(min_tokens, max_tokens))
+    if name == "split":
+        from .sections import SplitPicked
+        return SplitPicked(Dense(min_tokens, max_tokens))
     if name == "decomposed":
         from .sections import Decomposed
         return Decomposed(Dense(min_tokens, max_tokens))
@@ -346,3 +349,30 @@ class FullDoc:
 
     def search(self, query, k):
         return [(cid, 1.0) for cid in self.ids]
+
+
+class Multi:
+    """Several documents searched as one. Each has its own index, built on its own (rag-eval
+    build with --data-dir); here a question is scored against every one of them and the best
+    passages overall are returned, whichever document they are in. Passage ids are prefixed
+    with the document's label: "10k:c0041".
+
+    dirs: {label: data directory}. Every index must have been built with the settings now in
+    force (parser, context lines, units)."""
+    name = "multi"
+
+    def __init__(self, dirs):
+        from pathlib import Path
+        self.parts, self.chunks = {}, {}
+        keep = config.DATA, config.CHROMA_DIR
+        try:
+            for label, d in dirs.items():
+                config.DATA, config.CHROMA_DIR = Path(d), Path(d) / "chroma"
+                self.parts[label] = Dense()
+                self.chunks.update({f"{label}:{c.id}": c for c in load_chunks()})
+        finally:
+            config.DATA, config.CHROMA_DIR = keep
+
+    def search(self, query, k):
+        hits = [(f"{label}:{cid}", s) for label, dense in self.parts.items() for cid, s in dense.search(query, k)]
+        return sorted(hits, key=lambda h: -h[1])[:k]

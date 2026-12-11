@@ -1,0 +1,86 @@
+[
+ {
+  "id": "z001",
+  "row": "Unallocated cost of revenue and operating expenses",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 30, 2023",
+   "figure": "(163)"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 27, 2024",
+   "figure": "(307)"
+  }
+ },
+ {
+  "id": "z002",
+  "row": "Singapore",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 28, 2024",
+   "figure": "5,622"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 29, 2023",
+   "figure": "2,702"
+  }
+ },
+ {
+  "id": "z003",
+  "row": "Basic weighted average shares",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 28, 2024",
+   "figure": "24,578"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 29, 2023",
+   "figure": "24,680"
+  }
+ },
+ {
+  "id": "z004",
+  "row": "Gaming",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 28, 2024",
+   "figure": "2,880"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 27, 2024",
+   "figure": "3,279"
+  }
+ },
+ {
+  "id": "z005",
+  "row": "Compute",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 30, 2023",
+   "figure": "8,612"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 29, 2023",
+   "figure": "11,908"
+  }
+ },
+ {
+  "id": "z006",
+  "row": "Net income per diluted share",
+  "first": {
+   "filing": "10q_fy25q2",
+   "period": "Three Months Ended Jul 30, 2023",
+   "figure": "0.25"
+  },
+  "second": {
+   "filing": "10q_fy25q3",
+   "period": "Three Months Ended Oct 29, 2023",
+   "figure": "0.37"
+  }
+ }
+]

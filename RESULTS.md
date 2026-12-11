@@ -16,8 +16,11 @@ This records, in order of time, what was done at each step and what numbers came
 | 28 | A small question set aimed at each bottleneck. A record of what calls cost |
 | 29 | Indexing questions beside each passage: tested, not adopted |
 | 30 | Cost and speed per question, measured |
+| 31 | Three filings searched as one |
+| 32 | A message that asks for two things: splitting it first |
+| 33 | A cheaper picking step: pool size and another model |
 
-Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 30.
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 33.
 
 # Results of the first real run (2026-11-30)
 
@@ -2523,3 +2526,85 @@ The comparison with an agent answering the same questions, which the instructor 
 Cost: baseline $0.01, improved $0.11, whole document $0.83. The last was estimated at $0.25; the document with context lines is 135,000 tokens, not the 69,000 of section 16.
 
 **Spend for sections 28 to 30: $1.97**, against a cap of $1.60 set beforehand. The overrun is the two under-estimates above.
+
+## 31. Three filings searched as one (2026-12-10)
+
+The improved system had only ever run on one filing. Three filings of the same company already had an index each (the assignment's 10-Q for the quarter ended July 28, 2024, the 10-K for fiscal 2024, and the 10-Q for the quarter ended October 27, 2024): 530 passages. `retrieve.Multi` scores a question against all three and returns the best passages overall; `sections.picked_over` puts the picking step on top. Nothing was parsed or indexed again. (`scripts/several_filings.py`)
+
+**31.1 Retrieval by similarity, no model calls.** Every program-made probe of each filing, searched in its own index and in all three at once. A probe counts only when its anchors are in passages of its own filing; the same figure printed as a comparative in another filing does not count.
+
+| | Own filing's index | All three |
+|---|---|---|
+| Answering passage among the top 5 (472 probes) | 461 | 442 |
+| Among the top 20 | 469 | 465 |
+| Among the top 100 | - | 471 |
+
+Of the 20 most similar passages, 35% to 47% come from the right filing, depending on the filing and the kind of probe. The same table for another period sits beside the one asked for. With three filings a pool of 20 still holds the passage; the pool was not made larger.
+
+**31.2 Answers, with picking over all three.**
+
+| Questions | Filing | n | Passage read | Figure right | Passages read that are from the right filing |
+|---|---|---|---|---|---|
+| Short questions | 10-Q, July 2024 | 8 | 8 | 8 | 44 of 71 |
+| Short questions | 10-K, fiscal 2024 | 8 | 6 | 6 | 49 of 59 |
+| Short questions | 10-Q, October 2024 | 8 | 8 | 8 | 34 of 67 |
+| Table cells of the other filings | 10-Q, October 2024 | 11 | - | 11 | 49 of 49 |
+| Table cells of the other filings | 10-K, fiscal 2024 | 9 | - | 9 | 46 of 46 |
+| Questions that need two filings | two of the three | 6 | both rows 5, one row 1 | both figures 6 | - |
+
+- The 20 table cells are probes the assignment's filing alone had to decline (section 27). With the other filings present, all 20 are answered with the right figure, and every passage read is from the filing that prints it: a cell probe names its column, and the picking step keeps to the filing whose period matches.
+- A short question does not name its filing. Two of the 10-K's eight were missed: "How much debt does the company have to repay in fiscal year 2025?" was answered from another filing's maturity table, and one sentence was not found. A question that was clear inside one filing can have several answers once there are three; the answer did say which filing and date its figure came from.
+- The six two-filing questions were made from table rows that appear in two filings with neither figure printed in the other, and worded by an agent ("How did Gaming revenue change from the three months ended July 28, 2024 to the three months ended October 27, 2024?"). All six answers state both figures. Both periods are named in each question, so this is the easy form of a cross-period question; "how has it changed over the last three quarters" was not tried.
+
+**31.3 Limits.** Three filings of one company with one layout, 530 passages: it shows the picking step still works when look-alike filings are present, not what happens at thousands of passages. The picking prompt still says the passages are "from one document"; it was left as it is, because changing it would change the system the other sections measured. The answer prompt was told it had three filings.
+
+Cost: $0.46 (estimate $0.45), nearly all of it the picking step.
+
+## 32. A message that asks for two things: split it first (2026-12-10)
+
+Section 28 left one weak row: a message with two unrelated requests, 4 of 7 retrieved. `sections.SplitPicked` (retriever name `split`) first asks the answer model for the separate things a message asks for, using the splitting prompt that already existed from an earlier round, then searches and picks for each on its own and reads the results together. A message that asks for one thing goes through picking as before.
+
+| Two requests in one message (7 questions) | Passages retrieved | Answered right |
+|---|---|---|
+| Picking on the whole message | 4 | 5 |
+| Split, then pick for each request | 7 | 7 |
+
+Seven questions from one writer, and the system was changed after seeing them fail, so this shows the cause was right, not how well it works on new questions. Whether the splitting step leaves single questions alone was not measured on the other question sets, and it is not part of the default system. Each request costs its own picking call, so a two-request message costs about twice as much.
+
+Cost: $0.23, against "a few cents" said beforehand: each request is a picking call, and the answers were graded by model.
+
+## 33. A cheaper picking step (2026-12-10)
+
+The picking step is nine tenths of the system's cost (section 30). Two ways to cut it.
+
+**33.1 A smaller pool, checked without any model call.** By similarity alone on the 80 single-place test questions, the answering passage is among the top 5 for 63, the top 10 for 73 and the top 20 for 79. A pool of 10 would lose at least six questions before any picking. The pool stays at 20 (`RAG_PICK_DEPTH`, new, default 20).
+
+**33.2 Another model as the picker.** claude-haiku-5.5, already the answer model, in place of gemini-3.8-flash (`RAG_PICK_MODEL`), on the newest test round, retrieval only, scored by program:
+
+| | gemini-3.8-flash (current) | claude-haiku-5.5 |
+|---|---|---|
+| One place, all anchors read (80) | 79 | 78 |
+| Several places, all anchors read (13) | 9 | 11 |
+| Passages read, median: body / exhibits | 5 / 5 | 7 / 9 |
+| Charge per picking call | $0.0081 | $0.0014 |
+| Seconds per picking call | about 6 | 2.1 |
+
+One question lost, two gained; the difference in retrieval is within noise. The cheaper picker picks more passages, so the answer model reads about half as much again. Per question that would be roughly $0.0025 against $0.0093, and the two calls together would take about as long as reading the whole document does. The default was then changed to claude-haiku-5.5 (`config.PICK_MODEL`). Every answer result in sections 22 to 32 used gemini-3.8-flash as the picker and is reproduced with `RAG_PICK_MODEL=google/gemini-3.8-flash`.
+
+Cost: $0.13.
+
+**33.3 Answers with the new default.** The 93 test questions answered again with claude-haiku-5.5 picking, same answer model, same prompt, same grading (`capability_rows_test2_picked_haiku.jsonl`, against `capability_rows_test2_picked.jsonl`):
+
+| | gemini-3.8-flash picking | claude-haiku-5.5 picking |
+|---|---|---|
+| One place, fully correct (80) | 78 | 78 |
+| Several places, fully correct (13) | 10 | 11 |
+| Answers contradicting the document | 0 | 0 |
+| Answers with an invented figure | 0 | 0 |
+| Passages read, median: one place / several places | 5 / 9 | 7 / 14 |
+
+One single-place question gained and one lost (q304, q307); one several-place question gained (v037). The answers are as good with the cheaper picker, reading more text. The grading model is still gemini-3.8-flash.
+
+Cost: $0.53, against $0.30 estimated: grading a long answer costs about $0.004 a call, more than the short answers the estimate was taken from.
+
+**Spend for sections 31 to 33: $1.35. For sections 28 to 33: $3.32.**

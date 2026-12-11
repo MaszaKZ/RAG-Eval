@@ -429,8 +429,8 @@ def score(it, res, text):
     return row
 
 
-def run(retriever, tag="", system="general"):
-    """Answer every question with one system and score it."""
+def run(retriever, tag="", system="general", only=None):
+    """Answer every question with one system and score it. only: one bottleneck's questions."""
     from . import answer as ans, located
     from .bench import _parallel
     from .ingest import load_chunks
@@ -443,7 +443,7 @@ def run(retriever, tag="", system="general"):
         text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
         return score(it, res, text)
 
-    rows = _parallel(one, load())
+    rows = _parallel(one, [it for it in load() if only in (None, it["bottleneck"])])
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"rows{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
@@ -485,7 +485,8 @@ if __name__ == "__main__":
         assemble()
     elif cmd == "run":
         run(args[0], args[1] if len(args) > 1 else "",
-            None if len(args) > 2 and args[2] == "baseline" else "general")
+            None if len(args) > 2 and args[2] == "baseline" else "general",
+            args[3] if len(args) > 3 else None)
     elif cmd == "report":
         print(report(args))
     else:

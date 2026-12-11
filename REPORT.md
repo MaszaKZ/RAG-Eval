@@ -77,7 +77,8 @@ Each change answers one of the problems above, or something that followed from f
 | Answer prompt | States that the context is passages selected from the document, not all of it, and then one principle: the reader will rely on the answer instead of reading the original, so the answer must not leave them believing anything about the document that the context does not support | No sentence written for any one kind of question |
 
 The embedding is still text-embedding-3-small, as the assignment specifies. The answer model is claude-haiku-5.5
-and the picking model is gemini-3.8-flash. Each question takes two model calls: the picker reads 20 passages, and
+and the picking model was gemini-3.8-flash for every result below unless a section says otherwise (the default
+is now claude-haiku-5.5; see finding 13). Each question takes two model calls: the picker reads 20 passages, and
 the answer model reads the picked passages with their sections, usually 3 to 8 (median 5). The baseline reads 5.
 
 To run it: `RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph`, retriever `picked`, answer prompt `general`.
@@ -393,6 +394,20 @@ the system splits a message into its requests. With eight questions a row, only 
 more should be read, and the questions come from sets both systems were scored on before: this table shows where
 each system is weak and is not a held-out test.
 
+Splitting such a message into its requests first, and picking for each on its own, took that row from 4 of 7
+retrieved to 7 of 7, and from 5 answered right to 7 (RESULTS section 32). It was built after seeing these seven
+fail, costs a picking call for each request, and is not part of the default system.
+
+### Three filings searched as one
+
+The improved system was also run over three filings of the same company at once, 530 passages, without
+indexing anything again (RESULTS section 31). By similarity alone, the answering passage is among the 20 most
+similar for 465 of 472 program-made probes, against 469 when each filing is searched on its own, although fewer
+than half of those 20 come from the right filing. With the picking step on top: 22 of 24 short questions were
+answered with the right figure; all 20 table cells that the assignment's filing alone had to decline were
+answered correctly from the filing that prints them; and all 6 questions that need a figure from each of two
+filings gave both. The two misses were short questions that named no filing and had become ambiguous.
+
 ## Ten questions
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that
@@ -546,6 +561,13 @@ the whole section is what finds the answer when it happens, so the fallback was 
     meant for had already been dealt with from the passage's side, by giving each paragraph a vector of its own.
 12. **Sorting questions by weakness shows what counting by place does not.** By place, the improved system
     retrieves 79 of 80. By weakness, one row stands out at 4 of 7: two requests in one message.
+13. **The picking step's cost is a choice of model, not of method.** With claude-haiku-5.5 picking in place of
+    gemini-3.8-flash, retrieval on the test questions is the same within noise (78 of 80 against 79; 11 of 13
+    against 9 for several places) at a sixth of the charge per call and a third of the time (RESULTS section 33).
+    A pool of 10 instead of 20 is not an option: it holds the answering passage for 73 of 80 at best.
+    The default picking model was changed to claude-haiku-5.5, and the 93 test questions were answered again
+    with it: 78 of 80 single-place questions fully correct, as before, and 11 of 13 several-place questions
+    against 10, with no answer contradicting the document.
 
 ## Limits
 
@@ -575,10 +597,14 @@ the whole section is what finds the answer when it happens, so the fallback was 
 - **The bottleneck table has eight questions a row**, drawn from questions used before, and the cost and speed
   figures come from 12 questions in one run.
 - **The picking step costs more than everything else in the system together** and makes it slower than reading
-  the whole document. A cheaper picking model or a smaller pool was not tried.
+  the whole document. That is the picking model the results in this report used; a cheaper one gives the same
+  retrieval and answers on the test questions (finding 13) and is now the default. Cost and speed were not
+  measured again with it.
 - **The tables behind the probes were all seen during development.** These are the only usable tables in the
   document, and none could be held back.
-- **Only one file was evaluated in full.** Parsing depends on replacing one of unstructured's internal functions
+- **Only one file was evaluated in full; three were tried together on 50 questions.** Three filings of one
+  company do not show what happens with thousands of passages or with documents of different kinds.
+- **Only one file was parsed with every check.** Parsing depends on replacing one of unstructured's internal functions
   so that table cells come from the text layer and not from OCR, and heading levels depend on the assumption that
   a larger font means a higher level.
 - **The answer model is not fully deterministic even at temperature 0**; the same question asked again gives a
@@ -599,6 +625,7 @@ python -m rag_eval ask "What was Data Center revenue in Q2 fiscal 2025?" --retri
 
 # Improved system
 export RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5
+export RAG_PICK_MODEL=google/gemini-3.8-flash   # the picking model the reported results used; without it the default is claude-haiku-5.5
 python -m rag_eval ingest
 python -m rag_eval ask "What was Data Center revenue?" --retriever picked --system general
 
@@ -622,6 +649,10 @@ python scripts/targeted_report.py _baseline _improved # the table by bottleneck
 RAG_QUESTIONS=1 python -c "from rag_eval import ingest; ingest.index_questions()"   # questions beside each passage (189 model calls)
 python scripts/question_index.py                      # retrieval with and without them, embeddings only
 RAG_NO_CACHE=1 python scripts/cost_speed.py picked improved   # cost and speed, every call really made; see the script for the other two systems
+python scripts/several_filings.py                     # three filings as one: retrieval by similarity, embeddings only
+python scripts/several_filings.py answers             # the same with picking and answers (cross, cross-answers: questions needing two filings)
+python -m rag_eval.targeted run split _split_multi general multi   # split a message into its requests, on the two-request questions
+RAG_PICK_MODEL=anthropic/claude-haiku-5.5 python -m rag_eval.located retrieve test2 picked 5 _picked_haiku   # a cheaper picking model (its answers: capability_rows_test2_picked_haiku.jsonl)
 python -m pytest tests                                # offline tests
 ```
 
