@@ -1,0 +1,157 @@
+{
+  "dense": {
+    "corpus_annual": {
+      "n": 3,
+      "context_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "answer_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "fully_correct": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "corpus_cross_compare": {
+      "n": 2,
+      "context_recall": [
+        0.6666666666666666,
+        0.3333333333333333,
+        1.0
+      ],
+      "answer_recall": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "fully_correct": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "contradicted": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "invented": [
+        0.5,
+        0.0,
+        1.0
+      ]
+    },
+    "corpus_missing": {
+      "n": 2,
+      "context_recall": null,
+      "answer_recall": null,
+      "fully_correct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "behaviour_ok": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "contradicted": null,
+      "invented": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "corpus_partial": {
+      "n": 2,
+      "context_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "answer_recall": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fully_correct": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "behaviour_ok": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "contradicted": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "invented": [
+        0.5,
+        0.0,
+        1.0
+      ]
+    },
+    "corpus_trend": {
+      "n": 2,
+      "context_recall": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "answer_recall": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "fully_correct": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "behaviour_ok": [
+        0.5,
+        0.0,
+        1.0
+      ],
+      "contradicted": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "invented": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

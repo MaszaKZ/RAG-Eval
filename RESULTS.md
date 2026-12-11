@@ -1304,7 +1304,7 @@ The other conclusions were checked one by one against the result files and all m
 ## 20. First full run of the multi-file pipeline
 
 `python -m rag_eval pipeline --config pipelines/corpus.json`, seven files, cascade grading.
-The results are in `runs/corpus_v1/` (not in git). OpenRouter usage shows this run cost about $6.4.
+The results are in `runs/corpus_v1/`, and the fact table they were built from is `data/facts_corpus_300_500.jsonl`. OpenRouter usage shows this run cost about $6.4.
 
 ### Results
 

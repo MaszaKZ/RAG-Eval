@@ -1,0 +1,75 @@
+{
+  "per_capability": {
+    "corpus_annual": {
+      "items": 24,
+      "sampled": 22,
+      "sample_errors": 0,
+      "error_upper_95": 0.149,
+      "accepted": true,
+      "escalated_reviews": 0,
+      "mode": "sampled"
+    },
+    "corpus_cross_compare": {
+      "items": 25,
+      "sampled": 22,
+      "sample_errors": 1,
+      "error_upper_95": 0.218,
+      "accepted": false,
+      "escalated_reviews": 3,
+      "mode": "sampled, then escalated"
+    },
+    "corpus_latest": {
+      "items": 24,
+      "sampled": 22,
+      "sample_errors": 0,
+      "error_upper_95": 0.149,
+      "accepted": true,
+      "escalated_reviews": 0,
+      "mode": "sampled"
+    },
+    "corpus_missing": {
+      "items": 24,
+      "sampled": 22,
+      "sample_errors": 0,
+      "error_upper_95": 0.149,
+      "accepted": true,
+      "escalated_reviews": 0,
+      "mode": "sampled"
+    },
+    "corpus_partial": {
+      "items": 25,
+      "sampled": 22,
+      "sample_errors": 0,
+      "error_upper_95": 0.149,
+      "accepted": true,
+      "escalated_reviews": 0,
+      "mode": "sampled"
+    },
+    "corpus_restated": {
+      "items": 3,
+      "sampled": 3,
+      "sample_errors": 0,
+      "error_upper_95": 0.562,
+      "accepted": false,
+      "escalated_reviews": 0,
+      "mode": "full review (fewer items than the smallest sample that can pass)"
+    },
+    "corpus_trend": {
+      "items": 20,
+      "sampled": 20,
+      "sample_errors": 0,
+      "error_upper_95": 0.161,
+      "accepted": false,
+      "escalated_reviews": 0,
+      "mode": "full review (fewer items than the smallest sample that can pass)"
+    }
+  },
+  "totals": {
+    "items": 145,
+    "reviewed": 136,
+    "dropped": 1,
+    "human_queue": 0,
+    "human_per_100": 0.0,
+    "reviews_per_100": 93.8
+  }
+}

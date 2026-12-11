@@ -1,0 +1,252 @@
+0 paragraphs, 1117 chunks, tokens min/median/max = 27/356/528
+stored 1117 vectors in collection chunks_corpus_300_500
+
+$ from rag_eval import ingest; ingest.run()
+0 paragraphs, 1117 chunks, tokens min/median/max = 27/356/528
+stored 1117 vectors in collection chunks_corpus_text-embedding-3-large_300_500
+
+$ from rag_eval import ingest; ingest.run()
+
+$ from rag_eval import facts; facts.build_index(); facts._CANON = None; facts.merge_metrics()
+
+$ from rag_eval import facts; facts.build_index(); facts._CANON = None; facts.merge_metrics()
+{
+  "chunks": 1117,
+  "facts": 11817,
+  "numbers": 7603,
+  "statements": 4214,
+  "rejected": {
+    "value not in passage": 723,
+    "quote not in passage": 37,
+    "bad period code": 1
+  },
+  "confusable_groups": 986,
+  "unclear_period": 719
+}
+1082 metric names -> 710 canonical; 172 multi-name clusters checked
+
+$ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for i in items if i['expected'] != 'drop'], r'C:\Users\IHAVE\Python Projects\RAG-Eval\runs\corpus_v1\items_labelled.jsonl'); ci.save([i for i in items if i['expected'] == 'drop'], r'C:\Users\IHAVE\Python Projects\RAG-Eval\runs\corpus_v1\items_dropped_by_label.jsonl')
+                                                                                                                                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\corpus_items.py", line 185, in label
+    return bench._parallel(one, items)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\bench.py", line 63, in _parallel
+    return list(pool.map(fn, items))
+  File "C:\Python313\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Python313\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Python313\Lib\concurrent\futures\_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "C:\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\corpus_items.py", line 180, in one
+    got = [g for c in chk["fitting"] for g in figures(c.get("answer", ""))]
+                                                      ^^^^^
+AttributeError: 'int' object has no attribute 'get'
+
+$ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for 
+
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k004', 'k005', 'k022', 'k023', 'k027', 'k028', 'k032', 'k037', 'k044', 'k047', 'k048'])
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 3 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 2 | 0.67 | 0.50 | 0.50 | 1.00 | 0.50 | 0.50 |
+| dense | corpus_missing | 2 | - | - | 0.00 | 0.00 | - | 1.00 |
+| dense | corpus_partial | 2 | 0.00 | 0.00 | 0.00 | 0.50 | 0.50 | 0.50 |
+| dense | corpus_trend | 2 | 1.00 | 0.50 | 0.50 | 0.50 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='slotcheck', tag='_best', ids=['k004', 'k005', 'k022', 'k023', 'k027', 'k028', 'k032', 'k037', 'k044', 'k047', 'k048']
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 3 | 0.67 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 2 | 0.67 | 0.67 | 0.50 | 0.50 | 0.00 | 0.00 |
+| dense | corpus_missing | 2 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 2 | 0.50 | 0.50 | 0.50 | 0.50 | 0.00 | 0.00 |
+| dense | corpus_trend | 2 | 1.00 | 0.67 | 0.50 | 0.50 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='general', tag='_best_general', ids=['k004', 'k005', 'k022', 'k023', 'k027', 'k028', 'k032', 'k037', 'k044', 'k047', '
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 3 | 0.67 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 2 | 0.67 | 0.67 | 0.50 | 0.50 | 0.00 | 0.00 |
+| dense | corpus_missing | 2 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 2 | 0.50 | 0.50 | 0.50 | 0.50 | 0.00 | 0.00 |
+| dense | corpus_trend | 2 | 1.00 | 0.67 | 0.50 | 0.50 | 0.00 | 0.00 |
+
+$ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=25, seed=0), by_id); ci.save([i for
+
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k001', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027', 'k028', 'k035', 'k036',
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 9 | 0.67 | 0.67 | 0.67 | 0.89 | 0.11 | 0.11 |
+| dense | corpus_cross_compare | 12 | 0.58 | 0.56 | 0.42 | 0.67 | 0.25 | 0.25 |
+| dense | corpus_latest | 11 | 0.36 | 0.55 | 0.55 | 0.91 | 0.18 | 0.09 |
+| dense | corpus_missing | 5 | - | - | 0.60 | 0.60 | - | 0.40 |
+| dense | corpus_partial | 11 | 0.64 | 0.73 | 0.73 | 0.82 | 0.18 | 0.09 |
+| dense | corpus_restated | 1 | 1.00 | 0.50 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.67 | 0.70 | 0.50 | 0.80 | 0.30 | 0.20 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='slotcheck', tag='_best', ids=['k001', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027', 'k028',
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 9 | 0.67 | 0.89 | 0.89 | 0.89 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.64 | 0.58 | 0.58 | 0.00 | 0.00 |
+| dense | corpus_latest | 11 | 0.36 | 0.73 | 0.64 | 0.64 | 0.00 | 0.00 |
+| dense | corpus_missing | 5 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 11 | 0.73 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| dense | corpus_restated | 1 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.57 | 0.50 | 0.50 | 0.10 | 0.10 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='general', tag='_best_general', ids=['k001', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027', '
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 9 | 0.67 | 0.89 | 0.89 | 0.89 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.64 | 0.58 | 0.58 | 0.00 | 0.00 |
+| dense | corpus_latest | 11 | 0.36 | 0.73 | 0.73 | 0.73 | 0.00 | 0.00 |
+| dense | corpus_missing | 5 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 11 | 0.73 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| dense | corpus_restated | 1 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.57 | 0.50 | 0.50 | 0.00 | 0.00 |
+
+$ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=25, seed=0), by_id); ci.save([i for
+
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027',
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 11 | 0.64 | 0.73 | 0.73 | 0.91 | 0.09 | 0.09 |
+| dense | corpus_cross_compare | 12 | 0.58 | 0.56 | 0.42 | 0.67 | 0.25 | 0.25 |
+| dense | corpus_latest | 12 | 0.33 | 0.50 | 0.50 | 0.83 | 0.17 | 0.08 |
+| dense | corpus_missing | 12 | - | - | 0.67 | 0.67 | - | 0.33 |
+| dense | corpus_partial | 12 | 0.58 | 0.67 | 0.67 | 0.75 | 0.17 | 0.08 |
+| dense | corpus_restated | 1 | 1.00 | 0.50 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.67 | 0.70 | 0.50 | 0.80 | 0.30 | 0.20 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='slotcheck', tag='_best', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022',
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 11 | 0.55 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.64 | 0.58 | 0.58 | 0.00 | 0.00 |
+| dense | corpus_latest | 12 | 0.33 | 0.67 | 0.58 | 0.58 | 0.00 | 0.00 |
+| dense | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 12 | 0.67 | 0.83 | 0.83 | 0.83 | 0.00 | 0.00 |
+| dense | corpus_restated | 1 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.57 | 0.50 | 0.50 | 0.10 | 0.10 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='general', tag='_best_general', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', '
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 11 | 0.55 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.64 | 0.58 | 0.58 | 0.00 | 0.00 |
+| dense | corpus_latest | 12 | 0.33 | 0.67 | 0.67 | 0.67 | 0.00 | 0.00 |
+| dense | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 12 | 0.67 | 0.83 | 0.83 | 0.83 | 0.00 | 0.00 |
+| dense | corpus_restated | 1 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.57 | 0.50 | 0.50 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['perperiod'], k=8, system='slotcheck', tag='_best_perperiod', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', '
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| perperiod | corpus_annual | 11 | 0.55 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| perperiod | corpus_cross_compare | 12 | 0.67 | 0.75 | 0.67 | 0.75 | 0.00 | 0.00 |
+| perperiod | corpus_latest | 12 | 0.33 | 0.67 | 0.58 | 0.58 | 0.00 | 0.00 |
+| perperiod | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| perperiod | corpus_partial | 12 | 0.42 | 0.50 | 0.50 | 0.50 | 0.08 | 0.00 |
+| perperiod | corpus_restated | 1 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| perperiod | corpus_trend | 10 | 0.60 | 0.57 | 0.50 | 0.50 | 0.10 | 0.10 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['docroute'], k=8, system='slotcheck', tag='_best_docroute', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', 'k0
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| docroute | corpus_annual | 11 | 0.82 | 0.91 | 0.91 | 0.91 | 0.00 | 0.00 |
+| docroute | corpus_cross_compare | 12 | 0.81 | 0.89 | 0.83 | 0.83 | 0.00 | 0.00 |
+| docroute | corpus_latest | 12 | 0.75 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| docroute | corpus_partial | 12 | 0.75 | 0.92 | 0.92 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_restated | 1 | 0.50 | 0.50 | 0.00 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_trend | 10 | 0.80 | 0.80 | 0.70 | 0.70 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline_test', ids=['k002', 'k003', 'k005', 'k007', 'k008', 'k009', 'k011', 'k014', 'k017', 'k019', 'k020', 'k023', 'k
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 13 | 0.62 | 0.77 | 0.77 | 0.85 | 0.08 | 0.08 |
+| dense | corpus_cross_compare | 12 | 0.44 | 0.58 | 0.42 | 0.75 | 0.33 | 0.33 |
+| dense | corpus_latest | 12 | 0.58 | 0.67 | 0.67 | 0.92 | 0.33 | 0.17 |
+| dense | corpus_missing | 12 | - | - | 0.83 | 0.83 | - | 0.17 |
+| dense | corpus_partial | 13 | 0.46 | 0.77 | 0.69 | 0.77 | 0.15 | 0.23 |
+| dense | corpus_restated | 2 | 0.75 | 0.50 | 0.50 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.57 | 0.70 | 0.50 | 1.00 | 0.20 | 0.30 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='slotcheck', tag='_best_test', ids=['k002', 'k003', 'k005', 'k007', 'k008', 'k009', 'k011', 'k014', 'k017', 'k019', 'k
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 13 | 0.69 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.86 | 0.83 | 0.83 | 0.00 | 0.00 |
+| dense | corpus_latest | 12 | 0.75 | 0.83 | 0.83 | 0.83 | 0.08 | 0.00 |
+| dense | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 13 | 0.54 | 0.77 | 0.77 | 0.85 | 0.08 | 0.00 |
+| dense | corpus_restated | 2 | 0.75 | 0.75 | 0.50 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.87 | 0.80 | 0.80 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, system='general', tag='_best_general_test', ids=['k002', 'k003', 'k005', 'k007', 'k008', 'k009', 'k011', 'k014', 'k017', 'k01
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| dense | corpus_annual | 13 | 0.69 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_cross_compare | 12 | 0.64 | 0.83 | 0.83 | 0.83 | 0.00 | 0.00 |
+| dense | corpus_latest | 12 | 0.75 | 0.75 | 0.75 | 0.83 | 0.00 | 0.00 |
+| dense | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| dense | corpus_partial | 13 | 0.54 | 0.77 | 0.77 | 0.85 | 0.08 | 0.00 |
+| dense | corpus_restated | 2 | 0.75 | 0.75 | 0.50 | 1.00 | 0.00 | 0.00 |
+| dense | corpus_trend | 10 | 0.63 | 0.87 | 0.80 | 0.80 | 0.00 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['perperiod'], k=8, system='slotcheck', tag='_best_perperiod_test', ids=['k002', 'k003', 'k005', 'k007', 'k008', 'k009', 'k011', 'k014', 'k01
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| perperiod | corpus_annual | 13 | 0.69 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| perperiod | corpus_cross_compare | 12 | 0.50 | 0.61 | 0.50 | 0.50 | 0.00 | 0.00 |
+| perperiod | corpus_latest | 12 | 0.75 | 0.83 | 0.83 | 0.83 | 0.08 | 0.00 |
+| perperiod | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| perperiod | corpus_partial | 13 | 0.54 | 0.77 | 0.77 | 0.77 | 0.00 | 0.00 |
+| perperiod | corpus_restated | 2 | 0.75 | 0.75 | 0.50 | 1.00 | 0.00 | 0.00 |
+| perperiod | corpus_trend | 10 | 0.50 | 0.63 | 0.40 | 0.50 | 0.10 | 0.00 |
+
+$ from rag_eval import capability as cap; cap.run(retrievers=['docroute'], k=8, system='slotcheck', tag='_best_docroute_test', ids=['k002', 'k003', 'k005', 'k007', 'k008', 'k009', 'k011', 'k014', 'k017'
+
+| retriever | capability | n | context recall | answer recall | fully correct | behaviour ok | contradicted | invented |
+|---|---|---|---|---|---|---|---|---|
+| docroute | corpus_annual | 13 | 0.85 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_cross_compare | 12 | 0.67 | 0.89 | 0.83 | 0.83 | 0.00 | 0.00 |
+| docroute | corpus_latest | 12 | 0.92 | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_missing | 12 | - | - | 1.00 | 1.00 | - | 0.00 |
+| docroute | corpus_partial | 13 | 0.92 | 0.92 | 0.92 | 1.00 | 0.08 | 0.08 |
+| docroute | corpus_restated | 2 | 0.75 | 0.50 | 0.00 | 1.00 | 0.00 | 0.00 |
+| docroute | corpus_trend | 10 | 0.63 | 0.83 | 0.80 | 0.80 | 0.00 | 0.00 |
