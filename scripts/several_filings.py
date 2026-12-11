@@ -202,9 +202,113 @@ def cross_answers():
     return rows
 
 
+TREND_BRIEF = """# Writing questions about a trend across filings
+
+You are helping to test a system that answers questions about {doc}.
+Read this brief and the file `trend_towrite.json` in the same folder, and nothing else in
+the repository. Other files would show you the system being tested.
+
+Each entry names one line of a table (and the text printed above that table) that the
+filings report at several dates or for several periods, with the figures in order of time. No one filing prints them all.
+
+For each entry, write the question a reader would ask to see how the item moved over that
+whole stretch of time. Use a reader's words for the item. Name the stretch by where it
+starts and where it ends; do not list the dates or periods in between, and do not say how
+many there are. A good answer would give the figure at every point the filings report in
+that stretch. Do not name the filings, and leave every figure out.
+
+Write `written/trend.json` in the same folder, as JSON:
+
+{{"items": [{{"id": "<id>", "question": "..."}}]}}
+"""
+
+
+def _when(period):
+    """A period label's end date, for putting periods in order."""
+    import datetime
+    import re
+    m = re.search(r"([A-Z][a-z]{{2}}) (\d{{1,2}}), (\d{{4}})".replace("{{", "{").replace("}}", "}"), period)
+    return datetime.datetime.strptime(" ".join(m.groups()), "%b %d %Y") if m else None
+
+
+def trend_build(n=8, least=3):
+    """Table rows reported at three or more dates (or for three or more periods of the same
+    length) across the filings, for an agent to word as one question about the trend."""
+    import re
+    rows = {}
+    for label, d in PROBES.items():
+        for line in open(d / "auto_items.jsonl", encoding="utf-8"):
+            it = json.loads(line)
+            m = re.search(r'for "(.*)" under "(.*)"\?$', it["question"])
+            if it["capability"] == "cell" and m and _when(m.group(2)):
+                length = m.group(2).split(" Ended")[0] if "Ended" in m.group(2) else "at"
+                rows.setdefault((m.group(1), length), {}).setdefault(m.group(2), []).append((label, it["answer"], it.get("caption", "")))
+    kept = []
+    for (row, length), periods in rows.items():
+        # A period two filings print with different figures (a restated or re-labelled line) is left out.
+        points = [{"period": p, "figure": cells[0][1], "filings": sorted({f for f, _, _ in cells})}
+                  for p, cells in periods.items() if len({fig for _, fig, _ in cells}) == 1]
+        points.sort(key=lambda x: _when(x["period"]))
+        if len(points) >= least and len({f for x in points for f in x["filings"]}) >= 2:
+            caption = next((c for cells in periods.values() for _, _, c in cells if c), "")
+            kept.append({"row": row, "table": caption, "kind": "balance at a date" if length == "at" else length.lower() + " ended", "points": points})
+    kept.sort(key=lambda e: (-len(e["points"]), e["row"]))
+    kept = [{"id": f"y{i:03d}", **e} for i, e in enumerate(kept[:n], 1)]
+    out = config.ROOT / "benchmark_targeted"
+    (out / "trend_towrite.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "trend_brief.md").write_text(TREND_BRIEF.format(doc=DOC), encoding="utf-8")
+    for e in kept:
+        print(e["id"], e["row"], "|", e["kind"], "|", [(x["period"].split("Ended ")[-1], x["figure"], x["filings"]) for x in e["points"]])
+
+
+def trend_answers(retriever="picked", tag=""):
+    """Answer the trend questions over all three filings. For each point of the trend: was its
+    row read in a filing that prints it, and is its figure in the answer."""
+    from rag_eval import answer as ans, sections
+    from rag_eval.probes import stated
+    out = config.ROOT / "benchmark_targeted"
+    given = {e["id"]: e for e in json.loads((out / "trend_towrite.json").read_text(encoding="utf-8"))}
+    written = json.loads((out / "written" / "trend.json").read_text(encoding="utf-8"))["items"]
+    multi = Multi(FILINGS)
+    ret = sections.picked_over(multi, FILINGS, split=retriever == "split")
+    config.DOC_DESCRIPTION = DOC
+    rows = []
+    for w in written:
+        e = given[w["id"]]
+        if any(stated(w["question"], x["figure"].strip("()")) for x in e["points"]):
+            print("  dropped", w["id"], "(a figure is in the question)")
+            continue
+        res = ans.answer(w["question"], ret, multi.chunks, config.DEFAULT_K, system="general")
+        read = res.get("retrieved", [])
+        got_read, got_stated = [], []
+        for x in e["points"]:
+            fig = x["figure"].strip("()")
+            text = "\n".join(located._body(multi.chunks[c].text) for c in read if c.split(":")[0] in x["filings"])
+            got_read.append(located.anchors_found({"anchors": [e["row"], fig]}, text))
+            got_stated.append(stated(res.get("answer", ""), fig))
+        rows.append({"id": w["id"], "row": e["row"], "question": w["question"], "answer": res.get("answer", ""),
+                     "read": got_read, "stated": got_stated, "declined": not res.get("found"), "passages": len(read),
+                     "filings_read": sorted({c.split(":")[0] for c in read})})
+    with open(config.ROOT / "results_targeted" / f"several_filings_trend{tag}.jsonl", "w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    pts = sum(len(r["read"]) for r in rows)
+    print(f"trend questions {len(rows)}, {pts} points: rows read {sum(sum(r['read']) for r in rows)}, figures stated "
+          f"{sum(sum(r['stated']) for r in rows)}; every point stated in {sum(all(r['stated']) for r in rows)} answers; "
+          f"median passages {sorted(r['passages'] for r in rows)[len(rows) // 2] if rows else 0}")
+    for r in rows:
+        print(" ", r["id"], r["row"][:34].ljust(34), "read", "".join("x" if v else "." for v in r["read"]),
+              "stated", "".join("x" if v else "." for v in r["stated"]), "passages", r["passages"], r["filings_read"])
+    return rows
+
+
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:2] == ["cross"]:
+    if sys.argv[1:2] == ["trend"]:
+        trend_build()
+    elif sys.argv[1:2] == ["trend-answers"]:
+        trend_answers(*sys.argv[2:4])
+    elif sys.argv[1:2] == ["cross"]:
         cross_build()
     elif sys.argv[1:2] == ["cross-answers"]:
         cross_answers()

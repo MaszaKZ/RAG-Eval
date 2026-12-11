@@ -19,8 +19,9 @@ This records, in order of time, what was done at each step and what numbers came
 | 31 | Three filings searched as one |
 | 32 | A message that asks for two things: splitting it first |
 | 33 | A cheaper picking step: pool size and another model |
+| 34 | A trend across the three filings |
 
-Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 33.
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 34.
 
 # Results of the first real run (2026-11-30)
 
@@ -2608,3 +2609,21 @@ One single-place question gained and one lost (q304, q307); one several-place qu
 Cost: $0.53, against $0.30 estimated: grading a long answer costs about $0.004 a call, more than the short answers the estimate was taken from.
 
 **Spend for sections 31 to 33: $1.35. For sections 28 to 33: $3.32.**
+
+## 34. A trend across the three filings (2026-12-11)
+
+The two-filing questions of section 31 name both periods. A reader asking about a trend names where it starts and ends and expects every point in between. The program found eight table rows that the three filings report at three or four dates, or for four quarters, with no one filing printing them all (31 points: for example marketable securities at January 2023, January 2024, July 2024 and October 2024). An agent worded each as a question that names only the start and the end ("How did NVIDIA's finished goods inventory change between January 29, 2023 and October 27, 2024?"). Scored by program for each point: was its row read in a filing that prints it, and is its figure in the answer. (`scripts/several_filings.py trend`, `trend-answers`)
+
+| | Rows read (31 points) | Figures in the answer | Answers with every point (8) |
+|---|---|---|---|
+| Picking over the three filings | 27 | 28 | 5 |
+| Splitting the question first, then picking for each part | 29 | 27 | 4 |
+
+- **The point that goes missing is the one in the middle.** In three of the balance-sheet series the answer gives January 2023, January 2024 and October 2024 and leaves out July 2024, which only the middle filing prints. The passages picked were from the first and the last filing: the question names those two dates and nothing points to the filing in between.
+- **The answers are correct as far as they go.** No figure is wrong. One says "The context gives no figures for dates between these three points"; the other two present three points as the whole trend, and a reader would not know one was missing.
+- **Splitting the question does not help.** It splits into "at the start" and "at the end", which are the two points already found. Reading more rows (29) did not lead to more figures stated (27).
+- The four series reported by quarter were all answered in full: each quarter's table carries the year-earlier quarter beside it, so two filings give all four points.
+
+What would find the middle point is knowing which filings exist between two dates and looking in each; nothing in the system knows that. Not built.
+
+Eight questions from one writer, all about one company's tables. Cost: $0.06. No grading model was used.

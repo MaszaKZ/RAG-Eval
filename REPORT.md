@@ -408,6 +408,12 @@ answered with the right figure; all 20 table cells that the assignment's filing 
 answered correctly from the filing that prints them; and all 6 questions that need a figure from each of two
 filings gave both. The two misses were short questions that named no filing and had become ambiguous.
 
+A trend is harder. Eight questions asked how an item moved between two dates, where the filings report three or
+four points in that stretch (RESULTS section 34). Of the 31 points, 28 were in the answers, and 5 of the 8
+answers gave every point. The point left out was each time the one in the middle, printed only by the filing
+between the two dates the question named; two of those three answers did not say a point might be missing.
+Splitting the question first did not help.
+
 ## Ten questions
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that
@@ -650,7 +656,7 @@ RAG_QUESTIONS=1 python -c "from rag_eval import ingest; ingest.index_questions()
 python scripts/question_index.py                      # retrieval with and without them, embeddings only
 RAG_NO_CACHE=1 python scripts/cost_speed.py picked improved   # cost and speed, every call really made; see the script for the other two systems
 python scripts/several_filings.py                     # three filings as one: retrieval by similarity, embeddings only
-python scripts/several_filings.py answers             # the same with picking and answers (cross, cross-answers: questions needing two filings)
+python scripts/several_filings.py answers             # the same with picking and answers (cross, cross-answers: questions needing two filings; trend, trend-answers: a trend across them)
 python -m rag_eval.targeted run split _split_multi general multi   # split a message into its requests, on the two-request questions
 RAG_PICK_MODEL=anthropic/claude-haiku-5.5 python -m rag_eval.located retrieve test2 picked 5 _picked_haiku   # a cheaper picking model (its answers: capability_rows_test2_picked_haiku.jsonl)
 python -m pytest tests                                # offline tests

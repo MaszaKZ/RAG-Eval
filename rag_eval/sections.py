@@ -357,13 +357,14 @@ class Picked(Expanded):
         return self.around(picks[: self.max_picks])
 
 
-def picked_over(multi, dirs, depth=20):
+def picked_over(multi, dirs, depth=None, split=False):
     """The picking step over several documents searched as one (retrieve.Multi): the `depth`
     most similar passages of all the documents together go to the small model, and sections
     are read around its picks inside the document each pick is in."""
     from pathlib import Path
-    r = object.__new__(Picked)
-    r.base, r.depth, r.max_picks, r.max_chunks = multi, depth, None, MAX_SECTION_CHUNKS
+    r = object.__new__(SplitPicked if split else Picked)  # split: one search and pick for each thing asked for
+    r.base, r.depth, r.max_picks, r.max_chunks = multi, depth or config.PICK_DEPTH, None, MAX_SECTION_CHUNKS
+    r.parts, r._lock = {}, threading.Lock()
     r.text = {cid: c.text for cid, c in multi.chunks.items()}
     r.order = {cid: n for n, cid in enumerate(multi.chunks)}
     r.entries, ratios, keep = [], [], config.DATA
