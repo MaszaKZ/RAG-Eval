@@ -421,6 +421,14 @@ happened to be listed, was what made it use it. Neither change helped alone. Eig
 after seeing them fail. On the other 50 several-filings questions the two settings gave the same results within
 noise (two questions gained, one lost) at a little over twice the cost for each question.
 
+Looking in every filing does not scale, so a step was put in front: a small model reads the question beside a
+one-line description of each filing and names those that could hold part of the answer, and only those are
+searched. Asked about a trend, it named the first and last filing and missed the one between, the same failure
+again one step earlier. That was closed by rule: the filings are in order of time, and any filing between two
+chosen ones is looked in too. With it, all 50 of the other several-filings questions were answered correctly,
+the trend result was unchanged (30 of 31 points), and a question about one period looked in one filing instead
+of three (RESULTS section 34.3). With three filings this saves little; it is the form that would carry to many.
+
 ## Ten questions
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that

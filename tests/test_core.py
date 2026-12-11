@@ -576,3 +576,44 @@ def test_picking_in_each_document_reads_what_is_picked_in_every_one(monkeypatch)
     got = [c for c, _ in make(sections.PickedEach).search("from start to end?", 5)]
     assert got == ["a:c1", "b:c2", "c:c1"] and len(seen) == 3  # one call a document, each shown only its own passages
     assert "b:c" not in seen[0] and "a:c" not in seen[1]
+
+
+def test_documents_are_chosen_from_a_catalog_before_picking(monkeypatch):
+    import threading
+    from rag_eval import llm, sections
+
+    class Part:
+        def search(self, query, k):
+            return [("c1", 0.9)]
+
+    class Base:
+        parts = {"a": Part(), "b": Part(), "c": Part()}
+
+        def search(self, query, k):
+            return [("a:c1", 0.9)]
+
+    def make():
+        r = object.__new__(sections.PickedChosen)
+        r.base, r.depth, r.max_picks, r.max_chunks, r.ratio = Base(), 2, None, 40, 0.9
+        ids = ["a:c1", "b:c1", "c:c1"]
+        r.text, r.order, r.entries, r.home = {c: "text of " + c for c in ids}, {c: n for n, c in enumerate(ids)}, [], {}
+        r.catalog, r.chosen, r._lock = {"a": "report for 2023", "b": "report for 2024", "c": "report for 2025"}, {}, threading.Lock()
+        return r
+
+    calls = []
+
+    def reply(documents):
+        def fake(system, user, model=None, temperature=0.0):
+            calls.append(user)
+            return {"documents": documents} if system == sections.CHOOSE_SYSTEM else {"passages": [1]}
+        return fake
+
+    monkeypatch.setattr(llm, "chat_json", reply(["b", "zz"]))  # "zz" is not a document
+    assert [c for c, _ in make().search("what was it in 2024?", 5)] == ["b:c1"]
+    assert len(calls) == 2 and "b: report for 2024" in calls[0]  # one choosing call, one picking call
+    calls.clear()
+    monkeypatch.setattr(llm, "chat_json", reply(["c", "a"]))  # the two ends of a stretch: the one between comes too
+    assert [c for c, _ in make().search("how did it move from 2023 to 2025?", 5)] == ["a:c1", "b:c1", "c:c1"]
+    calls.clear()
+    monkeypatch.setattr(llm, "chat_json", reply([]))  # nothing usable chosen: look in all of them
+    assert [c for c, _ in make().search("what was it?", 5)] == ["a:c1", "b:c1", "c:c1"] and len(calls) == 4

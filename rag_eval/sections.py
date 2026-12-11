@@ -384,13 +384,60 @@ class PickedEach(Picked):
                 for label, dense in self.base.parts.items()]
 
 
-def picked_over(multi, dirs, depth=None, split=False, each=False):
+CHOOSE_SYSTEM = (
+    "You are given a question and a list of documents, each with a label and a line saying what "
+    "it is. The question will be answered from passages of these documents. Name every document "
+    "that could state any part of what the question asks for, and leave out those that could "
+    "not. If the question does not let you tell, name them all. "
+    'Reply as JSON: {"documents": ["label", ...]}'
+)
+
+
+class PickedChosen(PickedEach):
+    """Choose the documents first, then pick inside each one chosen.
+
+    PickedEach looks in every document, one picking call each, whatever is asked. Here a small
+    model first reads the question beside a catalog (one line a document: what it is and what
+    period it covers) and names the documents that could hold part of the answer. Only those
+    are searched and picked from. A question about one period costs one picking call however
+    many documents there are; a question about a stretch of time gets every document the
+    documents chosen for its two ends and, by rule, every document that lies between them in
+    the order the documents were given, since the question does not name those and the model
+    does not choose them. If nothing usable comes back, every document is looked in."""
+    name = "picked_chosen"
+
+    def choose(self, query):
+        from . import llm
+        listing = "\n".join(f"{label}: {what}" for label, what in self.catalog.items())
+        try:
+            out = llm.chat_json(CHOOSE_SYSTEM, f"Question: {query}\n\nDocuments:\n{listing}", model=config.PICK_MODEL)
+        except Exception:  # noqa: BLE001  looking everywhere is always a correct answer
+            out = {}
+        labels = list(self.base.parts)
+        at = sorted(labels.index(d) for d in set(out.get("documents") or []) if d in self.base.parts)
+        # The documents are in order (of time, for reports of successive periods). A question
+        # that reaches from one to another also concerns those in between, which it need not
+        # name and the model does not choose; they are looked in too.
+        chosen = labels[at[0]:at[-1] + 1] if at else labels
+        with self._lock:
+            self.chosen[query] = chosen
+        return chosen
+
+    def candidates(self, query):
+        chosen = self.choose(query)
+        return [[(f"{label}:{c}", s) for c, s in dense.search(query, self.depth)]
+                for label, dense in self.base.parts.items() if label in chosen]
+
+
+def picked_over(multi, dirs, depth=None, split=False, each=False, chosen=False):
     """The picking step over several documents searched as one (retrieve.Multi): the `depth`
     most similar passages of all the documents together go to the small model, and sections
     are read around its picks inside the document each pick is in."""
     from pathlib import Path
     # split: one search and pick for each thing asked for. each: pick inside each document separately.
-    r = object.__new__(PickedEach if each else SplitPicked if split else Picked)
+    # chosen: first choose, from a catalog, the documents to look in.
+    r = object.__new__(PickedChosen if chosen else PickedEach if each else SplitPicked if split else Picked)
+    r.catalog, r.chosen = {}, {}
     r.base, r.depth, r.max_picks, r.max_chunks = multi, depth or config.PICK_DEPTH, None, MAX_SECTION_CHUNKS
     r.parts, r._lock = {}, threading.Lock()
     r.text = {cid: c.text for cid, c in multi.chunks.items()}
@@ -399,6 +446,7 @@ def picked_over(multi, dirs, depth=None, split=False, each=False):
     try:
         for label, d in dirs.items():
             config.DATA = Path(d)
+            r.catalog[label] = (Path(d) / config.DESCRIPTION_PATH.name).read_text(encoding="utf-8").strip()
             r.entries += [[f"{label}:{c}" for c in sec["chunks"]] for sec in load_sections()]
             ratios.append(json.loads(cutoff_path().read_text(encoding="utf-8"))["ratio"])
     finally:

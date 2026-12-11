@@ -2663,3 +2663,24 @@ Two gained, one lost, out of 50: no difference that these numbers can show. The 
 So for several filings: picking in each filing with the filings in order of time is the better setting for trends and no worse elsewhere on these questions, at twice the cost. The script takes either (`answers each`, `trend-answers each`).
 
 Cost: $0.35 (estimate $0.44).
+
+**34.3 Choosing the documents first.** Picking in every filing costs a picking call for each, whatever is asked, and would not do for many documents. `sections.PickedChosen` puts a step in front: a small model reads the question beside a catalog, one line a filing saying what it is and what period it covers (each filing's own description, written at build), and names the filings that could hold part of the answer. Only those are searched and picked from.
+
+The first version failed the trend questions the same way one pool had: for four of the eight the model named the first and the last filing, the two whose dates are in the question, and not the one between. The fix was made by rule and not in the prompt: the filings are given in order of time, and every filing lying between two chosen ones is looked in as well. The choosing prompt says nothing about periods or trends.
+
+| | One pool | Pick in every filing | Choose first, then pick |
+|---|---|---|---|
+| Trend: figures in the answer (31) | 28 | 30 | 30 |
+| Trend: answers with every point (8) | 5 | 7 | 7 |
+| Short questions, figure right (24) | 22 | 24 | 24 |
+| Table cells of another filing, figure right (20) | 20 | 19 | 20 |
+| Two-filing questions, both figures (6) | 6 | 6 | 6 |
+| Filings looked in per question: short questions and cells | all in one pool | 3 | 1.6 (one filing for 31 of 44, all three for 13) |
+| Filings looked in: two-filing questions | | 3 | 2 |
+| Filings looked in: trend questions | | 3 | 2.6 |
+
+All filings in order of time, claude-haiku-5.5 picking and answering. With the choosing step every one of the 50 other questions is right, and the trend result is the same as looking everywhere. A question about one period costs one choosing call (a few lines of catalog) and one picking call however many filings there are. The 13 short questions for which all three were looked in name no period, so the model could not tell and named them all, which is what the prompt asks.
+
+What this still does not show: three filings, where looking everywhere was affordable anyway; the saving matters with many more, and that was not run. The catalog here is one line a filing because each was built with a description; a pile of documents with no descriptions would need them written first. The in-between rule assumes the documents are a series in time; for documents that are not, it adds nothing and a stretch between two chosen documents means nothing. One answer in the trend set is still a point short.
+
+Cost: $0.02; most calls were already in the cache from 34.1 and 34.2.

@@ -81,7 +81,7 @@ def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
     from rag_eval.probes import stated
     rng = random.Random(seed)
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each")
+    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each", chosen=mode == "chosen")
     config.DOC_DESCRIPTION = DOC
     todo = []
     for label in ("10q_fy25q2", "10k_fy24", "10q_fy25q3"):  # the order the first sample was drawn in
@@ -178,7 +178,7 @@ def cross_answers(mode="picked", tag=""):
     given = {e["id"]: e for e in json.loads((out / "cross_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "cross.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each")
+    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each", chosen=mode == "chosen")
     config.DOC_DESCRIPTION = DOC
     rows = []
     for w in written:
@@ -272,7 +272,7 @@ def trend_answers(retriever="picked", tag=""):
     given = {e["id"]: e for e in json.loads((out / "trend_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "trend.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS, split=retriever == "split", each=retriever == "each")
+    ret = sections.picked_over(multi, FILINGS, split=retriever == "split", each=retriever == "each", chosen=retriever == "chosen")
     config.DOC_DESCRIPTION = DOC
     rows = []
     for w in written:
