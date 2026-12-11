@@ -16,7 +16,9 @@ import json
 from rag_eval import config, located
 from rag_eval.retrieve import Multi
 
-FILINGS = {"10q_fy25q2": config.ROOT / "data", "10k_fy24": config.ROOT / "data_other" / "10k",
+# In order of time: passages are shown to the answer model document by document in this order,
+# and a trend was read more completely that way (RESULTS section 34).
+FILINGS = {"10k_fy24": config.ROOT / "data_other" / "10k", "10q_fy25q2": config.ROOT / "data",
            "10q_fy25q3": config.ROOT / "data_other" / "10q_fy25q3"}
 PROBES = {"10q_fy25q2": config.ROOT / "benchmark_located", "10k_fy24": config.ROOT / "data_other" / "10k" / "probes",
           "10q_fy25q3": config.ROOT / "data_other" / "10q_fy25q3" / "probes"}
@@ -69,7 +71,7 @@ DOC = ("three filings of NVIDIA: the Form 10-K for fiscal year 2024 and the Form
        "fiscal quarters ended July 28, 2024 and October 27, 2024")
 
 
-def answers(n_each=8, n_other=20, seed=6, only=None):
+def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
     """Answers with the picking step over all three filings. Two kinds of question:
     short questions of each filing, and the table cells of the other two filings that the
     assignment's filing cannot answer on its own (benchmark_located/absent_items.jsonl), which
@@ -79,10 +81,10 @@ def answers(n_each=8, n_other=20, seed=6, only=None):
     from rag_eval.probes import stated
     rng = random.Random(seed)
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS)
+    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each")
     config.DOC_DESCRIPTION = DOC
     todo = []
-    for label in FILINGS:
+    for label in ("10q_fy25q2", "10k_fy24", "10q_fy25q3"):  # the order the first sample was drawn in
         items = [json.loads(line) for line in open(PROBES[label] / "short_items.jsonl", encoding="utf-8")]
         todo += [("short question", label, it) for it in rng.sample(items, n_each)]
     other = [json.loads(line) for line in open(config.ROOT / "benchmark_located" / "absent_items.jsonl", encoding="utf-8")]
@@ -98,7 +100,7 @@ def answers(n_each=8, n_other=20, seed=6, only=None):
                      "passages": len(read), "from_right_filing": sum(c.startswith(label + ":") for c in read),
                      "retrieved": located.anchors_found(it, text) if it.get("anchors") else None})
     if only is None:
-        with open(config.ROOT / "results_targeted" / "several_filings_answers.jsonl", "w", encoding="utf-8") as f:
+        with open(config.ROOT / "results_targeted" / f"several_filings_answers{tag}.jsonl", "w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print("| Questions | Filing | n | Passage read | Figure right | Declined | Passages read from the right filing |\n|---|---|---|---|---|---|---|")
@@ -167,7 +169,7 @@ def cross_build(n=8, seed=11):
         print(" ", k["id"], k["row"], "|", k["first"]["period"], "|", k["second"]["period"])
 
 
-def cross_answers():
+def cross_answers(mode="picked", tag=""):
     """Answer the two-filing questions with the picking step over all three filings.
     Read: each figure's row is in passages read from its own filing. Right: both figures stated."""
     from rag_eval import answer as ans, sections
@@ -176,7 +178,7 @@ def cross_answers():
     given = {e["id"]: e for e in json.loads((out / "cross_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "cross.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS)
+    ret = sections.picked_over(multi, FILINGS, split=mode == "split", each=mode == "each")
     config.DOC_DESCRIPTION = DOC
     rows = []
     for w in written:
@@ -193,7 +195,7 @@ def cross_answers():
         rows.append({"id": w["id"], "question": w["question"], "answer": res.get("answer", ""), "read": halves,
                      "stated": [stated(res.get("answer", ""), e[k]["figure"].strip("()")) for k in ("first", "second")],
                      "declined": not res.get("found"), "passages": len(read)})
-    with open(config.ROOT / "results_targeted" / "several_filings_cross.jsonl", "w", encoding="utf-8") as f:
+    with open(config.ROOT / "results_targeted" / f"several_filings_cross{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"two-filing questions {len(rows)}: both rows read {sum(all(r['read']) for r in rows)}, one {sum(any(r['read']) and not all(r['read']) for r in rows)}; "
@@ -270,7 +272,7 @@ def trend_answers(retriever="picked", tag=""):
     given = {e["id"]: e for e in json.loads((out / "trend_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "trend.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
-    ret = sections.picked_over(multi, FILINGS, split=retriever == "split")
+    ret = sections.picked_over(multi, FILINGS, split=retriever == "split", each=retriever == "each")
     config.DOC_DESCRIPTION = DOC
     rows = []
     for w in written:
@@ -311,8 +313,8 @@ if __name__ == "__main__":
     elif sys.argv[1:2] == ["cross"]:
         cross_build()
     elif sys.argv[1:2] == ["cross-answers"]:
-        cross_answers()
+        cross_answers(*sys.argv[2:4])
     elif sys.argv[1:2] == ["answers"]:
-        answers(only=int(sys.argv[2]) if len(sys.argv) > 2 else None)
+        answers(mode=sys.argv[2] if len(sys.argv) > 2 else "picked", tag=sys.argv[3] if len(sys.argv) > 3 else "")
     else:
         main()

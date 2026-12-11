@@ -2627,3 +2627,39 @@ The two-filing questions of section 31 name both periods. A reader asking about 
 What would find the middle point is knowing which filings exist between two dates and looking in each; nothing in the system knows that. Not built.
 
 Eight questions from one writer, all about one company's tables. Cost: $0.06. No grading model was used.
+
+**34.1 Two fixes, and what each did (same day).** The failure had two causes, found one after the other.
+
+*Not looked at.* With one pool for all three filings, the middle filing's passages were not among the candidates. `sections.PickedEach` shows the picking model each filing's own 20 most similar passages separately and reads what it picks in each. One picking call a filing.
+
+*Looked at and not used.* With every row now read, the same three answers still left out the July 2024 figure, although the passage that prints it was in front of the answer model. The filings had been shown in the order they happened to be listed: the middle one first, then the earliest, then the latest. Shown in order of time, the answers used it. Passages from different filings also shared ids ("c0035" twice); they now carry the filing's label. That alone changed nothing.
+
+| Trend questions (8 questions, 31 points) | Rows read | Figures in the answer | Answers with every point |
+|---|---|---|---|
+| One pool, filings in listed order (section 34) | 27 | 28 | 5 |
+| Pick in each filing, listed order | 31 | 28 | 5 |
+| One pool, filings in order of time | 27 | 28 | 5 |
+| Pick in each filing, filings in order of time | 31 | 30 | 7 |
+
+Neither change is enough alone. The one answer still short (finished goods inventory) gives three of four points.
+
+This is the course's third group of bottlenecks seen directly: the passage was found and the model did not use it, and where it sat in the context decided that. One run of eight questions, and the order was changed after seeing them fail, so it shows the two causes, not how often they occur. The other several-filings questions are in 34.2.
+
+Cost of this section's reruns: $0.15.
+
+**34.2 The other several-filings questions, both ways.** The 24 short questions, 20 table cells and 6 two-filing questions of section 31, with the filings in order of time and the current picking model, once with one pool and once picking in each filing.
+
+| | One pool | Pick in each filing |
+|---|---|---|
+| Short questions, figure right (24) | 22 | 24 |
+| Table cells of another filing, figure right (20) | 20 | 19 |
+| Two-filing questions, both figures (6) | 6 | 6 |
+| Two-filing questions, both rows read (6) | 5 | 6 |
+| Passages read, median | 7 | 11 |
+| Charge per question | $0.0021 | $0.0049 |
+
+Two gained, one lost, out of 50: no difference that these numbers can show. The two gained are the short questions that one pool missed in section 31 (the 10-K's debt due and its research spending), each now answered from the 10-K with the filing named. The one lost is a table cell where the picking call for the right filing picked nothing, and the answer said the table was not in the context. Picking in each filing costs a little over twice as much and reads half as much again.
+
+So for several filings: picking in each filing with the filings in order of time is the better setting for trends and no worse elsewhere on these questions, at twice the cost. The script takes either (`answers each`, `trend-answers each`).
+
+Cost: $0.35 (estimate $0.44).

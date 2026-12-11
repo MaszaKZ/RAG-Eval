@@ -414,6 +414,13 @@ answers gave every point. The point left out was each time the one in the middle
 between the two dates the question named; two of those three answers did not say a point might be missing.
 Splitting the question first did not help.
 
+Two changes together brought this to 30 of 31 points and 7 of 8 complete answers. Picking inside each filing
+separately, so that the filing in between is looked at, got every row read but changed no answer: the answer
+model had the passage and did not use it. Showing the filings in order of time, and not in the order they
+happened to be listed, was what made it use it. Neither change helped alone. Eight questions, one run, changed
+after seeing them fail. On the other 50 several-filings questions the two settings gave the same results within
+noise (two questions gained, one lost) at a little over twice the cost for each question.
+
 ## Ten questions
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that

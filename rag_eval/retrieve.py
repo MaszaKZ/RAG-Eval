@@ -4,6 +4,7 @@ Every retriever returns [(chunk_id, score)] sorted best first. Only dense
 scores are cosine similarities, so the similarity threshold applies to dense.
 """
 import functools
+import dataclasses
 import os
 import re
 import unicodedata
@@ -358,7 +359,8 @@ class Multi:
     with the document's label: "10k:c0041".
 
     dirs: {label: data directory}. Every index must have been built with the settings now in
-    force (parser, context lines, units)."""
+    force (parser, context lines, units). Passages are read document by document in the order
+    the documents are given here; give them in the order a reader would take them, such as by date."""
     name = "multi"
 
     def __init__(self, dirs):
@@ -369,7 +371,10 @@ class Multi:
             for label, d in dirs.items():
                 config.DATA, config.CHROMA_DIR = Path(d), Path(d) / "chroma"
                 self.parts[label] = Dense()
-                self.chunks.update({f"{label}:{c.id}": c for c in load_chunks()})
+                # Each passage carries its prefixed id: the answer step shows ids to the model, and
+                # "c0035" of one document must not look like "c0035" of another.
+                self.chunks.update({f"{label}:{c.id}": dataclasses.replace(c, id=f"{label}:{c.id}")
+                                    for c in load_chunks()})
         finally:
             config.DATA, config.CHROMA_DIR = keep
 

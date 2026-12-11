@@ -540,3 +540,39 @@ def test_prompt_fingerprint_covers_picking_units_and_indexed_questions(monkeypat
     asked = cap.prompt_fingerprint("general", "picked", 5)
     monkeypatch.setattr(sections, "PICK_SYSTEM", sections.PICK_SYSTEM + " One more rule.")
     assert len({plain, units, asked, cap.prompt_fingerprint("general", "picked", 5)}) == 4
+
+
+def test_picking_in_each_document_reads_what_is_picked_in_every_one(monkeypatch):
+    from rag_eval import llm, sections
+
+    class Part:
+        def __init__(self, ids):
+            self.ids = ids
+
+        def search(self, query, k):
+            return [(c, 0.9 - n / 10) for n, c in enumerate(self.ids[:k])]
+
+    class Base:
+        parts = {"a": Part(["c1", "c2"]), "b": Part(["c1", "c2"]), "c": Part(["c1"])}
+
+        def search(self, query, k):
+            return [("a:c1", 0.9), ("c:c1", 0.9)][:k]  # one pool: the middle document is not in it
+
+    def make(cls):
+        r = object.__new__(cls)
+        r.base, r.depth, r.max_picks, r.max_chunks, r.ratio = Base(), 2, None, 40, 0.9
+        ids = ["a:c1", "a:c2", "b:c1", "b:c2", "c:c1"]
+        r.text, r.order, r.entries, r.home = {c: "text of " + c for c in ids}, {c: n for n, c in enumerate(ids)}, [], {}
+        return r
+
+    seen = []
+
+    def fake(system, user, model=None, temperature=0.0):
+        seen.append(user)
+        return {"passages": [2] if "[2] text of b:c2" in user else [1]}
+    monkeypatch.setattr(llm, "chat_json", fake)
+    assert [c for c, _ in make(sections.Picked).search("from start to end?", 5)] == ["a:c1"]
+    seen.clear()
+    got = [c for c, _ in make(sections.PickedEach).search("from start to end?", 5)]
+    assert got == ["a:c1", "b:c2", "c:c1"] and len(seen) == 3  # one call a document, each shown only its own passages
+    assert "b:c" not in seen[0] and "a:c" not in seen[1]

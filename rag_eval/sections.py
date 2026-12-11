@@ -338,31 +338,59 @@ class Picked(Expanded):
         self.depth, self.max_picks = depth or config.PICK_DEPTH, max_picks
         self.text = {c.id: c.text for c in load_chunks()}
 
-    def search(self, query, k):
+    def pick(self, query, cands):
+        """Those of the candidates that the model says hold what the question needs."""
         from . import llm
-        cands = self.base.search(query, self.depth)
         listing = "\n\n".join(f"[{n}] {self.text[c]}" for n, (c, _) in enumerate(cands, 1))
-        try:
-            out = llm.chat_json(PICK_SYSTEM, f"Question: {query}\n\n{listing}", model=config.PICK_MODEL)
-        except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
-            import warnings
-            warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
-            return super().search(query, k)
+        out = llm.chat_json(PICK_SYSTEM, f"Question: {query}\n\n{listing}", model=config.PICK_MODEL)
         picks = []
         for n in out.get("passages") or []:
             if str(n).strip().isdigit() and 1 <= int(n) <= len(cands) and cands[int(n) - 1] not in picks:
                 picks.append(cands[int(n) - 1])
+        return picks
+
+    def candidates(self, query):
+        """The pools to pick from: one, of the `depth` passages most similar to the question."""
+        return [self.base.search(query, self.depth)]
+
+    def search(self, query, k):
+        try:
+            picks = [p for cands in self.candidates(query) for p in self.pick(query, cands)]
+        except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
+            import warnings
+            warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
+            return super().search(query, k)
         if not picks:
             return super().search(query, k)
         return self.around(picks[: self.max_picks])
 
 
-def picked_over(multi, dirs, depth=None, split=False):
+class PickedEach(Picked):
+    """Picking over several documents (retrieve.Multi), one document at a time.
+
+    With one pool for all the documents, the 20 most similar passages come from whichever
+    documents sound most like the question. A question about a stretch of time names where it
+    starts and ends, the pool fills from the first and the last document, and a document in
+    between, which holds the point in the middle, is never looked at. Here each document's own
+    most similar passages are shown to the model separately, and what it picks in each is read
+    together. A document that holds nothing for the question has nothing picked from it.
+
+    One picking call a document, so the cost grows with the number of documents; for many
+    documents the ones worth looking in would have to be chosen first."""
+    name = "picked_each"
+
+    def candidates(self, query):
+        return [[(f"{label}:{c}", s) for c, s in dense.search(query, self.depth)]
+                for label, dense in self.base.parts.items()]
+
+
+def picked_over(multi, dirs, depth=None, split=False, each=False):
     """The picking step over several documents searched as one (retrieve.Multi): the `depth`
     most similar passages of all the documents together go to the small model, and sections
     are read around its picks inside the document each pick is in."""
     from pathlib import Path
-    r = object.__new__(SplitPicked if split else Picked)  # split: one search and pick for each thing asked for
+    # split: one search and pick for each thing asked for. each: pick inside each document separately.
+    r = object.__new__(PickedEach if each else SplitPicked if split else Picked)
     r.base, r.depth, r.max_picks, r.max_chunks = multi, depth or config.PICK_DEPTH, None, MAX_SECTION_CHUNKS
     r.parts, r._lock = {}, threading.Lock()
     r.text = {cid: c.text for cid, c in multi.chunks.items()}
