@@ -21,7 +21,7 @@ answer step is tested. Items whose figure is not in those passages as written
 change does nothing, and they say nothing either way.
 
 Run from the project root:
-  RAG_PARSER=tables python scripts/counterfactual.py
+  RAG_PARSER=tables python scripts/earlier/counterfactual.py
 """
 import json
 import os
@@ -85,9 +85,9 @@ def verdict(answer, old, new):
 def main():
     items = {it["id"]: it for it in cap.load()}
     fidx = {f["id"]: f for f in facts.load_index()}
-    source = {r["id"]: r for r in map(json.loads, open(config.ROOT / "benchmark_v3" / "benchmark.jsonl",
+    source = {r["id"]: r for r in map(json.loads, open(config.ROOT / "benchmarks/earlier/v3" / "benchmark.jsonl",
                                                        encoding="utf-8"))}
-    known = set(json.load(open(config.ROOT / "results_v3" / "closed_book_haiku_known.json")))
+    known = set(json.load(open(config.ROOT / "results/earlier/v3" / "closed_book_haiku_known.json")))
     by_id = {c.id: c for c in load_chunks()}
     picked = [it for it in items.values() if it.get("verified")
               and ((it.get("capability_base") or it["capability"]) in ("read_precisely", "compute")
@@ -97,7 +97,7 @@ def main():
     out = []
     for label, tag, ret, model, system, which in SETUPS:
         rows = {r["id"]: r for r in map(json.loads, open(
-            config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl", encoding="utf-8")) if r["retriever"] == ret}
+            config.ROOT / "results/earlier/v3" / f"capability_rows{tag}.jsonl", encoding="utf-8")) if r["retriever"] == ret}
         todo = [it for it in picked if it["id"] in rows
                 and (which == "all" or it.get("wording", "original") == "original")]
 
@@ -124,7 +124,7 @@ def main():
 
         out += bench._parallel(one, todo)
 
-    with open(config.ROOT / "results_v3" / "counterfactual_rows.jsonl", "w", encoding="utf-8") as f:
+    with open(config.ROOT / "results/earlier/v3" / "counterfactual_rows.jsonl", "w", encoding="utf-8") as f:
         for r in out:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     cols = ["context", "memory", "both", "neither"]

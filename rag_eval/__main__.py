@@ -32,7 +32,7 @@ def main():
     sp.add_argument("--n-neg", type=int, default=15, help="unanswerable questions")
     sp.add_argument("--seed", type=int, default=0)
 
-    sub.add_parser("import-review", help="copy human marks from benchmark/review.csv")
+    sub.add_parser("import-review", help="copy human marks from benchmarks/earlier/v1/review.csv")
 
     sp = sub.add_parser("eval-retrieval")
     chunk_opts(sp)

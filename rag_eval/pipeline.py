@@ -1,6 +1,6 @@
 """One command from corpus to report: python -m rag_eval pipeline --config <file>
 
-Stages, each writing under runs/<name>/ and skipped when its output exists:
+Stages, each writing under results/earlier/runs/<name>/ and skipped when its output exists:
 
 corpus   parse, chunk and embed the corpus for every embedding model used
 facts    fact index and metric-name merging
@@ -142,7 +142,7 @@ def _run_system(sysc, base, items_path, out, log, ids, suffix=""):
 
 def run(config_path, force=(), stages=None):
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
-    out = config.ROOT / "runs" / cfg["name"]
+    out = config.ROOT / "results" / "earlier" / "runs" / cfg["name"]
     out.mkdir(parents=True, exist_ok=True)
     log = out / "pipeline.log"
     base = cfg.get("env", {})

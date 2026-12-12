@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, ".")
 os.environ.setdefault("RAG_PARSER", "layout")
-os.environ["RAG_RUN_DIR"] = "results_located"
+os.environ["RAG_RUN_DIR"] = "results/located"
 from rag_eval import located, retrieve, sections as sec  # noqa: E402
 from rag_eval.ingest import load_chunks  # noqa: E402
 
@@ -23,7 +23,7 @@ for n, e in enumerate(entries):
         entry_of.setdefault(c, n)
 dense = retrieve.Dense()
 ratio = sec.calibrate_cutoff(dense)["ratio"]
-rows = {r["id"]: r for r in map(json.loads, open("results_located/capability_rows_dev_candidate.jsonl",
+rows = {r["id"]: r for r in map(json.loads, open("results/located/capability_rows_dev_candidate.jsonl",
                                                  encoding="utf-8"))}
 out = []
 for it in located.load("dev", probes=False):

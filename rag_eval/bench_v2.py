@@ -133,7 +133,7 @@ def critique(c):
 
 
 def build(n=90, n_unanswerable=20, seed=0, min_score=4):
-    """Generate, check and write benchmark_v2. Returns the kept rows."""
+    """Generate, check and write benchmarks/earlier/v2. Returns the kept rows."""
     config.BENCH_DIR.mkdir(parents=True, exist_ok=True)
     chunks = load_chunks()
     by_id = {c.id: c for c in chunks}

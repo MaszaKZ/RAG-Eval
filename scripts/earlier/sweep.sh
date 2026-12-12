@@ -1,11 +1,11 @@
 # One-at-a-time configuration experiments (Anyscale style) on the capability set.
 # Base: tables parser, dense, k=5, chunks 300-500, text-embedding-3-small,
-# gpt-4.1-mini, period-check prompt (results_v3/capability_rows_slotcheck.jsonl).
+# gpt-4.1-mini, period-check prompt (results/earlier/v3/capability_rows_slotcheck.jsonl).
 set -e
-export RAG_PARSER=tables RAG_BENCH_DIR=benchmark_v3
+export RAG_PARSER=tables RAG_BENCH_DIR=benchmarks/earlier/v3
 PY=.venv/Scripts/python
-mkdir -p results_v3/logs
-run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results_v3/logs/$2.log" 2>&1 && echo "done: $2" || { echo "FAILED: $2 (see results_v3/logs/$2.log)"; exit 1; }; }
+mkdir -p results/earlier/v3/logs
+run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results/earlier/v3/logs/$2.log" 2>&1 && echo "done: $2" || { echo "FAILED: $2 (see results/earlier/v3/logs/$2.log)"; exit 1; }; }
 # The final configuration is the 'combo_routed' line below.
 # ingest the base index, the new chunk sizes and the large embedding
 $PY -m rag_eval ingest | tail -1

@@ -46,7 +46,7 @@ import time
 
 from . import config
 
-DIR = config.ROOT / "benchmark_located"
+DIR = config.ROOT / "benchmarks/located"
 STRATA = {"body": 48, "exhibits": 32}   # places per part
 EXHIBITS_FROM = 43                       # first page of the exhibits in this PDF
 REGION_LINES = 14
@@ -463,7 +463,7 @@ def retrieve_only(split, retriever, k=config.DEFAULT_K, tag=""):
                 "share": anchor_share(it, text), "found": anchors_found(it, text)}
 
     rows = _parallel(one, load(split, probes=False))
-    out = config.ROOT / "results_located"
+    out = config.ROOT / "results/located"
     out.mkdir(exist_ok=True)
     with open(out / f"retrieval_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:

@@ -14,6 +14,6 @@ moment; it needs another source; it asks for advice, an opinion or a
 prediction; it has nothing to do with the document. For each, say in a few
 words what is missing.
 
-Write `written/outside.json` in the folder `benchmark_targeted`, as JSON:
+Write `written/outside.json` in the folder `benchmarks/targeted`, as JSON:
 
 {"items": [{"question": "...", "missing": "..."}]}

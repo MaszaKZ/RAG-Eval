@@ -12,10 +12,10 @@ sys.path.insert(0, ".")
 SPLIT = (sys.argv[1:2] or ["dev"])[0]
 SYSTEMS = ["_baseline", "_oldfinal", "_candidate", "_chains", "_picked"]
 items = {}
-for line in open("benchmark_located/items.jsonl", encoding="utf-8"):
+for line in open("benchmarks/located/items.jsonl", encoding="utf-8"):
     it = json.loads(line)
     items[it["id"]] = it
-verified = set(json.load(open("benchmark_located/probe_verified.json"))["verified"])
+verified = set(json.load(open("benchmarks/located/probe_verified.json"))["verified"])
 tight = {i for i, it in items.items() if any(len(a.split()) >= 2 and re.search("[A-Za-z]{3}", a) for a in it["anchors"])}
 
 
@@ -29,10 +29,10 @@ def interval(k, n):
     return f"[{max(0, mid - half):.2f}, {min(1, mid + half):.2f}]"
 
 
-rows = {s: {r["id"]: r for r in map(json.loads, open(f"results_located/retrieval_{SPLIT}{s}.jsonl"))}
-        for s in SYSTEMS if os.path.exists(f"results_located/retrieval_{SPLIT}{s}.jsonl")}
-cells = {s: {r["id"]: r for r in map(json.loads, open(f"results_located/probes_{SPLIT}{s}.jsonl")) if r["id"] in verified}
-         for s in SYSTEMS if os.path.exists(f"results_located/probes_{SPLIT}{s}.jsonl")}
+rows = {s: {r["id"]: r for r in map(json.loads, open(f"results/located/retrieval_{SPLIT}{s}.jsonl"))}
+        for s in SYSTEMS if os.path.exists(f"results/located/retrieval_{SPLIT}{s}.jsonl")}
+cells = {s: {r["id"]: r for r in map(json.loads, open(f"results/located/probes_{SPLIT}{s}.jsonl")) if r["id"] in verified}
+         for s in SYSTEMS if os.path.exists(f"results/located/probes_{SPLIT}{s}.jsonl")}
 print(f"{SPLIT}: retrieval scored by program")
 for group in ("body", "exhibits"):
     print(f"\n{group}, single place: all anchors read (95% interval), median passages read")

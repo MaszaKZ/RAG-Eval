@@ -392,7 +392,7 @@ def build(seed=0):
     allq = need + fact_q + multi
     # Reuse unanswerable questions already confirmed by blind review (v2); they
     # do not depend on the parser or the question generator.
-    v2 = config.ROOT / "benchmark_v2" / "benchmark.jsonl"
+    v2 = config.ROOT / "benchmarks/earlier/v2" / "benchmark.jsonl"
     if v2.exists():
         for line in open(v2, encoding="utf-8"):
             r = json.loads(line)

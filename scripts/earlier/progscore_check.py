@@ -1,6 +1,6 @@
 """Compare the program grader with the model grader on cached answers.
-Costs nothing: it only reads results_v3/capability_rows*.jsonl.
-Run from the project root: python scripts/progscore_check.py [--show N]"""
+Costs nothing: it only reads results/earlier/v3/capability_rows*.jsonl.
+Run from the project root: python scripts/earlier/progscore_check.py [--show N]"""
 import glob
 import json
 import sys
@@ -13,7 +13,7 @@ from rag_eval.progscore import grade  # noqa: E402
 items = {it["id"]: it for it in cap.load()}
 show = int(sys.argv[sys.argv.index("--show") + 1]) if "--show" in sys.argv else 0
 tot = Counter(); by_cap = defaultdict(Counter); examples = []
-for path in sorted(glob.glob("results_v3/capability_rows*.jsonl")):
+for path in sorted(glob.glob("results/earlier/v3/capability_rows*.jsonl")):
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
         it = items.get(r["id"])

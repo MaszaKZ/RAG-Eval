@@ -1,7 +1,7 @@
 """Regrade cached answers with the cascade grader and compare with the saved
 all-model grades. Model calls the cascade still needs are served from the cache
 when the saved run made the same call, so this costs nothing for those rows.
-Run from the project root: python scripts/cascade_check.py"""
+Run from the project root: python scripts/earlier/cascade_check.py"""
 import glob
 import json
 import sys
@@ -13,7 +13,7 @@ from rag_eval.progscore import grade  # noqa: E402
 
 items = {it["id"]: it for it in cap.load()}
 c = Counter()
-for path in sorted(glob.glob("results_v3/capability_rows*.jsonl")):
+for path in sorted(glob.glob("results/earlier/v3/capability_rows*.jsonl")):
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
         it = items.get(r["id"])

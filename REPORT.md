@@ -433,7 +433,7 @@ of three (RESULTS section 34.3). With three filings this saves little; it is the
 
 The ten questions were drawn at random from the 93 test questions: 6 on the body, 2 on the exhibits and 2 that
 need several places. Both systems' answers and the reference answers are in
-[results_located/ten_questions.md](results_located/ten_questions.md).
+[results/located/ten_questions.md](results/located/ten_questions.md).
 
 | # | Question | Part | Baseline | Improved system |
 |---|---|---|---|---|
@@ -677,7 +677,7 @@ RAG_PICK_MODEL=anthropic/claude-haiku-5.5 python -m rag_eval.located retrieve te
 python -m pytest tests                                # offline tests
 ```
 
-The questions in `benchmark_targeted/` are rebuilt with `python -m rag_eval.targeted build`, the writing and
+The questions in `benchmarks/targeted/` are rebuilt with `python -m rag_eval.targeted build`, the writing and
 checking steps described in the brief files it writes, then `tocheck` and `assemble`.
 
 The result of the `layout` parse is cached in `data/unstructured_tables_elements.json`; parsing again needs
@@ -688,12 +688,12 @@ Poppler and Tesseract.
 | `rag_eval/ingest.py` | Parsing, column headers, context lines, splitting, search units, building the index |
 | `rag_eval/retrieve.py`, `rag_eval/sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section |
 | `rag_eval/answer.py` | Answering |
-| `rag_eval/located.py`, `benchmark_located/` | Written questions: sampling, the briefs for writers and reviewers, the questions, scoring by program |
+| `rag_eval/located.py`, `benchmarks/located/` | Written questions: sampling, the briefs for writers and reviewers, the questions, scoring by program |
 | `rag_eval/probes.py` | Probes made by a program, and grading by figure |
 | `rag_eval/checks.py` | Checks that need no questions |
-| `rag_eval/targeted.py`, `benchmark_targeted/` | The questions aimed at each bottleneck: sampling, briefs, checks, scoring |
+| `rag_eval/targeted.py`, `benchmarks/targeted/` | The questions aimed at each bottleneck: sampling, briefs, checks, scoring |
 | `rag_eval/cli.py`, `pyproject.toml` | The `rag-eval` command and the install configuration |
-| `results_located/`, `results_targeted/` | Results for each question; cost and speed |
+| `results/located/`, `results/targeted/` | Results for each question; cost and speed |
 | `tests/` | Offline tests |
 
 ## Other work in the repository

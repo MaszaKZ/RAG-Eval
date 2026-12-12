@@ -20,7 +20,7 @@ import time
 from rag_eval import config, llm, located
 
 N = 12
-OUT = config.ROOT / "results_targeted"
+OUT = config.ROOT / "results/targeted"
 
 
 def run(retriever, name):

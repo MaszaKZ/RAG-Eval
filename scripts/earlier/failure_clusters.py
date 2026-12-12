@@ -6,7 +6,7 @@ k-means, and a model names each group from a sample of its members. The same
 clusters are counted for each version, so one can see which failure types a
 change removed.
 
-Run from the project root: python scripts/failure_clusters.py
+Run from the project root: python scripts/earlier/failure_clusters.py
 """
 import json
 import sys
@@ -44,7 +44,7 @@ def main():
     items = {it["id"]: it for it in cap.load()}
     fails = []
     for tag, ret, label in VERSIONS:
-        for r in map(json.loads, open(config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl", encoding="utf-8")):
+        for r in map(json.loads, open(config.ROOT / "results/earlier/v3" / f"capability_rows{tag}.jsonl", encoding="utf-8")):
             it = items.get(r["id"])
             if r["retriever"] == ret and it and it.get("verified") and not cap.strict_full(r, it):
                 fails.append({"version": label, "id": r["id"], "capability": it["capability"],
@@ -67,7 +67,7 @@ def main():
         print(f"- {names[j].get('name')}: {names[j].get('description')}")
     for f, l in zip(fails, lab):
         f["cluster"] = names[l].get("name")
-    with open(config.ROOT / "results_v3" / "failure_clusters.jsonl", "w", encoding="utf-8") as fh:
+    with open(config.ROOT / "results/earlier/v3" / "failure_clusters.jsonl", "w", encoding="utf-8") as fh:
         for f in fails:
             fh.write(json.dumps(f, ensure_ascii=False) + "\n")
 
@@ -96,7 +96,7 @@ CLASSIFY_SYSTEM = (
 def classify():
     """Assign each failure one cause from a fixed list (more useful than
     unsupervised clusters, whose groups follow wording rather than cause)."""
-    fails = [json.loads(l) for l in open(config.ROOT / "results_v3" / "failure_clusters.jsonl", encoding="utf-8")]
+    fails = [json.loads(l) for l in open(config.ROOT / "results/earlier/v3" / "failure_clusters.jsonl", encoding="utf-8")]
     from rag_eval import bench
     causes = bench._parallel(lambda f: llm.chat_json(CLASSIFY_SYSTEM, f["text"], model=config.CHECK_MODEL)
                              .get("cause", "other"), fails)
@@ -109,7 +109,7 @@ def classify():
     print("| total failures | " + " | ".join(str(tot.get(v[2], 0)) for v in VERSIONS) + " |")
     for f, x in zip(fails, causes):
         f["cause"] = x
-    with open(config.ROOT / "results_v3" / "failure_causes.jsonl", "w", encoding="utf-8") as fh:
+    with open(config.ROOT / "results/earlier/v3" / "failure_causes.jsonl", "w", encoding="utf-8") as fh:
         for f in fails:
             fh.write(json.dumps(f, ensure_ascii=False) + "\n")
 

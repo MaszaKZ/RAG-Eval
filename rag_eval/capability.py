@@ -33,7 +33,7 @@ from .bench_v2 import SECTIONS, section_of
 from .bench_v3 import PERSONAS, _distinct_value, _num, _phrase, _value_text, salient_metrics
 from .ingest import load_chunks
 
-V3 = "benchmark_v3"
+V3 = "benchmarks/earlier/v3"
 
 NUGGET_SYSTEM = (
     "Split a verified answer to a question about {doc} into key points: short, self-contained "
@@ -255,7 +255,7 @@ def items_path(name="items.jsonl"):
 
 def out_dir():
     """RAG_RUN_DIR keeps a pipeline run's results apart from earlier ones."""
-    return Path(os.environ.get("RAG_RUN_DIR") or config.ROOT / "results_v3")
+    return Path(os.environ.get("RAG_RUN_DIR") or config.ROOT / "results/earlier/v3")
 
 
 def family(model):

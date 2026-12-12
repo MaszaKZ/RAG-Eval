@@ -1,6 +1,6 @@
 """Local parse-quality check for the PDF parsers (no API calls).
 
-    .venv/Scripts/python.exe scripts/parse_quality.py
+    .venv/Scripts/python.exe scripts/earlier/parse_quality.py
 
 Compares the paragraphs each parser produces for data/source.pdf:
   fast      unstructured strategy="fast" (the assignment baseline)
@@ -16,7 +16,7 @@ import re
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from rag_eval import config, ingest  # noqa: E402
 

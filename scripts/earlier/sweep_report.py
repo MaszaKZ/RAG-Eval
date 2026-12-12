@@ -10,7 +10,7 @@ differently (usually more tokens for the same text), so absolute costs for
 claude-haiku are underestimates; ratios between configurations that use the
 same answer model are unaffected.
 
-Run from the project root: python scripts/sweep_report.py
+Run from the project root: python scripts/earlier/sweep_report.py
 """
 import json
 import os

@@ -7,7 +7,7 @@ the real clustering instead of being uniform random. Ground truth is exact
 cosine search with numpy; recall@10 is the share of the true top 10 that HNSW
 returns.
 
-Run from the project root: python scripts/hnsw_bench.py [n_vectors]
+Run from the project root: python scripts/earlier/hnsw_bench.py [n_vectors]
 """
 import json
 import sys
@@ -89,7 +89,7 @@ def main():
             raw = n * dims * 4 / 1e9
             graph = n * 2 * 16 * 4 * (1 + 1 / 16) / 1e9
             print(f"| {n:,.0f} | {dims} | {raw:,.2f} | {graph:,.2f} | {raw + graph:,.2f} |")
-    (config.ROOT / "results_v3" / "hnsw_bench.json").write_text(json.dumps(
+    (config.ROOT / "results/earlier/v3" / "hnsw_bench.json").write_text(json.dumps(
         {"n": N, "dims": d, "noise": NOISE, "rows": rows, "exact_ms_per_query": brute_ms}, indent=2))
 
 

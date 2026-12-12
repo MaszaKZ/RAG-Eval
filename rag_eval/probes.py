@@ -17,13 +17,13 @@ document, so the question has one right answer.
 These read like look-ups, not like a person's question. They measure whether
 a figure can be found and read with the right row and column; nothing more.
 
-  python -m rag_eval.probes build                 # benchmark_located/probe_items.jsonl
+  python -m rag_eval.probes build                 # benchmarks/located/probe_items.jsonl
   python -m rag_eval.probes retrieve SPLIT RETRIEVER [K] [TAG]
 
 The program-only set (see the end of this file) adds blanked-figure probes
 from sentences and replaces the page-by-page check of table probes with
 agreement between two table readers:
-  python -m rag_eval.probes auto                          # benchmark_located/auto_items.jsonl
+  python -m rag_eval.probes auto                          # benchmarks/located/auto_items.jsonl
   python -m rag_eval.probes auto-retrieve RETRIEVER [K] [TAG]
   python -m rag_eval.probes auto-answers RETRIEVER [N] [TAG]   # exact-match grading, no grading model
 """
@@ -39,8 +39,8 @@ from . import config
 # Probes and their results sit beside the assignment's other questions, or, for
 # another document (RAG_DATA_DIR), in that document's own folder.
 OTHER = bool(os.environ.get("RAG_DATA_DIR"))
-DIR = config.DATA / "probes" if OTHER else config.ROOT / "benchmark_located"
-OUT = config.DATA / "probes" if OTHER else config.ROOT / "results_located"
+DIR = config.DATA / "probes" if OTHER else config.ROOT / "benchmarks/located"
+OUT = config.DATA / "probes" if OTHER else config.ROOT / "results/located"
 PER_TABLE = 4
 
 
@@ -344,7 +344,7 @@ def _cloze(pages, rng, per_page=3):
 
 
 def auto(seed=21, per_table=4):
-    """Build benchmark_located/auto_items.jsonl: table cells two readers agree on, and blanked figures."""
+    """Build benchmarks/located/auto_items.jsonl: table cells two readers agree on, and blanked figures."""
     import pymupdf
     norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()  # noqa: E731
     rng = random.Random(seed)
@@ -518,7 +518,7 @@ def absent(n=40, seed=5, sources=None):
         text = "\n".join(p.get_text() for p in doc)
     flat = f" {norm(text)} "
     if sources is None:
-        found = [config.ROOT / "benchmark_located" / "auto_items.jsonl"]
+        found = [config.ROOT / "benchmarks/located" / "auto_items.jsonl"]
         found += sorted((config.ROOT / "data_other").glob("*/probes/auto_items.jsonl"))
         sources = [p for p in found if p.exists() and p.parent.resolve() != DIR.resolve()]
     kept = []

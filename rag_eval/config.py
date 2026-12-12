@@ -13,8 +13,8 @@ DATA = ROOT / os.environ.get("RAG_DATA_DIR", "data")
 PDF_PATH = Path(os.environ["RAG_PDF"]) if os.environ.get("RAG_PDF") else DATA / "source.pdf"
 CHROMA_DIR = DATA / "chroma"
 CACHE_PATH = ROOT / "data" / "llm_cache.sqlite"
-BENCH_DIR = ROOT / os.environ.get("RAG_BENCH_DIR", "benchmark")
-RESULTS_DIR = ROOT / os.environ.get("RAG_RESULTS_DIR", "results")
+BENCH_DIR = ROOT / os.environ.get("RAG_BENCH_DIR", "benchmarks/earlier/v1")
+RESULTS_DIR = ROOT / os.environ.get("RAG_RESULTS_DIR", "results/earlier/v1")
 
 EMBED_MODEL = os.environ.get("RAG_EMBED_MODEL", "text-embedding-3-small")
 # Generator and judge are separate so the judge does not grade its own output.

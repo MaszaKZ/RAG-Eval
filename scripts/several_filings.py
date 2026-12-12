@@ -20,7 +20,7 @@ from rag_eval.retrieve import Multi
 # and a trend was read more completely that way (RESULTS section 34).
 FILINGS = {"10k_fy24": config.ROOT / "data_other" / "10k", "10q_fy25q2": config.ROOT / "data",
            "10q_fy25q3": config.ROOT / "data_other" / "10q_fy25q3"}
-PROBES = {"10q_fy25q2": config.ROOT / "benchmark_located", "10k_fy24": config.ROOT / "data_other" / "10k" / "probes",
+PROBES = {"10q_fy25q2": config.ROOT / "benchmarks/located", "10k_fy24": config.ROOT / "data_other" / "10k" / "probes",
           "10q_fy25q3": config.ROOT / "data_other" / "10q_fy25q3" / "probes"}
 KINDS = {"table cells": ("auto_items.jsonl", "cell"), "blanked figures": ("auto_items.jsonl", "cloze"),
          "short questions": ("short_items.jsonl", "short")}
@@ -58,7 +58,7 @@ def main(depth=100):
                 right += r["right20"]
             print(f"| {label} | {kind} | {len(items)} | {got['own5']} | {got['all5']} | {got['own20']} | {got['all20']} | "
                   f"{got['all100']} | {right / len(items):.0%} |")
-    out = config.ROOT / "results_targeted"
+    out = config.ROOT / "results/targeted"
     out.mkdir(exist_ok=True)
     with open(out / "several_filings_ranks.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
@@ -74,7 +74,7 @@ DOC = ("three filings of NVIDIA: the Form 10-K for fiscal year 2024 and the Form
 def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
     """Answers with the picking step over all three filings. Two kinds of question:
     short questions of each filing, and the table cells of the other two filings that the
-    assignment's filing cannot answer on its own (benchmark_located/absent_items.jsonl), which
+    assignment's filing cannot answer on its own (benchmarks/located/absent_items.jsonl), which
     the three together can. Right: the figure is stated as printed."""
     import random
     from rag_eval import answer as ans, sections
@@ -87,7 +87,7 @@ def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
     for label in ("10q_fy25q2", "10k_fy24", "10q_fy25q3"):  # the order the first sample was drawn in
         items = [json.loads(line) for line in open(PROBES[label] / "short_items.jsonl", encoding="utf-8")]
         todo += [("short question", label, it) for it in rng.sample(items, n_each)]
-    other = [json.loads(line) for line in open(config.ROOT / "benchmark_located" / "absent_items.jsonl", encoding="utf-8")]
+    other = [json.loads(line) for line in open(config.ROOT / "benchmarks/located" / "absent_items.jsonl", encoding="utf-8")]
     back = {"10k": "10k_fy24", "10q_fy25q3": "10q_fy25q3"}
     todo += [("cell of another filing", back[it["from"]], it) for it in rng.sample(other, n_other)]
     rows = []
@@ -100,7 +100,7 @@ def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
                      "passages": len(read), "from_right_filing": sum(c.startswith(label + ":") for c in read),
                      "retrieved": located.anchors_found(it, text) if it.get("anchors") else None})
     if only is None:
-        with open(config.ROOT / "results_targeted" / f"several_filings_answers{tag}.jsonl", "w", encoding="utf-8") as f:
+        with open(config.ROOT / "results/targeted" / f"several_filings_answers{tag}.jsonl", "w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print("| Questions | Filing | n | Passage read | Figure right | Declined | Passages read from the right filing |\n|---|---|---|---|---|---|---|")
@@ -161,7 +161,7 @@ def cross_build(n=8, seed=11):
         if p["row"] not in seen and len(kept) < n:
             seen.add(p["row"])
             kept.append({"id": f"z{len(kept) + 1:03d}", **p})
-    out = config.ROOT / "benchmark_targeted"
+    out = config.ROOT / "benchmarks/targeted"
     (out / "cross_towrite.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "cross_brief.md").write_text(CROSS_BRIEF.format(doc=DOC), encoding="utf-8")
     print(f"{len(pairs)} usable pairs; {len(kept)} written to {out / 'cross_towrite.json'}")
@@ -174,7 +174,7 @@ def cross_answers(mode="picked", tag=""):
     Read: each figure's row is in passages read from its own filing. Right: both figures stated."""
     from rag_eval import answer as ans, sections
     from rag_eval.probes import stated
-    out = config.ROOT / "benchmark_targeted"
+    out = config.ROOT / "benchmarks/targeted"
     given = {e["id"]: e for e in json.loads((out / "cross_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "cross.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
@@ -195,7 +195,7 @@ def cross_answers(mode="picked", tag=""):
         rows.append({"id": w["id"], "question": w["question"], "answer": res.get("answer", ""), "read": halves,
                      "stated": [stated(res.get("answer", ""), e[k]["figure"].strip("()")) for k in ("first", "second")],
                      "declined": not res.get("found"), "passages": len(read)})
-    with open(config.ROOT / "results_targeted" / f"several_filings_cross{tag}.jsonl", "w", encoding="utf-8") as f:
+    with open(config.ROOT / "results/targeted" / f"several_filings_cross{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"two-filing questions {len(rows)}: both rows read {sum(all(r['read']) for r in rows)}, one {sum(any(r['read']) and not all(r['read']) for r in rows)}; "
@@ -256,7 +256,7 @@ def trend_build(n=8, least=3):
             kept.append({"row": row, "table": caption, "kind": "balance at a date" if length == "at" else length.lower() + " ended", "points": points})
     kept.sort(key=lambda e: (-len(e["points"]), e["row"]))
     kept = [{"id": f"y{i:03d}", **e} for i, e in enumerate(kept[:n], 1)]
-    out = config.ROOT / "benchmark_targeted"
+    out = config.ROOT / "benchmarks/targeted"
     (out / "trend_towrite.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "trend_brief.md").write_text(TREND_BRIEF.format(doc=DOC), encoding="utf-8")
     for e in kept:
@@ -268,7 +268,7 @@ def trend_answers(retriever="picked", tag=""):
     row read in a filing that prints it, and is its figure in the answer."""
     from rag_eval import answer as ans, sections
     from rag_eval.probes import stated
-    out = config.ROOT / "benchmark_targeted"
+    out = config.ROOT / "benchmarks/targeted"
     given = {e["id"]: e for e in json.loads((out / "trend_towrite.json").read_text(encoding="utf-8"))}
     written = json.loads((out / "written" / "trend.json").read_text(encoding="utf-8"))["items"]
     multi = Multi(FILINGS)
@@ -291,7 +291,7 @@ def trend_answers(retriever="picked", tag=""):
         rows.append({"id": w["id"], "row": e["row"], "question": w["question"], "answer": res.get("answer", ""),
                      "read": got_read, "stated": got_stated, "declined": not res.get("found"), "passages": len(read),
                      "filings_read": sorted({c.split(":")[0] for c in read})})
-    with open(config.ROOT / "results_targeted" / f"several_filings_trend{tag}.jsonl", "w", encoding="utf-8") as f:
+    with open(config.ROOT / "results/targeted" / f"several_filings_trend{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     pts = sum(len(r["read"]) for r in rows)

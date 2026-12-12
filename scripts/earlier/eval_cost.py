@@ -1,7 +1,7 @@
 """Where the evaluation's money goes, and how few questions keep each conclusion.
 
 Reads saved results only; no model calls. Run from the project root:
-  python scripts/eval_cost.py
+  python scripts/earlier/eval_cost.py
 
 1. Grading cost per question, split by call. Each answer is graded with two
    model calls: context recall (are the key points in the retrieved passages?)
@@ -41,7 +41,7 @@ def n_tok(s):
 
 
 def rows(tag, ret):
-    path = config.ROOT / "results_v3" / f"capability_rows{tag}.jsonl"
+    path = config.ROOT / "results/earlier/v3" / f"capability_rows{tag}.jsonl"
     return [r for r in map(json.loads, open(path, encoding="utf-8"))
             if r["retriever"] == ret and ITEMS.get(r["id"], {}).get("verified")
             and ITEMS[r["id"]]["capability"] not in cap.EXTRA_CAPABILITIES]

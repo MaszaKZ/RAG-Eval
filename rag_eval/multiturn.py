@@ -100,7 +100,7 @@ def run(retriever="dense", k=8, threshold=config.DEFAULT_THRESHOLD):
         return dict(it, **res)
 
     rows = bench._parallel(one, items)
-    out = config.ROOT / "results_v3" / "multiturn_rows.jsonl"
+    out = config.ROOT / "results/earlier/v3" / "multiturn_rows.jsonl"
     with open(out, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

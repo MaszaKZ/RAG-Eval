@@ -12,11 +12,11 @@ SPLIT = (sys.argv[1:2] or ["dev"])[0]
 SYSTEMS = [("baseline", "dense", "unstructured", ""), ("oldfinal", "routed", "tables", ""),
            ("candidate", "expanded", "layout", ""), ("chains", "expanded", "layout", "1"),
            ("fulldoc", "fulldoc", "layout", "")]
-SYSTEMS = [s for s in SYSTEMS if os.path.exists(f"results_located/capability_rows_{SPLIT}_{s[0]}.jsonl")]
+SYSTEMS = [s for s in SYSTEMS if os.path.exists(f"results/located/capability_rows_{SPLIT}_{s[0]}.jsonl")]
 GROUPS = ["body", "exhibits", "refuse", "false_premise"]
 
 if len(sys.argv) > 2:  # child: one system under its own parser
-    os.environ["RAG_RUN_DIR"] = "results_located"
+    os.environ["RAG_RUN_DIR"] = "results/located"
     from rag_eval import located
     name, retriever = sys.argv[2], sys.argv[3]
     print(json.dumps(located.retrieval(f"_{SPLIT}_{name}", retriever)))
@@ -26,12 +26,12 @@ from rag_eval import capability as cap, located  # noqa: E402
 
 items = {it["id"]: it for it in located.load(SPLIT)}
 closed = {}
-path = f"results_located/closedbook_{SPLIT}.jsonl"
+path = f"results/located/closedbook_{SPLIT}.jsonl"
 if os.path.exists(path):
     closed = {r["id"]: r["full"] for r in map(json.loads, open(path, encoding="utf-8"))}
 table, per_item = {}, {}
 for name, retriever, parser, ctx in SYSTEMS:
-    rows = {r["id"]: r for r in map(json.loads, open(f"results_located/capability_rows_{SPLIT}_{name}.jsonl",
+    rows = {r["id"]: r for r in map(json.loads, open(f"results/located/capability_rows_{SPLIT}_{name}.jsonl",
                                                     encoding="utf-8"))}
     env = {**os.environ, "RAG_PARSER": parser, "RAG_CONTEXT": ctx}
     got = json.loads(subprocess.run([sys.executable, __file__, SPLIT, name, retriever], env=env,

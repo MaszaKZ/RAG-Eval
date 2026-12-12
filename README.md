@@ -15,8 +15,15 @@ The repository holds two systems and an evaluation:
   place in the document, and a small set in which each question is aimed at one known bottleneck.
 
 On 80 test questions, the improved system retrieves the passage holding the answer for 79 and the baseline for
-40; the improved system answers 78 fully correctly. The method, all results and the limits are in
-[REPORT.md](REPORT.md). The step-by-step record of experiments is in [RESULTS.md](RESULTS.md).
+40; the improved system answers 78 fully correctly. The improved system was also run over three filings at
+once (REPORT, "Three filings searched as one").
+
+Where to read:
+
+- [REPORT.md](REPORT.md): the method, all results and the limits. Start here.
+- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 34 sections. The report rests on
+  sections 22 to 34; sections 1 to 21 are an earlier evaluation, kept for the record.
+- [Layout](#layout), at the end of this file: what each directory and module holds.
 
 ## Install
 
@@ -111,7 +118,7 @@ python scripts/several_filings.py                  # three filings searched as o
 ```
 
 How the written questions are sampled, written and reviewed is described at the top of `rag_eval/located.py`.
-The briefs given to the writers and reviewers are in `benchmark_located/`.
+The briefs given to the writers and reviewers are in `benchmarks/located/`.
 
 ## Environment variables
 
@@ -132,22 +139,40 @@ The briefs given to the writers and reviewers are in `benchmark_located/`.
 
 ## Layout
 
+The work has two parts. The current system and its evaluation are what REPORT.md describes. An earlier
+evaluation (RESULTS sections 1 to 21) is kept under directories named `earlier`; the report's conclusions do not
+rest on it.
+
 | Path | What it holds |
 |---|---|
-| `rag_eval/ingest.py` | Parsing, column headers, context lines, splitting, search units, building the index |
-| `rag_eval/retrieve.py`, `rag_eval/sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section |
-| `rag_eval/answer.py` | Answering |
-| `rag_eval/located.py` | Written questions: sampling, assembly, scoring by program |
-| `rag_eval/probes.py` | Probes made by a program, and grading by figure |
-| `rag_eval/checks.py` | Checks that need no questions |
-| `rag_eval/targeted.py` | Questions aimed at each bottleneck: sampling, briefs for the writers, checks, scoring |
-| `rag_eval/cli.py` | The `rag-eval` command |
-| `scripts/` | Scripts that run the evaluation and summarise results |
-| `benchmark_targeted/`, `results_targeted/` | The bottleneck questions and their results; cost and speed |
-| `benchmark_located/` | Written questions, probes, the briefs for writers and reviewers, the protocol |
-| `results_located/` | Results for each question, and the ten questions with both systems' answers |
-| `data/` | The PDF and what parsing and splitting produce |
+| `REPORT.md`, `RESULTS.md` | The report, and the record of experiments behind it |
+| `rag_eval/` | The package: the two systems and the evaluation code (modules listed below) |
+| `scripts/` | Scripts that run the current evaluation and print its tables |
+| `scripts/earlier/` | Scripts of the earlier evaluation |
 | `tests/` | Offline tests |
+| `data/` | The assignment's PDF, what parsing and splitting produce, the index and the cache of model calls |
+| `data/corpus/` | The seven filings used by the earlier multi-file experiments |
+| `data_other/` | Indexes and probes of other documents (`--pdf`); two more filings, used for the no-answer probes and the three-filings runs |
+| `benchmarks/located/` | Written questions sampled by place, the probes, the briefs for writers and reviewers, the protocol |
+| `benchmarks/targeted/` | Questions aimed at each bottleneck; questions across two filings and trend questions |
+| `benchmarks/earlier/` | The earlier question sets: `v1`, `v2`, `v3` (the 172 capability questions) and `heldout` |
+| `results/located/` | Results for each question on the written questions and probes; the ten questions with both systems' answers |
+| `results/targeted/` | Results by bottleneck, cost and speed, the three-filings runs |
+| `results/earlier/` | Results of the earlier question sets (`v1`, `v2`, `v3`) and of the multi-file pipeline (`runs/`) |
+| `pipelines/` | The configuration of the multi-file pipeline (`python -m rag_eval pipeline`) |
 
-The repository also keeps an earlier evaluation (`benchmark/`, `benchmark_v2/`, `benchmark_v3/`, `results*/`,
-`pipelines/`) and its code, recorded in sections 1 to 21 of RESULTS.md.
+Modules in `rag_eval/`:
+
+| Module | What it does |
+|---|---|
+| `config.py`, `llm.py` | Paths and settings; model calls behind a cache |
+| `ingest.py` | Parsing, column headers, context lines, splitting, search units, building the index |
+| `retrieve.py`, `sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section, several filings |
+| `answer.py` | Answering |
+| `cli.py` | The `rag-eval` command |
+| `checks.py` | Checks that need no questions |
+| `probes.py` | Probes made by a program, and grading by figure |
+| `located.py` | Written questions: sampling, assembly, scoring by program |
+| `targeted.py` | Questions aimed at each bottleneck: sampling, briefs for the writers, checks, scoring |
+| `capability.py`, `progscore.py`, `metrics.py` | Running a system over a question file and grading its answers. Written for the earlier evaluation and still used by the current one |
+| `bench.py`, `bench_v2.py`, `bench_v3.py`, `qcheck.py`, `facts.py`, `semantic.py`, `slots.py`, `evaluate.py`, `judged.py`, `review.py`, `sampled_review.py`, `heldout.py`, `multiturn.py`, `extra_items.py`, `corpus_items.py`, `pipeline.py`, `pipeline_report.py`, `__main__.py` | The earlier evaluation: its question sets, graders, reviews and the multi-file pipeline. The current code imports a few helpers from them |

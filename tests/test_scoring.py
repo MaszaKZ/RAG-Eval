@@ -243,7 +243,7 @@ def test_counterfactual_figure_swap_and_verdict(monkeypatch):
     from rag_eval import config
     # The script sets RAG_PARSER when it is unset; keep that out of later tests.
     monkeypatch.setenv("RAG_PARSER", os.environ.get("RAG_PARSER", "unstructured"))
-    spec = importlib.util.spec_from_file_location("counterfactual", config.ROOT / "scripts" / "counterfactual.py")
+    spec = importlib.util.spec_from_file_location("counterfactual", config.ROOT / "scripts" / "earlier" / "counterfactual.py")
     cf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cf)
     assert cf.changed("30,040") == ("30,040", "35,147")

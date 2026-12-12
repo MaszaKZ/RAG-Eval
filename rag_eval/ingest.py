@@ -1009,7 +1009,7 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         if moved:
             print(f"WARNING: {moved} chunks differ from the existing {path.name} (another parser "
                   "version?). Files keyed by chunk id (data/facts_*, data/sections_*, "
-                  "benchmark_v3 evidence) no longer match; restore the file or rebuild them.")
+                  "benchmarks/earlier/v3 evidence) no longer match; restore the file or rebuild them.")
     with open(path, "w", encoding="utf-8") as f:
         for c in chunks:
             f.write(json.dumps(asdict(c), ensure_ascii=False) + "\n")

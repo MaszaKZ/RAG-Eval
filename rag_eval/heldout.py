@@ -20,7 +20,7 @@ This module writes new questions without those constructions being asked for:
 Before step 1 the hashes of every system prompt are written to protocol.json;
 the systems are then scored on the set once.
 
-  python -m rag_eval.heldout build     # writes benchmark_heldout/
+  python -m rag_eval.heldout build     # writes benchmarks/earlier/heldout/
 """
 import hashlib
 import json
@@ -32,7 +32,7 @@ import time
 from . import config, llm
 from .capability import family
 
-DIR = config.ROOT / "benchmark_heldout"
+DIR = config.ROOT / "benchmarks/earlier/heldout"
 REVIEWER = "x-ai/grok-4.7"
 KINDS = {"lookup": ("find", "answer"), "overview": ("summarize", "answer"),
          "wrong_assumption": ("false_premise", "correct_premise"),

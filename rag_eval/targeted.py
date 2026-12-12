@@ -34,7 +34,7 @@ this set shows where each system is weak; it is not a held-out test.
 
   python -m rag_eval.targeted build       # sample, and write what the writers need
   python -m rag_eval.targeted tocheck     # program checks; write what the checker needs
-  python -m rag_eval.targeted assemble    # benchmark_targeted/items.jsonl
+  python -m rag_eval.targeted assemble    # benchmarks/targeted/items.jsonl
   python -m rag_eval.targeted run RETRIEVER [TAG] [baseline]
   python -m rag_eval.targeted report TAG [TAG ...]
 """
@@ -47,8 +47,8 @@ import sys
 from . import config
 
 OTHER = bool(os.environ.get("RAG_DATA_DIR"))
-DIR = config.DATA / "targeted" if OTHER else config.ROOT / "benchmark_targeted"
-OUT = config.DATA / "targeted" if OTHER else config.ROOT / "results_targeted"
+DIR = config.DATA / "targeted" if OTHER else config.ROOT / "benchmarks/targeted"
+OUT = config.DATA / "targeted" if OTHER else config.ROOT / "results/targeted"
 PER = 8            # questions per bottleneck
 KEYWORDS_MAX = 4   # words in a keyword question
 REWORD_MAX = 0.5   # at most this share of a rewording's content words may be the evidence's
@@ -196,7 +196,7 @@ def _sources():
     where they exist, the written questions sampled by place."""
     from . import probes
     src = {name: _jsonl(probes.DIR / f"{name}_items.jsonl") for name in ("short", "typo", "absent", "premise", "auto")}
-    located = _jsonl(config.ROOT / "benchmark_located" / "items.jsonl") if not OTHER else []
+    located = _jsonl(config.ROOT / "benchmarks/located" / "items.jsonl") if not OTHER else []
     located = [it for it in located if it["verified"] and not it["probe"]]
     # The newest round first: it was written after the system was fixed.
     located.sort(key=lambda it: (it["split"] != "test2", it["id"]))
@@ -208,7 +208,7 @@ def _sources():
 def _evidence(it):
     """The part of the document an item was written from, for the writers and for the
     check that a rewording does not copy it."""
-    spot = config.ROOT / "benchmark_located" / "spots" / f"{it.get('spot', '')}.txt"
+    spot = config.ROOT / "benchmarks/located" / "spots" / f"{it.get('spot', '')}.txt"
     if it.get("spot") and spot.exists():
         return spot.read_text(encoding="utf-8").split(":\n\n", 1)[-1].strip()
     if '"' in it.get("question", "") and it.get("capability") in ("cloze", "short", "typo"):

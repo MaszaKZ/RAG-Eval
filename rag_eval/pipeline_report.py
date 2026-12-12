@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 
 from . import capability as cap, config, metrics
 
-CAL_SETS = [("score_review", "results_v3"), ("combo_review", "results_v3"), ("fulldoc_review", "results_v3")]
+CAL_SETS = [("score_review", "results/earlier/v3"), ("combo_review", "results/earlier/v3"), ("fulldoc_review", "results/earlier/v3")]
 
 
 def _rows(out, name, retriever, items, suffix=""):

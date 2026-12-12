@@ -5,15 +5,15 @@ Reads saved results only; no model calls. Run from the project root:
 
 The ten were drawn at random (seed 10) from the fresh test questions: six on the
 filing's body, two on its exhibits, and two that need several places.
-benchmark_located/ten_questions.json holds their ids. Writes
-results_located/ten_questions.md and prints a summary table.
+benchmarks/located/ten_questions.json holds their ids. Writes
+results/located/ten_questions.md and prints a summary table.
 """
 import json
 import os
 import sys
 
 sys.path.insert(0, ".")
-os.environ["RAG_RUN_DIR"] = "results_located"
+os.environ["RAG_RUN_DIR"] = "results/located"
 
 from rag_eval import capability as cap, located  # noqa: E402
 
@@ -21,12 +21,12 @@ KIND = {"body": "Body", "exhibits": "Exhibits", "body_wide": "Body, several plac
 
 
 def rows(tag):
-    path = f"results_located/capability_rows{tag}.jsonl"
+    path = f"results/located/capability_rows{tag}.jsonl"
     return {r["id"]: r for r in map(json.loads, open(path, encoding="utf-8"))}
 
 
 def main():
-    ids = json.load(open("benchmark_located/ten_questions.json"))
+    ids = json.load(open("benchmarks/located/ten_questions.json"))
     items = {it["id"]: it for it in located.load("test2")}
     base, new = rows("_test2_ten_baseline"), rows("_test2_picked")
     mark = lambda r: "Right" if cap._full(r, items) else "Wrong"  # noqa: E731
@@ -44,7 +44,7 @@ def main():
                 f"Reference answer: {it.get('answer', '')}", "", f"**Baseline ({mark(a)}):**", "", a["answer"].strip(), "",
                 f"**Improved system ({mark(b)}):**", "", b["answer"].strip(), ""]
     out += [f"In total the baseline answers {n_base} correctly and the improved system {n_new}.", ""]
-    with open("results_located/ten_questions.md", "w", encoding="utf-8") as f:
+    with open("results/located/ten_questions.md", "w", encoding="utf-8") as f:
         f.write("\n".join(out))
     print("\n".join(table))
     print(f"\nBaseline {n_base}/10, improved system {n_new}/10")

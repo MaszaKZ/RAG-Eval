@@ -11,7 +11,7 @@ from rag_eval.progscore import grade  # noqa: E402
 
 items = {it["id"]: it for it in cap.load()}
 c = Counter()
-for path in sorted(glob.glob("results_v3/capability_rows*.jsonl")):
+for path in sorted(glob.glob("results/earlier/v3/capability_rows*.jsonl")):
     for line in open(path, encoding="utf-8"):
         r = json.loads(line)
         it = items.get(r["id"])
@@ -34,7 +34,7 @@ print(f"cascade (trust 'yes' and 'refused', send the rest to the model): model c
 print("\nagainst blind grades:")
 for stem in ("score_review", "combo_review", "fulldoc_review"):
     L = lambda p: {json.loads(l)["rid"]: json.loads(l) for l in open(p, encoding="utf-8")}
-    key, grd, its = L(f"results_v3/{stem}_key.jsonl"), L(f"results_v3/{stem}_grades.jsonl"), L(f"results_v3/{stem}_items.jsonl")
+    key, grd, its = L(f"results/earlier/v3/{stem}_key.jsonl"), L(f"results/earlier/v3/{stem}_grades.jsonl"), L(f"results/earlier/v3/{stem}_items.jsonl")
     s = Counter()
     for rid, k in key.items():
         it = items.get(k["id"])

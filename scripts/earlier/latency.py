@@ -7,7 +7,7 @@ noise, so medians are reported with the spread.
 
 Run from the project root, for example:
   RAG_PARSER=tables RAG_NO_CACHE=1 RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 \
-  RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 python scripts/latency.py routed 8
+  RAG_CHAT_MODEL=anthropic/claude-haiku-5.5 python scripts/earlier/latency.py routed 8
 """
 import json
 import random
@@ -41,5 +41,5 @@ out = {"retriever": retriever, "k": k, "model": config.CHAT_MODEL, "n": len(time
 print(json.dumps(out))
 # RAG_NO_CACHE=1 skips both reading and writing the cache, so timing runs leave
 # the cached answers behind the saved results untouched.
-with open(config.ROOT / "results_v3" / "latency.jsonl", "a", encoding="utf-8") as f:
+with open(config.ROOT / "results/earlier/v3" / "latency.jsonl", "a", encoding="utf-8") as f:
     f.write(json.dumps(out) + "\n")
