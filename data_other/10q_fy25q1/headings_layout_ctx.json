@@ -1,0 +1,2030 @@
+[
+ {
+  "start": 0,
+  "page": 1,
+  "size": 8.1,
+  "text": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION"
+ },
+ {
+  "start": 72,
+  "page": 1,
+  "size": 11.7,
+  "text": "FORM 10-Q"
+ },
+ {
+  "start": 354,
+  "page": 1,
+  "size": 11.7,
+  "text": "NVIDIA CORPORATION"
+ },
+ {
+  "start": 2668,
+  "page": 2,
+  "size": 8.1,
+  "text": "NVIDIA Corporation Form 10-Q For the Quarter Ended April 28, 2024"
+ },
+ {
+  "start": 2734,
+  "page": 2,
+  "size": 8.1,
+  "text": "Table of Contents"
+ },
+ {
+  "start": 2752,
+  "page": 2,
+  "size": 8.1,
+  "text": "Part I : Financial Information"
+ },
+ {
+  "start": 3620,
+  "page": 2,
+  "size": 8.1,
+  "text": "Part II : Other Information"
+ },
+ {
+  "start": 3857,
+  "page": 2,
+  "size": 9.0,
+  "text": "Where You Can Find More Information"
+ },
+ {
+  "start": 5345,
+  "page": 3,
+  "size": 9.0,
+  "text": "Part I. Financial Information"
+ },
+ {
+  "start": 5375,
+  "page": 3,
+  "size": 9.0,
+  "text": "Item 1. Financial Statements (Unaudited)"
+ },
+ {
+  "start": 5416,
+  "page": 3,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Income (In millions, except per share data) (Unaudited)"
+ },
+ {
+  "start": 6363,
+  "page": 4,
+  "size": 8.1,
+  "text": "Condensed Consolidated Statements of Comprehensive Income"
+ },
+ {
+  "start": 7002,
+  "page": 5,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Balance Sheets (In millions) (Unaudited)"
+ },
+ {
+  "start": 8480,
+  "page": 6,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Shareholders' Equity For the Three Months Ended April 28, 2024 and April 30, 2023"
+ },
+ {
+  "start": 10077,
+  "page": 7,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Condensed Consolidated Statements of Cash Flows (In millions)"
+ },
+ {
+  "start": 12091,
+  "page": 8,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Unaudited)"
+ },
+ {
+  "start": 12192,
+  "page": 8,
+  "size": 9.0,
+  "text": "Note 1 - Summary of Significant Accounting Policies"
+ },
+ {
+  "start": 12244,
+  "page": 8,
+  "size": 8.1,
+  "text": "Basis of Presentation"
+ },
+ {
+  "start": 13432,
+  "page": 8,
+  "size": 8.1,
+  "text": "Significant Accounting Policies"
+ },
+ {
+  "start": 13763,
+  "page": 8,
+  "size": 8.1,
+  "text": "Fiscal Year"
+ },
+ {
+  "start": 13978,
+  "page": 8,
+  "size": 8.1,
+  "text": "Principles of Consolidation"
+ },
+ {
+  "start": 14214,
+  "page": 8,
+  "size": 8.1,
+  "text": "Use of Estimates"
+ },
+ {
+  "start": 15114,
+  "page": 8,
+  "size": 8.1,
+  "text": "Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 15156,
+  "page": 8,
+  "size": 8.1,
+  "text": "Recent Accounting Pronouncements Not Yet Adopted"
+ },
+ {
+  "start": 16218,
+  "page": 9,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 16331,
+  "page": 9,
+  "size": 9.0,
+  "text": "Note 2 - Leases"
+ },
+ {
+  "start": 18061,
+  "page": 10,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 18174,
+  "page": 10,
+  "size": 9.0,
+  "text": "Note 3 - Stock-Based Compensation"
+ },
+ {
+  "start": 18914,
+  "page": 10,
+  "size": 8.1,
+  "text": "Equity Award Activity"
+ },
+ {
+  "start": 19557,
+  "page": 10,
+  "size": 9.0,
+  "text": "Note 4 - Net Income Per Share"
+ },
+ {
+  "start": 20353,
+  "page": 11,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 20769,
+  "page": 11,
+  "size": 9.0,
+  "text": "Note 5 - Income Taxes"
+ },
+ {
+  "start": 22366,
+  "page": 11,
+  "size": 9.0,
+  "text": "Note 6 - Cash Equivalents and Marketable Securities"
+ },
+ {
+  "start": 23249,
+  "page": 12,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 25380,
+  "page": 13,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 25899,
+  "page": 13,
+  "size": 9.0,
+  "text": "Note 7 - Fair Value of Financial Assets and Liabilities and Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 27369,
+  "page": 13,
+  "size": 8.1,
+  "text": "Investments in Non-Affiliated Entities"
+ },
+ {
+  "start": 28196,
+  "page": 14,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 29492,
+  "page": 14,
+  "size": 9.0,
+  "text": "Note 8 - Amortizable Intangible Assets and Goodwill"
+ },
+ {
+  "start": 30176,
+  "page": 15,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 30789,
+  "page": 15,
+  "size": 9.0,
+  "text": "Note 9 - Balance Sheet Components"
+ },
+ {
+  "start": 31910,
+  "page": 16,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 33982,
+  "page": 16,
+  "size": 8.1,
+  "text": "Deferred Revenue"
+ },
+ {
+  "start": 34930,
+  "page": 17,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 35043,
+  "page": 17,
+  "size": 9.0,
+  "text": "Note 10 - Derivative Financial Instruments"
+ },
+ {
+  "start": 36822,
+  "page": 17,
+  "size": 9.0,
+  "text": "Note 11 - Debt"
+ },
+ {
+  "start": 36837,
+  "page": 17,
+  "size": 8.1,
+  "text": "Long-Term Debt"
+ },
+ {
+  "start": 38014,
+  "page": 18,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 38127,
+  "page": 18,
+  "size": 8.1,
+  "text": "Commercial Paper"
+ },
+ {
+  "start": 38293,
+  "page": 18,
+  "size": 9.0,
+  "text": "Note 12 - Commitments and Contingencies"
+ },
+ {
+  "start": 38333,
+  "page": 18,
+  "size": 8.1,
+  "text": "Purchase Obligations"
+ },
+ {
+  "start": 39878,
+  "page": 18,
+  "size": 8.1,
+  "text": "Accrual for Product Warranty Liabilities"
+ },
+ {
+  "start": 40786,
+  "page": 19,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 40899,
+  "page": 19,
+  "size": 8.1,
+  "text": "Litigation"
+ },
+ {
+  "start": 40910,
+  "page": 19,
+  "size": 8.1,
+  "text": "Securities Class Action and Derivative Lawsuits"
+ },
+ {
+  "start": 46206,
+  "page": 19,
+  "size": 8.1,
+  "text": "Accounting for Loss Contingencies"
+ },
+ {
+  "start": 46873,
+  "page": 20,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 46986,
+  "page": 20,
+  "size": 9.0,
+  "text": "Note 13 - Shareholders’ Equity"
+ },
+ {
+  "start": 47017,
+  "page": 20,
+  "size": 8.1,
+  "text": "Capital Return Program"
+ },
+ {
+  "start": 48124,
+  "page": 20,
+  "size": 9.0,
+  "text": "Note 14 - Segment Information"
+ },
+ {
+  "start": 50729,
+  "page": 21,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 52789,
+  "page": 22,
+  "size": 8.1,
+  "text": "NVIDIA Corporation and Subsidiaries Notes to Condensed Consolidated Financial Statements (Continued) (Unaudited)"
+ },
+ {
+  "start": 52902,
+  "page": 22,
+  "size": 9.0,
+  "text": "Note 15 - Subsequent Events"
+ },
+ {
+  "start": 54785,
+  "page": 23,
+  "size": 9.0,
+  "text": "Item 2. Management's Discussion and Analysis of Financial Condition and Results of Operations"
+ },
+ {
+  "start": 54879,
+  "page": 23,
+  "size": 8.1,
+  "text": "Forward-Looking Statements"
+ },
+ {
+  "start": 57469,
+  "page": 23,
+  "size": 8.1,
+  "text": "Overview"
+ },
+ {
+  "start": 57478,
+  "page": 23,
+  "size": 8.1,
+  "text": "Our Company and Our Businesses"
+ },
+ {
+  "start": 58359,
+  "page": 23,
+  "size": 9.0,
+  "text": "Recent Developments, Future Objectives and Challenges"
+ },
+ {
+  "start": 58413,
+  "page": 23,
+  "size": 8.1,
+  "text": "Demand and Supply, Product Transitions, and New Products and Business Models"
+ },
+ {
+  "start": 62276,
+  "page": 24,
+  "size": 8.1,
+  "text": "Global Trade"
+ },
+ {
+  "start": 65536,
+  "page": 24,
+  "size": 8.1,
+  "text": "Macroeconomic Factors"
+ },
+ {
+  "start": 66241,
+  "page": 25,
+  "size": 8.1,
+  "text": "Israel and Hamas Conflict"
+ },
+ {
+  "start": 67203,
+  "page": 25,
+  "size": 8.1,
+  "text": "First Quarter of Fiscal Year 2025 Summary"
+ },
+ {
+  "start": 70147,
+  "page": 25,
+  "size": 8.1,
+  "text": "Market Platform Highlights"
+ },
+ {
+  "start": 72068,
+  "page": 26,
+  "size": 8.1,
+  "text": "Financial Information by Business Segment and Geographic Data"
+ },
+ {
+  "start": 72257,
+  "page": 26,
+  "size": 9.0,
+  "text": "Critical Accounting Policies and Estimates"
+ },
+ {
+  "start": 72536,
+  "page": 26,
+  "size": 9.0,
+  "text": "Results of Operations"
+ },
+ {
+  "start": 73256,
+  "page": 26,
+  "size": 8.1,
+  "text": "Revenue"
+ },
+ {
+  "start": 73264,
+  "page": 26,
+  "size": 8.1,
+  "text": "Revenue by Reportable Segments"
+ },
+ {
+  "start": 73511,
+  "page": 27,
+  "size": 8.1,
+  "text": "Operating Income by Reportable Segments"
+ },
+ {
+  "start": 74542,
+  "page": 27,
+  "size": 8.1,
+  "text": "Concentration of Revenue"
+ },
+ {
+  "start": 76037,
+  "page": 27,
+  "size": 8.1,
+  "text": "Gross Profit and Gross Margin"
+ },
+ {
+  "start": 76981,
+  "page": 28,
+  "size": 8.1,
+  "text": "Operating Expenses"
+ },
+ {
+  "start": 78017,
+  "page": 28,
+  "size": 8.1,
+  "text": "Other Income (Expense), Net"
+ },
+ {
+  "start": 79074,
+  "page": 28,
+  "size": 8.1,
+  "text": "Income Taxes"
+ },
+ {
+  "start": 79750,
+  "page": 29,
+  "size": 9.0,
+  "text": "Liquidity and Capital Resources"
+ },
+ {
+  "start": 81230,
+  "page": 29,
+  "size": 9.0,
+  "text": "Liquidity"
+ },
+ {
+  "start": 83149,
+  "page": 29,
+  "size": 8.1,
+  "text": "Capital Return to Shareholders"
+ },
+ {
+  "start": 84953,
+  "page": 30,
+  "size": 8.1,
+  "text": "Outstanding Indebtedness and Commercial Paper Program"
+ },
+ {
+  "start": 85703,
+  "page": 30,
+  "size": 8.1,
+  "text": "Material Cash Requirements and Other Obligations"
+ },
+ {
+  "start": 87051,
+  "page": 30,
+  "size": 9.0,
+  "text": "Climate Change"
+ },
+ {
+  "start": 87274,
+  "page": 30,
+  "size": 9.0,
+  "text": "Adoption of New and Recently Issued Accounting Pronouncements"
+ },
+ {
+  "start": 87421,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 3. Quantitative and Qualitative Disclosures about Market Risk"
+ },
+ {
+  "start": 87488,
+  "page": 31,
+  "size": 8.1,
+  "text": "Investment and Interest Rate Risk"
+ },
+ {
+  "start": 87886,
+  "page": 31,
+  "size": 8.1,
+  "text": "Foreign Exchange Rate Risk"
+ },
+ {
+  "start": 88295,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 4. Controls and Procedures"
+ },
+ {
+  "start": 88327,
+  "page": 31,
+  "size": 8.1,
+  "text": "Controls and Procedures"
+ },
+ {
+  "start": 88351,
+  "page": 31,
+  "size": 8.1,
+  "text": "Disclosure Controls and Procedures"
+ },
+ {
+  "start": 88681,
+  "page": 31,
+  "size": 8.1,
+  "text": "Changes in Internal Control Over Financial Reporting"
+ },
+ {
+  "start": 89375,
+  "page": 31,
+  "size": 8.1,
+  "text": "Inherent Limitations on Effectiveness of Controls"
+ },
+ {
+  "start": 90176,
+  "page": 31,
+  "size": 9.0,
+  "text": "Part II. Other Information"
+ },
+ {
+  "start": 90203,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 1. Legal Proceedings"
+ },
+ {
+  "start": 90584,
+  "page": 31,
+  "size": 9.0,
+  "text": "Item 1A. Risk Factors"
+ },
+ {
+  "start": 91391,
+  "page": 31,
+  "size": 8.1,
+  "text": "Failure to estimate customer demand accurately has led and could lead to mismatches between supply and demand."
+ },
+ {
+  "start": 105119,
+  "page": 34,
+  "size": 8.1,
+  "text": "International sales and operations are a significant part of our business, which exposes us to risks that could harm our business."
+ },
+ {
+  "start": 109446,
+  "page": 35,
+  "size": 8.1,
+  "text": "Our operations could be affected by the complex laws, rules and regulations to which our business is subject, and political and other actions may adversely impact our business."
+ },
+ {
+  "start": 129152,
+  "page": 37,
+  "size": 9.0,
+  "text": "Item 2. Unregistered Sales of Equity Securities and Use of Proceeds"
+ },
+ {
+  "start": 129220,
+  "page": 37,
+  "size": 8.1,
+  "text": "Issuer Purchases of Equity Securities"
+ },
+ {
+  "start": 131229,
+  "page": 38,
+  "size": 8.1,
+  "text": "Restricted Stock Unit Share Withholding"
+ },
+ {
+  "start": 131606,
+  "page": 38,
+  "size": 8.1,
+  "text": "Recent Sales of Unregistered Securities and Use of Proceeds"
+ },
+ {
+  "start": 132108,
+  "page": 38,
+  "size": 9.0,
+  "text": "Item 5. Other Information"
+ },
+ {
+  "start": 133174,
+  "page": 39,
+  "size": 9.0,
+  "text": "Item 6. Exhibits"
+ },
+ {
+  "start": 135923,
+  "page": 40,
+  "size": 8.1,
+  "text": "Signature"
+ },
+ {
+  "start": 136309,
+  "page": 41,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Global Restricted Stock Unit Grant Notice Amended & Restated 2007 Equity Incentive Plan"
+ },
+ {
+  "start": 139269,
+  "page": 41,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Participant:"
+ },
+ {
+  "start": 139344,
+  "page": 42,
+  "size": 10.8,
+  "text": "Attachment I"
+ },
+ {
+  "start": 139357,
+  "page": 42,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Amended & Restated 2007 Equity Incentive Plan Global Restricted Stock Unit Agreement"
+ },
+ {
+  "start": 140819,
+  "page": 42,
+  "size": 9.0,
+  "text": "2. Vesting."
+ },
+ {
+  "start": 143115,
+  "page": 43,
+  "size": 9.0,
+  "text": "Number of Restricted Stock Units and Shares of Common Stock."
+ },
+ {
+  "start": 145577,
+  "page": 43,
+  "size": 9.0,
+  "text": "6. Date of Issuance."
+ },
+ {
+  "start": 149546,
+  "page": 44,
+  "size": 9.0,
+  "text": "9. Award not a Service Contract."
+ },
+ {
+  "start": 152637,
+  "page": 45,
+  "size": 9.0,
+  "text": "10. Responsibility for Taxes."
+ },
+ {
+  "start": 171459,
+  "page": 49,
+  "size": 9.0,
+  "text": "24. Miscellaneous."
+ },
+ {
+  "start": 175613,
+  "page": 51,
+  "size": 10.8,
+  "text": "Attachment II"
+ },
+ {
+  "start": 175627,
+  "page": 51,
+  "size": 10.8,
+  "text": "Appendix to NVIDIA Corporation Global Restricted Stock Unit Agreement"
+ },
+ {
+  "start": 175697,
+  "page": 51,
+  "size": 10.8,
+  "text": "Additional Terms and Conditions For Non-U.S. Participants"
+ },
+ {
+  "start": 175955,
+  "page": 51,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 176565,
+  "page": 51,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 178082,
+  "page": 52,
+  "size": 9.0,
+  "text": "DATA PRIVACY PROVISIONS FOR ALL NON-U.S. PARTICIPANTS"
+ },
+ {
+  "start": 178136,
+  "page": 52,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 178157,
+  "page": 52,
+  "size": 9.0,
+  "text": "Data Privacy Consent For Participants Working and/or Residing Outside the European Union (“EU”)/European Economic Area (“EEA”)/Switzerland/United Kingdom."
+ },
+ {
+  "start": 182591,
+  "page": 53,
+  "size": 9.0,
+  "text": "Data Privacy Notification For Participants Working and/or Residing In the EU/ EEA/Switzerland/United Kingdom."
+ },
+ {
+  "start": 189017,
+  "page": 54,
+  "size": 9.0,
+  "text": "Data Subject Rights. To the extent provided by law, you have the right to:"
+ },
+ {
+  "start": 189092,
+  "page": 54,
+  "size": 9.0,
+  "text": "i. Request access to and obtain a copy of your Personal Data;"
+ },
+ {
+  "start": 191288,
+  "page": 55,
+  "size": 9.0,
+  "text": "ARMENIA"
+ },
+ {
+  "start": 191338,
+  "page": 55,
+  "size": 9.0,
+  "text": "AUSTRALIA"
+ },
+ {
+  "start": 191348,
+  "page": 55,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 192264,
+  "page": 55,
+  "size": 9.0,
+  "text": "AUSTRIA"
+ },
+ {
+  "start": 192272,
+  "page": 55,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 193753,
+  "page": 56,
+  "size": 9.0,
+  "text": "BELGIUM"
+ },
+ {
+  "start": 193761,
+  "page": 56,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 195368,
+  "page": 56,
+  "size": 9.0,
+  "text": "BRAZIL"
+ },
+ {
+  "start": 195375,
+  "page": 56,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 196478,
+  "page": 57,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 197529,
+  "page": 57,
+  "size": 9.0,
+  "text": "CANADA"
+ },
+ {
+  "start": 197536,
+  "page": 57,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 199519,
+  "page": 58,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 200945,
+  "page": 58,
+  "size": 9.0,
+  "text": "CHINA"
+ },
+ {
+  "start": 200951,
+  "page": 58,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 206760,
+  "page": 59,
+  "size": 9.0,
+  "text": "CZECH REPUBLIC"
+ },
+ {
+  "start": 206775,
+  "page": 59,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 207348,
+  "page": 60,
+  "size": 9.0,
+  "text": "DENMARK"
+ },
+ {
+  "start": 207356,
+  "page": 60,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 208121,
+  "page": 60,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 215564,
+  "page": 63,
+  "size": 9.0,
+  "text": "FINLAND"
+ },
+ {
+  "start": 215614,
+  "page": 63,
+  "size": 9.0,
+  "text": "FRANCE"
+ },
+ {
+  "start": 215621,
+  "page": 63,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 216407,
+  "page": 63,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 216860,
+  "page": 63,
+  "size": 9.0,
+  "text": "GERMANY"
+ },
+ {
+  "start": 216868,
+  "page": 63,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 218483,
+  "page": 64,
+  "size": 9.0,
+  "text": "GREECE"
+ },
+ {
+  "start": 218532,
+  "page": 64,
+  "size": 9.0,
+  "text": "HONG KONG"
+ },
+ {
+  "start": 218542,
+  "page": 64,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 219359,
+  "page": 64,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 220423,
+  "page": 64,
+  "size": 9.0,
+  "text": "HUNGARY"
+ },
+ {
+  "start": 220473,
+  "page": 65,
+  "size": 9.0,
+  "text": "INDIA"
+ },
+ {
+  "start": 220479,
+  "page": 65,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 222174,
+  "page": 65,
+  "size": 9.0,
+  "text": "INDONESIA"
+ },
+ {
+  "start": 222184,
+  "page": 65,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 223253,
+  "page": 65,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 224544,
+  "page": 66,
+  "size": 9.0,
+  "text": "ISRAEL"
+ },
+ {
+  "start": 224551,
+  "page": 66,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 228248,
+  "page": 67,
+  "size": 9.0,
+  "text": "ITALY"
+ },
+ {
+  "start": 228254,
+  "page": 67,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 229349,
+  "page": 67,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 230525,
+  "page": 67,
+  "size": 9.0,
+  "text": "JAPAN"
+ },
+ {
+  "start": 230531,
+  "page": 67,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 231419,
+  "page": 68,
+  "size": 9.0,
+  "text": "KOREA"
+ },
+ {
+  "start": 231425,
+  "page": 68,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 233421,
+  "page": 68,
+  "size": 9.0,
+  "text": "MALAYSIA"
+ },
+ {
+  "start": 233430,
+  "page": 68,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 241468,
+  "page": 71,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 241995,
+  "page": 71,
+  "size": 9.0,
+  "text": "MEXICO"
+ },
+ {
+  "start": 242002,
+  "page": 71,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 244866,
+  "page": 72,
+  "size": 9.0,
+  "text": "Spanish Translation"
+ },
+ {
+  "start": 247817,
+  "page": 73,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 248841,
+  "page": 73,
+  "size": 9.0,
+  "text": "NETHERLANDS"
+ },
+ {
+  "start": 248895,
+  "page": 73,
+  "size": 9.0,
+  "text": "NORWAY"
+ },
+ {
+  "start": 248944,
+  "page": 73,
+  "size": 9.0,
+  "text": "PALESTINE (WEST BANK)"
+ },
+ {
+  "start": 248966,
+  "page": 73,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 249494,
+  "page": 73,
+  "size": 9.0,
+  "text": "POLAND"
+ },
+ {
+  "start": 249501,
+  "page": 73,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 250763,
+  "page": 74,
+  "size": 9.0,
+  "text": "SAUDI ARABIA"
+ },
+ {
+  "start": 250776,
+  "page": 74,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 251534,
+  "page": 74,
+  "size": 9.0,
+  "text": "SINGAPORE"
+ },
+ {
+  "start": 251544,
+  "page": 74,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 252072,
+  "page": 74,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 253670,
+  "page": 75,
+  "size": 9.0,
+  "text": "SOUTH AFRICA"
+ },
+ {
+  "start": 253683,
+  "page": 75,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 254343,
+  "page": 75,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 254615,
+  "page": 75,
+  "size": 9.0,
+  "text": "SPAIN"
+ },
+ {
+  "start": 254621,
+  "page": 75,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 257213,
+  "page": 76,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 260717,
+  "page": 77,
+  "size": 9.0,
+  "text": "SWEDEN"
+ },
+ {
+  "start": 260724,
+  "page": 77,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 261422,
+  "page": 77,
+  "size": 9.0,
+  "text": "SWITZERLAND"
+ },
+ {
+  "start": 261434,
+  "page": 77,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 262179,
+  "page": 77,
+  "size": 9.0,
+  "text": "TAIWAN"
+ },
+ {
+  "start": 262186,
+  "page": 77,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 263227,
+  "page": 77,
+  "size": 9.0,
+  "text": "THAILAND"
+ },
+ {
+  "start": 263236,
+  "page": 77,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 264506,
+  "page": 78,
+  "size": 9.0,
+  "text": "TÜRKIYE"
+ },
+ {
+  "start": 264514,
+  "page": 78,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 265354,
+  "page": 78,
+  "size": 9.0,
+  "text": "UKRAINE"
+ },
+ {
+  "start": 265362,
+  "page": 78,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 265837,
+  "page": 78,
+  "size": 9.0,
+  "text": "UNITED ARAB EMIRATES (DUBAI)"
+ },
+ {
+  "start": 265866,
+  "page": 78,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 266854,
+  "page": 79,
+  "size": 9.0,
+  "text": "UNITED KINGDOM"
+ },
+ {
+  "start": 266869,
+  "page": 79,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 269021,
+  "page": 80,
+  "size": 10.8,
+  "text": "Attachment III"
+ },
+ {
+  "start": 269036,
+  "page": 80,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Amended and Restated 2007 Equity Incentive Plan"
+ },
+ {
+  "start": 269103,
+  "page": 81,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Global Restricted Stock Unit Grant Notice Amended & Restated 2007 Equity Incentive Plan"
+ },
+ {
+  "start": 270461,
+  "page": 81,
+  "size": 8.5,
+  "text": "(“Threshold Award”)"
+ },
+ {
+  "start": 272934,
+  "page": 82,
+  "size": 8.5,
+  "text": "NVIDIA Corporation Participant:"
+ },
+ {
+  "start": 273009,
+  "page": 83,
+  "size": 10.8,
+  "text": "Attachment I"
+ },
+ {
+  "start": 273022,
+  "page": 83,
+  "size": 10.8,
+  "text": "NVIDIA Corporation Amended & Restated 2007 Equity Incentive Plan Global Restricted Stock Unit Agreement"
+ },
+ {
+  "start": 274484,
+  "page": 83,
+  "size": 9.0,
+  "text": "2. Vesting."
+ },
+ {
+  "start": 277120,
+  "page": 84,
+  "size": 9.0,
+  "text": "Number of Restricted Stock Units and Shares of Common Stock."
+ },
+ {
+  "start": 279582,
+  "page": 84,
+  "size": 9.0,
+  "text": "6. Date of Issuance."
+ },
+ {
+  "start": 283553,
+  "page": 85,
+  "size": 9.0,
+  "text": "9. Award not a Service Contract."
+ },
+ {
+  "start": 286644,
+  "page": 86,
+  "size": 9.0,
+  "text": "10. Responsibility for Taxes."
+ },
+ {
+  "start": 305476,
+  "page": 91,
+  "size": 9.0,
+  "text": "24. Miscellaneous."
+ },
+ {
+  "start": 309632,
+  "page": 93,
+  "size": 10.8,
+  "text": "Attachment II"
+ },
+ {
+  "start": 309646,
+  "page": 93,
+  "size": 10.8,
+  "text": "Appendix to NVIDIA Corporation Global Restricted Stock Unit Agreement"
+ },
+ {
+  "start": 309716,
+  "page": 93,
+  "size": 10.8,
+  "text": "Additional Terms and Conditions For Non-U.S. Participants"
+ },
+ {
+  "start": 309974,
+  "page": 93,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 310584,
+  "page": 93,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 312101,
+  "page": 94,
+  "size": 9.0,
+  "text": "DATA PRIVACY PROVISIONS FOR ALL NON-U.S. PARTICIPANTS"
+ },
+ {
+  "start": 312155,
+  "page": 94,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 312176,
+  "page": 94,
+  "size": 9.0,
+  "text": "Data Privacy Consent For Participants Working and/or Residing Outside the European Union (“EU”)/European Economic Area (“EEA”)/Switzerland/United Kingdom."
+ },
+ {
+  "start": 316610,
+  "page": 95,
+  "size": 9.0,
+  "text": "Data Privacy Notification For Participants Working and/or Residing In the EU/ EEA/Switzerland/United Kingdom."
+ },
+ {
+  "start": 319824,
+  "page": 96,
+  "size": 9.0,
+  "text": "you understand that your Personal Data may need to be transferred to such providers to ensure compliance with applicable law and/or tax requirements."
+ },
+ {
+  "start": 323534,
+  "page": 97,
+  "size": 9.0,
+  "text": "v. If applicable, request your Personal Data be ported (transferred) to another company."
+ },
+ {
+  "start": 325312,
+  "page": 97,
+  "size": 9.0,
+  "text": "ARMENIA"
+ },
+ {
+  "start": 325362,
+  "page": 97,
+  "size": 9.0,
+  "text": "AUSTRALIA"
+ },
+ {
+  "start": 325372,
+  "page": 97,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 326288,
+  "page": 97,
+  "size": 9.0,
+  "text": "AUSTRIA"
+ },
+ {
+  "start": 326296,
+  "page": 98,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 327777,
+  "page": 98,
+  "size": 9.0,
+  "text": "BELGIUM"
+ },
+ {
+  "start": 327785,
+  "page": 98,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 329392,
+  "page": 98,
+  "size": 9.0,
+  "text": "BRAZIL"
+ },
+ {
+  "start": 329399,
+  "page": 98,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 330502,
+  "page": 99,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 331553,
+  "page": 99,
+  "size": 9.0,
+  "text": "CANADA"
+ },
+ {
+  "start": 331560,
+  "page": 99,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 333543,
+  "page": 100,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 334969,
+  "page": 100,
+  "size": 9.0,
+  "text": "CHINA"
+ },
+ {
+  "start": 334975,
+  "page": 100,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 340784,
+  "page": 102,
+  "size": 9.0,
+  "text": "CZECH REPUBLIC"
+ },
+ {
+  "start": 340799,
+  "page": 102,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 341372,
+  "page": 102,
+  "size": 9.0,
+  "text": "DENMARK"
+ },
+ {
+  "start": 341380,
+  "page": 102,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 342145,
+  "page": 102,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 349596,
+  "page": 105,
+  "size": 9.0,
+  "text": "FINLAND"
+ },
+ {
+  "start": 349646,
+  "page": 105,
+  "size": 9.0,
+  "text": "FRANCE"
+ },
+ {
+  "start": 349653,
+  "page": 105,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 350439,
+  "page": 105,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 350892,
+  "page": 105,
+  "size": 9.0,
+  "text": "GERMANY"
+ },
+ {
+  "start": 350900,
+  "page": 105,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 352516,
+  "page": 106,
+  "size": 9.0,
+  "text": "GREECE"
+ },
+ {
+  "start": 352565,
+  "page": 106,
+  "size": 9.0,
+  "text": "HONG KONG"
+ },
+ {
+  "start": 352575,
+  "page": 106,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 353392,
+  "page": 106,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 354456,
+  "page": 106,
+  "size": 9.0,
+  "text": "HUNGARY"
+ },
+ {
+  "start": 354506,
+  "page": 106,
+  "size": 9.0,
+  "text": "INDIA"
+ },
+ {
+  "start": 354512,
+  "page": 106,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 356207,
+  "page": 107,
+  "size": 9.0,
+  "text": "INDONESIA"
+ },
+ {
+  "start": 356217,
+  "page": 107,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 357286,
+  "page": 107,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 358577,
+  "page": 108,
+  "size": 9.0,
+  "text": "ISRAEL"
+ },
+ {
+  "start": 358584,
+  "page": 108,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 362281,
+  "page": 109,
+  "size": 9.0,
+  "text": "ITALY"
+ },
+ {
+  "start": 362287,
+  "page": 109,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 363382,
+  "page": 109,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 364558,
+  "page": 109,
+  "size": 9.0,
+  "text": "JAPAN"
+ },
+ {
+  "start": 364564,
+  "page": 109,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 365452,
+  "page": 110,
+  "size": 9.0,
+  "text": "KOREA"
+ },
+ {
+  "start": 365458,
+  "page": 110,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 367454,
+  "page": 110,
+  "size": 9.0,
+  "text": "MALAYSIA"
+ },
+ {
+  "start": 367463,
+  "page": 110,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 375638,
+  "page": 112,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 376165,
+  "page": 113,
+  "size": 9.0,
+  "text": "MEXICO"
+ },
+ {
+  "start": 376172,
+  "page": 113,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 379036,
+  "page": 113,
+  "size": 9.0,
+  "text": "Spanish Translation"
+ },
+ {
+  "start": 381987,
+  "page": 114,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 383011,
+  "page": 115,
+  "size": 9.0,
+  "text": "NETHERLANDS"
+ },
+ {
+  "start": 383065,
+  "page": 115,
+  "size": 9.0,
+  "text": "NORWAY"
+ },
+ {
+  "start": 383114,
+  "page": 115,
+  "size": 9.0,
+  "text": "PALESTINE (WEST BANK)"
+ },
+ {
+  "start": 383136,
+  "page": 115,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 383664,
+  "page": 115,
+  "size": 9.0,
+  "text": "POLAND"
+ },
+ {
+  "start": 383671,
+  "page": 115,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 384933,
+  "page": 115,
+  "size": 9.0,
+  "text": "SAUDI ARABIA"
+ },
+ {
+  "start": 384946,
+  "page": 115,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 385704,
+  "page": 116,
+  "size": 9.0,
+  "text": "SINGAPORE"
+ },
+ {
+  "start": 385714,
+  "page": 116,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 386242,
+  "page": 116,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 387840,
+  "page": 116,
+  "size": 9.0,
+  "text": "SOUTH AFRICA"
+ },
+ {
+  "start": 387853,
+  "page": 116,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 388513,
+  "page": 117,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 388785,
+  "page": 117,
+  "size": 9.0,
+  "text": "SPAIN"
+ },
+ {
+  "start": 388791,
+  "page": 117,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 391383,
+  "page": 117,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 394887,
+  "page": 118,
+  "size": 9.0,
+  "text": "SWEDEN"
+ },
+ {
+  "start": 394894,
+  "page": 118,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 395592,
+  "page": 119,
+  "size": 9.0,
+  "text": "SWITZERLAND"
+ },
+ {
+  "start": 395604,
+  "page": 119,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 396349,
+  "page": 119,
+  "size": 9.0,
+  "text": "TAIWAN"
+ },
+ {
+  "start": 396356,
+  "page": 119,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 397397,
+  "page": 119,
+  "size": 9.0,
+  "text": "THAILAND"
+ },
+ {
+  "start": 397406,
+  "page": 119,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 398676,
+  "page": 120,
+  "size": 9.0,
+  "text": "TÜRKIYE"
+ },
+ {
+  "start": 398684,
+  "page": 120,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 399524,
+  "page": 120,
+  "size": 9.0,
+  "text": "UKRAINE"
+ },
+ {
+  "start": 399532,
+  "page": 120,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 400007,
+  "page": 120,
+  "size": 9.0,
+  "text": "UNITED ARAB EMIRATES (DUBAI)"
+ },
+ {
+  "start": 400036,
+  "page": 120,
+  "size": 9.0,
+  "text": "Notifications"
+ },
+ {
+  "start": 401024,
+  "page": 120,
+  "size": 9.0,
+  "text": "UNITED KINGDOM"
+ },
+ {
+  "start": 401039,
+  "page": 120,
+  "size": 9.0,
+  "text": "Terms and Conditions"
+ },
+ {
+  "start": 403191,
+  "page": 122,
+  "size": 10.8,
+  "text": "Attachment III"
+ },
+ {
+  "start": 403273,
+  "page": 123,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 406538,
+  "page": 123,
+  "size": 9.0,
+  "text": "EXHIBIT 31.1"
+ },
+ {
+  "start": 406551,
+  "page": 124,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 409838,
+  "page": 124,
+  "size": 9.0,
+  "text": "EXHIBIT 31.2"
+ },
+ {
+  "start": 409851,
+  "page": 125,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 410791,
+  "page": 125,
+  "size": 9.0,
+  "text": "/s/JEN-HSUN HUANG"
+ },
+ {
+  "start": 411521,
+  "page": 125,
+  "size": 9.0,
+  "text": "EXHIBIT 32.1"
+ },
+ {
+  "start": 411534,
+  "page": 126,
+  "size": 9.0,
+  "text": "CERTIFICATION"
+ },
+ {
+  "start": 413241,
+  "page": 126,
+  "size": 9.0,
+  "text": "EXHIBIT 32.2"
+ }
+]

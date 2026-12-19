@@ -1,0 +1,19 @@
+{
+ "question": "As of April 28, 2024, how much had NVIDIA recorded in total, over time, in unrealized gains on its stakes in privately held companies, and how much in write-downs and unrealized losses?",
+ "answer": "$285 million of cumulative gross unrealized gains and $45 million of cumulative gross impairments and unrealized losses.",
+ "points": [
+  {
+   "text": "Cumulative gross unrealized gains were $285 million.",
+   "required": true
+  },
+  {
+   "text": "Cumulative gross impairments and unrealized losses were $45 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Cumulative gross unrealized gains",
+  "285",
+  "(45)"
+ ]
+}

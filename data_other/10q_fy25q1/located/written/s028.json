@@ -1,0 +1,23 @@
+{
+ "question": "As of April 28, 2024, which of NVIDIA's outstanding notes was the next to come due, how much was owed on it, and how long was left until it matured?",
+ "answer": "The 0.584% Notes Due 2024, carried at $1,250 million, with about 0.1 years left.",
+ "points": [
+  {
+   "text": "The next notes to mature were the 0.584% Notes Due 2024.",
+   "required": true
+  },
+  {
+   "text": "Their carrying value was $1,250 million.",
+   "required": true
+  },
+  {
+   "text": "The expected remaining term was 0.1 years.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "0.584% Notes Due 2024",
+  "0.1",
+  "1,250"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "question": "How did NVIDIA's gross margin, operating expenses, operating income, other income, tax rate and operating cash flow in the first quarter of fiscal year 2025 compare with a year earlier, and what were the main reasons for the changes?",
+ "answer": "Gross margin rose to 78.4% from 64.6%, mainly on strong Data Center revenue growth. Operating expenses rose 39% to $3,497 million from $2,508 million, mainly from compensation and benefits (employee growth and pay increases) and compute and infrastructure investment, but fell to 13.4% of revenue from 34.9%. Operating income rose to $16,909 million from $2,140 million, driven by higher revenue. Other income, net rose to $370 million from $69 million, on higher interest income and gains in the value of investments in non-affiliated entities. The effective tax rate rose to 13.9% from 7.5%, because tax benefits from the foreign-derived intangible income deduction and stock-based compensation had less effect relative to higher pre-tax income. Operating cash flow rose to $15,345 million from $2,911 million due to revenue growth.",
+ "points": [
+  {
+   "text": "Gross margin increased to 78.4% from 64.6%, primarily due to strong Data Center revenue growth.",
+   "required": true
+  },
+  {
+   "text": "Operating expenses increased to $3,497 million from $2,508 million.",
+   "required": true
+  },
+  {
+   "text": "The increase in operating expenses was driven mainly by compensation and benefits, reflecting employee growth and compensation increases.",
+   "required": true
+  },
+  {
+   "text": "Operating income increased to $16,909 million from $2,140 million.",
+   "required": true
+  },
+  {
+   "text": "Other income, net increased to $370 million from $69 million.",
+   "required": true
+  },
+  {
+   "text": "Income tax expense as a percentage of pre-tax income rose to 13.9% from 7.5%.",
+   "required": true
+  },
+  {
+   "text": "The tax rate rose mainly because tax benefits from the foreign-derived intangible income deduction and stock-based compensation had a smaller effect relative to the increase in pre-tax income.",
+   "required": true
+  },
+  {
+   "text": "Net cash provided by operating activities increased to $15,345 million from $2,911 million, due to growth in revenue.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "78.4%",
+  "3,497",
+  "reflecting employee growth and compensation increases",
+  "16,909",
+  "370",
+  "13.9% and 7.5%",
+  "decreased effect of tax benefits",
+  "15,345"
+ ]
+}

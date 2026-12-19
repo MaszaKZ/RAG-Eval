@@ -1,0 +1,19 @@
+{
+ "question": "How big was NVIDIA's balance sheet, measured by everything it owned, on April 28, 2024 compared with January 28, 2024?",
+ "answer": "Total assets were $77,072 million, up from $65,728 million.",
+ "points": [
+  {
+   "text": "Total assets were $77,072 million as of April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Total assets were $65,728 million as of January 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Total assets",
+  "77,072",
+  "65,728"
+ ]
+}

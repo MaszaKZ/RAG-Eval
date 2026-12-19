@@ -1,0 +1,23 @@
+{
+ "question": "What does NVIDIA tell stock plan participants in Ukraine to do before they open a foreign account or buy or sell shares, and who is responsible for following the currency control rules?",
+ "answer": "They are advised to consult a legal advisor first, because Ukraine's exchange control regulations may change without notice; the participant is responsible for complying with them.",
+ "points": [
+  {
+   "text": "Participants are advised to consult a legal advisor before opening an account outside Ukraine and in connection with acquiring or selling shares.",
+   "required": true
+  },
+  {
+   "text": "The participant is responsible for complying with Ukraine's exchange control regulations.",
+   "required": true
+  },
+  {
+   "text": "The reason given is that the regulations may change without notice.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "responsible for complying with the applicable",
+  "Ukraine may change without notice",
+  "consult a legal advisor prior to"
+ ]
+}

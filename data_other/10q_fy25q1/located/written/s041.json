@@ -1,0 +1,14 @@
+{
+ "question": "How much total revenue did NVIDIA bring in during the quarter ended April 28, 2024?",
+ "answer": "$26,044 million (about $26.0 billion).",
+ "points": [
+  {
+   "text": "Total revenue was $26,044 million (about $26.0 billion) for the quarter ended April 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Revenue",
+  "26,044"
+ ]
+}

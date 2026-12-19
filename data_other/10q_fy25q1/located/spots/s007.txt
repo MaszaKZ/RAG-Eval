@@ -1,0 +1,20 @@
+Place s007
+Page 5 of the document; page image: pages/p005.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Common stock
+2 
+2 
+Additional paid-in capital
+12,651 
+13,132 
+Accumulated other comprehensive income (loss)
+(109)
+27 
+Retained earnings
+36,598 
+29,817 
+Total shareholders' equity
+49,142 

@@ -1,0 +1,23 @@
+{
+  "question": "I live in Belgium and keep my NVIDIA plan shares in an account abroad. What do I have to report to the Belgian authorities about the shares and the account?",
+  "answer": "Report the shares and the foreign account on your annual tax return, and in a separate report give the National Bank of Belgium details of the account, including the account number, bank name and country where it was opened.",
+  "points": [
+    {
+      "text": "Foreign securities and bank accounts held outside Belgium must be reported on the annual tax return.",
+      "required": true
+    },
+    {
+      "text": "A separate report with details of the foreign accounts must be given to the National Bank of Belgium.",
+      "required": true
+    },
+    {
+      "text": "The account details include the account number, the bank name and the country where it was opened.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "on their annual tax return",
+    "provide the National Bank of Belgium",
+    "account number, bank name"
+  ]
+}

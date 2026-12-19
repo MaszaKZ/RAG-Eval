@@ -1,0 +1,24 @@
+{
+ "question": "As of April 28, 2024, how much of the gross value of NVIDIA's amortizable intangible assets had already been amortized, and how much was still on the books?",
+ "answer": "$2,104 million of the $3,090 million gross amount had been amortized, leaving $986 million.",
+ "points": [
+  {
+   "text": "Accumulated amortization was $2,104 million.",
+   "required": true
+  },
+  {
+   "text": "The net carrying amount remaining was $986 million.",
+   "required": true
+  },
+  {
+   "text": "The gross carrying amount was $3,090 million.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Total intangible assets",
+  "3,090",
+  "(2,104)",
+  "986"
+ ]
+}

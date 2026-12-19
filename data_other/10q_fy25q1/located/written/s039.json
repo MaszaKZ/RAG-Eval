@@ -1,0 +1,31 @@
+{
+ "question": "What change to its quarterly dividend did NVIDIA announce in May 2024, what does the new dividend come to per share after the stock split, and when will it be paid?",
+ "answer": "It raised the dividend by 150%, from $0.04 to $0.10 per share, which equals $0.01 per share after the split, payable June 28, 2024 (to shareholders of record on June 11, 2024).",
+ "points": [
+  {
+   "text": "The quarterly dividend was raised from $0.04 to $0.10 per share before the split.",
+   "required": true
+  },
+  {
+   "text": "The new dividend equals $0.01 per share after the stock split.",
+   "required": true
+  },
+  {
+   "text": "It will be paid on June 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "The increase is 150%.",
+   "required": false
+  },
+  {
+   "text": "It goes to shareholders of record on June 11, 2024.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "$0.04 per share to $0.10",
+  "equivalent to $0.01 per share",
+  "paid on June 28, 2024"
+ ]
+}

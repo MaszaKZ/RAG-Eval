@@ -1,0 +1,23 @@
+{
+ "question": "How large were NVIDIA's foreign currency contracts as of April 28, 2024, both those formally designated as hedges and those that were not, and how soon do the designated ones mature?",
+ "answer": "Notional value of $1,198 million designated as cash flow hedges and $704 million non-designated; all the designated contracts mature within 18 months.",
+ "points": [
+  {
+   "text": "Contracts designated as cash flow hedges had a notional value of $1,198 million.",
+   "required": true
+  },
+  {
+   "text": "Non-designated contracts had a notional value of $704 million.",
+   "required": true
+  },
+  {
+   "text": "All designated contracts mature within 18 months.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "1,198",
+  "704",
+  "mature within 18 months"
+ ]
+}

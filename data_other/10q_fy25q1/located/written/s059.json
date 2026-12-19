@@ -1,0 +1,27 @@
+{
+  "question": "How much NVIDIA stock was given to key staff of an acquired company in April 2024, and why did those shares not have to be registered with the SEC?",
+  "answer": "10,764 shares, worth about $8.2 million, issued April 19, 2024. They were not part of a public offering, so they fell under the exemption in Section 4(a)(2) of the Securities Act.",
+  "points": [
+    {
+      "text": "NVIDIA issued 10,764 shares of common stock.",
+      "required": true
+    },
+    {
+      "text": "The shares were valued at approximately $8.2 million.",
+      "required": true
+    },
+    {
+      "text": "The issuance was exempt from registration under Section 4(a)(2) of the Securities Act as a transaction not involving a public offering.",
+      "required": true
+    },
+    {
+      "text": "The recipients had told NVIDIA they were sophisticated investors.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "10,764 shares",
+    "$8.2 million",
+    "4(a)(2)"
+  ]
+}

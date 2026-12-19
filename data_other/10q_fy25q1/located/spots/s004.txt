@@ -1,0 +1,20 @@
+Place s004
+Page 3 of the document; page image: pages/p003.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Diluted
+$
+5.98 
+$
+0.82 
+Weighted average shares used in per share computation:
+Basic
+2,462 
+2,470 
+Diluted
+2,489 
+2,490 
+See accompanying Notes to Condensed Consolidated Financial Statements.
+3

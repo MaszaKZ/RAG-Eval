@@ -1,0 +1,27 @@
+{
+  "question": "If an NVIDIA employee in the EU, Switzerland or the UK refuses to give the personal data needed for the stock plan, what happens to their stock units and to their job and pay?",
+  "answer": "They will not receive restricted stock units, since NVIDIA may be unable to let them join the plan or to grant or maintain awards, but their employment and salary or other cash pay are not affected.",
+  "points": [
+    {
+      "text": "The employee will not receive restricted stock units, or NVIDIA may be unable to grant or maintain them.",
+      "required": true
+    },
+    {
+      "text": "Their employment or other service is not affected.",
+      "required": true
+    },
+    {
+      "text": "Their salary or other cash compensation is not affected.",
+      "required": true
+    },
+    {
+      "text": "Participation in the plan is purely voluntary.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "grant Restricted Stock Units to you",
+    "salary or other cash compensation will",
+    "will not be affected in any"
+  ]
+}

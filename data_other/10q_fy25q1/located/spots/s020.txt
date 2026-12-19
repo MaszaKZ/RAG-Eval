@@ -1,0 +1,20 @@
+Place s020
+Page 13 of the document; page image: pages/p013.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1,331 
+$
+1,367 
+2.00% Notes Due 2031
+Level 2
+$
+1,026 
+$
+1,057 
+3.50% Notes Due 2040
+Level 2
+$
+805 
+$

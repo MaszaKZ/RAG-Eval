@@ -1,0 +1,127 @@
+[
+ {
+  "n": 10,
+  "pages": [
+   7
+  ],
+  "question": "In the quarter ended April 28, 2024, how much cash did NVIDIA spend on buying businesses, and how much on investments in unaffiliated companies?",
+  "answer": "$39 million on acquisitions (net of cash acquired) and $135 million on investments in non-affiliated entities.",
+  "points": [
+   "NVIDIA spent $39 million on acquisitions, net of cash acquired.",
+   "NVIDIA spent $135 million on investments in non-affiliated entities."
+  ]
+ },
+ {
+  "n": 11,
+  "pages": [
+   9
+  ],
+  "question": "As of April 28, 2024, how much was NVIDIA committed to pay on its existing operating leases over the rest of fiscal year 2025, and how much in fiscal year 2026?",
+  "answer": "$221 million over the rest of fiscal 2025 and $306 million in fiscal 2026.",
+  "points": [
+   "Minimum operating lease payments for the remainder of fiscal year 2025 were $221 million.",
+   "Minimum operating lease payments for fiscal year 2026 were $306 million."
+  ]
+ },
+ {
+  "n": 12,
+  "pages": [
+   9
+  ],
+  "question": "As of April 28, 2024, what leases had NVIDIA signed up for that had not started yet: how much were they worth, how long do they run, and what are they mainly for?",
+  "answer": "Operating leases worth $923 million, mainly for data centers, with terms of 2 to 11 years, expected to start during fiscal year 2025.",
+  "points": [
+   "The leases that had not yet started amount to $923 million.",
+   "Their terms run from 2 to 11 years.",
+   "They are primarily for data centers.",
+   "They are expected to start during fiscal year 2025."
+  ]
+ },
+ {
+  "n": 13,
+  "pages": [
+   9
+  ],
+  "question": "As of April 28, 2024, how many years on average did NVIDIA's operating leases have left to run, and what average discount rate applied to them?",
+  "answer": "6.3 years on a weighted average basis, with a weighted average discount rate of 3.89%.",
+  "points": [
+   "The weighted average remaining lease term was 6.3 years as of April 28, 2024.",
+   "The weighted average discount rate was 3.89% as of April 28, 2024."
+  ]
+ },
+ {
+  "n": 14,
+  "pages": [
+   10
+  ],
+  "question": "How many shares did employees' outstanding stock awards add to the share count when NVIDIA calculated diluted earnings per share for the quarter ended April 28, 2024?",
+  "answer": "27 million shares.",
+  "points": [
+   "Outstanding equity awards added 27 million shares to the diluted share count."
+  ]
+ },
+ {
+  "n": 15,
+  "pages": [
+   10
+  ],
+  "question": "What did NVIDIA earn per share in the quarter ended April 28, 2024, on both a basic and a diluted basis?",
+  "answer": "$6.04 basic and $5.98 diluted.",
+  "points": [
+   "Basic net income per share was $6.04.",
+   "Diluted net income per share was $5.98."
+  ]
+ },
+ {
+  "n": 16,
+  "pages": [
+   11
+  ],
+  "question": "What was the fair value of the corporate debt securities NVIDIA held on April 28, 2024, and how did that compare with their amortized cost?",
+  "answer": "Estimated fair value was $11,357 million, slightly below the amortized cost of $11,397 million.",
+  "points": [
+   "The estimated fair value of the corporate debt securities was $11,357 million.",
+   "Their amortized cost was $11,397 million.",
+   "The gap reflects $43 million of unrealized losses against $3 million of unrealized gains."
+  ]
+ },
+ {
+  "n": 17,
+  "pages": [
+   11
+  ],
+  "question": "How much did NVIDIA hold in debt issued by U.S. government agencies as of April 28, 2024, at fair value, and how was it divided between cash equivalents and marketable securities?",
+  "answer": "$2,819 million at fair value: $189 million in cash equivalents and $2,630 million in marketable securities.",
+  "points": [
+   "The fair value of the U.S. government agency debt was $2,819 million (about $2.8 billion).",
+   "$189 million of it was reported as cash equivalents.",
+   "$2,630 million of it was reported as marketable securities."
+  ]
+ },
+ {
+  "n": 18,
+  "pages": [
+   12
+  ],
+  "question": "Of the debt investments NVIDIA was holding at an unrealized loss on April 28, 2024, how much had been underwater for less than a year and how much for a year or more, and how big were the losses in each group?",
+  "answer": "Less than 12 months: $19,054 million of fair value with $109 million of unrealized losses. 12 months or more: $944 million of fair value with $3 million of unrealized losses.",
+  "points": [
+   "Investments at a loss for less than 12 months had a fair value of $19,054 million.",
+   "The unrealized losses on those held at a loss for less than 12 months were $109 million.",
+   "Investments at a loss for 12 months or more had a fair value of $944 million.",
+   "The unrealized losses on those at a loss for 12 months or more were $3 million."
+  ]
+ },
+ {
+  "n": 19,
+  "pages": [
+   13
+  ],
+  "question": "What was the fair value of NVIDIA's 2.00% notes maturing in 2031 as of April 28, 2024, and was that higher or lower than at January 28, 2024?",
+  "answer": "$1,026 million, down from $1,057 million at January 28, 2024.",
+  "points": [
+   "The fair value at April 28, 2024 was $1,026 million.",
+   "It was lower than the $1,057 million at January 28, 2024."
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+{
+  "question": "After interest costs and investment gains or losses are counted, how much did NVIDIA's non-operating income come to in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+  "answer": "$370 million, compared with $69 million in the quarter ended April 30, 2023.",
+  "points": [
+    {
+      "text": "Other income (expense), net was $370 million in the quarter ended April 28, 2024.",
+      "required": true
+    },
+    {
+      "text": "Other income (expense), net was $69 million in the quarter ended April 30, 2023.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "Other income (expense), net",
+    "370",
+    "69"
+  ]
+}

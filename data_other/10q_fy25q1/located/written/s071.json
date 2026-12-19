@@ -1,0 +1,19 @@
+{
+ "question": "If an NVIDIA employee in Spain is fired and a court would call it unfair dismissal, do they still keep taking part in the restricted stock plan?",
+ "answer": "No. Unless the plan says otherwise, participation ends immediately when service ends for any reason other than death, even if the dismissal is considered unfair and without good cause.",
+ "points": [
+  {
+   "text": "Participation in the plan ends immediately when the employee's service ends, even in an unfair dismissal.",
+   "required": true
+  },
+  {
+   "text": "Death is the only reason for leaving that is excepted, unless the plan sets out otherwise.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "any reason except for your death",
+  "participation in the Plan will cease",
+  "unfairly dismissed without good cause"
+ ]
+}

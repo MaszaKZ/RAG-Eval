@@ -1,0 +1,18 @@
+{
+ "question": "As of the first quarter of fiscal year 2025, roughly how much of NVIDIA's Data Center revenue does the company think comes from customers running AI models rather than training them, and over what period is that measured?",
+ "answer": "About 40%, by NVIDIA's estimate, over the trailing four quarters.",
+ "points": [
+  {
+   "text": "NVIDIA estimates that inference drove about 40% of its Data Center revenue.",
+   "required": true
+  },
+  {
+   "text": "The estimate covers the trailing four quarters.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "In our trailing 4",
+  "inference drove about 40%"
+ ]
+}

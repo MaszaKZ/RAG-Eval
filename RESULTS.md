@@ -1105,3 +1105,33 @@ It is low by design: what is picked is read with the rest of its section. Recall
 - The page says when no document could be chosen and all were looked in.
 - A documents file with something missing is refused with the reason before anything is asked. Naming a document that is not built no longer creates a directory for it.
 - The page's own function had no test: it could be broken with all tests passing.
+
+## 40. A filing the system had never seen (2026-12-19)
+
+Section 36 showed that at least 44 of the 80 one-place test questions repeat a question the system was tuned on. More questions on the same 80 pages would have the same fault: 409 have been written about them. So the finished system was tested on another filing.
+
+**40.1 The test.** The filing is NVIDIA's 10-Q for the quarter ended April 28, 2024, 126 pages, from `data/corpus`. Its text was part of the seven-file corpus of the earliest experiments (section 17). Nothing in the present system was decided on it.
+
+- **Frozen first.** The places were drawn with the system fixed at commit 569e857. The hashes of its files are in `data_other/10q_fy25q1/located/protocol.json`, and were the same when it was scored.
+- **Places, not topics.** 85 places and 10 runs of three pages were drawn at random, in proportion to the text, from the body and the exhibits. Filings of one company repeat each other, so a place counted only if less than half of its runs of eight words are in the three filings used to build the system. 208 draws were refused for this.
+- **Written and checked apart.** Five agents wrote a question for each place from the page alone. Three others tried to prove each wrong, and 5 of the 95 were dropped: three because a note gives the same figures again, restated for the stock split, and two because the written answer was incomplete.
+- **Scored once**, with the default system, whose picking model is claude-haiku-5.5. No change was made to it afterwards.
+
+**40.2 Result.** `python scripts/unseen_report.py`
+
+| Questions | n | Retrieved: baseline | improved | Right, model's grade: baseline | improved | Right, blind reviewers: baseline | improved |
+|---|---|---|---|---|---|---|---|
+| One place, all | 81 | 43 | 80 | 41 | 81 | 40 | 80 |
+| - the filing's body | 56 | 23 | 55 | 19 | 56 | 19 | 55 |
+| - its exhibits | 25 | 20 | 25 | 22 | 25 | 21 | 25 |
+| - unlike any earlier question | 51 | 33 | 51 | 32 | 51 | 31 | 51 |
+| Several places | 9 | 0 | 8 | 0 | 8 | 0 | 7 |
+
+36 of the baseline's 81 one-place answers contradict the document, and none of the improved system's.
+
+- **The blind reviewers** were three agents, each given 60 answers in mixed order, with the questions and the filing but not the reference answers or the system's name. They agree with the model's grades on 177 of 180. They fault one more one-place answer of the improved system: q054 gives both amounts and the right total, but says that the filing does not state the total, which page 29 does.
+- **Unlike any earlier question** means under the limits of section 36. The other 30 mostly ask for the same item as an earlier question, of another quarter, so their answers are different figures.
+- **The one answer not right by the model's grade** is v009. It asks about three countries, and the passages of one, Korea, were not read. The answer says so and invents nothing.
+- **Cost**, all calls really made: $2.47 per 1,000 questions for the improved system, picking and answering, and $0.98 for the baseline. The whole test cost $0.51.
+
+**40.3 Limits.** The filing is of the same company and the same form. Models wrote, checked and graded the questions. 81 right of 81 puts the true share at about 95% or more. The comparison still has both systems with their own answer model; section 27 and the report separate the two on the assignment's filing.

@@ -1,0 +1,20 @@
+Place s011
+Page 7 of the document; page image: pages/p007.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Acquisitions, net of cash acquired
+(39)
+(83)
+Investments in non-affiliated entities
+(135)
+(221)
+Net cash used in investing activities
+(5,693)
+(841)
+Cash flows from financing activities:
+Proceeds related to employee stock plans
+285 
+246 
+Payments related to repurchases of common stock

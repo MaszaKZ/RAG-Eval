@@ -1,0 +1,20 @@
+Place s010
+Page 7 of the document; page image: pages/p007.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(22)
+11 
+Accrued and other current liabilities
+4,202 
+689 
+Other long-term liabilities
+323 
+105 
+Net cash provided by operating activities
+15,345 
+2,911 
+Cash flows from investing activities:
+Proceeds from maturities of marketable securities
+4,004 

@@ -1,0 +1,23 @@
+{
+ "question": "I'm an Indonesian resident bringing money from selling NVIDIA shares back into Indonesia. At what amounts do I need to give the bank documents or more detail, and does the central bank get told?",
+ "answer": "At US$100,000 or more per month, the documents behind the transaction must be submitted to the local bank; at US$10,000 or more, the report must describe the transaction in more detail and you may have to give the bank information. The Indonesian bank handling the transfer reports it to the Bank of Indonesia.",
+ "points": [
+  {
+   "text": "For foreign currency transactions of US$100,000 or more per month, the underlying documents must be submitted to the local bank.",
+   "required": true
+  },
+  {
+   "text": "For transactions of US$10,000 or more, a more detailed description must be included in the report, and the resident may have to provide information.",
+   "required": true
+  },
+  {
+   "text": "The Indonesian bank through which the money comes in reports the transaction to the Bank of Indonesia.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "US$100,000",
+  "US$10,000",
+  "report of the transaction to the"
+ ]
+}

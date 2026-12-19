@@ -1,0 +1,20 @@
+Place s078
+Page 103 of the document; page image: pages/p103.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(“Aktieoptionsloven”) er du berettiget til i en særskilt skriftlig erklæring
+at modtage følgende oplysninger vedrørende tildelingen af Betingede
+Aktier (“RSU'er”) i henhold til NVIDIA Corporation's (“Selskabets”)
+"Amended and Restated 2007 Equity Incentive Plan" (“Planen”).
+Denne erklæring indeholder kun de oplysninger, der er nævnt i
+Aktieoptionsloven. De nærmere vilkår for tildelingen af RSU'er er
+beskrevet i Planen samt i øvrige dokumenter, herunder i Global
+Restricted Stock Unit Agreement om tildeling af betingede aktier og de
+dertil hørende landetillæg (“Aftalen”), som er udleveret til dig.
+Begreber, 
+der 
+står 
+med 
+stort 

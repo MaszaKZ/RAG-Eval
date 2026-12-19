@@ -1,0 +1,27 @@
+{
+ "question": "Did any single direct customer make up a tenth or more of NVIDIA's sales in the first quarter of fiscal year 2025, and was that also the case a year earlier?",
+ "answer": "Yes, two did: Customer A at 13% and Customer B at 11% of total revenue. In the first quarter of fiscal year 2024 no customer reached 10%.",
+ "points": [
+  {
+   "text": "One direct customer, Customer A, was 13% of total revenue in the first quarter of fiscal year 2025.",
+   "required": true
+  },
+  {
+   "text": "A second direct customer, Customer B, was 11% of total revenue in that quarter.",
+   "required": true
+  },
+  {
+   "text": "No customer reached 10% of total revenue in the first quarter of fiscal year 2024.",
+   "required": true
+  },
+  {
+   "text": "Sales to both customers belonged to the Compute & Networking segment.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Customer A, represented 13%",
+  "Customer B, represented 11%",
+  "represented 10% or more of"
+ ]
+}

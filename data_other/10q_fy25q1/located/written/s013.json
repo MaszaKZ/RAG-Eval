@@ -1,0 +1,27 @@
+{
+ "question": "As of April 28, 2024, what leases had NVIDIA signed up for that had not started yet: how much were they worth, how long do they run, and what are they mainly for?",
+ "answer": "Operating leases worth $923 million, mainly for data centers, with terms of 2 to 11 years, expected to start during fiscal year 2025.",
+ "points": [
+  {
+   "text": "The leases that had not yet started amount to $923 million.",
+   "required": true
+  },
+  {
+   "text": "Their terms run from 2 to 11 years.",
+   "required": true
+  },
+  {
+   "text": "They are primarily for data centers.",
+   "required": true
+  },
+  {
+   "text": "They are expected to start during fiscal year 2025.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "primarily for our data centers",
+  "2 to 11 years",
+  "$923"
+ ]
+}

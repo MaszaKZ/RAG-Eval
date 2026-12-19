@@ -1,0 +1,19 @@
+{
+ "question": "If NVIDIA's ten-for-one stock split had already been in effect, what would its basic earnings per share have been for the full fiscal year ended January 28, 2024, and for the fiscal year before that?",
+ "answer": "$1.21 for the year ended January 28, 2024, and $0.18 for the year ended January 29, 2023.",
+ "points": [
+  {
+   "text": "Split-adjusted basic earnings per share were $1.21 for the fiscal year ended January 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Split-adjusted basic earnings per share were $0.18 for the fiscal year ended January 29, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Basic (1)",
+  "1.21",
+  "0.18"
+ ]
+}

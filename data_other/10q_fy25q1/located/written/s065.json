@@ -1,0 +1,23 @@
+{
+  "question": "At what value do NVIDIA employees living in Brazil have to declare assets held abroad, including their company shares, to the central bank, and when does it become more than a yearly filing?",
+  "answer": "An annual declaration to the Central Bank of Brazil is required once foreign assets and rights total US$1,000,000 or more; quarterly reporting is required above US$100,000,000.",
+  "points": [
+    {
+      "text": "An annual declaration is required when assets and rights held outside Brazil total US$1,000,000 or more.",
+      "required": true
+    },
+    {
+      "text": "Quarterly reporting is required when the value exceeds US$100,000,000.",
+      "required": true
+    },
+    {
+      "text": "The thresholds are subject to change annually.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "Central Bank of Brazil",
+    "US$1,000,000",
+    "US$100,000,000"
+  ]
+}

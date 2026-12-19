@@ -1,0 +1,31 @@
+{
+  "question": "For NVIDIA employees subject to China's exchange control rules, can the company have their shares sold as soon as their stock units vest, and what does the employee get from the sale?",
+  "answer": "Yes. The shares may be sold immediately at vesting, or later at NVIDIA's discretion, through its designated broker without further consent. The employee is paid the cash proceeds less brokerage fees or commissions, once any tax withholding is satisfied.",
+  "points": [
+    {
+      "text": "The shares may be sold immediately at vesting or, at NVIDIA's discretion, at a later time.",
+      "required": true
+    },
+    {
+      "text": "The employee receives the cash proceeds less any brokerage fees or commissions.",
+      "required": true
+    },
+    {
+      "text": "NVIDIA can instruct its designated broker to sell without further consent from the employee.",
+      "required": false
+    },
+    {
+      "text": "Payment is subject to tax withholding obligations being satisfied.",
+      "required": false
+    },
+    {
+      "text": "The broker has no obligation to sell at any particular price.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "may be immediately sold at vesting",
+    "pay the cash proceeds from the",
+    "less any brokerage fees or"
+  ]
+}

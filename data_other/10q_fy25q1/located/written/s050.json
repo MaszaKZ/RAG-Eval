@@ -1,0 +1,22 @@
+{
+ "question": "What share of NVIDIA's revenue came from customers outside the United States in the first quarter of fiscal year 2025, and what was it in the first quarter of fiscal year 2024?",
+ "answer": "48%, down from 67% in the first quarter of fiscal year 2024 (by the customer's billing location).",
+ "points": [
+  {
+   "text": "Customers outside the United States were 48% of total revenue in the first quarter of fiscal year 2025.",
+   "required": true
+  },
+  {
+   "text": "They were 67% of total revenue in the first quarter of fiscal year 2024.",
+   "required": true
+  },
+  {
+   "text": "Location is assigned by billing location, which can differ from where the end customer is.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "outside of the United States accounted",
+  "48% and 67% of total revenue"
+ ]
+}

@@ -1,0 +1,20 @@
+Place s027
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+1,198 
+$
+1,168 
+Non-designated hedges
+$
+704 
+$
+597 
+The unrealized gains and losses or fair value of our foreign currency contracts was not significant as of April 28, 2024 and January 28, 2024.
+As of April 28, 2024, all designated foreign currency contracts mature within 18 months. The expected realized gains and losses deferred to accumulated other
+comprehensive income or loss related to foreign currency contracts was not significant.
+During the first quarter of fiscal years 2025 and 2024, the impact of derivative financial instruments designated for hedge accounting treatment in other
+comprehensive income or loss was not significant and the instruments were determined to be highly effective.

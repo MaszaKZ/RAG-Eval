@@ -1,0 +1,14 @@
+{
+ "question": "On which page of NVIDIA's 10-Q for the quarter ended April 28, 2024 does the section on the risks facing the company start?",
+ "answer": "Page 31.",
+ "points": [
+  {
+   "text": "The risk factors section starts on page 31.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Risk Factors",
+  "31"
+ ]
+}

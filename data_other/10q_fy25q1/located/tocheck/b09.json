@@ -1,0 +1,168 @@
+[
+ {
+  "n": 80,
+  "pages": [
+   112
+  ],
+  "question": "Saya bekerja dengan NVIDIA di Malaysia. Kalau saya tidak bersetuju data peribadi saya digunakan untuk pelan saham, atau menarik balik persetujuan itu, apakah kesannya terhadap pekerjaan dan anugerah saham saya?",
+  "answer": "Status pekerjaan dan kerjaya anda tidak terjejas. Satu-satunya akibat ialah syarikat tidak dapat memberikan Unit Saham Terbatas atau anugerah ekuiti lain pada masa depan, atau mentadbir atau mengekalkan anugerah tersebut.",
+  "points": [
+   "The person's employment status and career are not affected.",
+   "The company would not be able to grant future Restricted Stock Units or other equity awards to the person.",
+   "The company would not be able to administer or maintain such awards.",
+   "More information about the consequences is available from NVIDIA-StockAdmin@nvidia.com."
+  ]
+ },
+ {
+  "n": 81,
+  "pages": [
+   113
+  ],
+  "question": "Can an NVIDIA employee in Mexico claim compensation from the company if their restricted stock award is forfeited, or if the shares they receive lose value?",
+  "answer": "No. By accepting the award they agree that they have no claim to compensation or damages from its grant or forfeiture, and that NVIDIA and its affiliates are not responsible for any fall in the value of shares acquired at vesting.",
+  "points": [
+   "The employee has no claim or entitlement to compensation or damages from the forfeiture of the award.",
+   "NVIDIA and its affiliates are not responsible for any decrease in the value of shares acquired at vesting."
+  ]
+ },
+ {
+  "n": 82,
+  "pages": [
+   114
+  ],
+  "question": "¿Puede NVIDIA cambiar o terminar cuando quiera la participación de un empleado en México en su plan de acciones, y quedaría obligada a responder ante él por hacerlo?",
+  "answer": "Sí: la compañía se reserva el derecho absoluto de modificar o discontinuar la participación en cualquier momento, y sin responsabilidad alguna hacia el empleado.",
+  "points": [
+   "The company reserves the absolute right to amend or discontinue the employee's participation in the plan at any time.",
+   "The company has no liability to the employee for doing so.",
+   "Participation results from a unilateral and discretionary decision of the company."
+  ]
+ },
+ {
+  "n": 83,
+  "pages": [
+   118
+  ],
+  "question": "I live in Spain and hold NVIDIA shares in a brokerage account abroad. When do I have to declare them on Form 720, by what date, and do my unvested restricted stock units count?",
+  "answer": "When the value per type of asset exceeds €50,000 at December 31 (or at any time in a year in which you sell); the form is due by March 31 of the following year. Unvested units do not count. After the first report, you report again only if the value rises by more than €20,000.",
+  "points": [
+   "Reporting is required when assets held outside Spain exceed €50,000 per type of asset as of December 31, or at any time in the year in which they are sold.",
+   "Form 720 is due by March 31 following the end of the relevant year.",
+   "Unvested restricted stock units do not count as assets or rights for this requirement.",
+   "After the first report, reporting applies in later years only if the value increases by more than €20,000."
+  ]
+ },
+ {
+  "n": 84,
+  "pages": [
+   120
+  ],
+  "question": "What does NVIDIA tell stock plan participants in Ukraine to do before they open a foreign account or buy or sell shares, and who is responsible for following the currency control rules?",
+  "answer": "They are advised to consult a legal advisor first, because Ukraine's exchange control regulations may change without notice; the participant is responsible for complying with them.",
+  "points": [
+   "Participants are advised to consult a legal advisor before opening an account outside Ukraine and in connection with acquiring or selling shares.",
+   "The participant is responsible for complying with Ukraine's exchange control regulations.",
+   "The reason given is that the regulations may change without notice."
+  ]
+ },
+ {
+  "n": 85,
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "question": "How did NVIDIA's overall financial position (what it owned, what it owed and what was left for shareholders) change between January 28, 2024 and April 28, 2024, and what were the main things that raised or lowered shareholders' equity over that quarter?",
+  "answer": "Total assets rose from $65,728 million to $77,072 million, total liabilities from $22,750 million to $27,930 million, and shareholders' equity from $42,978 million to $49,142 million. Net income of $14,881 million drove the rise in equity, helped by $1,019 million of stock-based compensation. Share repurchases of $8,035 million and $1,752 million of tax withholding on vested stock units were the main reductions; a $136 million other comprehensive loss, mostly unrealized losses on available-for-sale securities, took off a little more.",
+  "points": [
+   "Total assets rose to $77,072 million from $65,728 million.",
+   "Total liabilities rose to $27,930 million from $22,750 million.",
+   "Shareholders' equity rose to $49,142 million from $42,978 million.",
+   "Net income of $14,881 million was the main addition to equity.",
+   "Share repurchases reduced equity by $8,035 million, the largest reduction.",
+   "Tax withholding on vested restricted stock units reduced equity by $1,752 million.",
+   "Stock-based compensation added $1,019 million to equity.",
+   "An other comprehensive loss of $136 million, mostly a $128 million unrealized loss on available-for-sale securities, reduced equity."
+  ]
+ },
+ {
+  "n": 86,
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "question": "What were the largest parts of NVIDIA's accrued and other current liabilities, its other long-term liabilities and its debt as of April 28, 2024, and why had the accrued current liabilities grown so much since January 28, 2024?",
+  "answer": "Accrued and other current liabilities were $11,258 million, up from $6,682 million, mainly because taxes payable jumped to $3,881 million from $296 million: NVIDIA made no estimated federal or state tax payments in the quarter. Other large items were customer program accruals ($2,744 million) and excess inventory purchase obligations ($1,684 million). Other long-term liabilities were $2,966 million, the largest part being income tax payable of $1,553 million. Debt was notes with a net carrying amount of $9,710 million, of which $1,250 million was short-term and $8,460 million long-term.",
+  "points": [
+   "Accrued and other current liabilities totaled $11,258 million, up from $6,682 million.",
+   "Taxes payable were the largest accrued item and the main cause of the increase, at $3,881 million, up from $296 million.",
+   "Taxes payable built up because NVIDIA made no estimated federal or state tax payments in the quarter.",
+   "Customer program accruals were the next largest accrued item, at $2,744 million.",
+   "Other long-term liabilities totaled $2,966 million.",
+   "Income tax payable was the largest part of other long-term liabilities, at $1,553 million.",
+   "The notes NVIDIA had outstanding had a net carrying amount of $9,710 million.",
+   "Of the debt, $1,250 million was short-term and $8,460 million was long-term."
+  ]
+ },
+ {
+  "n": 87,
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "question": "Where did NVIDIA's revenue come from in the first quarter of fiscal year 2025 compared with the same quarter a year earlier, looking at its business segments, customer locations, largest direct customers and end markets?",
+  "answer": "Revenue rose to $26,044 million from $7,192 million. By segment, Compute & Networking grew to $22,675 million from $4,460 million and Graphics to $3,369 million from $2,732 million. By billing location, the United States was largest at $13,496 million (from $2,385 million), followed by Taiwan $4,373 million, Singapore $4,037 million and China including Hong Kong $2,491 million; most shipments tied to Singapore revenue actually went to the United States or Taiwan. Two direct customers made up 13% and 11% of revenue, against none at 10% or more a year earlier. By market, Data Center was $22,563 million (from $4,284 million) and Gaming $2,647 million (from $2,240 million), with the other markets far smaller.",
+  "points": [
+   "Compute & Networking was the larger segment, with revenue of $22,675 million, up from $4,460 million.",
+   "Graphics segment revenue was $3,369 million, up from $2,732 million.",
+   "Customers billed in the United States were the largest source by location, at $13,496 million, up from $2,385 million.",
+   "Two direct customers represented 13% and 11% of total revenue in the first quarter of fiscal year 2025.",
+   "No customer represented 10% or more of revenue in the first quarter of fiscal year 2024.",
+   "Data Center was the largest end market, at $22,563 million, up from $4,284 million.",
+   "Gaming revenue was $2,647 million, up from $2,240 million.",
+   "Geographic revenue is based on billing location, and most shipments associated with Singapore revenue went to the United States or Taiwan."
+  ]
+ },
+ {
+  "n": 88,
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "question": "How did NVIDIA's gross margin, operating expenses, operating income, other income, tax rate and operating cash flow in the first quarter of fiscal year 2025 compare with a year earlier, and what were the main reasons for the changes?",
+  "answer": "Gross margin rose to 78.4% from 64.6%, mainly on strong Data Center revenue growth. Operating expenses rose 39% to $3,497 million from $2,508 million, mainly from compensation and benefits (employee growth and pay increases) and compute and infrastructure investment, but fell to 13.4% of revenue from 34.9%. Operating income rose to $16,909 million from $2,140 million, driven by higher revenue. Other income, net rose to $370 million from $69 million, on higher interest income and gains in the value of investments in non-affiliated entities. The effective tax rate rose to 13.9% from 7.5%, because tax benefits from the foreign-derived intangible income deduction and stock-based compensation had less effect relative to higher pre-tax income. Operating cash flow rose to $15,345 million from $2,911 million due to revenue growth.",
+  "points": [
+   "Gross margin increased to 78.4% from 64.6%, primarily due to strong Data Center revenue growth.",
+   "Operating expenses increased to $3,497 million from $2,508 million.",
+   "The increase in operating expenses was driven mainly by compensation and benefits, reflecting employee growth and compensation increases.",
+   "Operating income increased to $16,909 million from $2,140 million.",
+   "Other income, net increased to $370 million from $69 million.",
+   "Income tax expense as a percentage of pre-tax income rose to 13.9% from 7.5%.",
+   "The tax rate rose mainly because tax benefits from the foreign-derived intangible income deduction and stock-based compensation had a smaller effect relative to the increase in pre-tax income.",
+   "Net cash provided by operating activities increased to $15,345 million from $2,911 million, due to growth in revenue."
+  ]
+ },
+ {
+  "n": 89,
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "question": "For an employee outside the United States, the EU/EEA, Switzerland and the United Kingdom who is granted NVIDIA restricted stock units, what do the general terms for non-U.S. participants say about how far to rely on the local-law information provided, what happens if they move to another country, and how their personal data is used, shared and kept, including if they refuse consent?",
+  "answer": "The local-law information reflects laws as of December 2023, is general and may be out of date, so it should not be the only source and professional advice is recommended. If the employee moves, NVIDIA decides at its discretion how far the extra country terms apply. Personal data is collected, on the basis of consent, to implement, administer and manage the stock plan; it is passed to Charles Schwab, which helps run the plan, and Schwab and NVIDIA are in the United States, where privacy protections may differ. It is kept only as long as needed to run the plan or meet legal obligations. Refusing or withdrawing consent does not affect salary, but NVIDIA could then not grant or maintain the awards.",
+  "points": [
+   "The local-law information is based on laws in effect as of December 2023 and may be out of date, so it should not be relied on as the only source.",
+   "Employees are advised to get professional advice on how their country's laws apply to them.",
+   "If the employee moves to another country after the grant, NVIDIA decides at its discretion to what extent the additional terms apply.",
+   "Personal data is collected and used to implement, administer and manage the stock plan.",
+   "The data is transferred to Charles Schwab, which helps administer the plan.",
+   "The data goes to the United States, where privacy laws and protections may differ from the employee's own country.",
+   "The data is kept only as long as needed to run the employee's participation in the plan or to meet legal or regulatory obligations.",
+   "Refusing or withdrawing consent does not affect salary, but NVIDIA would be unable to grant or maintain the stock awards."
+  ]
+ }
+]

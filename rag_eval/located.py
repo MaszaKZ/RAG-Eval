@@ -30,6 +30,7 @@ anchors that were read.
 
   python -m rag_eval.located spots      # freeze the system, draw the places, write the briefs
   python -m rag_eval.located more       # second round: more places and wide spans
+  python -m rag_eval.located unseen 41 data/source.pdf ...   # places in another filing (see unseen())
   python -m rag_eval.located tocheck    # after the writers: anchors on the page, batches for checking
   python -m rag_eval.located assemble   # after the checkers: items.jsonl
   python -m rag_eval.located retrieval TAG RETRIEVER   # anchors found in what a run retrieved
@@ -46,7 +47,10 @@ import time
 
 from . import config
 
-DIR = config.ROOT / "benchmarks/located"
+# Another document (RAG_DATA_DIR) keeps its questions and their results in its own folder.
+OTHER = bool(os.environ.get("RAG_DATA_DIR"))
+DIR = config.DATA / "located" if OTHER else config.ROOT / "benchmarks/located"
+OUT = DIR / "results" if OTHER else config.ROOT / "results/located"
 STRATA = {"body": 48, "exhibits": 32}   # places per part
 EXHIBITS_FROM = 43                       # first page of the exhibits in this PDF
 REGION_LINES = 14
@@ -170,6 +174,112 @@ def fresh(seed=9):
     """Third round: a test set drawn after the first one was opened up for diagnosis.
     Every place is 'test2'; nothing in it may be looked at before the system is fixed."""
     more(seed, FRESH["places"], FRESH["wide"], round_no=3, split="test2")
+
+
+def _runs(text, n=8):
+    words = re.findall(r"\w+", text.lower())
+    return {tuple(words[i:i + n]) for i in range(len(words) - n + 1)}
+
+
+def unseen(exhibits_from, known, seed=2026, places=None, wide_spans=None, shared=0.5):
+    """A test on a filing the system was never adjusted on: places drawn as in the third round.
+
+    Filings of one company repeat each other, so a place counts only if less than `shared` of its
+    runs of eight words are in the `known` filings, the ones used while the system was built.
+    Run with RAG_PDF and RAG_DATA_DIR set to the new filing. Every question is split "unseen"."""
+    import pymupdf
+    if not OTHER:
+        raise SystemExit("Set RAG_PDF and RAG_DATA_DIR to the new filing first.")
+    if (DIR / "spots.json").exists():
+        raise SystemExit(f"{DIR} already has places; a test set is drawn once.")
+    places, wide_spans = places or FRESH["places"], wide_spans or FRESH["wide"]
+    seen = set()
+    for path in known:
+        with pymupdf.open(path) as doc:
+            seen |= _runs(" ".join(page.get_text() for page in doc))
+
+    def new(text):
+        runs = _runs(text)
+        return bool(runs) and len(runs & seen) / len(runs) < shared
+
+    pages = _pages()
+    lines_of = {n: [x for x in t.split("\n") if x.strip()] for n, t in enumerate(pages, 1)}
+    rng = random.Random(seed)
+    index, texts, refused = {}, {}, 0
+    drawn = []
+    for stratum, n in places.items():
+        nos = [p for p in lines_of if (p >= exhibits_from) == (stratum == "exhibits")]
+        weights = [len(pages[p - 1]) for p in nos]
+        got, tries = [], 0
+        while len(got) < n and tries < 20000:
+            tries += 1
+            page = rng.choices(nos, weights)[0]
+            lines = lines_of[page]
+            if len(lines) < 4:
+                continue
+            first = max(0, min(rng.randrange(len(lines)) - REGION_LINES // 2, len(lines) - REGION_LINES))
+            last = min(len(lines), first + REGION_LINES)
+            if any(p == page and first < b and a < last for p, a, b in got):
+                continue
+            if not new("\n".join(lines[first:last])):
+                refused += 1
+                continue
+            got.append((page, first, last))
+        drawn += [(stratum, *g) for g in got]
+    spans = []
+    for stratum, n in wide_spans.items():
+        nos = [p for p in lines_of if (p >= exhibits_from) == (stratum == "exhibits")]
+        starts = [p for p in nos if p + WIDE_PAGES - 1 in nos]
+        got = []
+        for p in rng.sample(starts, len(starts)):
+            if len(got) < n and all(abs(p - q) >= WIDE_PAGES for q in got) and \
+                    new("\n".join(pages[p - 1:p - 1 + WIDE_PAGES])):
+                got.append(p)
+        spans += [(stratum, p) for p in got]
+    for sub in ("spots", "pages", "written", "checked"):
+        (DIR / sub).mkdir(parents=True, exist_ok=True)
+    with pymupdf.open(config.PDF_PATH) as doc:
+        def image(page):
+            path = DIR / "pages" / f"p{page:03d}.png"
+            if not path.exists():
+                doc[page - 1].get_pixmap(dpi=110).save(path)
+
+        for k, (stratum, page, first, last) in enumerate(sorted(drawn, key=lambda x: (x[1], x[2])), 1):
+            image(page)
+            index[f"s{k:03d}"] = {"stratum": stratum, "page": page, "split": "unseen", "probes": False}
+            texts[f"s{k:03d}"] = (f"Place s{k:03d}\nPage {page} of the document; page image: pages/p{page:03d}.png\n"
+                                  "Probes: no\n\nThe region (text as stored in the PDF; see the image for the "
+                                  "layout):\n\n" + "\n".join(lines_of[page][first:last]) + "\n")
+        for k, (stratum, page) in enumerate(sorted(spans, key=lambda x: x[1]), 1):
+            span = list(range(page, page + WIDE_PAGES))
+            for q in span:
+                image(q)
+            index[f"w{k:03d}"] = {"stratum": stratum, "page": page, "pages": span, "split": "unseen",
+                                  "probes": False, "wide": True}
+            texts[f"w{k:03d}"] = (f"Span w{k:03d}\nPages {span[0]} to {span[-1]} of the document; page images: "
+                                  + ", ".join(f"pages/p{q:03d}.png" for q in span) + "\n")
+    for sid, text in texts.items():
+        (DIR / "spots" / f"{sid}.txt").write_text(text, encoding="utf-8")
+    (DIR / "textlayer.txt").write_text(
+        "\n".join(f"\n===== page {n} =====\n{t}" for n, t in enumerate(pages, 1)), encoding="utf-8")
+    for name, text in (("writer_brief.md", WRITER_BRIEF), ("checker_brief.md", CHECKER_BRIEF),
+                       ("wide_brief.md", WIDE_BRIEF)):
+        (DIR / name).write_text(text.format(doc=config.DOC_DESCRIPTION), encoding="utf-8")
+    (DIR / "spots.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=config.ROOT).stdout.strip()
+    files = ["ingest.py", "retrieve.py", "sections.py", "answer.py", "config.py", "capability.py"]
+    (DIR / "protocol.json").write_text(json.dumps({
+        "written": time.strftime("%Y-%m-%d %H:%M:%S"), "document": config.DOC_DESCRIPTION, "seed": seed,
+        "places": places, "wide_spans": wide_spans, "exhibits_from_page": exhibits_from,
+        "known_filings": [str(p).replace("\\", "/") for p in known], "shared_below": shared,
+        "places_refused_as_repeats": refused, "system_commit": commit,
+        "system_files": {f"rag_eval/{f}": hashlib.sha256((config.ROOT / "rag_eval" / f).read_bytes()).hexdigest()[:12]
+                         for f in files},
+        "rule": "Drawn before any of these questions existed, with the system fixed at system_files. Both systems "
+                "are scored once. A score after any later change to the system is not a test score."},
+        indent=1), encoding="utf-8")
+    print("places", {s: sum(d[0] == s for d in drawn) for s in places}, "wide", {s: sum(w[0] == s for w in spans)
+          for s in wide_spans}, "| refused as repeats of a known filing:", refused)
 
 
 def more(seed=8, places=None, wide_spans=None, round_no=2, split=None):
@@ -463,9 +573,8 @@ def retrieve_only(split, retriever, k=config.DEFAULT_K, tag=""):
                 "share": anchor_share(it, text), "found": anchors_found(it, text)}
 
     rows = parallel(one, load(split, probes=False))
-    out = config.ROOT / "results/located"
-    out.mkdir(exist_ok=True)
-    with open(out / f"retrieval_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / f"retrieval_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     for g in sorted({r["group"] for r in rows}):
@@ -533,6 +642,8 @@ if __name__ == "__main__":
         more()
     elif cmd == "fresh":
         fresh()
+    elif cmd == "unseen":
+        unseen(int(args[0]), args[1:])
     elif cmd == "retrieve":
         retrieve_only(args[0], args[1], int(args[2]) if len(args) > 2 else config.DEFAULT_K,
                       args[3] if len(args) > 3 else "")

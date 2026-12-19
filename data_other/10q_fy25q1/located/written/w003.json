@@ -1,0 +1,48 @@
+{
+ "question": "Where did NVIDIA's revenue come from in the first quarter of fiscal year 2025 compared with the same quarter a year earlier, looking at its business segments, customer locations, largest direct customers and end markets?",
+ "answer": "Revenue rose to $26,044 million from $7,192 million. By segment, Compute & Networking grew to $22,675 million from $4,460 million and Graphics to $3,369 million from $2,732 million. By billing location, the United States was largest at $13,496 million (from $2,385 million), followed by Taiwan $4,373 million, Singapore $4,037 million and China including Hong Kong $2,491 million; most shipments tied to Singapore revenue actually went to the United States or Taiwan. Two direct customers made up 13% and 11% of revenue, against none at 10% or more a year earlier. By market, Data Center was $22,563 million (from $4,284 million) and Gaming $2,647 million (from $2,240 million), with the other markets far smaller.",
+ "points": [
+  {
+   "text": "Compute & Networking was the larger segment, with revenue of $22,675 million, up from $4,460 million.",
+   "required": true
+  },
+  {
+   "text": "Graphics segment revenue was $3,369 million, up from $2,732 million.",
+   "required": true
+  },
+  {
+   "text": "Customers billed in the United States were the largest source by location, at $13,496 million, up from $2,385 million.",
+   "required": true
+  },
+  {
+   "text": "Two direct customers represented 13% and 11% of total revenue in the first quarter of fiscal year 2025.",
+   "required": true
+  },
+  {
+   "text": "No customer represented 10% or more of revenue in the first quarter of fiscal year 2024.",
+   "required": false
+  },
+  {
+   "text": "Data Center was the largest end market, at $22,563 million, up from $4,284 million.",
+   "required": true
+  },
+  {
+   "text": "Gaming revenue was $2,647 million, up from $2,240 million.",
+   "required": false
+  },
+  {
+   "text": "Geographic revenue is based on billing location, and most shipments associated with Singapore revenue went to the United States or Taiwan.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "22,675",
+  "3,369",
+  "13,496",
+  "represented 13% of total revenue",
+  "No customer represented 10% or more",
+  "22,563",
+  "2,647",
+  "most of the shipments associated with"
+ ]
+}

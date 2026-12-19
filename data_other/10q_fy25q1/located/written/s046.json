@@ -1,0 +1,19 @@
+{
+ "question": "What percentage of NVIDIA's revenue was used up by the cost of the products it sold in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+ "answer": "Cost of revenue was 21.6% of revenue, down from 35.4% in the quarter ended April 30, 2023.",
+ "points": [
+  {
+   "text": "Cost of revenue was 21.6% of revenue in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Cost of revenue was 35.4% of revenue in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Cost of revenue",
+  "21.6",
+  "35.4"
+ ]
+}

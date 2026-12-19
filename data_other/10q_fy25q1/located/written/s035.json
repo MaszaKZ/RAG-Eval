@@ -1,0 +1,23 @@
+{
+ "question": "What was the largest cost NVIDIA kept out of its two business segments' results in the quarter ended April 28, 2024, and how did it compare with the same quarter a year earlier?",
+ "answer": "Stock-based compensation: $1,011 million, up from $735 million in the quarter ended April 30, 2023.",
+ "points": [
+  {
+   "text": "The largest cost left out of the segments' results was stock-based compensation expense.",
+   "required": true
+  },
+  {
+   "text": "Stock-based compensation was $1,011 million (about $1.0 billion) in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "It was $735 million in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Stock-based compensation expense",
+  "(1,011)",
+  "(735)"
+ ]
+}

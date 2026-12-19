@@ -1,0 +1,19 @@
+{
+  "question": "How much cash did NVIDIA's operations generate in the three months ended April 28, 2024, compared with the same period a year earlier?",
+  "answer": "$15,345 million, up from $2,911 million in the three months ended April 30, 2023.",
+  "points": [
+    {
+      "text": "Net cash provided by operating activities was $15,345 million in the three months ended April 28, 2024.",
+      "required": true
+    },
+    {
+      "text": "Net cash provided by operating activities was $2,911 million in the three months ended April 30, 2023.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "Net cash provided by operating activities",
+    "15,345",
+    "2,911"
+  ]
+}

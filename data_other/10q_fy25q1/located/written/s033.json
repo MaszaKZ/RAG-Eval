@@ -1,0 +1,28 @@
+{
+ "question": "In the quarter ended April 28, 2024, how much revenue and operating income did each of NVIDIA's two business segments bring in?",
+ "answer": "Compute & Networking: $22,675 million of revenue and $17,047 million of operating income. Graphics: $3,369 million of revenue and $1,241 million of operating income.",
+ "points": [
+  {
+   "text": "Compute & Networking revenue was $22,675 million.",
+   "required": true
+  },
+  {
+   "text": "Compute & Networking operating income was $17,047 million.",
+   "required": true
+  },
+  {
+   "text": "Graphics revenue was $3,369 million.",
+   "required": true
+  },
+  {
+   "text": "Graphics operating income was $1,241 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "22,675",
+  "3,369",
+  "17,047",
+  "1,241"
+ ]
+}

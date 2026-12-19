@@ -1,0 +1,20 @@
+Place s044
+Page 25 of the document; page image: pages/p025.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Automotive revenue was up 11% from a year ago and up 17% sequentially. The year-on-year increase was driven primarily by self-driving platforms. The
+sequential increase was driven by AI Cockpit solutions and self-driving platforms.
+Gross margin for the first quarter increased significantly from a year ago on strong Data Center revenue growth primarily driven by our Hopper GPU computing
+platform. Sequentially, gross margin benefited from lower inventory charges.
+Operating expenses were up 39% from a year ago and up 10% sequentially. The increases were primarily driven by compensation and benefits, reflecting
+growth in employees and compensation.
+Market Platform Highlights
+Data Center revenue for the first quarter of fiscal year 2025 was $22.6 billion, up 427% from a year ago and up 23% from the previous quarter. In our trailing 4
+quarters, we estimate that inference drove about 40% of our Data Center revenue. We unveiled the NVIDIA Blackwell platform, our next-generation GPU
+architecture for the new era of AI computing at trillion-parameter scale and the Blackwell-powered DGX SuperPOD for generative AI supercomputing. Joining
+Blackwell will be NVIDIA Quantum InfiniBand and Spectrum Ethernet switches designed for massive-scale AI. We also announced NVIDIA AI Enterprise 5.0 with
+NVIDIA NIM Inference Microservices — to speed enterprise app development. We announced that nine new supercomputers worldwide are using Grace Hopper
+Superchips to ignite a new era of AI supercomputing.
+25

@@ -1,0 +1,14 @@
+{
+ "question": "If an NVIDIA employee outside the U.S. moves to a different country after receiving restricted stock units, do the special country terms in the award agreement's appendix still apply to them?",
+ "answer": "Not automatically either way: NVIDIA decides, in its discretion, to what extent the appendix's additional terms and conditions apply to them.",
+ "points": [
+  {
+   "text": "NVIDIA determines, in its own discretion, to what extent the additional country terms apply to an employee who relocates after the grant.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "relocate to another country after the",
+  "in its discretion, determine to what"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "question": "As of April 28, 2024, how much was NVIDIA committed to pay on its existing operating leases over the rest of fiscal year 2025, and how much in fiscal year 2026?",
+ "answer": "$221 million over the rest of fiscal 2025 and $306 million in fiscal 2026.",
+ "points": [
+  {
+   "text": "Minimum operating lease payments for the remainder of fiscal year 2025 were $221 million.",
+   "required": true
+  },
+  {
+   "text": "Minimum operating lease payments for fiscal year 2026 were $306 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Future minimum lease payments under our",
+  "221",
+  "306"
+ ]
+}

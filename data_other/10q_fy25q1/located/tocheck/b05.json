@@ -1,0 +1,130 @@
+[
+ {
+  "n": 40,
+  "pages": [
+   25
+  ],
+  "question": "How much total revenue did NVIDIA bring in during the quarter ended April 28, 2024?",
+  "answer": "$26,044 million (about $26.0 billion).",
+  "points": [
+   "Total revenue was $26,044 million (about $26.0 billion) for the quarter ended April 28, 2024."
+  ]
+ },
+ {
+  "n": 41,
+  "pages": [
+   25
+  ],
+  "question": "What were NVIDIA's operating expenses in the quarter ended April 28, 2024, in the quarter just before it, and in the same quarter a year earlier?",
+  "answer": "$3,497 million, against $3,176 million in the previous quarter (up 10%) and $2,508 million a year earlier (up 39%).",
+  "points": [
+   "Operating expenses were $3,497 million (about $3.5 billion) in the quarter ended April 28, 2024.",
+   "They were $3,176 million (about $3.2 billion) in the quarter ended January 28, 2024.",
+   "They were $2,508 million (about $2.5 billion) in the quarter ended April 30, 2023.",
+   "They rose 10% from the previous quarter and 39% from a year earlier."
+  ]
+ },
+ {
+  "n": 42,
+  "pages": [
+   25
+  ],
+  "question": "Before adjusting for the June 2024 stock split, what did NVIDIA earn per diluted share in the quarter ended April 28, 2024, and how did that compare with the previous quarter and with a year earlier?",
+  "answer": "$5.98 per diluted share, up 21% from $4.93 in the previous quarter and up 629% from $0.82 a year earlier.",
+  "points": [
+   "Diluted earnings per share were $5.98 in the quarter ended April 28, 2024.",
+   "They were $4.93 in the previous quarter, ended January 28, 2024.",
+   "They were $0.82 in the quarter ended April 30, 2023.",
+   "That is a rise of 21% from the previous quarter and 629% from a year earlier."
+  ]
+ },
+ {
+  "n": 43,
+  "pages": [
+   25
+  ],
+  "question": "As of the first quarter of fiscal year 2025, roughly how much of NVIDIA's Data Center revenue does the company think comes from customers running AI models rather than training them, and over what period is that measured?",
+  "answer": "About 40%, by NVIDIA's estimate, over the trailing four quarters.",
+  "points": [
+   "NVIDIA estimates that inference drove about 40% of its Data Center revenue.",
+   "The estimate covers the trailing four quarters."
+  ]
+ },
+ {
+  "n": 44,
+  "pages": [
+   26
+  ],
+  "question": "Which vehicle makers did NVIDIA name in its first quarter of fiscal year 2025 highlights as using its current DRIVE platform, and which as signed up for the next one?",
+  "answer": "Lucid and IM Motors are using DRIVE Orin; BYD, XPENG, GAC's AION Hyper, Nuro and others will adopt its successor, DRIVE Thor.",
+  "points": [
+   "Lucid and IM Motors are using the DRIVE Orin platform.",
+   "BYD, XPENG, GAC's AION Hyper and Nuro, among others, will adopt the next platform.",
+   "The next platform, succeeding DRIVE Orin, is DRIVE Thor."
+  ]
+ },
+ {
+  "n": 45,
+  "pages": [
+   26
+  ],
+  "question": "What percentage of NVIDIA's revenue was used up by the cost of the products it sold in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+  "answer": "Cost of revenue was 21.6% of revenue, down from 35.4% in the quarter ended April 30, 2023.",
+  "points": [
+   "Cost of revenue was 21.6% of revenue in the quarter ended April 28, 2024.",
+   "Cost of revenue was 35.4% of revenue in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 46,
+  "pages": [
+   26
+  ],
+  "question": "What percentage of NVIDIA's revenue was left as profit before income taxes in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+  "answer": "66.5%, up from 30.7% in the quarter ended April 30, 2023.",
+  "points": [
+   "Income before income tax was 66.5% of revenue in the quarter ended April 28, 2024.",
+   "Income before income tax was 30.7% of revenue in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 47,
+  "pages": [
+   26
+  ],
+  "question": "How many dollars of revenue did NVIDIA's Graphics segment bring in during the quarter ended April 28, 2024, and during the same quarter a year earlier?",
+  "answer": "$3,369 million, against $2,732 million in the quarter ended April 30, 2023.",
+  "points": [
+   "Graphics segment revenue was $3,369 million (about $3.4 billion) in the quarter ended April 28, 2024.",
+   "Graphics segment revenue was $2,732 million (about $2.7 billion) in the quarter ended April 30, 2023.",
+   "That is an increase of $637 million."
+  ]
+ },
+ {
+  "n": 48,
+  "pages": [
+   27
+  ],
+  "question": "How much operating income did each of NVIDIA's two business segments make in the quarter ended April 28, 2024, and by what percentage had each grown from a year earlier?",
+  "answer": "Compute & Networking made $17,047 million, up 689%; Graphics made $1,241 million, up 19%.",
+  "points": [
+   "Compute & Networking operating income was $17,047 million (about $17.0 billion).",
+   "Compute & Networking operating income grew 689% from a year earlier.",
+   "Graphics operating income was $1,241 million (about $1.2 billion).",
+   "Graphics operating income grew 19% from a year earlier."
+  ]
+ },
+ {
+  "n": 49,
+  "pages": [
+   27
+  ],
+  "question": "What share of NVIDIA's revenue came from customers outside the United States in the first quarter of fiscal year 2025, and what was it in the first quarter of fiscal year 2024?",
+  "answer": "48%, down from 67% in the first quarter of fiscal year 2024 (by the customer's billing location).",
+  "points": [
+   "Customers outside the United States were 48% of total revenue in the first quarter of fiscal year 2025.",
+   "They were 67% of total revenue in the first quarter of fiscal year 2024.",
+   "Location is assigned by billing location, which can differ from where the end customer is."
+  ]
+ }
+]

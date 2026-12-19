@@ -1,0 +1,23 @@
+{
+ "question": "Trabajo para NVIDIA en México y me dieron unidades de acciones restringidas. Según el contrato, ¿con qué empresa tengo la relación de trabajo, y las acciones cuentan como parte de mis prestaciones laborales?",
+ "answer": "Con NV Computing Mexico, S. de R.L. de C.V. (NVIDIA Mexico), no con NVIDIA Corporation; el plan y sus beneficios no forman parte de las condiciones de empleo ni de las prestaciones que otorga NVIDIA Mexico.",
+ "points": [
+  {
+   "text": "The employee's only service recipient (employer) is NV Computing Mexico, S. de R.L. de C.V. (NVIDIA Mexico).",
+   "required": true
+  },
+  {
+   "text": "The plan and its benefits are not part of the employment conditions or benefits provided by NVIDIA Mexico.",
+   "required": true
+  },
+  {
+   "text": "Taking part in the plan does not create an employment relationship with NVIDIA Corporation itself.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "NV Computing Mexico, S. de R.L.",
+  "no forman parte de las condiciones",
+  "prestaciones otorgadas por NVIDIA Mexico"
+ ]
+}

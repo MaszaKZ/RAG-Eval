@@ -1,0 +1,20 @@
+Place s050
+Page 27 of the document; page image: pages/p027.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+690 %
+Compute & Networking revenue – The year-on-year increase was due to higher Data Center revenue. Compute GPU grew 497%, due to higher shipments of the
+NVIDIA Hopper GPU computing platform used for training and inferencing with large language models, recommendation engines, and generative AI applications.
+Networking was up 242% on strong growth of InfiniBand end-to-end solutions.
+Graphics revenue – The year-on-year increase of 18% was led by higher demand for Gaming.
+Reportable segment operating income – The year-on-year increase in Compute & Networking and Graphics operating income was driven by higher revenue.
+All Other operating loss – The year-on-year increase was due to an increase in stock-based compensation expense.
+Concentration of Revenue
+Revenue by geographic region is designated based on the billing location even if the revenue may be attributable to end customers, such as enterprises and
+gamers in a different location. Revenue from sales to customers outside of the United States accounted for 48% and 67% of total revenue for the first quarter of
+fiscal years 2025 and 2024, respectively.
+We refer to customers who purchase products directly from NVIDIA as direct customers, such as original equipment manufacturers, or OEMs, original device
+manufacturers, or ODMs, system integrators, add-in board manufacturers, and distributors. We also have indirect customers, who purchase products through
+our direct customers; indirect customers include public cloud providers, consumer internet companies, enterprises, startups, and public sector entities.

@@ -1,0 +1,20 @@
+Place s075
+Page 98 of the document; page image: pages/p098.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Notifications
+Exchange Control Information. If securities (including shares of Common Stock acquired under the Plan) or cash (including proceeds from the
+sale of shares of Common Stock or cash dividends paid on such shares of Common Stock) are held outside of Austria, reporting obligations to
+the Austrian National Bank may apply. If the value of the shares of Common Stock meets or exceeds a certain threshold, the securities held (as
+of the last day of the quarter) must be reported on a quarterly basis to the Austrian National Bank, on or before the 15th day of the month
+following the end of the calendar quarter. In all other cases, an annual reporting obligation applies and the report with respect to the securities
+held (as of December 31) must be filed on or before January 31 of the following year using the Form P2. Where cash amounts held outside of
+Austria meet or exceed a certain threshold, monthly reporting obligations may also apply as explained in the next paragraph.
+When shares of Common Stock are sold or cash dividends are paid on shares of Common Stock, exchange control obligations may apply if the
+cash proceeds are held outside of Austria. If the transaction volume of all accounts abroad exceeds €10,000,000, the movements and balances
+of all accounts must be reported on a monthly basis, as of the last day of the month, on or before the 15th day of the following month, on the
+prescribed form (Meldungen SI-Forderungen und/oder SI-Verpflichtungen).
+BELGIUM
+Notifications

@@ -1,0 +1,24 @@
+{
+  "question": "Between March 25 and April 28, 2024, how many of its own shares did NVIDIA buy back, at what average price, and how much was then left to spend under the buyback program?",
+  "answer": "4.2 million shares at an average of $875.17 each, leaving about $14.5 billion under the program.",
+  "points": [
+    {
+      "text": "NVIDIA bought 4.2 million shares in that period.",
+      "required": true
+    },
+    {
+      "text": "The average price paid was $875.17 per share.",
+      "required": true
+    },
+    {
+      "text": "About $14.5 billion remained available under the repurchase program.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "March 25, 2024",
+    "4.2",
+    "875.17",
+    "14.5"
+  ]
+}

@@ -1,0 +1,20 @@
+Place s023
+Page 15 of the document; page image: pages/p015.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Future Amortization Expense
+(In millions)
+Fiscal Year:
+2025 (excluding first quarter of fiscal year 2025)
+$
+418 
+2026
+267 
+2027
+155 
+2028
+37 
+2029
+9 

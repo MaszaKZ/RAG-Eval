@@ -1,0 +1,28 @@
+{
+ "question": "What average share counts, basic and diluted, did NVIDIA use to work out earnings per share for the quarter ended April 28, 2024, and how did they compare with the same quarter a year earlier?",
+ "answer": "Basic: 2,462 million shares, down from 2,470 million. Diluted: 2,489 million, down from 2,490 million.",
+ "points": [
+  {
+   "text": "The basic weighted average was 2,462 million shares in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "The diluted weighted average was 2,489 million shares in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "The basic figure a year earlier was 2,470 million shares.",
+   "required": true
+  },
+  {
+   "text": "The diluted figure a year earlier was 2,490 million shares.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "2,462",
+  "2,470",
+  "2,489",
+  "2,490"
+ ]
+}

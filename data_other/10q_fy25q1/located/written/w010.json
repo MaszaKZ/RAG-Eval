@@ -1,0 +1,48 @@
+{
+ "question": "What rules on declaring holdings, selling shares and bringing the money home does NVIDIA point out to stock plan participants living in Spain, Taiwan, Thailand and Türkiye, including the amounts that trigger them?",
+ "answer": "Spain: declare securities accounts to the Bank of Spain if transactions in the prior year or balances at December 31 exceed €1,000,000, and report assets held abroad worth more than €50,000 per type on Form 720 by March 31 (a holding of 10% or more of NVIDIA must also be declared on Form D-6). Taiwan: up to US$5,000,000 a year may be brought in without justification, but a single transaction of TWD 500,000 or more needs a Foreign Exchange Transaction Form with supporting documents, and US$500,000 or more may need additional documents. Thailand: proceeds of US$1,000,000 or more in a single transaction must be brought home immediately, then converted into baht or deposited in a foreign currency account at a Thai commercial bank within 360 days, and reported to the Bank of Thailand. Türkiye: the shares may not be sold in Türkiye but may be sold through Nasdaq; the sale should go through a bank or intermediary licensed by the Turkish Capital Markets Board and be reported to the Board.",
+ "points": [
+  {
+   "text": "Spanish residents must declare securities accounts to the Bank of Spain if the prior year's transactions or the December 31 balances exceed €1,000,000.",
+   "required": true
+  },
+  {
+   "text": "Spanish residents must report assets held outside Spain worth more than €50,000 per type on Form 720 by March 31.",
+   "required": true
+  },
+  {
+   "text": "Taiwanese residents may bring in up to US$5,000,000 per year without justification.",
+   "required": true
+  },
+  {
+   "text": "In Taiwan, a single transaction of TWD 500,000 or more requires a Foreign Exchange Transaction Form with supporting documentation.",
+   "required": true
+  },
+  {
+   "text": "Thai residents who realize US$1,000,000 or more in a single transaction must repatriate the proceeds immediately and convert them to baht or deposit them in a foreign currency account in Thailand within 360 days.",
+   "required": true
+  },
+  {
+   "text": "Thai residents must report repatriated amounts of US$1,000,000 or more to the Bank of Thailand.",
+   "required": false
+  },
+  {
+   "text": "Residents of Türkiye may not sell the shares in Türkiye, but may sell them through Nasdaq.",
+   "required": true
+  },
+  {
+   "text": "In Türkiye, the sale should go through a bank or intermediary licensed by the Turkish Capital Markets Board and be reported to the Board.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "€1,000,000",
+  "Form 720 by no later than",
+  "US$5,000,000",
+  "TWD 500,000",
+  "within 360 days of repatriation",
+  "report the inward remittance to the",
+  "not permitted to sell shares of",
+  "licensed by the Turkish Capital Markets"
+ ]
+}

@@ -1,0 +1,96 @@
+[
+ {
+  "n": 90,
+  "pages": [
+   56,
+   57,
+   58
+  ],
+  "question": "What do NVIDIA's restricted stock unit terms tell employees living in Belgium, Brazil and Canada about reporting their foreign shares and accounts to their own country's authorities, including any value thresholds?",
+  "answer": "Belgium: report foreign securities and bank accounts on the annual tax return, and separately give the National Bank of Belgium details of the foreign accounts. Brazil: file an annual declaration of foreign assets and rights with the Central Bank of Brazil if they total US$1,000,000 or more, and quarterly if they exceed US$100,000,000. Canada: report specified foreign property each year on Form T1135 if its total cost exceeds C$100,000 at any time in the year; restricted stock units count, generally at nil cost.",
+  "points": [
+   "Belgian residents must report securities and bank accounts held outside Belgium on their annual tax return.",
+   "Belgian residents must also, in a separate report, give the National Bank of Belgium details of their foreign accounts.",
+   "Brazilian residents must declare foreign assets and rights to the Central Bank of Brazil every year if they total US$1,000,000 or more.",
+   "In Brazil, reporting becomes quarterly if the value exceeds US$100,000,000.",
+   "Canadian residents must generally report specified foreign property annually on Form T1135 if its total cost exceeds C$100,000 at any time during the year.",
+   "In Canada, restricted stock units must be reported too, generally at a nil cost, once the threshold is exceeded because of other foreign property."
+  ]
+ },
+ {
+  "n": 91,
+  "pages": [
+   62,
+   63,
+   64
+  ],
+  "question": "NVIDIA's stock unit agreement has separate terms for different countries. What happens to unvested units when an employee in Denmark leaves, do grants in France get special tax treatment, which payments must holders in Germany report, and what limits apply in Hong Kong to how units are paid out and when shares can be sold?",
+  "answer": "Denmark: units not vested when service ends, for any reason other than death, are forfeited to NVIDIA at no cost. France: the units are not intended to qualify for special tax and social security treatment. Germany: cross-border payments above €12,500, including from acquiring or selling shares or receiving dividends, must be reported to the German Federal Bank (Bundesbank). Hong Kong: units are paid only in shares, never cash, and shares issued within six months of the grant date may not be offered to the public or otherwise disposed of until six months after that date.",
+  "points": [
+   "In Denmark, units that have not vested when service ends are forfeited and returned to the company.",
+   "In Denmark, the forfeiture applies to termination for any reason other than death.",
+   "In France, the units are not intended to qualify for special tax and social security treatment.",
+   "In Germany, cross-border payments above €12,500 must be reported to the German Federal Bank (Bundesbank).",
+   "In Hong Kong, the units are paid in shares only and never in cash.",
+   "In Hong Kong, shares issued within six months of the grant date may not be offered to the public or disposed of before the six-month anniversary of the grant."
+  ]
+ },
+ {
+  "n": 92,
+  "pages": [
+   73,
+   74,
+   75
+  ],
+  "question": "What country-specific reporting duties, limits on selling or moving money, and rules on losing the award does NVIDIA's stock unit agreement set out for holders in Poland, Singapore, South Africa and Spain?",
+  "answer": "Poland: fund transfers into or out of the country above €15,000 must go through a bank account in Poland, foreign exchange documents must be kept for five years, and foreign securities and cash must be reported quarterly to the National Bank of Poland if assets abroad exceed PLN 7,000,000. Singapore: shares may not be offered for sale in Singapore within six months of the grant date unless an exemption applies, and directors of a Singapore affiliate must notify it in writing of their interests within two business days. South Africa: employees must tell their employer the income realized immediately on vesting and settlement or may be fined, and must pay any tax shortfall. Spain: participation ends immediately if service ends for any reason except death, even in an unfair dismissal.",
+  "points": [
+   "In Poland, transfers of funds above €15,000 must be made through a bank account held at a bank in Poland.",
+   "In Poland, documents on foreign exchange transactions must be kept for five years.",
+   "In Poland, holdings abroad must be reported to the National Bank of Poland quarterly if they exceed PLN 7,000,000.",
+   "In Singapore, shares may not be offered for sale there before the six-month anniversary of the grant date unless an exemption applies.",
+   "Directors of a Singapore affiliate must notify it in writing within two business days of acquiring, disposing of or changing an interest.",
+   "In South Africa, employees must notify their employer of the income realized on vesting and settlement and may be fined if they do not.",
+   "In Spain, participation in the plan ceases if service ends for any reason except death, even in an unfair dismissal."
+  ]
+ },
+ {
+  "n": 93,
+  "pages": [
+   109,
+   110,
+   111
+  ],
+  "question": "What reporting and tax obligations do NVIDIA employees living in Italy, Japan and Korea face on the company shares they receive and hold abroad, including the amounts and deadlines that apply?",
+  "answer": "Italy: report foreign investments and financial assets that may generate income taxable in Italy on the annual tax return, and the shares may be subject to a foreign financial assets tax on their fair market value at the end of the calendar year. Japan: file a Securities Acquisition Report with the Ministry of Finance, through the Bank of Japan, within 20 days of acquiring shares worth more than ¥100,000,000 in a single transaction; and report assets held outside Japan by March 15 each year if their total net fair market value exceeds ¥50,000,000 at December 31. Korea: declare foreign financial accounts to the tax authorities and file a report in June of the following year if their value exceeds KRW 500,000,000 (or the equivalent) on any month-end date in the calendar year.",
+  "points": [
+   "Italian residents must report foreign investments and financial assets, such as the shares, on their annual tax return (or on a special form if they need not file a return).",
+   "Shares an Italian resident holds outside Italy may be subject to a foreign financial assets tax, based on fair market value at the end of the calendar year.",
+   "In Japan, acquiring shares worth more than ¥100,000,000 in a single transaction requires a Securities Acquisition Report within 20 days.",
+   "Japanese residents must report assets held outside Japan if their total net fair market value exceeds ¥50,000,000 as of December 31.",
+   "The Japanese report on assets held abroad is due by March 15 each year.",
+   "Korean residents must declare foreign financial accounts to the tax authorities if their value exceeds KRW 500,000,000 on any month-end date in a calendar year.",
+   "The Korean report is filed in June of the following year."
+  ]
+ },
+ {
+  "n": 94,
+  "pages": [
+   118,
+   119,
+   120
+  ],
+  "question": "What rules on declaring holdings, selling shares and bringing the money home does NVIDIA point out to stock plan participants living in Spain, Taiwan, Thailand and Türkiye, including the amounts that trigger them?",
+  "answer": "Spain: declare securities accounts to the Bank of Spain if transactions in the prior year or balances at December 31 exceed €1,000,000, and report assets held abroad worth more than €50,000 per type on Form 720 by March 31 (a holding of 10% or more of NVIDIA must also be declared on Form D-6). Taiwan: up to US$5,000,000 a year may be brought in without justification, but a single transaction of TWD 500,000 or more needs a Foreign Exchange Transaction Form with supporting documents, and US$500,000 or more may need additional documents. Thailand: proceeds of US$1,000,000 or more in a single transaction must be brought home immediately, then converted into baht or deposited in a foreign currency account at a Thai commercial bank within 360 days, and reported to the Bank of Thailand. Türkiye: the shares may not be sold in Türkiye but may be sold through Nasdaq; the sale should go through a bank or intermediary licensed by the Turkish Capital Markets Board and be reported to the Board.",
+  "points": [
+   "Spanish residents must declare securities accounts to the Bank of Spain if the prior year's transactions or the December 31 balances exceed €1,000,000.",
+   "Spanish residents must report assets held outside Spain worth more than €50,000 per type on Form 720 by March 31.",
+   "Taiwanese residents may bring in up to US$5,000,000 per year without justification.",
+   "In Taiwan, a single transaction of TWD 500,000 or more requires a Foreign Exchange Transaction Form with supporting documentation.",
+   "Thai residents who realize US$1,000,000 or more in a single transaction must repatriate the proceeds immediately and convert them to baht or deposit them in a foreign currency account in Thailand within 360 days.",
+   "Thai residents must report repatriated amounts of US$1,000,000 or more to the Bank of Thailand.",
+   "Residents of Türkiye may not sell the shares in Türkiye, but may sell them through Nasdaq.",
+   "In Türkiye, the sale should go through a bank or intermediary licensed by the Turkish Capital Markets Board and be reported to the Board."
+  ]
+ }
+]

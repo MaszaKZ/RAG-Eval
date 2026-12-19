@@ -1,0 +1,32 @@
+{
+ "question": "As of the report for the quarter ended April 28, 2024, when does NVIDIA expect its Blackwell chips to reach customers, and does it expect to have enough of them to meet demand?",
+ "answer": "Customer samples are planned for the second quarter, with shipments ramping up in the second half of the fiscal year. It does not expect enough: demand is well ahead of projected supply for this fiscal year, and supply constraints should continue into next year.",
+ "points": [
+  {
+   "text": "NVIDIA plans to ship Blackwell customer samples in the second quarter of the fiscal year.",
+   "required": true
+  },
+  {
+   "text": "It expects to ramp up Blackwell customer shipments in the second half of the fiscal year.",
+   "required": true
+  },
+  {
+   "text": "It believes initial Blackwell demand is well ahead of projected supply for the fiscal year.",
+   "required": true
+  },
+  {
+   "text": "It expects Blackwell supply constraints to continue into next year.",
+   "required": true
+  },
+  {
+   "text": "Blackwell is already in production.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "customer samples in the second quarter",
+  "second half of the fiscal year",
+  "well ahead of the projected supply",
+  "will continue into next year"
+ ]
+}

@@ -1,0 +1,134 @@
+[
+ {
+  "n": 30,
+  "pages": [
+   18
+  ],
+  "question": "As of April 28, 2024, how much of NVIDIA's future purchase commitments fell in the remainder of fiscal year 2025, and how much in fiscal year 2026?",
+  "answer": "$19,306 million in the remainder of fiscal year 2025 and $3,438 million in fiscal year 2026.",
+  "points": [
+   "Commitments for the remainder of fiscal year 2025 (after the first quarter) were $19,306 million.",
+   "Commitments for fiscal year 2026 were $3,438 million."
+  ]
+ },
+ {
+  "n": 31,
+  "pages": [
+   18
+  ],
+  "question": "Apart from its scheduled purchase commitments, how much had NVIDIA committed to spend on acquiring companies and real estate at the end of the first quarter of fiscal year 2025?",
+  "answer": "Approximately $1.2 billion, to complete business combinations (subject to closing conditions) and to acquire land and buildings.",
+  "points": [
+   "The additional commitments were approximately $1.2 billion.",
+   "The business combinations were subject to closing conditions."
+  ]
+ },
+ {
+  "n": 32,
+  "pages": [
+   20
+  ],
+  "question": "In the quarter ended April 28, 2024, how much revenue and operating income did each of NVIDIA's two business segments bring in?",
+  "answer": "Compute & Networking: $22,675 million of revenue and $17,047 million of operating income. Graphics: $3,369 million of revenue and $1,241 million of operating income.",
+  "points": [
+   "Compute & Networking revenue was $22,675 million.",
+   "Compute & Networking operating income was $17,047 million.",
+   "Graphics revenue was $3,369 million.",
+   "Graphics operating income was $1,241 million."
+  ]
+ },
+ {
+  "n": 33,
+  "pages": [
+   20
+  ],
+  "question": "How was NVIDIA's revenue split between its Compute & Networking and Graphics segments in the quarter ended April 30, 2023?",
+  "answer": "Compute & Networking $4,460 million and Graphics $2,732 million, out of $7,192 million in total.",
+  "points": [
+   "Compute & Networking revenue was $4,460 million.",
+   "Graphics revenue was $2,732 million.",
+   "Total revenue was $7,192 million."
+  ]
+ },
+ {
+  "n": 34,
+  "pages": [
+   21
+  ],
+  "question": "What was the largest cost NVIDIA kept out of its two business segments' results in the quarter ended April 28, 2024, and how did it compare with the same quarter a year earlier?",
+  "answer": "Stock-based compensation: $1,011 million, up from $735 million in the quarter ended April 30, 2023.",
+  "points": [
+   "The largest cost left out of the segments' results was stock-based compensation expense.",
+   "Stock-based compensation was $1,011 million (about $1.0 billion) in the quarter ended April 28, 2024.",
+   "It was $735 million in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 35,
+  "pages": [
+   21
+  ],
+  "question": "Did any single direct customer make up a tenth or more of NVIDIA's sales in the first quarter of fiscal year 2025, and was that also the case a year earlier?",
+  "answer": "Yes, two did: Customer A at 13% and Customer B at 11% of total revenue. In the first quarter of fiscal year 2024 no customer reached 10%.",
+  "points": [
+   "One direct customer, Customer A, was 13% of total revenue in the first quarter of fiscal year 2025.",
+   "A second direct customer, Customer B, was 11% of total revenue in that quarter.",
+   "No customer reached 10% of total revenue in the first quarter of fiscal year 2024.",
+   "Sales to both customers belonged to the Compute & Networking segment."
+  ]
+ },
+ {
+  "n": 36,
+  "pages": [
+   22
+  ],
+  "question": "How much profit did NVIDIA make after all costs and taxes in the quarter ended April 28, 2024, and how much in the same quarter a year earlier?",
+  "answer": "Net income was $14,881 million, against $2,043 million in the quarter ended April 30, 2023.",
+  "points": [
+   "Net income was $14,881 million (about $14.9 billion) in the quarter ended April 28, 2024.",
+   "Net income was $2,043 million (about $2.0 billion) in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 37,
+  "pages": [
+   22
+  ],
+  "question": "If NVIDIA's ten-for-one stock split had already been in effect, what would its basic earnings per share have been for the full fiscal year ended January 28, 2024, and for the fiscal year before that?",
+  "answer": "$1.21 for the year ended January 28, 2024, and $0.18 for the year ended January 29, 2023.",
+  "points": [
+   "Split-adjusted basic earnings per share were $1.21 for the fiscal year ended January 28, 2024.",
+   "Split-adjusted basic earnings per share were $0.18 for the fiscal year ended January 29, 2023."
+  ]
+ },
+ {
+  "n": 38,
+  "pages": [
+   22
+  ],
+  "question": "What change to its quarterly dividend did NVIDIA announce in May 2024, what does the new dividend come to per share after the stock split, and when will it be paid?",
+  "answer": "It raised the dividend by 150%, from $0.04 to $0.10 per share, which equals $0.01 per share after the split, payable June 28, 2024 (to shareholders of record on June 11, 2024).",
+  "points": [
+   "The quarterly dividend was raised from $0.04 to $0.10 per share before the split.",
+   "The new dividend equals $0.01 per share after the stock split.",
+   "It will be paid on June 28, 2024.",
+   "The increase is 150%.",
+   "It goes to shareholders of record on June 11, 2024."
+  ]
+ },
+ {
+  "n": 39,
+  "pages": [
+   23
+  ],
+  "question": "As of the report for the quarter ended April 28, 2024, when does NVIDIA expect its Blackwell chips to reach customers, and does it expect to have enough of them to meet demand?",
+  "answer": "Customer samples are planned for the second quarter, with shipments ramping up in the second half of the fiscal year. It does not expect enough: demand is well ahead of projected supply for this fiscal year, and supply constraints should continue into next year.",
+  "points": [
+   "NVIDIA plans to ship Blackwell customer samples in the second quarter of the fiscal year.",
+   "It expects to ramp up Blackwell customer shipments in the second half of the fiscal year.",
+   "It believes initial Blackwell demand is well ahead of projected supply for the fiscal year.",
+   "It expects Blackwell supply constraints to continue into next year.",
+   "Blackwell is already in production."
+  ]
+ }
+]

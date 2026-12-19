@@ -1,0 +1,19 @@
+{
+ "question": "How much in accumulated profits kept in the business did NVIDIA report on its balance sheet at April 28, 2024, and how much at January 28, 2024?",
+ "answer": "Retained earnings were $36,598 million, up from $29,817 million.",
+ "points": [
+  {
+   "text": "Retained earnings were $36,598 million as of April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Retained earnings were $29,817 million as of January 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Retained earnings",
+  "36,598",
+  "29,817"
+ ]
+}

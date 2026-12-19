@@ -1,0 +1,24 @@
+{
+ "question": "I live in Taiwan and want to bring home the money from selling my NVIDIA shares. How much can I bring in each year without justifying it, and at what transaction sizes does the bank need paperwork?",
+ "answer": "Up to US$5,000,000 a year without justification. A single transaction of TWD 500,000 or more needs a Foreign Exchange Transaction Form with supporting documents, and one of US$500,000 or more may need additional supporting documents.",
+ "points": [
+  {
+   "text": "Taiwanese residents may bring in up to US$5,000,000 per year without justification.",
+   "required": true
+  },
+  {
+   "text": "A single transaction of TWD 500,000 or more requires a Foreign Exchange Transaction Form with supporting documentation.",
+   "required": true
+  },
+  {
+   "text": "A transaction of US$500,000 or more may require additional supporting documentation for the bank.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "US$5,000,000",
+  "TWD 500,000",
+  "US$500,000",
+  "Foreign Exchange Transaction Form"
+ ]
+}

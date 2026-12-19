@@ -1,0 +1,20 @@
+Place s024
+Page 15 of the document; page image: pages/p015.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1,991 
+$
+1,719 
+Work in process
+1,625 
+1,505 
+Finished goods
+2,248 
+2,058 
+Total inventories
+$
+5,864 
+$
+5,282 

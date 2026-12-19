@@ -1,0 +1,24 @@
+{
+ "question": "Which vehicle makers did NVIDIA name in its first quarter of fiscal year 2025 highlights as using its current DRIVE platform, and which as signed up for the next one?",
+ "answer": "Lucid and IM Motors are using DRIVE Orin; BYD, XPENG, GAC's AION Hyper, Nuro and others will adopt its successor, DRIVE Thor.",
+ "points": [
+  {
+   "text": "Lucid and IM Motors are using the DRIVE Orin platform.",
+   "required": true
+  },
+  {
+   "text": "BYD, XPENG, GAC's AION Hyper and Nuro, among others, will adopt the next platform.",
+   "required": true
+  },
+  {
+   "text": "The next platform, succeeding DRIVE Orin, is DRIVE Thor.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Lucid and IM Motors",
+  "NVIDIA DRIVE Orin platform",
+  "BYD, XPENG",
+  "NVIDIA DRIVE Thor"
+ ]
+}

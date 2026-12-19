@@ -1,0 +1,19 @@
+{
+ "question": "How much inventory did NVIDIA have on hand at April 28, 2024, and how did that compare with January 28, 2024?",
+ "answer": "$5,864 million, up from $5,282 million at January 28, 2024 (an increase of $582 million, about 11%).",
+ "points": [
+  {
+   "text": "Total inventories were $5,864 million at April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "That was up from $5,282 million at January 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Total inventories",
+  "5,864",
+  "5,282"
+ ]
+}

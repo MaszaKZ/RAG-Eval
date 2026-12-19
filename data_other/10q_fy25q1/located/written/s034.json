@@ -1,0 +1,23 @@
+{
+ "question": "How was NVIDIA's revenue split between its Compute & Networking and Graphics segments in the quarter ended April 30, 2023?",
+ "answer": "Compute & Networking $4,460 million and Graphics $2,732 million, out of $7,192 million in total.",
+ "points": [
+  {
+   "text": "Compute & Networking revenue was $4,460 million.",
+   "required": true
+  },
+  {
+   "text": "Graphics revenue was $2,732 million.",
+   "required": true
+  },
+  {
+   "text": "Total revenue was $7,192 million.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "4,460",
+  "2,732",
+  "7,192"
+ ]
+}

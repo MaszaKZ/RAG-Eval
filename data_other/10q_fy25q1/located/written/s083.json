@@ -1,0 +1,22 @@
+{
+ "question": "¿Puede NVIDIA cambiar o terminar cuando quiera la participación de un empleado en México en su plan de acciones, y quedaría obligada a responder ante él por hacerlo?",
+ "answer": "Sí: la compañía se reserva el derecho absoluto de modificar o discontinuar la participación en cualquier momento, y sin responsabilidad alguna hacia el empleado.",
+ "points": [
+  {
+   "text": "The company reserves the absolute right to amend or discontinue the employee's participation in the plan at any time.",
+   "required": true
+  },
+  {
+   "text": "The company has no liability to the employee for doing so.",
+   "required": true
+  },
+  {
+   "text": "Participation results from a unilateral and discretionary decision of the company.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "reserva el derecho absoluto de modificar",
+  "en cualquier momento, sin responsabilidad"
+ ]
+}

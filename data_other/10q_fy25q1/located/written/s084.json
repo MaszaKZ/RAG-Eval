@@ -1,0 +1,28 @@
+{
+ "question": "I live in Spain and hold NVIDIA shares in a brokerage account abroad. When do I have to declare them on Form 720, by what date, and do my unvested restricted stock units count?",
+ "answer": "When the value per type of asset exceeds €50,000 at December 31 (or at any time in a year in which you sell); the form is due by March 31 of the following year. Unvested units do not count. After the first report, you report again only if the value rises by more than €20,000.",
+ "points": [
+  {
+   "text": "Reporting is required when assets held outside Spain exceed €50,000 per type of asset as of December 31, or at any time in the year in which they are sold.",
+   "required": true
+  },
+  {
+   "text": "Form 720 is due by March 31 following the end of the relevant year.",
+   "required": true
+  },
+  {
+   "text": "Unvested restricted stock units do not count as assets or rights for this requirement.",
+   "required": true
+  },
+  {
+   "text": "After the first report, reporting applies in later years only if the value increases by more than €20,000.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "€50,000",
+  "Form 720 by no later than",
+  "are not considered assets or rights",
+  "€20,000"
+ ]
+}

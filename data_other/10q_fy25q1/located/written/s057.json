@@ -1,0 +1,18 @@
+{
+  "question": "What kinds of government measures does NVIDIA warn could make it misjudge customer demand or leave its supply out of step with demand?",
+  "answer": "Government actions or policy changes such as export controls or tighter restrictions on gaming usage.",
+  "points": [
+    {
+      "text": "Export controls are named as such a government measure.",
+      "required": true
+    },
+    {
+      "text": "Increased restrictions on gaming usage are named as such a government measure.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "government actions or changes in governmental",
+    "increased restrictions on gaming usage"
+  ]
+}

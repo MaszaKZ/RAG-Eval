@@ -1,0 +1,726 @@
+{
+ "baseline": {
+  "q009": {
+   "grade": "wrong",
+   "why": "Receivables growth reduced cash flow by $2,366M and $252M, not $7M and $507M."
+  },
+  "q008": {
+   "grade": "wrong",
+   "why": "$77,072M is total assets at April 28, 2024; equity on January 29, 2023 was $22,101M."
+  },
+  "q055": {
+   "grade": "wrong",
+   "why": "Operating cash flow was $15,345M (vs $2,911M); $24,520M is shareholders' equity at April 30, 2023."
+  },
+  "q032": {
+   "grade": "wrong",
+   "why": "The filing says approximately $1.2 billion, not $1.0 billion."
+  },
+  "q051": {
+   "grade": "wrong",
+   "why": "R&D was $2,720M vs $1,875M (up 45%); the answer gives total operating expenses and the prior quarter's figures."
+  },
+  "v007": {
+   "grade": "incomplete",
+   "why": "Omits that unvested units are forfeited in Denmark and Hong Kong's shares-only settlement and six-month sale limit, saying they are not stated."
+  },
+  "q010": {
+   "grade": "wrong",
+   "why": "Operating cash flow was $15,345M vs $2,911M; $7,192M is prior-year revenue and $2,043M prior-year net income."
+  },
+  "q052": {
+   "grade": "wrong",
+   "why": "Names product launches as the primary driver; the filing says a $482M rise in compensation and $242M in compute and infrastructure."
+  },
+  "q067": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q007": {
+   "grade": "wrong",
+   "why": "Retained earnings were $36,598M and $29,817M; the figures given are total shareholders' equity."
+  },
+  "q070": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q059": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q036": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q021": {
+   "grade": "wrong",
+   "why": "Cumulative unrealized gains were $285M, not $1.5 billion (the carrying value), and the $45M of impairments and losses is missed."
+  },
+  "q080": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q003": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q026": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q073": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q054": {
+   "grade": "wrong",
+   "why": "Cash and equivalents were $7,587M and marketable securities $23,851M, $31.4 billion in total."
+  },
+  "v005": {
+   "grade": "incomplete",
+   "why": "Omits the Schwab transfer and sharing, how long data is kept, the consequence of refusing consent, and the warning not to rely on the appendix as the only source."
+  },
+  "q034": {
+   "grade": "wrong",
+   "why": "Revenue was $4,460M and $2,732M; the answer gives operating income for the April 2024 quarter."
+  },
+  "q081": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q062": {
+   "grade": "incomplete",
+   "why": "Does not name the other recipients, outside legal counsel and the auditor, who get data to ensure legal and tax compliance."
+  },
+  "q049": {
+   "grade": "wrong",
+   "why": "Compute & Networking was $17,047M (up 689%) and Graphics $1,241M (up 19%); the answer gives the prior-year figures."
+  },
+  "q085": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q083": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q006": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q074": {
+   "grade": "wrong",
+   "why": "The stated legal basis for the transfer is the participant's consent, not Model Clauses or the Data Privacy Framework."
+  },
+  "q029": {
+   "grade": "wrong",
+   "why": "Effective rates are 2.93% (2030) and 2.09% (2031), not 3.54%."
+  },
+  "q076": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q056": {
+   "grade": "wrong",
+   "why": "The dividend rose to $0.10 ($0.01 post-split), paid June 28, 2024 to holders of record on June 11, 2024."
+  },
+  "v002": {
+   "grade": "wrong",
+   "why": "January balances are wrong (taxes payable was $296M, not $2,744M), and long-term liabilities and debt are missed."
+  },
+  "q065": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q024": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q022": {
+   "grade": "wrong",
+   "why": "Uses January 28, 2024 figures; at April 28, 2024 gross was $3,090M, amortized $2,104M, net $986M."
+  },
+  "q031": {
+   "grade": "wrong",
+   "why": "Gives future amortization expense; purchase commitments were $19,306M and $3,438M."
+  },
+  "q066": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q040": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q064": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q019": {
+   "grade": "wrong",
+   "why": "Gives the January 28, 2024 table; April 28, 2024 was $19,054M/$109M under 12 months and $944M/$3M for 12 months or more."
+  },
+  "q037": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q035": {
+   "grade": "incomplete",
+   "why": "Names stock-based compensation but never gives its amounts ($1,011M vs $735M), only the All Other totals."
+  },
+  "q033": {
+   "grade": "wrong",
+   "why": "Segment revenues given are Data Center and Gaming market revenue; the segments were $22,675M and $3,369M."
+  },
+  "q038": {
+   "grade": "wrong",
+   "why": "Uses quarterly EPS; pro forma basic EPS for the years was $1.21 and $0.18."
+  },
+  "v001": {
+   "grade": "incomplete",
+   "why": "Balance sheet totals are right, but it omits stock-based compensation (+$1,019M) and does not say that repurchases ($8,035M) were the main reduction."
+  },
+  "q069": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q045": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q072": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q071": {
+   "grade": "incomplete",
+   "why": "Only infers that participation would likely end; the Spain terms state outright that it ceases immediately even on unfair dismissal."
+  },
+  "q075": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q077": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q002": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q013": {
+   "grade": "wrong",
+   "why": "Describes the existing leases; those not yet started are $923M, 2 to 11 years, primarily for data centers."
+  },
+  "q060": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q068": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q047": {
+   "grade": "wrong",
+   "why": "Prior-year revenue was $7,192M, not $8,140M, so the share was 30.7%, not 27.1%; the filing's current figure is 66.5%."
+  },
+  "q023": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q058": {
+   "grade": "wrong",
+   "why": "Gives whole-quarter purchases; for March 25 to April 28 it was 4.2M shares at $875.17 (the $14.5B remaining is right)."
+  },
+  "q042": {
+   "grade": "wrong",
+   "why": "Figures are shifted: operating expenses were $3,497M, $3,176M and $2,508M; $7,192M is prior-year revenue."
+  },
+  "q082": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q044": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q025": {
+   "grade": "wrong",
+   "why": "The expense was about $183M versus $29M, not $643M versus $639M."
+  },
+  "q020": {
+   "grade": "wrong",
+   "why": "Gives the 2050 notes' values; the 2031 notes were $1,026M versus $1,057M."
+  },
+  "q011": {
+   "grade": "wrong",
+   "why": "Acquisitions were $39M and investments in non-affiliated entities $135M."
+  },
+  "q027": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q078": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v003": {
+   "grade": "incomplete",
+   "why": "Gives no segment revenue amounts and no breakdown by country beyond the U.S./non-U.S. shares."
+  },
+  "q061": {
+   "grade": "wrong",
+   "why": "Names NVIDIA Mexico; the filing says data goes to Charles Schwab, whose separate terms may have to be accepted."
+  },
+  "q014": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q043": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q005": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q046": {
+   "grade": "wrong",
+   "why": "Prior-year cost of revenue was 35.4% (gross margin 64.6%); 24.0% comes from the January 2024 quarter's margin."
+  },
+  "q084": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q012": {
+   "grade": "wrong",
+   "why": "The lease schedule shows $221 million for the rest of fiscal 2025 and $306 million for fiscal 2026, not $922 million and $190 million."
+  },
+  "q048": {
+   "grade": "wrong",
+   "why": "Gives Gaming market revenue; Graphics segment revenue was $3,369 million versus $2,732 million."
+  },
+  "v006": {
+   "grade": "incomplete",
+   "why": "Omits Brazil's central bank declaration and its US$1,000,000 and US$100,000,000 thresholds, and says Canada's Form T1135 rule (C$100,000) is not available."
+  },
+  "q063": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v010": {
+   "grade": "incomplete",
+   "why": "Omits all of Taiwan's rules, Spain's Form D-6 and Bank of Spain declarations, and Türkiye's licensed-intermediary and reporting rule."
+  },
+  "q028": {
+   "grade": "wrong",
+   "why": "The next note is the 0.584% Notes Due 2024 with about 0.1 years left, not a note maturing in 2025."
+  },
+  "q039": {
+   "grade": "wrong",
+   "why": "The new dividend is $0.10, or $0.01 post-split, paid June 28, 2024 to holders of record June 11, not $0.04 paid June 14."
+  },
+  "q079": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q050": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q053": {
+   "grade": "wrong",
+   "why": "Other income (expense), net was $370 million for the April 2024 quarter; $75 million is only the 'Other, net' line, and the interest figures given are also wrong."
+  },
+  "q030": {
+   "grade": "wrong",
+   "why": "Net carrying amount was $9,710 million at April 28, 2024; $9,709 million and $8,459 million are the January 28, 2024 figures."
+  },
+  "q041": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q001": {
+   "grade": "wrong",
+   "why": "The table of contents puts MD&A on page 23, not page 3."
+  },
+  "v004": {
+   "grade": "wrong",
+   "why": "Operating income rose 690% from a year earlier; 24% is the sequential change, and other income and operating cash flow are missing."
+  },
+  "q017": {
+   "grade": "wrong",
+   "why": "Corporate debt had fair value $11,357 million and amortized cost $11,397 million; $11,252 million is the Treasury fair value."
+  },
+  "q018": {
+   "grade": "wrong",
+   "why": "Gives the certificates of deposit row; agency debt was $2,819 million, split $189 million and $2,630 million."
+  },
+  "v009": {
+   "grade": "incomplete",
+   "why": "Says nothing is available for Korea, omitting the domestic broker rule and the KRW 500,000,000 foreign account report due in June."
+  }
+ },
+ "improved": {
+  "v009": {
+   "grade": "incomplete",
+   "why": "Says nothing is stated for Korea, but the filing gives a June report above KRW 500,000,000 and a domestic broker rule."
+  },
+  "q017": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q040": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q059": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q047": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q024": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q081": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q050": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q085": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v004": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q068": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q009": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q058": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q077": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v006": {
+   "grade": "wrong",
+   "why": "States that Canada has no reporting threshold for the basic disclosure, though the filing (and the answer's own detail) gives C$100,000."
+  },
+  "q023": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q075": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q003": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q030": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q020": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q021": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q053": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q074": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q035": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q072": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q049": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q062": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q078": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q045": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q010": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q028": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q060": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q038": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q055": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q046": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q073": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q011": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q044": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q007": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q033": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q014": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q029": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q048": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q066": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q041": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q037": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q001": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q031": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q052": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q051": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q008": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q064": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q036": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v003": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v010": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v002": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q012": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q065": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q067": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q070": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q018": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q056": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q082": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q006": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v001": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q080": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q076": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q027": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q054": {
+   "grade": "wrong",
+   "why": "The amounts and split are right, but it states that the 10-Q does not give the $31,438 million total, which page 29 does."
+  },
+  "q019": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q043": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q032": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q079": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q063": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q013": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q034": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q026": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q025": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q071": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q042": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q069": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q022": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q083": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q061": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q039": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q002": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v005": {
+   "grade": "correct",
+   "why": ""
+  },
+  "v007": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q005": {
+   "grade": "correct",
+   "why": ""
+  },
+  "q084": {
+   "grade": "correct",
+   "why": ""
+  }
+ }
+}

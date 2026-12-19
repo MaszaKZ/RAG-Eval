@@ -1,0 +1,20 @@
+{
+ "question": "What was the total net carrying amount of NVIDIA's notes as of April 28, 2024, and how much of that was classified as short-term?",
+ "answer": "$9,710 million in total, of which $1,250 million was short-term.",
+ "points": [
+  {
+   "text": "The net carrying amount of the notes was $9,710 million.",
+   "required": true
+  },
+  {
+   "text": "The short-term portion was $1,250 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Net carrying amount",
+  "9,710",
+  "Less short-term portion",
+  "(1,250)"
+ ]
+}

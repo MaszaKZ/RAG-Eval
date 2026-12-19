@@ -1,0 +1,27 @@
+{
+ "question": "Saya pekerja NVIDIA di Malaysia. Kepada siapa data peribadi saya boleh dipindahkan untuk pengurusan pelan saham, dan adakah data itu pasti dilindungi pada tahap yang sama seperti di Malaysia?",
+ "answer": "Kepada Charles Schwab & Co., Inc. dan sekutu-sekutu tertentunya, atau pembekal perkhidmatan pelan saham lain yang dipilih oleh syarikat pada masa depan. Tidak semestinya: penerima mungkin berada di negara lain, contohnya Amerika Syarikat, yang undang-undang privasi datanya berbeza dan mungkin tidak memberi tahap perlindungan yang sama.",
+ "points": [
+  {
+   "text": "The data may be transferred to Charles Schwab & Co., Inc. and certain of its affiliates.",
+   "required": true
+  },
+  {
+   "text": "The data may also go to another stock plan service provider that the company selects in the future.",
+   "required": false
+  },
+  {
+   "text": "The same level of protection is not assured, because the recipient's country may have different data privacy laws and protections.",
+   "required": true
+  },
+  {
+   "text": "The recipients may be located outside the employee's country, for example in the United States.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Charles Schwab &",
+  "perlindungan yang berbeza daripada negara anda",
+  "tahap perlindungan yang sama kepada Data"
+ ]
+}

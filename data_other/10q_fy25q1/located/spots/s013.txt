@@ -1,0 +1,20 @@
+Place s013
+Page 9 of the document; page image: pages/p009.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1,733 
+Less imputed interest
+206 
+Present value of net future minimum lease payments
+1,527 
+Less short-term operating lease liabilities
+246 
+Long-term operating lease liabilities
+$
+1,281 
+In addition, we have operating leases, primarily for our data centers, that are expected to commence during fiscal year 2025 with lease terms of 2 to 11 years for
+$923 million.
+Operating lease expenses were $80 million and $59 million for the first quarter of fiscal years 2025 and 2024, respectively. Short-term and variable lease
+expenses for the first quarter of fiscal years 2025 and 2024 were not significant.

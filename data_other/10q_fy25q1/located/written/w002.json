@@ -1,0 +1,48 @@
+{
+ "question": "What were the largest parts of NVIDIA's accrued and other current liabilities, its other long-term liabilities and its debt as of April 28, 2024, and why had the accrued current liabilities grown so much since January 28, 2024?",
+ "answer": "Accrued and other current liabilities were $11,258 million, up from $6,682 million, mainly because taxes payable jumped to $3,881 million from $296 million: NVIDIA made no estimated federal or state tax payments in the quarter. Other large items were customer program accruals ($2,744 million) and excess inventory purchase obligations ($1,684 million). Other long-term liabilities were $2,966 million, the largest part being income tax payable of $1,553 million. Debt was notes with a net carrying amount of $9,710 million, of which $1,250 million was short-term and $8,460 million long-term.",
+ "points": [
+  {
+   "text": "Accrued and other current liabilities totaled $11,258 million, up from $6,682 million.",
+   "required": true
+  },
+  {
+   "text": "Taxes payable were the largest accrued item and the main cause of the increase, at $3,881 million, up from $296 million.",
+   "required": true
+  },
+  {
+   "text": "Taxes payable built up because NVIDIA made no estimated federal or state tax payments in the quarter.",
+   "required": true
+  },
+  {
+   "text": "Customer program accruals were the next largest accrued item, at $2,744 million.",
+   "required": false
+  },
+  {
+   "text": "Other long-term liabilities totaled $2,966 million.",
+   "required": true
+  },
+  {
+   "text": "Income tax payable was the largest part of other long-term liabilities, at $1,553 million.",
+   "required": true
+  },
+  {
+   "text": "The notes NVIDIA had outstanding had a net carrying amount of $9,710 million.",
+   "required": true
+  },
+  {
+   "text": "Of the debt, $1,250 million was short-term and $8,460 million was long-term.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "11,258",
+  "3,881",
+  "did not make any estimated federal",
+  "2,744",
+  "2,966",
+  "1,553",
+  "9,710",
+  "8,460"
+ ]
+}

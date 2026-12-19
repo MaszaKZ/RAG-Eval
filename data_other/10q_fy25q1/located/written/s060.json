@@ -1,0 +1,23 @@
+{
+  "question": "Which SEC filing contains the full text of NVIDIA's bylaws as amended in March 2024?",
+  "answer": "The Form 8-K filed March 14, 2024, as Exhibit 3.1 (bylaws amended and restated as of March 12, 2024).",
+  "points": [
+    {
+      "text": "The bylaws were filed with a Form 8-K.",
+      "required": true
+    },
+    {
+      "text": "That filing was dated March 14, 2024.",
+      "required": true
+    },
+    {
+      "text": "They are Exhibit 3.1.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "Bylaws of NVIDIA Corporation",
+    "8-K",
+    "3/14/2024"
+  ]
+}

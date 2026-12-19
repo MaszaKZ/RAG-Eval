@@ -1,0 +1,27 @@
+{
+  "question": "I hold NVIDIA stock awards and work outside the US, the EU/EEA, Switzerland and the UK. Which outside firm gets my personal data to run the stock plan, and could I have to accept that firm's own terms?",
+  "answer": "Charles Schwab & Co., Inc. (and certain affiliates). Yes: you may be asked to agree to separate terms and data processing practices with Schwab, and agreeing is a condition of taking part in the plan.",
+  "points": [
+    {
+      "text": "The data is transferred to Charles Schwab & Co., Inc.",
+      "required": true
+    },
+    {
+      "text": "Participants may be asked to agree to separate terms and data processing practices with Schwab.",
+      "required": true
+    },
+    {
+      "text": "Agreeing to them is a condition of being able to participate in the plan.",
+      "required": true
+    },
+    {
+      "text": "NVIDIA may choose different or additional service providers in the future.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "Charles Schwab & Co., Inc.",
+    "You may be asked to agree",
+    "condition to the ability to participate"
+  ]
+}

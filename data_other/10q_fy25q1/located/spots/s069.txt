@@ -1,0 +1,20 @@
+Place s069
+Page 72 of the document; page image: pages/p072.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Premio;
+(4)    SU participación en el Plan es voluntaria; y
+(5)    La Compañía y sus Afiliadas no son responsables por ninguna disminución del valor de las Acciones adquiridas cuando las Unidades de
+Acciones Restringidas se maduren.
+Reconocimiento Ley Laboral y Declaración de la Política. Al aceptar el Premio, usted reconoce que la Compañía, con oficinas registradas en
+2788 San Tomas Expressway, Santa Clara, California 95051, EE.UU., es únicamente responsable por la administración del Plan. Además,
+usted reconoce que su participación en el Plan, la concesión de las Unidades de Acciones Restringidas y cualquier adquisición de Acciones de
+conformidad con el Plan no constituyen una relación laboral u otra relación de servicio entre usted y la Compañía, ya que usted está
+participando en el Plan sobre una base totalmente comercial y el único recipiente de servicio es NV Computing Mexico, S. de R.L. de C.V.
+(“NVIDIA Mexico”). Derivado de lo anterior, usted expresamente reconoce que el Plan y los beneficios que se podrían derivar al participar en el
+Plan no establecen ningún derecho entre usted y NVIDIA Mexico, y que no forman parte de las condiciones de cualquier empleo y/o las
+prestaciones otorgadas por NVIDIA Mexico, y cualquier modificación del Plan o su terminación no constituirán un cambio o deterioro de los
+términos y condiciones de su Servicio Continuo con NVIDIA Mexico.
+31

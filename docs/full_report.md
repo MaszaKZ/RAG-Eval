@@ -611,7 +611,8 @@ the whole section is what finds the answer when it happens, so the fallback was 
   only that nothing was lost.
 - **More than half of the test questions closely repeat an earlier one.** Both were drawn from random places in the same
   80 pages. 44 of the 80 single-place questions share at least half their anchors with one earlier question or have a
-  cosine of at least 0.85 with one. On the other 36 the improved system retrieves 35 and answers 34 correctly, against
+  cosine of at least 0.85 with one. This is why the finished system was tested on a filing it had never seen, where it
+  answered 81 of 81 one-place questions against 41 for the baseline (RESULTS section 40). On the other 36 the improved system retrieves 35 and answers 34 correctly, against
   18 and 19 for the baseline. Some repeats in other words fall just below these limits. The 15 questions that share no
   anchor and stay under 0.80 are clearly new: 14 right against 10 (RESULTS section 36).
 - **Picking works only within the top 20 and depends on one more model.** A passage ranked below 20th is still
@@ -632,7 +633,8 @@ the whole section is what finds the answer when it happens, so the fallback was 
 - **The picking step costs more than everything else in the system together** and makes it slower than reading
   the whole document. That is the picking model the results in this report used; a cheaper one gives the same
   retrieval and answers on the test questions (finding 13) and is now the default. Cost and speed were not
-  measured again with it.
+  measured again with it on these questions. On the unseen filing it cost $2.47 per 1,000 questions, picking and answering
+  together (RESULTS section 40).
 - **The tables behind the probes were all seen during development.** These are the only usable tables in the
   document, and none could be held back.
 - **Only one file was evaluated in full; three were tried together on 50 questions.** Three filings of one

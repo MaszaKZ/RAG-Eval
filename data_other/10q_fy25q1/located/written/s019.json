@@ -1,0 +1,28 @@
+{
+ "question": "Of the debt investments NVIDIA was holding at an unrealized loss on April 28, 2024, how much had been underwater for less than a year and how much for a year or more, and how big were the losses in each group?",
+ "answer": "Less than 12 months: $19,054 million of fair value with $109 million of unrealized losses. 12 months or more: $944 million of fair value with $3 million of unrealized losses.",
+ "points": [
+  {
+   "text": "Investments at a loss for less than 12 months had a fair value of $19,054 million.",
+   "required": true
+  },
+  {
+   "text": "The unrealized losses on those held at a loss for less than 12 months were $109 million.",
+   "required": true
+  },
+  {
+   "text": "Investments at a loss for 12 months or more had a fair value of $944 million.",
+   "required": true
+  },
+  {
+   "text": "The unrealized losses on those at a loss for 12 months or more were $3 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "19,054",
+  "(109)",
+  "944",
+  "(3)"
+ ]
+}

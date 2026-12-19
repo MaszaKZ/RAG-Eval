@@ -1,0 +1,19 @@
+{
+ "question": "What was the fair value of NVIDIA's 2.00% notes maturing in 2031 as of April 28, 2024, and was that higher or lower than at January 28, 2024?",
+ "answer": "$1,026 million, down from $1,057 million at January 28, 2024.",
+ "points": [
+  {
+   "text": "The fair value at April 28, 2024 was $1,026 million.",
+   "required": true
+  },
+  {
+   "text": "It was lower than the $1,057 million at January 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "2.00% Notes Due 2031",
+  "1,026",
+  "1,057"
+ ]
+}

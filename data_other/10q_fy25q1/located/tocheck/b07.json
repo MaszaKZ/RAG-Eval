@@ -1,0 +1,138 @@
+[
+ {
+  "n": 60,
+  "pages": [
+   52
+  ],
+  "question": "I hold NVIDIA stock awards and work outside the US, the EU/EEA, Switzerland and the UK. Which outside firm gets my personal data to run the stock plan, and could I have to accept that firm's own terms?",
+  "answer": "Charles Schwab & Co., Inc. (and certain affiliates). Yes: you may be asked to agree to separate terms and data processing practices with Schwab, and agreeing is a condition of taking part in the plan.",
+  "points": [
+   "The data is transferred to Charles Schwab & Co., Inc.",
+   "Participants may be asked to agree to separate terms and data processing practices with Schwab.",
+   "Agreeing to them is a condition of being able to participate in the plan.",
+   "NVIDIA may choose different or additional service providers in the future."
+  ]
+ },
+ {
+  "n": 61,
+  "pages": [
+   53
+  ],
+  "question": "Apart from the broker that runs the stock plan, who else might NVIDIA share an EU, Swiss or UK award holder's personal data with, and for what reason?",
+  "answer": "Other third-party service providers, such as its outside legal counsel and its auditor, where needed to comply with tax, exchange control, securities and labor law. It will anonymize the data where possible.",
+  "points": [
+   "Recipients may include NVIDIA's outside legal counsel.",
+   "Recipients may include NVIDIA's auditor.",
+   "The sharing is to ensure compliance with applicable tax, exchange control, securities and labor law.",
+   "NVIDIA will anonymize the data wherever possible."
+  ]
+ },
+ {
+  "n": 62,
+  "pages": [
+   55
+  ],
+  "question": "If an NVIDIA employee in the EU, Switzerland or the UK refuses to give the personal data needed for the stock plan, what happens to their stock units and to their job and pay?",
+  "answer": "They will not receive restricted stock units, since NVIDIA may be unable to let them join the plan or to grant or maintain awards, but their employment and salary or other cash pay are not affected.",
+  "points": [
+   "The employee will not receive restricted stock units, or NVIDIA may be unable to grant or maintain them.",
+   "Their employment or other service is not affected.",
+   "Their salary or other cash compensation is not affected.",
+   "Participation in the plan is purely voluntary."
+  ]
+ },
+ {
+  "n": 63,
+  "pages": [
+   56
+  ],
+  "question": "I live in Belgium and keep my NVIDIA plan shares in an account abroad. What do I have to report to the Belgian authorities about the shares and the account?",
+  "answer": "Report the shares and the foreign account on your annual tax return, and in a separate report give the National Bank of Belgium details of the account, including the account number, bank name and country where it was opened.",
+  "points": [
+   "Foreign securities and bank accounts held outside Belgium must be reported on the annual tax return.",
+   "A separate report with details of the foreign accounts must be given to the National Bank of Belgium.",
+   "The account details include the account number, the bank name and the country where it was opened."
+  ]
+ },
+ {
+  "n": 64,
+  "pages": [
+   57
+  ],
+  "question": "At what value do NVIDIA employees living in Brazil have to declare assets held abroad, including their company shares, to the central bank, and when does it become more than a yearly filing?",
+  "answer": "An annual declaration to the Central Bank of Brazil is required once foreign assets and rights total US$1,000,000 or more; quarterly reporting is required above US$100,000,000.",
+  "points": [
+   "An annual declaration is required when assets and rights held outside Brazil total US$1,000,000 or more.",
+   "Quarterly reporting is required when the value exceeds US$100,000,000.",
+   "The thresholds are subject to change annually."
+  ]
+ },
+ {
+  "n": 65,
+  "pages": [
+   58
+  ],
+  "question": "For NVIDIA employees subject to China's exchange control rules, can the company have their shares sold as soon as their stock units vest, and what does the employee get from the sale?",
+  "answer": "Yes. The shares may be sold immediately at vesting, or later at NVIDIA's discretion, through its designated broker without further consent. The employee is paid the cash proceeds less brokerage fees or commissions, once any tax withholding is satisfied.",
+  "points": [
+   "The shares may be sold immediately at vesting or, at NVIDIA's discretion, at a later time.",
+   "The employee receives the cash proceeds less any brokerage fees or commissions.",
+   "NVIDIA can instruct its designated broker to sell without further consent from the employee.",
+   "Payment is subject to tax withholding obligations being satisfied.",
+   "The broker has no obligation to sell at any particular price."
+  ]
+ },
+ {
+  "n": 66,
+  "pages": [
+   63
+  ],
+  "question": "Do the restricted stock units NVIDIA grants to employees in France qualify for the favorable French tax and social security treatment?",
+  "answer": "No. They are not intended to qualify for the special tax and social security treatment under the French Commercial Code.",
+  "points": [
+   "The units are not intended to qualify for special French tax and social security treatment.",
+   "The treatment in question is the one under Sections L. 225-197-1 to L. 225-197-5 and L. 22-10-59 to L. 22-10-60 of the French Commercial Code."
+  ]
+ },
+ {
+  "n": 67,
+  "pages": [
+   66
+  ],
+  "question": "For NVIDIA employees who are in Israel when they are granted stock awards, who holds the awards and which Israeli tax route applies to them?",
+  "answer": "A trustee appointed by NVIDIA holds and controls the awards for the employee's benefit, and they fall under the Section 102 capital gains route of the Income Tax Ordinance.",
+  "points": [
+   "The awards are issued to and controlled by a trustee appointed by the company for the employee's benefit.",
+   "The awards are subject to the Section 102 capital gains route of the Israeli Income Tax Ordinance.",
+   "The awards are granted under an Israeli sub-plan with additional terms and conditions."
+  ]
+ },
+ {
+  "n": 68,
+  "pages": [
+   72
+  ],
+  "question": "Trabajo para NVIDIA en México y me dieron unidades de acciones restringidas. Según el contrato, ¿con qué empresa tengo la relación de trabajo, y las acciones cuentan como parte de mis prestaciones laborales?",
+  "answer": "Con NV Computing Mexico, S. de R.L. de C.V. (NVIDIA Mexico), no con NVIDIA Corporation; el plan y sus beneficios no forman parte de las condiciones de empleo ni de las prestaciones que otorga NVIDIA Mexico.",
+  "points": [
+   "The employee's only service recipient (employer) is NV Computing Mexico, S. de R.L. de C.V. (NVIDIA Mexico).",
+   "The plan and its benefits are not part of the employment conditions or benefits provided by NVIDIA Mexico.",
+   "Taking part in the plan does not create an employment relationship with NVIDIA Corporation itself."
+  ]
+ },
+ {
+  "n": 69,
+  "pages": [
+   74
+  ],
+  "question": "If I'm a director of an NVIDIA affiliate in Singapore and I hold NVIDIA stock or awards, what do I have to report to that affiliate, and how quickly?",
+  "answer": "You must notify the Singapore affiliate in writing within two business days of acquiring or disposing of an interest in NVIDIA or any affiliate, of any change in an interest already disclosed, or of becoming a director while holding such an interest.",
+  "points": [
+   "The director must notify the Singapore affiliate in writing within two business days of the event.",
+   "Acquiring or disposing of an interest in NVIDIA or an affiliate, such as awards or shares, must be reported.",
+   "A change in a previously disclosed interest, such as a sale of shares, must be reported.",
+   "Becoming a director while already holding such an interest must be reported.",
+   "The duty applies whether or not the director lives or works in Singapore."
+  ]
+ }
+]

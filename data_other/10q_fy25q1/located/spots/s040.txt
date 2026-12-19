@@ -1,0 +1,20 @@
+Place s040
+Page 23 of the document; page image: pages/p023.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+indications across several product transitions. We have demand visibility for our data center products, including the recently announced Blackwell GPU
+architecture. We have previously increased our supply and capacity purchases with existing suppliers with planned receipts later this year. We continue to add
+new vendors and have entered and may continue to enter into prepaid manufacturing and capacity agreements to supply both current and future products. The
+increased purchase volumes and number of suppliers and integration of new vendors into our supply chain may create more complexity and execution risk. Our
+purchase commitments and obligations for inventory and manufacturing capacity at the end of the first quarter of fiscal year 2025 continued to be impacted by
+shortening lead times for certain components. We may incur inventory provisions or impairments if our inventory or supply or capacity commitments exceed
+demand for our products or demand declines. While supply for H100 continued to improve, we are still constrained on H200. Our next generation data center
+architecture, Blackwell, is in production, and we plan on shipping customer samples in the second quarter. We expect to ramp customer shipments of Blackwell
+in the second half of the fiscal year. We believe the initial demand for Blackwell is well ahead of the projected supply for this fiscal year. We expect supply
+constraints for our Blackwell offerings will continue into next year.
+Product transitions are complex as we often ship both new and prior architecture products simultaneously and we and our channel partners prepare to ship and
+support new products. Due to our product introduction cycles, we are almost always in various stages of transitioning the architectures of our Data Center,
+Gaming, and Professional Visualization products. We have begun a broader and faster Data Center product launch cadence to meet a growing and diverse set
+of

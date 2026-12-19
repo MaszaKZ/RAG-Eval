@@ -1,0 +1,20 @@
+Place s035
+Page 21 of the document; page image: pages/p021.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(In millions)
+Reconciling items included in "All Other" category:
+Stock-based compensation expense
+$
+(1,011)
+$
+(735)
+Unallocated cost of revenue and operating expenses
+(229)
+(154)
+Acquisition-related and other costs
+(140)
+(173)
+Other

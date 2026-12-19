@@ -1,0 +1,20 @@
+Place s026
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Balance at beginning of period
+$
+1,337 
+$
+572 
+Deferred revenue additions during the period
+553 
+287 
+Revenue recognized during the period
+(341)
+(262)
+Balance at end of period
+$
+1,549 

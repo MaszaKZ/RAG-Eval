@@ -1,0 +1,20 @@
+Place s047
+Page 26 of the document; page image: pages/p026.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1.4 
+2.1 
+     Interest expense
+(0.2)
+(0.9)
+     Other, net
+0.3 
+(0.2)
+Other income (expense), net
+1.5 
+1.0 
+Income before income tax
+66.5 
+30.7 

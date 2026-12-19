@@ -1,0 +1,43 @@
+{
+  "question": "What country-specific reporting duties, limits on selling or moving money, and rules on losing the award does NVIDIA's stock unit agreement set out for holders in Poland, Singapore, South Africa and Spain?",
+  "answer": "Poland: fund transfers into or out of the country above €15,000 must go through a bank account in Poland, foreign exchange documents must be kept for five years, and foreign securities and cash must be reported quarterly to the National Bank of Poland if assets abroad exceed PLN 7,000,000. Singapore: shares may not be offered for sale in Singapore within six months of the grant date unless an exemption applies, and directors of a Singapore affiliate must notify it in writing of their interests within two business days. South Africa: employees must tell their employer the income realized immediately on vesting and settlement or may be fined, and must pay any tax shortfall. Spain: participation ends immediately if service ends for any reason except death, even in an unfair dismissal.",
+  "points": [
+    {
+      "text": "In Poland, transfers of funds above €15,000 must be made through a bank account held at a bank in Poland.",
+      "required": true
+    },
+    {
+      "text": "In Poland, documents on foreign exchange transactions must be kept for five years.",
+      "required": false
+    },
+    {
+      "text": "In Poland, holdings abroad must be reported to the National Bank of Poland quarterly if they exceed PLN 7,000,000.",
+      "required": true
+    },
+    {
+      "text": "In Singapore, shares may not be offered for sale there before the six-month anniversary of the grant date unless an exemption applies.",
+      "required": true
+    },
+    {
+      "text": "Directors of a Singapore affiliate must notify it in writing within two business days of acquiring, disposing of or changing an interest.",
+      "required": false
+    },
+    {
+      "text": "In South Africa, employees must notify their employer of the income realized on vesting and settlement and may be fined if they do not.",
+      "required": true
+    },
+    {
+      "text": "In Spain, participation in the plan ceases if service ends for any reason except death, even in an unfair dismissal.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "€15,000",
+    "period of five (5) years",
+    "7,000,000",
+    "Singapore prior to the six-month anniversary",
+    "within two business days of any",
+    "may be liable for a fine",
+    "for any reason except for your"
+  ]
+}

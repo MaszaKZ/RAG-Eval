@@ -1,0 +1,18 @@
+{
+ "question": "Can an NVIDIA employee in Mexico claim compensation from the company if their restricted stock award is forfeited, or if the shares they receive lose value?",
+ "answer": "No. By accepting the award they agree that they have no claim to compensation or damages from its grant or forfeiture, and that NVIDIA and its affiliates are not responsible for any fall in the value of shares acquired at vesting.",
+ "points": [
+  {
+   "text": "The employee has no claim or entitlement to compensation or damages from the forfeiture of the award.",
+   "required": true
+  },
+  {
+   "text": "NVIDIA and its affiliates are not responsible for any decrease in the value of shares acquired at vesting.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "any claim or entitlement to compensation",
+  "not responsible for any decrease in"
+ ]
+}

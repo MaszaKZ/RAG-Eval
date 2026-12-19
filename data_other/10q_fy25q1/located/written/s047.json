@@ -1,0 +1,19 @@
+{
+ "question": "What percentage of NVIDIA's revenue was left as profit before income taxes in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+ "answer": "66.5%, up from 30.7% in the quarter ended April 30, 2023.",
+ "points": [
+  {
+   "text": "Income before income tax was 66.5% of revenue in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Income before income tax was 30.7% of revenue in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Income before income tax",
+  "66.5",
+  "30.7"
+ ]
+}

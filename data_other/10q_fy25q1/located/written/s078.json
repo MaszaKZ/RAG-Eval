@@ -1,0 +1,24 @@
+{
+ "question": "Står alle vilkår for mine RSU'er fra NVIDIA i den arbejdsgivererklæring, jeg får som medarbejder i Danmark, eller skal jeg også læse andre dokumenter?",
+ "answer": "Nej, erklæringen indeholder kun de oplysninger, som aktieoptionsloven nævner. De nærmere vilkår står i planen og i øvrige dokumenter, herunder Global Restricted Stock Unit Agreement med tilhørende landetillæg.",
+ "points": [
+  {
+   "text": "The employer statement contains only the information mentioned in the Danish Stock Option Act.",
+   "required": true
+  },
+  {
+   "text": "The further terms are set out in the plan (the Amended and Restated 2007 Equity Incentive Plan).",
+   "required": true
+  },
+  {
+   "text": "The further terms are also set out in other documents, including the Global Restricted Stock Unit Agreement and its country appendices.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "kun de oplysninger, der er nævnt",
+  "beskrevet i Planen samt i øvrige",
+  "Restricted Stock Unit Agreement om tildeling",
+  "landetillæg"
+ ]
+}

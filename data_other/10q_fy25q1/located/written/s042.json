@@ -1,0 +1,27 @@
+{
+ "question": "What were NVIDIA's operating expenses in the quarter ended April 28, 2024, in the quarter just before it, and in the same quarter a year earlier?",
+ "answer": "$3,497 million, against $3,176 million in the previous quarter (up 10%) and $2,508 million a year earlier (up 39%).",
+ "points": [
+  {
+   "text": "Operating expenses were $3,497 million (about $3.5 billion) in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "They were $3,176 million (about $3.2 billion) in the quarter ended January 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "They were $2,508 million (about $2.5 billion) in the quarter ended April 30, 2023.",
+   "required": true
+  },
+  {
+   "text": "They rose 10% from the previous quarter and 39% from a year earlier.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "3,497",
+  "3,176",
+  "2,508"
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "reviews": [
+  {
+   "n": 0,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 1,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 2,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 3,
+   "clear": true,
+   "answer_ok": true,
+   "single": false,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": false,
+   "note": "Page 22 (Note 15) also gives average share counts NVIDIA used for earnings per share for the same two quarters, restated pro forma for the ten-for-one stock split: 24,620 million basic and 24,890 million diluted, against 24,700 and 24,900 a year earlier; the question does not say it wants the pre-split figures."
+  },
+  {
+   "n": 4,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 5,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 6,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 7,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 8,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 9,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  }
+ ]
+}

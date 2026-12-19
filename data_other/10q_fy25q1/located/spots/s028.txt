@@ -1,0 +1,20 @@
+Place s028
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(years)
+Effective
+Interest Rate
+Carrying Value at
+Apr 28, 2024
+Jan 28, 2024
+(In millions)
+0.584% Notes Due 2024
+0.1
+0.66%
+1,250 
+1,250 
+3.20% Notes Due 2026
+2.4

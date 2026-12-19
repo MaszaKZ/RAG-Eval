@@ -1,0 +1,40 @@
+{
+ "question": "What do NVIDIA's restricted stock unit terms tell employees living in Belgium, Brazil and Canada about reporting their foreign shares and accounts to their own country's authorities, including any value thresholds?",
+ "answer": "Belgium: report foreign securities and bank accounts on the annual tax return, and separately give the National Bank of Belgium details of the foreign accounts. Brazil: file an annual declaration of foreign assets and rights with the Central Bank of Brazil if they total US$1,000,000 or more, and quarterly if they exceed US$100,000,000. Canada: report specified foreign property each year on Form T1135 if its total cost exceeds C$100,000 at any time in the year; restricted stock units count, generally at nil cost.",
+ "points": [
+  {
+   "text": "Belgian residents must report securities and bank accounts held outside Belgium on their annual tax return.",
+   "required": true
+  },
+  {
+   "text": "Belgian residents must also, in a separate report, give the National Bank of Belgium details of their foreign accounts.",
+   "required": true
+  },
+  {
+   "text": "Brazilian residents must declare foreign assets and rights to the Central Bank of Brazil every year if they total US$1,000,000 or more.",
+   "required": true
+  },
+  {
+   "text": "In Brazil, reporting becomes quarterly if the value exceeds US$100,000,000.",
+   "required": true
+  },
+  {
+   "text": "Canadian residents must generally report specified foreign property annually on Form T1135 if its total cost exceeds C$100,000 at any time during the year.",
+   "required": true
+  },
+  {
+   "text": "In Canada, restricted stock units must be reported too, generally at a nil cost, once the threshold is exceeded because of other foreign property.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Belgium on their annual tax return",
+  "provide the National Bank of Belgium",
+  "Central Bank of Brazil",
+  "US$1,000,000",
+  "US$100,000,000",
+  "Form T1135",
+  "C$100,000",
+  "generally at a nil cost"
+ ]
+}

@@ -31,6 +31,7 @@ bash scripts/located_retrieval.sh test2            # written test questions: ret
 python scripts/located_retrieval_report.py test2
 python scripts/retrieval_metrics.py test2           # recall@k and MRR for each version, and where the misses are; no API calls
 python scripts/precision.py                          # how many of the passages read hold something the answer needs; no API calls
+python scripts/unseen_report.py                    # the test on the unseen filing (RESULTS section 40), from saved rows; no API calls
 python scripts/question_overlap.py                 # results on test questions not found to repeat an earlier one; no API calls
 python scripts/ten_questions.py                    # the assignment's ten questions, both systems' answers side by side
 python -m rag_eval.targeted run picked _rerun      # 85 questions, each aimed at one bottleneck
@@ -52,6 +53,20 @@ The questions in `benchmarks/targeted/` are rebuilt with `python -m rag_eval.tar
 steps described in the brief files it writes, then `tocheck` and `assemble`. The first two rounds of written questions
 were run with `scripts/located_runs.sh` and `scripts/located_answers.sh`, and `scripts/located_report.py` prints their
 table.
+
+The unseen filing was tested with these commands. The places are drawn once: the command refuses to draw them again.
+
+```bash
+export RAG_PDF=data/corpus/nvda-10q-fy25-q1.pdf RAG_DATA_DIR=data_other/10q_fy25q1
+export RAG_DOC_DESCRIPTION="NVIDIA's Form 10-Q for the fiscal quarter ended April 28, 2024"
+python -m rag_eval ingest                          # once for the baseline, and once with the improved system's settings
+python -m rag_eval.located unseen 41 data/source.pdf data/corpus/nvda-10k-fy24.pdf data/corpus/nvda-10q-fy25-q3.pdf
+python -m rag_eval.located tocheck                 # after the writers; then the checkers, then:
+python -m rag_eval.located assemble
+export RAG_ITEMS=$RAG_DATA_DIR/located/items.jsonl RAG_RUN_DIR=$RAG_DATA_DIR/located/results RAG_GRADER=cascade RAG_RECALL_MODEL=0
+python -c "from rag_eval import capability as c; c.run(retrievers=('dense',), tag='_unseen_baseline')"
+python -c "from rag_eval import capability as c; c.run(retrievers=('picked',), system='general', tag='_unseen_improved')"   # with the improved system's settings
+```
 
 The `layout` parse is cached in `data/unstructured_tables_elements.json`; parsing again needs Poppler and Tesseract.
 

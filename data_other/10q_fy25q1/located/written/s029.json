@@ -1,0 +1,20 @@
+{
+ "question": "What effective interest rates does NVIDIA report on its notes maturing in 2030 and in 2031, as of its April 28, 2024 quarter-end?",
+ "answer": "2.93% on the 2.85% Notes Due 2030 and 2.09% on the 2.00% Notes Due 2031.",
+ "points": [
+  {
+   "text": "The effective interest rate on the notes due 2030 is 2.93%.",
+   "required": true
+  },
+  {
+   "text": "The effective interest rate on the notes due 2031 is 2.09%.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "2.85% Notes Due 2030",
+  "2.93%",
+  "2.00% Notes Due 2031",
+  "2.09%"
+ ]
+}

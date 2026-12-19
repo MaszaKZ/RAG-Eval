@@ -1,0 +1,19 @@
+{
+ "question": "As of April 28, 2024, how much amortization expense did NVIDIA expect from its existing intangible assets over the rest of fiscal year 2025, and how much in fiscal year 2026?",
+ "answer": "$418 million over the rest of fiscal year 2025 and $267 million in fiscal year 2026.",
+ "points": [
+  {
+   "text": "Expected amortization for the remainder of fiscal year 2025 (after the first quarter) was $418 million.",
+   "required": true
+  },
+  {
+   "text": "Expected amortization for fiscal year 2026 was $267 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Future Amortization Expense",
+  "418",
+  "267"
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "question": "How many shares did employees' outstanding stock awards add to the share count when NVIDIA calculated diluted earnings per share for the quarter ended April 28, 2024?",
+ "answer": "27 million shares.",
+ "points": [
+  {
+   "text": "Outstanding equity awards added 27 million shares to the diluted share count.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Dilutive impact of outstanding equity awards",
+  "27"
+ ]
+}

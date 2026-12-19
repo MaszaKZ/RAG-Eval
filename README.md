@@ -3,10 +3,10 @@
 Question answering over one PDF by semantic search (RAG), and an evaluation of it. The document is NVIDIA's 10-Q for the
 quarter ended July 28, 2024, 80 pages long. Course assignment 4.1.
 
-| 80 test questions | Baseline | Improved |
+| Answer fully correct | Baseline | Improved |
 |---|---|---|
-| Everything the answer needs was retrieved | 40 | 79 |
-| Answer fully correct | 33 | 78 |
+| A filing the system had never seen, 81 questions | 41 | 81 |
+| The assignment's filing, 80 questions | 33 | 78 |
 
 - **Baseline**, as the assignment specifies it: parsed with unstructured, split into 300 to 500 tokens, embedded with
   text-embedding-3-small, stored in Chroma, the top 5 passages with a similarity of at least 0.5 read.
@@ -62,7 +62,7 @@ Every model call is cached, so repeating one costs nothing.
 | `benchmarks/` | Questions: `located/` (written questions sampled by place, and probes made by a program), `targeted/` (aimed at one weakness each) |
 | `results/` | Results for each question, in folders of the same names |
 | `data/` | The assignment's PDF, its parses and passages, and `corpus/`, seven filings |
-| `data_other/` | Passages and probes of two other filings |
+| `data_other/` | Passages and questions of three other filings; `10q_fy25q1/` is the unseen test |
 | `pipelines/` | Configuration of the earlier multi-file pipeline |
 
 Folders named `earlier` hold a first evaluation from before the questions were sampled by place. The reports do not rest

@@ -1,0 +1,23 @@
+{
+  "question": "How much cash and readily sellable investments did NVIDIA hold as of April 28, 2024, and how was that split between the two?",
+  "answer": "$31,438 million in total: $7,587 million in cash and cash equivalents and $23,851 million in marketable securities.",
+  "points": [
+    {
+      "text": "The total of cash, cash equivalents and marketable securities was $31,438 million (about $31.4 billion).",
+      "required": true
+    },
+    {
+      "text": "Cash and cash equivalents were $7,587 million.",
+      "required": true
+    },
+    {
+      "text": "Marketable securities were $23,851 million.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "7,587",
+    "23,851",
+    "31,438"
+  ]
+}

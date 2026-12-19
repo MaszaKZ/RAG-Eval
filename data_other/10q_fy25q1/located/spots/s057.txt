@@ -1,0 +1,20 @@
+Place s057
+Page 32 of the document; page image: pages/p032.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+•
+increase in demand for competitive products ;
+•
+business decisions made by third parties;
+•
+the demand for accelerated computing or AI-related cloud services;
+•
+changes that impact the ecosystem for the architectures underlying our products and technologies;
+•
+the demand for our products; or
+•
+government actions or changes in governmental policies, such as export controls or increased restrictions on gaming usage.
+Our overall revenue, driven by data center compute, continued to grow through the first quarter of fiscal year 2025. We continue to gather customer demand
+indications across several product transitions. We have demand visibility for our data center products, including the recently announced Blackwell GPU

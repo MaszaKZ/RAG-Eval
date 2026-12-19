@@ -1,0 +1,28 @@
+{
+ "question": "How did NVIDIA's deferred revenue balance change over the first quarter of fiscal year 2025, and what were the amounts added and recognized as revenue?",
+ "answer": "It rose from $1,337 million to $1,549 million: $553 million was added and $341 million was recognized as revenue.",
+ "points": [
+  {
+   "text": "Deferred revenue was $1,337 million at the start of the quarter.",
+   "required": true
+  },
+  {
+   "text": "Deferred revenue was $1,549 million at the end of the quarter.",
+   "required": true
+  },
+  {
+   "text": "Additions during the quarter were $553 million.",
+   "required": true
+  },
+  {
+   "text": "Revenue recognized during the quarter was $341 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "1,337",
+  "553",
+  "(341)",
+  "1,549"
+ ]
+}

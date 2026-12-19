@@ -1,0 +1,20 @@
+Place s030
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+36.0
+3.73%
+500 
+500 
+Unamortized debt discount and issuance costs
+(40)
+(41)
+Net carrying amount
+9,710 
+9,709 
+Less short-term portion
+(1,250)
+(1,250)
+Total long-term portion

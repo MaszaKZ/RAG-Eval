@@ -1,0 +1,23 @@
+{
+ "question": "How many dollars of revenue did NVIDIA's Graphics segment bring in during the quarter ended April 28, 2024, and during the same quarter a year earlier?",
+ "answer": "$3,369 million, against $2,732 million in the quarter ended April 30, 2023.",
+ "points": [
+  {
+   "text": "Graphics segment revenue was $3,369 million (about $3.4 billion) in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Graphics segment revenue was $2,732 million (about $2.7 billion) in the quarter ended April 30, 2023.",
+   "required": true
+  },
+  {
+   "text": "That is an increase of $637 million.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Graphics",
+  "3,369",
+  "2,732"
+ ]
+}

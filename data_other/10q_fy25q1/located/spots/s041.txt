@@ -1,0 +1,20 @@
+Place s041
+Page 25 of the document; page image: pages/p025.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+First Quarter of Fiscal Year 2025 Summary
+Three Months Ended
+Quarter-over-Quarter
+Change
+Year-over-Year
+Change
+Apr 28, 2024
+Jan 28, 2024
+Apr 30, 2023
+($ in millions, except per share data)
+Revenue
+$
+26,044 
+$

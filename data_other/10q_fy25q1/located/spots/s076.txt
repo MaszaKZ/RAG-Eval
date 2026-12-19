@@ -1,0 +1,20 @@
+Place s076
+Page 100 of the document; page image: pages/p100.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Notifications
+Securities Law Information. You are permitted to sell shares of Common Stock acquired through the Plan through the designated broker
+appointed by the Company provided the resale of such shares takes place outside of Canada and through the facilities of a stock exchange,
+which should be the case because the Common Stock is currently listed on the Nasdaq Global Select Market.
+Foreign Asset/Account Reporting Information. Specified foreign property, including Restricted Stock Units, shares of Common Stock acquired
+under the Plan and other rights to receive shares (e.g., options) of a non-Canadian company, held by a Canadian resident must generally be
+reported annually on a Form T1135 (Foreign Income Verification Statement) if the total cost of the specified foreign property exceeds C$100,000
+at any time during the year. Restricted Stock Units must be reported – generally at a nil cost – if the C$100,000 cost threshold is exceeded
+because other specified foreign property is held by you. When shares of Common Stock are acquired, their cost generally is the adjusted cost
+base (“ACB”) of the shares. The ACB would ordinarily equal the fair market value of the shares at the time of acquisition, but if you own other
+shares of the same company, this ACB may have to be averaged with the ACB of the other shares. You should consult with your personal tax
+advisor to determine your reporting requirements.
+CHINA
+Terms and Conditions

@@ -1,0 +1,20 @@
+Place s015
+Page 10 of the document; page image: pages/p010.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Apr 30, 2023
+(In millions, except per share data)
+Numerator:
+Net income
+$
+14,881 
+$
+2,043 
+Denominator:
+Basic weighted average shares
+2,462 
+2,470 
+Dilutive impact of outstanding equity awards
+27 

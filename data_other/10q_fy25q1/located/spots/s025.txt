@@ -1,0 +1,20 @@
+Place s025
+Page 16 of the document; page image: pages/p016.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(1)    We did not make any estimated federal or state tax payments in the first quarter and expect our cash taxes to substantially increase in the second quarter as we will make two federal and state
+estimated tax payments.
+(2)    During the first quarter of fiscal years 2025 and 2024, we recorded an expense of approximately $183 million and $29 million, respectively, in cost of revenue for inventory purchase obligations in excess
+of our current demand projections, supplier charges, and penalties related to cancellations and underutilization.
+(3)    Deferred revenue primarily includes customer advances and deferrals related to hardware support, software support, cloud services, and license and development arrangements. $274 million and
+$233 million of the balance in the first quarter of fiscal year 2025 and in fiscal year 2024, respectively, were related to customer advances.
+Apr 28, 2024
+Jan 28, 2024
+Other Long-Term Liabilities:
+(In millions)
+Income tax payable (1)
+$
+1,553 
+$

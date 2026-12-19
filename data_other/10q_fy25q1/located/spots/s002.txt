@@ -1,0 +1,20 @@
+Place s002
+Page 2 of the document; page image: pages/p002.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Item 1A.
+Risk Factors
+31
+Item 2.
+Unregistered Sales of Equity Securities and Use of Proceeds
+37
+Item 5.
+Other Information
+38
+Item 6.
+Exhibits
+39
+Signature
+40

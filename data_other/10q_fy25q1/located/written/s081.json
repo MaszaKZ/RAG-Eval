@@ -1,0 +1,27 @@
+{
+ "question": "Saya bekerja dengan NVIDIA di Malaysia. Kalau saya tidak bersetuju data peribadi saya digunakan untuk pelan saham, atau menarik balik persetujuan itu, apakah kesannya terhadap pekerjaan dan anugerah saham saya?",
+ "answer": "Status pekerjaan dan kerjaya anda tidak terjejas. Satu-satunya akibat ialah syarikat tidak dapat memberikan Unit Saham Terbatas atau anugerah ekuiti lain pada masa depan, atau mentadbir atau mengekalkan anugerah tersebut.",
+ "points": [
+  {
+   "text": "The person's employment status and career are not affected.",
+   "required": true
+  },
+  {
+   "text": "The company would not be able to grant future Restricted Stock Units or other equity awards to the person.",
+   "required": true
+  },
+  {
+   "text": "The company would not be able to administer or maintain such awards.",
+   "required": true
+  },
+  {
+   "text": "More information about the consequences is available from NVIDIA-StockAdmin@nvidia.com.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "status pekerjaan dan kerjaya anda dengan",
+  "tidak akan dapat memberikan Unit-unit Saham",
+  "mentadbir atau mengekalkan"
+ ]
+}

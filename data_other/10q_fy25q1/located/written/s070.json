@@ -1,0 +1,32 @@
+{
+ "question": "If I'm a director of an NVIDIA affiliate in Singapore and I hold NVIDIA stock or awards, what do I have to report to that affiliate, and how quickly?",
+ "answer": "You must notify the Singapore affiliate in writing within two business days of acquiring or disposing of an interest in NVIDIA or any affiliate, of any change in an interest already disclosed, or of becoming a director while holding such an interest.",
+ "points": [
+  {
+   "text": "The director must notify the Singapore affiliate in writing within two business days of the event.",
+   "required": true
+  },
+  {
+   "text": "Acquiring or disposing of an interest in NVIDIA or an affiliate, such as awards or shares, must be reported.",
+   "required": true
+  },
+  {
+   "text": "A change in a previously disclosed interest, such as a sale of shares, must be reported.",
+   "required": true
+  },
+  {
+   "text": "Becoming a director while already holding such an interest must be reported.",
+   "required": true
+  },
+  {
+   "text": "The duty applies whether or not the director lives or works in Singapore.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "within two business days of any",
+  "acquisition or disposal of an interest",
+  "any change in previously-disclosed interests",
+  "becoming a director, an associate director"
+ ]
+}

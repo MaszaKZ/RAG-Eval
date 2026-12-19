@@ -1,0 +1,20 @@
+Place s001
+Page 2 of the document; page image: pages/p002.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+6
+e) Condensed Consolidated Statements of Cash Flows for the three months ended April 28, 2024 and April 30, 2023
+7
+f) Notes to Condensed Consolidated Financial Statements
+8
+Item 2.
+Management’s Discussion and Analysis of Financial Condition and Results of Operations
+23
+Item 3.
+Quantitative and Qualitative Disclosures About Market Risk
+31
+Item 4.
+Controls and Procedures
+31

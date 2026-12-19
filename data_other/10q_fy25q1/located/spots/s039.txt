@@ -1,0 +1,20 @@
+Place s039
+Page 22 of the document; page image: pages/p022.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+$
+0.60 
+$
+0.08 
+$
+1.19 
+$
+0.17 
+$
+0.38 
+(1) Calculated as net income divided by basic weighted average shares.
+(2) Calculated as net income divided by diluted weighted average shares.
+On May 22, 2024, we also announced an increase in our quarterly cash dividend by 150% from $0.04 per share to $0.10 per share of common stock. The
+increased dividend is equivalent to $0.01 per share on a post-Stock Split basis and will be paid on June 28, 2024, to all shareholders of record on June 11, 2024.

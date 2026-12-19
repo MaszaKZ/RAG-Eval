@@ -1,0 +1,23 @@
+{
+ "question": "What was the fair value of the corporate debt securities NVIDIA held on April 28, 2024, and how did that compare with their amortized cost?",
+ "answer": "Estimated fair value was $11,357 million, slightly below the amortized cost of $11,397 million.",
+ "points": [
+  {
+   "text": "The estimated fair value of the corporate debt securities was $11,357 million.",
+   "required": true
+  },
+  {
+   "text": "Their amortized cost was $11,397 million.",
+   "required": true
+  },
+  {
+   "text": "The gap reflects $43 million of unrealized losses against $3 million of unrealized gains.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Corporate debt securities",
+  "11,397",
+  "11,357"
+ ]
+}

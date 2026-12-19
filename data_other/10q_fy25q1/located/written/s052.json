@@ -1,0 +1,22 @@
+{
+  "question": "Why did NVIDIA spend so much more on R&D in the first quarter of fiscal 2025 than in the same quarter a year earlier?",
+  "answer": "Mainly a $482 million increase in compensation and benefits (including stock-based compensation), from more employees and higher pay, and a $242 million increase in compute and infrastructure investments.",
+  "points": [
+    {
+      "text": "Compensation and benefits, including stock-based compensation, rose by $482 million.",
+      "required": true
+    },
+    {
+      "text": "Compute and infrastructure investments rose by $242 million.",
+      "required": true
+    },
+    {
+      "text": "The higher compensation reflected employee growth and compensation increases.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "$482 million increase in compensation",
+    "$242 million increase in compute and"
+  ]
+}

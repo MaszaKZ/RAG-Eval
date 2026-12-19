@@ -1,0 +1,48 @@
+{
+ "question": "How did NVIDIA's overall financial position (what it owned, what it owed and what was left for shareholders) change between January 28, 2024 and April 28, 2024, and what were the main things that raised or lowered shareholders' equity over that quarter?",
+ "answer": "Total assets rose from $65,728 million to $77,072 million, total liabilities from $22,750 million to $27,930 million, and shareholders' equity from $42,978 million to $49,142 million. Net income of $14,881 million drove the rise in equity, helped by $1,019 million of stock-based compensation. Share repurchases of $8,035 million and $1,752 million of tax withholding on vested stock units were the main reductions; a $136 million other comprehensive loss, mostly unrealized losses on available-for-sale securities, took off a little more.",
+ "points": [
+  {
+   "text": "Total assets rose to $77,072 million from $65,728 million.",
+   "required": true
+  },
+  {
+   "text": "Total liabilities rose to $27,930 million from $22,750 million.",
+   "required": true
+  },
+  {
+   "text": "Shareholders' equity rose to $49,142 million from $42,978 million.",
+   "required": true
+  },
+  {
+   "text": "Net income of $14,881 million was the main addition to equity.",
+   "required": true
+  },
+  {
+   "text": "Share repurchases reduced equity by $8,035 million, the largest reduction.",
+   "required": true
+  },
+  {
+   "text": "Tax withholding on vested restricted stock units reduced equity by $1,752 million.",
+   "required": false
+  },
+  {
+   "text": "Stock-based compensation added $1,019 million to equity.",
+   "required": false
+  },
+  {
+   "text": "An other comprehensive loss of $136 million, mostly a $128 million unrealized loss on available-for-sale securities, reduced equity.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "77,072",
+  "27,930",
+  "49,142",
+  "14,881",
+  "(8,035)",
+  "(1,752)",
+  "1,019",
+  "(128)"
+ ]
+}

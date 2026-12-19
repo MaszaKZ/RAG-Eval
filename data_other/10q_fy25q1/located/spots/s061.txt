@@ -1,0 +1,20 @@
+Place s061
+Page 52 of the document; page image: pages/p052.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Data Collection and Usage. The Company and the Service Recipient collect, process and use certain personal information
+about you, including, but not limited to, your name, home address and telephone number, email address, date of birth, social
+insurance, passport or other identification number, salary, nationality, job title, any shares of Common Stock or directorships held in
+the Company, details of all Restricted Stock Units or any other entitlement to shares of Common Stock or equivalent benefits
+awarded, canceled, exercised, vested, unvested or outstanding in your favor (“Data”), for the purposes of implementing,
+administering and managing the Plan. The legal basis, where required, for the processing of Data is your consent.
+(b)
+Stock Plan Administration Service Providers. The Company transfers Data to Charles Schwab & Co., Inc. (including certain of
+its affiliated companies) (collectively, “Schwab”), which is assisting the Company with the implementation, administration and
+management of your participation in the Plan. The Company may select different or additional service providers in the future and
+share Data with such other provider(s) serving in a similar manner. You may be asked to agree on separate terms and data processing
+practices with Schwab, with such agreement being a condition to the ability to participate in the Plan.
+(c)
+International Data Transfers. The Company and Schwab are based in the United States. Your country or jurisdiction may have

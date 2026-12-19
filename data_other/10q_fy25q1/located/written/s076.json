@@ -1,0 +1,27 @@
+{
+ "question": "As a Canadian resident, when do I have to report my NVIDIA stock and restricted stock units to the tax authorities as foreign property, and what cost do I put on the units?",
+ "answer": "Each year on Form T1135 if the total cost of your specified foreign property exceeds C$100,000 at any time in the year; the restricted stock units are then reported, generally at nil cost.",
+ "points": [
+  {
+   "text": "Reporting is required if the total cost of the person's specified foreign property exceeds C$100,000 at any time during the year.",
+   "required": true
+  },
+  {
+   "text": "The report is made annually on Form T1135 (Foreign Income Verification Statement).",
+   "required": true
+  },
+  {
+   "text": "Restricted stock units are generally reported at a nil cost.",
+   "required": true
+  },
+  {
+   "text": "The cost of acquired shares is generally their adjusted cost base, ordinarily the fair market value when acquired.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Form T1135",
+  "C$100,000",
+  "generally at a nil cost"
+ ]
+}

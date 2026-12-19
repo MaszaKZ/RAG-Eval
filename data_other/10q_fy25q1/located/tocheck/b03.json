@@ -1,0 +1,128 @@
+[
+ {
+  "n": 20,
+  "pages": [
+   14
+  ],
+  "question": "As of April 28, 2024, how much had NVIDIA recorded in total, over time, in unrealized gains on its stakes in privately held companies, and how much in write-downs and unrealized losses?",
+  "answer": "$285 million of cumulative gross unrealized gains and $45 million of cumulative gross impairments and unrealized losses.",
+  "points": [
+   "Cumulative gross unrealized gains were $285 million.",
+   "Cumulative gross impairments and unrealized losses were $45 million."
+  ]
+ },
+ {
+  "n": 21,
+  "pages": [
+   14
+  ],
+  "question": "As of April 28, 2024, how much of the gross value of NVIDIA's amortizable intangible assets had already been amortized, and how much was still on the books?",
+  "answer": "$2,104 million of the $3,090 million gross amount had been amortized, leaving $986 million.",
+  "points": [
+   "Accumulated amortization was $2,104 million.",
+   "The net carrying amount remaining was $986 million.",
+   "The gross carrying amount was $3,090 million."
+  ]
+ },
+ {
+  "n": 22,
+  "pages": [
+   15
+  ],
+  "question": "As of April 28, 2024, how much amortization expense did NVIDIA expect from its existing intangible assets over the rest of fiscal year 2025, and how much in fiscal year 2026?",
+  "answer": "$418 million over the rest of fiscal year 2025 and $267 million in fiscal year 2026.",
+  "points": [
+   "Expected amortization for the remainder of fiscal year 2025 (after the first quarter) was $418 million.",
+   "Expected amortization for fiscal year 2026 was $267 million."
+  ]
+ },
+ {
+  "n": 23,
+  "pages": [
+   15
+  ],
+  "question": "How much inventory did NVIDIA have on hand at April 28, 2024, and how did that compare with January 28, 2024?",
+  "answer": "$5,864 million, up from $5,282 million at January 28, 2024 (an increase of $582 million, about 11%).",
+  "points": [
+   "Total inventories were $5,864 million at April 28, 2024.",
+   "That was up from $5,282 million at January 28, 2024."
+  ]
+ },
+ {
+  "n": 24,
+  "pages": [
+   16
+  ],
+  "question": "Leaving aside provisions on inventory it already held, how much did NVIDIA expense in the first quarter of fiscal year 2025 for supplier purchase commitments beyond expected demand and related charges and cancellation penalties, and how did that compare with the same quarter a year earlier?",
+  "answer": "About $183 million, compared with about $29 million in the first quarter of fiscal year 2024.",
+  "points": [
+   "The expense in the first quarter of fiscal year 2025 was approximately $183 million.",
+   "The expense in the first quarter of fiscal year 2024 was approximately $29 million.",
+   "The expense was recorded in cost of revenue."
+  ]
+ },
+ {
+  "n": 25,
+  "pages": [
+   16
+  ],
+  "question": "How did NVIDIA's deferred revenue balance change over the first quarter of fiscal year 2025, and what were the amounts added and recognized as revenue?",
+  "answer": "It rose from $1,337 million to $1,549 million: $553 million was added and $341 million was recognized as revenue.",
+  "points": [
+   "Deferred revenue was $1,337 million at the start of the quarter.",
+   "Deferred revenue was $1,549 million at the end of the quarter.",
+   "Additions during the quarter were $553 million.",
+   "Revenue recognized during the quarter was $341 million."
+  ]
+ },
+ {
+  "n": 26,
+  "pages": [
+   17
+  ],
+  "question": "How large were NVIDIA's foreign currency contracts as of April 28, 2024, both those formally designated as hedges and those that were not, and how soon do the designated ones mature?",
+  "answer": "Notional value of $1,198 million designated as cash flow hedges and $704 million non-designated; all the designated contracts mature within 18 months.",
+  "points": [
+   "Contracts designated as cash flow hedges had a notional value of $1,198 million.",
+   "Non-designated contracts had a notional value of $704 million.",
+   "All designated contracts mature within 18 months."
+  ]
+ },
+ {
+  "n": 27,
+  "pages": [
+   17
+  ],
+  "question": "As of April 28, 2024, which of NVIDIA's outstanding notes was the next to come due, how much was owed on it, and how long was left until it matured?",
+  "answer": "The 0.584% Notes Due 2024, carried at $1,250 million, with about 0.1 years left.",
+  "points": [
+   "The next notes to mature were the 0.584% Notes Due 2024.",
+   "Their carrying value was $1,250 million.",
+   "The expected remaining term was 0.1 years."
+  ]
+ },
+ {
+  "n": 28,
+  "pages": [
+   17
+  ],
+  "question": "What effective interest rates does NVIDIA report on its notes maturing in 2030 and in 2031, as of its April 28, 2024 quarter-end?",
+  "answer": "2.93% on the 2.85% Notes Due 2030 and 2.09% on the 2.00% Notes Due 2031.",
+  "points": [
+   "The effective interest rate on the notes due 2030 is 2.93%.",
+   "The effective interest rate on the notes due 2031 is 2.09%."
+  ]
+ },
+ {
+  "n": 29,
+  "pages": [
+   17
+  ],
+  "question": "What was the total net carrying amount of NVIDIA's notes as of April 28, 2024, and how much of that was classified as short-term?",
+  "answer": "$9,710 million in total, of which $1,250 million was short-term.",
+  "points": [
+   "The net carrying amount of the notes was $9,710 million.",
+   "The short-term portion was $1,250 million."
+  ]
+ }
+]

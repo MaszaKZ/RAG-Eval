@@ -1,0 +1,20 @@
+Place s065
+Page 57 of the document; page image: pages/p057.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Exchange Control Information. Brazilian residents and persons domiciled in Brazil are required to submit an annual declaration of assets and
+rights held outside of Brazil to the Central Bank of Brazil if the aggregate value of such assets and rights is equal to or greater than
+US$1,000,000. Quarterly reporting is required if such value exceeds US$100,000,000. The assets and rights that must be reported include
+shares of Common Stock acquired under the Plan and may include Restricted Stock Units. The thresholds are subject to change annually.
+Tax on Financial Transaction (IOF). Repatriation of funds (e.g., proceeds from the sale of shares of Common Stock) into Brazil and the
+conversion between Brazilian Real and United States Dollars associated with such fund transfers may be subject to the Tax on Financial
+Transactions. It is your responsibility to comply with any applicable Tax on Financial Transactions arising from your participation in the Plan. You
+should consult with your personal tax advisor for additional details.
+CANADA
+Terms and Conditions
+Form of Settlement. Restricted Stock Units granted to individuals resident in Canada shall be paid in shares of Common Stock only. In no event
+shall any Restricted Stock Units be paid in cash, notwithstanding any discretion contained in the Plan to the contrary.
+The following provisions apply if you are a resident of Quebec:
+Language. A French translation of the Plan and the Agreement will be made available to you. Unless you indicate otherwise, the French

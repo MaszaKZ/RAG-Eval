@@ -1,0 +1,19 @@
+{
+ "question": "Apart from its scheduled purchase commitments, how much had NVIDIA committed to spend on acquiring companies and real estate at the end of the first quarter of fiscal year 2025?",
+ "answer": "Approximately $1.2 billion, to complete business combinations (subject to closing conditions) and to acquire land and buildings.",
+ "points": [
+  {
+   "text": "The additional commitments were approximately $1.2 billion.",
+   "required": true
+  },
+  {
+   "text": "The business combinations were subject to closing conditions.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "$1.2",
+  "complete business combinations",
+  "acquire land and buildings"
+ ]
+}

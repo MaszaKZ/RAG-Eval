@@ -1,0 +1,18 @@
+{
+ "question": "As of April 28, 2024, how much of NVIDIA's future purchase commitments fell in the remainder of fiscal year 2025, and how much in fiscal year 2026?",
+ "answer": "$19,306 million in the remainder of fiscal year 2025 and $3,438 million in fiscal year 2026.",
+ "points": [
+  {
+   "text": "Commitments for the remainder of fiscal year 2025 (after the first quarter) were $19,306 million.",
+   "required": true
+  },
+  {
+   "text": "Commitments for fiscal year 2026 were $3,438 million.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "19,306",
+  "3,438"
+ ]
+}

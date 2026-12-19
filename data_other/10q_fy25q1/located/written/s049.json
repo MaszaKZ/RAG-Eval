@@ -1,0 +1,28 @@
+{
+ "question": "How much operating income did each of NVIDIA's two business segments make in the quarter ended April 28, 2024, and by what percentage had each grown from a year earlier?",
+ "answer": "Compute & Networking made $17,047 million, up 689%; Graphics made $1,241 million, up 19%.",
+ "points": [
+  {
+   "text": "Compute & Networking operating income was $17,047 million (about $17.0 billion).",
+   "required": true
+  },
+  {
+   "text": "Compute & Networking operating income grew 689% from a year earlier.",
+   "required": true
+  },
+  {
+   "text": "Graphics operating income was $1,241 million (about $1.2 billion).",
+   "required": true
+  },
+  {
+   "text": "Graphics operating income grew 19% from a year earlier.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "17,047",
+  "689 %",
+  "1,241",
+  "19 %"
+ ]
+}

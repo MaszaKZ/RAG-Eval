@@ -1,0 +1,133 @@
+[
+ {
+  "n": 50,
+  "pages": [
+   28
+  ],
+  "question": "How much did NVIDIA spend on research and development in the quarter ended April 28, 2024 compared with the same quarter a year earlier, and did that spending take up more or less of its revenue?",
+  "answer": "$2,720 million, up 45% from $1,875 million, but a smaller share of revenue: 10.4%, down from 26.1%.",
+  "points": [
+   "Research and development expenses were $2,720 million (about $2.7 billion) in the quarter ended April 28, 2024.",
+   "They were $1,875 million (about $1.9 billion) in the quarter ended April 30, 2023.",
+   "They took up a smaller share of revenue than a year earlier: 10.4%, down from 26.1%.",
+   "The increase was $845 million, or 45%."
+  ]
+ },
+ {
+  "n": 51,
+  "pages": [
+   28
+  ],
+  "question": "Why did NVIDIA spend so much more on R&D in the first quarter of fiscal 2025 than in the same quarter a year earlier?",
+  "answer": "Mainly a $482 million increase in compensation and benefits (including stock-based compensation), from more employees and higher pay, and a $242 million increase in compute and infrastructure investments.",
+  "points": [
+   "Compensation and benefits, including stock-based compensation, rose by $482 million.",
+   "Compute and infrastructure investments rose by $242 million.",
+   "The higher compensation reflected employee growth and compensation increases."
+  ]
+ },
+ {
+  "n": 52,
+  "pages": [
+   28
+  ],
+  "question": "After interest costs and investment gains or losses are counted, how much did NVIDIA's non-operating income come to in the quarter ended April 28, 2024, and what was it in the same quarter a year earlier?",
+  "answer": "$370 million, compared with $69 million in the quarter ended April 30, 2023.",
+  "points": [
+   "Other income (expense), net was $370 million in the quarter ended April 28, 2024.",
+   "Other income (expense), net was $69 million in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 53,
+  "pages": [
+   29
+  ],
+  "question": "How much cash and readily sellable investments did NVIDIA hold as of April 28, 2024, and how was that split between the two?",
+  "answer": "$31,438 million in total: $7,587 million in cash and cash equivalents and $23,851 million in marketable securities.",
+  "points": [
+   "The total of cash, cash equivalents and marketable securities was $31,438 million (about $31.4 billion).",
+   "Cash and cash equivalents were $7,587 million.",
+   "Marketable securities were $23,851 million."
+  ]
+ },
+ {
+  "n": 54,
+  "pages": [
+   29
+  ],
+  "question": "How much cash did NVIDIA's operations generate in the three months ended April 28, 2024, compared with the same period a year earlier?",
+  "answer": "$15,345 million, up from $2,911 million in the three months ended April 30, 2023.",
+  "points": [
+   "Net cash provided by operating activities was $15,345 million in the three months ended April 28, 2024.",
+   "Net cash provided by operating activities was $2,911 million in the three months ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 55,
+  "pages": [
+   29
+  ],
+  "question": "What change to its quarterly dividend did NVIDIA announce in May 2024, and when will the new amount be paid and to which shareholders?",
+  "answer": "It raised the quarterly cash dividend 150%, from $0.04 to $0.10 per share (equal to $0.01 per share after the stock split), payable June 28, 2024 to shareholders of record on June 11, 2024.",
+  "points": [
+   "The quarterly dividend was raised from $0.04 per share to $0.10 per share.",
+   "The increased dividend will be paid on June 28, 2024.",
+   "It goes to shareholders of record on June 11, 2024.",
+   "The new dividend is equivalent to $0.01 per share after the forward stock split.",
+   "The increase is 150%."
+  ]
+ },
+ {
+  "n": 56,
+  "pages": [
+   32
+  ],
+  "question": "What kinds of government measures does NVIDIA warn could make it misjudge customer demand or leave its supply out of step with demand?",
+  "answer": "Government actions or policy changes such as export controls or tighter restrictions on gaming usage.",
+  "points": [
+   "Export controls are named as such a government measure.",
+   "Increased restrictions on gaming usage are named as such a government measure."
+  ]
+ },
+ {
+  "n": 57,
+  "pages": [
+   38
+  ],
+  "question": "Between March 25 and April 28, 2024, how many of its own shares did NVIDIA buy back, at what average price, and how much was then left to spend under the buyback program?",
+  "answer": "4.2 million shares at an average of $875.17 each, leaving about $14.5 billion under the program.",
+  "points": [
+   "NVIDIA bought 4.2 million shares in that period.",
+   "The average price paid was $875.17 per share.",
+   "About $14.5 billion remained available under the repurchase program."
+  ]
+ },
+ {
+  "n": 58,
+  "pages": [
+   38
+  ],
+  "question": "How much NVIDIA stock was given to key staff of an acquired company in April 2024, and why did those shares not have to be registered with the SEC?",
+  "answer": "10,764 shares, worth about $8.2 million, issued April 19, 2024. They were not part of a public offering, so they fell under the exemption in Section 4(a)(2) of the Securities Act.",
+  "points": [
+   "NVIDIA issued 10,764 shares of common stock.",
+   "The shares were valued at approximately $8.2 million.",
+   "The issuance was exempt from registration under Section 4(a)(2) of the Securities Act as a transaction not involving a public offering.",
+   "The recipients had told NVIDIA they were sophisticated investors."
+  ]
+ },
+ {
+  "n": 59,
+  "pages": [
+   39
+  ],
+  "question": "Which SEC filing contains the full text of NVIDIA's bylaws as amended in March 2024?",
+  "answer": "The Form 8-K filed March 14, 2024, as Exhibit 3.1 (bylaws amended and restated as of March 12, 2024).",
+  "points": [
+   "The bylaws were filed with a Form 8-K.",
+   "That filing was dated March 14, 2024.",
+   "They are Exhibit 3.1."
+  ]
+ }
+]

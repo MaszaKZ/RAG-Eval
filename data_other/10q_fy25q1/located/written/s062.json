@@ -1,0 +1,26 @@
+{
+  "question": "Apart from the broker that runs the stock plan, who else might NVIDIA share an EU, Swiss or UK award holder's personal data with, and for what reason?",
+  "answer": "Other third-party service providers, such as its outside legal counsel and its auditor, where needed to comply with tax, exchange control, securities and labor law. It will anonymize the data where possible.",
+  "points": [
+    {
+      "text": "Recipients may include NVIDIA's outside legal counsel.",
+      "required": true
+    },
+    {
+      "text": "Recipients may include NVIDIA's auditor.",
+      "required": true
+    },
+    {
+      "text": "The sharing is to ensure compliance with applicable tax, exchange control, securities and labor law.",
+      "required": true
+    },
+    {
+      "text": "NVIDIA will anonymize the data wherever possible.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "outside legal counsel as well as",
+    "tax, exchange control, securities and labor"
+  ]
+}

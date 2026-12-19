@@ -1,0 +1,19 @@
+{
+ "question": "What were NVIDIA's total current assets as of April 28, 2024, and what had they been at the end of the previous fiscal year, January 28, 2024?",
+ "answer": "$53,729 million, up from $44,345 million.",
+ "points": [
+  {
+   "text": "Total current assets were $53,729 million as of April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Total current assets were $44,345 million as of January 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Total current assets",
+  "53,729",
+  "44,345"
+ ]
+}

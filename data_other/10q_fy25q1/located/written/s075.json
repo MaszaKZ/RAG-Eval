@@ -1,0 +1,28 @@
+{
+ "question": "I live in Austria and keep my NVIDIA shares and the cash from selling them in accounts abroad. How often, and by what dates, do I have to report them to the Austrian National Bank?",
+ "answer": "Shares: quarterly, by the 15th of the month after the quarter ends, if their value reaches a certain threshold; otherwise once a year, by January 31 for holdings at December 31, on Form P2. Cash: if transactions across all accounts abroad exceed €10,000,000, movements and balances must be reported monthly, by the 15th of the following month.",
+ "points": [
+  {
+   "text": "If the shares' value meets or exceeds a certain threshold, they must be reported quarterly, by the 15th day of the month after the quarter ends.",
+   "required": true
+  },
+  {
+   "text": "Otherwise the securities held at December 31 must be reported annually by January 31 of the following year.",
+   "required": true
+  },
+  {
+   "text": "The annual report is made on Form P2.",
+   "required": false
+  },
+  {
+   "text": "If the transaction volume of all accounts abroad exceeds €10,000,000, movements and balances must be reported monthly, by the 15th day of the following month.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "15th day of the month",
+  "January 31 of the following year",
+  "€10,000,000",
+  "15th day of the following month"
+ ]
+}

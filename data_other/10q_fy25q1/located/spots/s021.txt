@@ -1,0 +1,20 @@
+Place s021
+Page 14 of the document; page image: pages/p014.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+(13)
+Balance at end of period
+$
+1,463 
+$
+496 
+The following table summarizes the cumulative gross unrealized gains, losses and impairments related to non-marketable equity securities:
+Apr 28, 2024
+(In millions)
+Cumulative gross unrealized gains
+$
+285 
+Cumulative gross impairments and unrealized losses
+(45)

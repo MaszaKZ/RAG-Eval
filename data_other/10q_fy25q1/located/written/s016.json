@@ -1,0 +1,18 @@
+{
+ "question": "What did NVIDIA earn per share in the quarter ended April 28, 2024, on both a basic and a diluted basis?",
+ "answer": "$6.04 basic and $5.98 diluted.",
+ "points": [
+  {
+   "text": "Basic net income per share was $6.04.",
+   "required": true
+  },
+  {
+   "text": "Diluted net income per share was $5.98.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "6.04",
+  "5.98"
+ ]
+}

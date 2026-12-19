@@ -1,0 +1,44 @@
+{
+ "question": "What reporting and tax obligations do NVIDIA employees living in Italy, Japan and Korea face on the company shares they receive and hold abroad, including the amounts and deadlines that apply?",
+ "answer": "Italy: report foreign investments and financial assets that may generate income taxable in Italy on the annual tax return, and the shares may be subject to a foreign financial assets tax on their fair market value at the end of the calendar year. Japan: file a Securities Acquisition Report with the Ministry of Finance, through the Bank of Japan, within 20 days of acquiring shares worth more than ¥100,000,000 in a single transaction; and report assets held outside Japan by March 15 each year if their total net fair market value exceeds ¥50,000,000 at December 31. Korea: declare foreign financial accounts to the tax authorities and file a report in June of the following year if their value exceeds KRW 500,000,000 (or the equivalent) on any month-end date in the calendar year.",
+ "points": [
+  {
+   "text": "Italian residents must report foreign investments and financial assets, such as the shares, on their annual tax return (or on a special form if they need not file a return).",
+   "required": true
+  },
+  {
+   "text": "Shares an Italian resident holds outside Italy may be subject to a foreign financial assets tax, based on fair market value at the end of the calendar year.",
+   "required": true
+  },
+  {
+   "text": "In Japan, acquiring shares worth more than ¥100,000,000 in a single transaction requires a Securities Acquisition Report within 20 days.",
+   "required": true
+  },
+  {
+   "text": "Japanese residents must report assets held outside Japan if their total net fair market value exceeds ¥50,000,000 as of December 31.",
+   "required": true
+  },
+  {
+   "text": "The Japanese report on assets held abroad is due by March 15 each year.",
+   "required": true
+  },
+  {
+   "text": "Korean residents must declare foreign financial accounts to the tax authorities if their value exceeds KRW 500,000,000 on any month-end date in a calendar year.",
+   "required": true
+  },
+  {
+   "text": "The Korean report is filed in June of the following year.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "annual tax return for such fiscal",
+  "foreign financial assets tax",
+  "¥100,000,000",
+  "within twenty (20) days after",
+  "¥50,000,000",
+  "due by March 15 every year",
+  "KRW 500,000,000",
+  "June of the following year"
+ ]
+}

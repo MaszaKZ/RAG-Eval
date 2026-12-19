@@ -1,0 +1,22 @@
+{
+  "question": "For NVIDIA employees who are in Israel when they are granted stock awards, who holds the awards and which Israeli tax route applies to them?",
+  "answer": "A trustee appointed by NVIDIA holds and controls the awards for the employee's benefit, and they fall under the Section 102 capital gains route of the Income Tax Ordinance.",
+  "points": [
+    {
+      "text": "The awards are issued to and controlled by a trustee appointed by the company for the employee's benefit.",
+      "required": true
+    },
+    {
+      "text": "The awards are subject to the Section 102 capital gains route of the Israeli Income Tax Ordinance.",
+      "required": true
+    },
+    {
+      "text": "The awards are granted under an Israeli sub-plan with additional terms and conditions.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "Section 102 capital gains route",
+    "controlled by a trustee appointed by"
+  ]
+}

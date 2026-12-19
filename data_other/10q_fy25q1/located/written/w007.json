@@ -1,0 +1,38 @@
+{
+  "question": "NVIDIA's stock unit agreement has separate terms for different countries. What happens to unvested units when an employee in Denmark leaves, do grants in France get special tax treatment, which payments must holders in Germany report, and what limits apply in Hong Kong to how units are paid out and when shares can be sold?",
+  "answer": "Denmark: units not vested when service ends, for any reason other than death, are forfeited to NVIDIA at no cost. France: the units are not intended to qualify for special tax and social security treatment. Germany: cross-border payments above €12,500, including from acquiring or selling shares or receiving dividends, must be reported to the German Federal Bank (Bundesbank). Hong Kong: units are paid only in shares, never cash, and shares issued within six months of the grant date may not be offered to the public or otherwise disposed of until six months after that date.",
+  "points": [
+    {
+      "text": "In Denmark, units that have not vested when service ends are forfeited and returned to the company.",
+      "required": true
+    },
+    {
+      "text": "In Denmark, the forfeiture applies to termination for any reason other than death.",
+      "required": false
+    },
+    {
+      "text": "In France, the units are not intended to qualify for special tax and social security treatment.",
+      "required": true
+    },
+    {
+      "text": "In Germany, cross-border payments above €12,500 must be reported to the German Federal Bank (Bundesbank).",
+      "required": true
+    },
+    {
+      "text": "In Hong Kong, the units are paid in shares only and never in cash.",
+      "required": true
+    },
+    {
+      "text": "In Hong Kong, shares issued within six months of the grant date may not be offered to the public or disposed of before the six-month anniversary of the grant.",
+      "required": true
+    }
+  ],
+  "anchors": [
+    "such termination will be forfeited and",
+    "than death), the RSUs credited to",
+    "not intended to qualify for special",
+    "€12,500",
+    "resident in Hong Kong shall be",
+    "otherwise dispose of any such shares"
+  ]
+}

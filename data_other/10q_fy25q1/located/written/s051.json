@@ -1,0 +1,28 @@
+{
+ "question": "How much did NVIDIA spend on research and development in the quarter ended April 28, 2024 compared with the same quarter a year earlier, and did that spending take up more or less of its revenue?",
+ "answer": "$2,720 million, up 45% from $1,875 million, but a smaller share of revenue: 10.4%, down from 26.1%.",
+ "points": [
+  {
+   "text": "Research and development expenses were $2,720 million (about $2.7 billion) in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "They were $1,875 million (about $1.9 billion) in the quarter ended April 30, 2023.",
+   "required": true
+  },
+  {
+   "text": "They took up a smaller share of revenue than a year earlier: 10.4%, down from 26.1%.",
+   "required": true
+  },
+  {
+   "text": "The increase was $845 million, or 45%.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "2,720",
+  "1,875",
+  "10.4 %",
+  "26.1 %"
+ ]
+}

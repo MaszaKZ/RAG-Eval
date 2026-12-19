@@ -1,0 +1,28 @@
+{
+ "question": "Before adjusting for the June 2024 stock split, what did NVIDIA earn per diluted share in the quarter ended April 28, 2024, and how did that compare with the previous quarter and with a year earlier?",
+ "answer": "$5.98 per diluted share, up 21% from $4.93 in the previous quarter and up 629% from $0.82 a year earlier.",
+ "points": [
+  {
+   "text": "Diluted earnings per share were $5.98 in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "They were $4.93 in the previous quarter, ended January 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "They were $0.82 in the quarter ended April 30, 2023.",
+   "required": true
+  },
+  {
+   "text": "That is a rise of 21% from the previous quarter and 629% from a year earlier.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Net income per diluted share",
+  "5.98",
+  "4.93",
+  "0.82"
+ ]
+}

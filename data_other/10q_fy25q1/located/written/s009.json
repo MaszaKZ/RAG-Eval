@@ -1,0 +1,19 @@
+{
+ "question": "How much did growth in unpaid customer bills reduce NVIDIA's operating cash flow in the quarter ended April 28, 2024, and how much in the same quarter a year earlier?",
+ "answer": "Accounts receivable reduced it by $2,366 million, compared with $252 million a year earlier.",
+ "points": [
+  {
+   "text": "The change in accounts receivable reduced operating cash flow by $2,366 million in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "The change in accounts receivable reduced operating cash flow by $252 million in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Accounts receivable",
+  "(2,366)",
+  "(252)"
+ ]
+}

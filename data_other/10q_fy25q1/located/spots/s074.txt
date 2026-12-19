@@ -1,0 +1,20 @@
+Place s074
+Page 94 of the document; page image: pages/p094.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+administering and managing the Plan. The legal basis, where required, for the processing of Data is your consent.
+(b)
+Stock Plan Administration Service Providers. The Company transfers Data to Charles Schwab & Co., Inc. (including certain of
+its affiliated companies) (collectively, “Schwab”), which is assisting the Company with the implementation, administration and
+management of your participation in the Plan. The Company may select different or additional service providers in the future and
+share Data with such other provider(s) serving in a similar manner. You may be asked to agree on separate terms and data processing
+practices with Schwab, with such agreement being a condition to the ability to participate in the Plan.
+(c)
+International Data Transfers. The Company and Schwab are based in the United States. Your country or jurisdiction may have
+different data privacy laws and protections than the United States. The Company’s legal basis, where required, for the transfer of Data
+is your consent.
+(d)
+Data Retention. The Company will hold and use Data only as long as is necessary to implement, administer and manage your
+participation in the Plan, or as required to comply with legal or regulatory obligations, including under tax, exchange control, labor

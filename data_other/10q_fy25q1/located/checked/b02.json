@@ -1,0 +1,104 @@
+{
+ "reviews": [
+  {
+   "n": 10,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 11,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 12,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 13,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 14,
+   "clear": true,
+   "answer_ok": true,
+   "single": false,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": false,
+   "note": "Page 22 (Note 15) gives the dilutive impact of outstanding equity awards for the same quarter as 270 million shares, pro forma for the ten-for-one stock split; the question does not say it wants the pre-split figure of 27 million."
+  },
+  {
+   "n": 15,
+   "clear": true,
+   "answer_ok": true,
+   "single": false,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": false,
+   "note": "Page 22 (Note 15) gives net income per share for the same quarter as $0.60 basic and $0.60 diluted, pro forma for the ten-for-one stock split; the question does not say it wants the pre-split figures."
+  },
+  {
+   "n": 16,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 17,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 18,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 19,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  }
+ ]
+}

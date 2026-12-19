@@ -14,3 +14,4 @@ data_other/*/chroma/
 *.egg-info/
 build/
 data_other/*/probes/pages/
+data_other/*/located/pages/

@@ -1,0 +1,20 @@
+Place s049
+Page 27 of the document; page image: pages/p027.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+17,047 
+$
+2,160 
+$
+14,887 
+689 %
+Graphics
+1,241 
+1,046 
+195 
+19 %
+All Other
+(1,379)
+(1,066)

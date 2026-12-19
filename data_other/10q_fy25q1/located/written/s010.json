@@ -1,0 +1,19 @@
+{
+ "question": "How much cash did NVIDIA's operations generate in the quarter ended April 28, 2024, and how does that compare with the same quarter a year earlier?",
+ "answer": "$15,345 million, up from $2,911 million.",
+ "points": [
+  {
+   "text": "Operating activities provided $15,345 million of cash in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Operating activities provided $2,911 million of cash in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Net cash provided by operating activities",
+  "15,345",
+  "2,911"
+ ]
+}

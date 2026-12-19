@@ -1,0 +1,14 @@
+{
+ "question": "On which page of NVIDIA's 10-Q for the quarter ended April 28, 2024 does management's own discussion of the company's results and financial condition begin?",
+ "answer": "Page 23.",
+ "points": [
+  {
+   "text": "Management's discussion and analysis begins on page 23.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Discussion and Analysis of Financial Condition",
+  "23"
+ ]
+}

@@ -1,0 +1,20 @@
+Place s012
+Page 9 of the document; page image: pages/p009.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Future minimum lease payments under our non-cancelable operating leases as of April 28, 2024 were as follows:
+Operating Lease
+Obligations
+(In millions)
+Fiscal Year:
+2025 (excluding first quarter of fiscal year 2025)
+$
+221 
+2026
+306 
+2027
+290 
+2028
+270 

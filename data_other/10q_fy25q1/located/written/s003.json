@@ -1,0 +1,23 @@
+{
+ "question": "How much profit did NVIDIA make before tax and after tax in the quarter ended April 28, 2024?",
+ "answer": "$17,279 million before tax and $14,881 million after tax (income tax was $2,398 million).",
+ "points": [
+  {
+   "text": "Profit before income tax was $17,279 million (about $17.3 billion).",
+   "required": true
+  },
+  {
+   "text": "Net income after tax was $14,881 million (about $14.9 billion).",
+   "required": true
+  },
+  {
+   "text": "Income tax expense was $2,398 million.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "17,279",
+  "2,398",
+  "14,881"
+ ]
+}

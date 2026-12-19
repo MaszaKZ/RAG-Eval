@@ -1,0 +1,122 @@
+[
+ {
+  "n": 0,
+  "pages": [
+   2
+  ],
+  "question": "On which page of NVIDIA's 10-Q for the quarter ended April 28, 2024 does management's own discussion of the company's results and financial condition begin?",
+  "answer": "Page 23.",
+  "points": [
+   "Management's discussion and analysis begins on page 23."
+  ]
+ },
+ {
+  "n": 1,
+  "pages": [
+   2
+  ],
+  "question": "On which page of NVIDIA's 10-Q for the quarter ended April 28, 2024 does the section on the risks facing the company start?",
+  "answer": "Page 31.",
+  "points": [
+   "The risk factors section starts on page 31."
+  ]
+ },
+ {
+  "n": 2,
+  "pages": [
+   3
+  ],
+  "question": "How much profit did NVIDIA make before tax and after tax in the quarter ended April 28, 2024?",
+  "answer": "$17,279 million before tax and $14,881 million after tax (income tax was $2,398 million).",
+  "points": [
+   "Profit before income tax was $17,279 million (about $17.3 billion).",
+   "Net income after tax was $14,881 million (about $14.9 billion).",
+   "Income tax expense was $2,398 million."
+  ]
+ },
+ {
+  "n": 3,
+  "pages": [
+   3
+  ],
+  "question": "What average share counts, basic and diluted, did NVIDIA use to work out earnings per share for the quarter ended April 28, 2024, and how did they compare with the same quarter a year earlier?",
+  "answer": "Basic: 2,462 million shares, down from 2,470 million. Diluted: 2,489 million, down from 2,490 million.",
+  "points": [
+   "The basic weighted average was 2,462 million shares in the quarter ended April 28, 2024.",
+   "The diluted weighted average was 2,489 million shares in the quarter ended April 28, 2024.",
+   "The basic figure a year earlier was 2,470 million shares.",
+   "The diluted figure a year earlier was 2,490 million shares."
+  ]
+ },
+ {
+  "n": 4,
+  "pages": [
+   5
+  ],
+  "question": "What were NVIDIA's total current assets as of April 28, 2024, and what had they been at the end of the previous fiscal year, January 28, 2024?",
+  "answer": "$53,729 million, up from $44,345 million.",
+  "points": [
+   "Total current assets were $53,729 million as of April 28, 2024.",
+   "Total current assets were $44,345 million as of January 28, 2024."
+  ]
+ },
+ {
+  "n": 5,
+  "pages": [
+   5
+  ],
+  "question": "How big was NVIDIA's balance sheet, measured by everything it owned, on April 28, 2024 compared with January 28, 2024?",
+  "answer": "Total assets were $77,072 million, up from $65,728 million.",
+  "points": [
+   "Total assets were $77,072 million as of April 28, 2024.",
+   "Total assets were $65,728 million as of January 28, 2024."
+  ]
+ },
+ {
+  "n": 6,
+  "pages": [
+   5
+  ],
+  "question": "How much in accumulated profits kept in the business did NVIDIA report on its balance sheet at April 28, 2024, and how much at January 28, 2024?",
+  "answer": "Retained earnings were $36,598 million, up from $29,817 million.",
+  "points": [
+   "Retained earnings were $36,598 million as of April 28, 2024.",
+   "Retained earnings were $29,817 million as of January 28, 2024."
+  ]
+ },
+ {
+  "n": 7,
+  "pages": [
+   6
+  ],
+  "question": "What was NVIDIA's total shareholders' equity on January 29, 2023, at the start of its fiscal year 2024?",
+  "answer": "$22,101 million.",
+  "points": [
+   "Total shareholders' equity was $22,101 million (about $22.1 billion) as of January 29, 2023."
+  ]
+ },
+ {
+  "n": 8,
+  "pages": [
+   7
+  ],
+  "question": "How much did growth in unpaid customer bills reduce NVIDIA's operating cash flow in the quarter ended April 28, 2024, and how much in the same quarter a year earlier?",
+  "answer": "Accounts receivable reduced it by $2,366 million, compared with $252 million a year earlier.",
+  "points": [
+   "The change in accounts receivable reduced operating cash flow by $2,366 million in the quarter ended April 28, 2024.",
+   "The change in accounts receivable reduced operating cash flow by $252 million in the quarter ended April 30, 2023."
+  ]
+ },
+ {
+  "n": 9,
+  "pages": [
+   7
+  ],
+  "question": "How much cash did NVIDIA's operations generate in the quarter ended April 28, 2024, and how does that compare with the same quarter a year earlier?",
+  "answer": "$15,345 million, up from $2,911 million.",
+  "points": [
+   "Operating activities provided $15,345 million of cash in the quarter ended April 28, 2024.",
+   "Operating activities provided $2,911 million of cash in the quarter ended April 30, 2023."
+  ]
+ }
+]

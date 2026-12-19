@@ -1,0 +1,20 @@
+Place s009
+Page 7 of the document; page image: pages/p007.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+Other
+(145)
+(34)
+Changes in operating assets and liabilities, net of acquisitions:
+Accounts receivable
+(2,366)
+(252)
+Inventories
+(577)
+566 
+Prepaid expenses and other assets
+(726)
+(215)
+Accounts payable

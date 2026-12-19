@@ -1,0 +1,18 @@
+{
+  "question": "Do the restricted stock units NVIDIA grants to employees in France qualify for the favorable French tax and social security treatment?",
+  "answer": "No. They are not intended to qualify for the special tax and social security treatment under the French Commercial Code.",
+  "points": [
+    {
+      "text": "The units are not intended to qualify for special French tax and social security treatment.",
+      "required": true
+    },
+    {
+      "text": "The treatment in question is the one under Sections L. 225-197-1 to L. 225-197-5 and L. 22-10-59 to L. 22-10-60 of the French Commercial Code.",
+      "required": false
+    }
+  ],
+  "anchors": [
+    "Restricted Stock Units Not French-qualified",
+    "not intended to qualify for special"
+  ]
+}

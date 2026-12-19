@@ -1,0 +1,48 @@
+{
+ "question": "For an employee outside the United States, the EU/EEA, Switzerland and the United Kingdom who is granted NVIDIA restricted stock units, what do the general terms for non-U.S. participants say about how far to rely on the local-law information provided, what happens if they move to another country, and how their personal data is used, shared and kept, including if they refuse consent?",
+ "answer": "The local-law information reflects laws as of December 2023, is general and may be out of date, so it should not be the only source and professional advice is recommended. If the employee moves, NVIDIA decides at its discretion how far the extra country terms apply. Personal data is collected, on the basis of consent, to implement, administer and manage the stock plan; it is passed to Charles Schwab, which helps run the plan, and Schwab and NVIDIA are in the United States, where privacy protections may differ. It is kept only as long as needed to run the plan or meet legal obligations. Refusing or withdrawing consent does not affect salary, but NVIDIA could then not grant or maintain the awards.",
+ "points": [
+  {
+   "text": "The local-law information is based on laws in effect as of December 2023 and may be out of date, so it should not be relied on as the only source.",
+   "required": true
+  },
+  {
+   "text": "Employees are advised to get professional advice on how their country's laws apply to them.",
+   "required": false
+  },
+  {
+   "text": "If the employee moves to another country after the grant, NVIDIA decides at its discretion to what extent the additional terms apply.",
+   "required": true
+  },
+  {
+   "text": "Personal data is collected and used to implement, administer and manage the stock plan.",
+   "required": true
+  },
+  {
+   "text": "The data is transferred to Charles Schwab, which helps administer the plan.",
+   "required": true
+  },
+  {
+   "text": "The data goes to the United States, where privacy laws and protections may differ from the employee's own country.",
+   "required": false
+  },
+  {
+   "text": "The data is kept only as long as needed to run the employee's participation in the plan or to meet legal or regulatory obligations.",
+   "required": true
+  },
+  {
+   "text": "Refusing or withdrawing consent does not affect salary, but NVIDIA would be unable to grant or maintain the stock awards.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "of December 2023",
+  "seek appropriate professional advice",
+  "Company shall, in its discretion, determine",
+  "administering and managing the Plan",
+  "Charles Schwab & Co., Inc.",
+  "The Company and Schwab are based",
+  "only as long as is necessary",
+  "consequence of refusing or withdrawing consent"
+ ]
+}

@@ -1,0 +1,20 @@
+Place s045
+Page 26 of the document; page image: pages/p026.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+introduced NVIDIA RTX 500 and 1000 professional Ada generation laptop GPUs; unveiled NVIDIA RTX A400 and A1000 GPUs for desktop workstations, based
+on the NVIDIA Ampere architecture; and introduced NVIDIA Omniverse Cloud APIs to power industrial digital twin software tools.
+Automotive revenue for the first quarter of fiscal year 2025 was $329 million, up 11% from a year ago and up 17% from the previous quarter. We revealed U.S.
+and China electric vehicle makers Lucid and IM Motors are using the NVIDIA DRIVE Orin platform; and announced BYD, XPENG, GAC's AION Hyper, Nuro and
+others will adopt its successor, NVIDIA DRIVE Thor.
+Financial Information by Business Segment and Geographic Data
+Refer to Note 14 of the Notes to the Condensed Consolidated Financial Statements for disclosure regarding segment information.
+Critical Accounting Policies and Estimates
+Refer to Part II, Item 7, "Critical Accounting Policies and Estimates" of our Annual Report on Form 10-K for the fiscal year ended January 28, 2024. There have
+been no material changes to our Critical Accounting Policies and Estimates.
+Results of Operations
+The following table sets forth, for the periods indicated, certain items in our Condensed Consolidated Statements of Income expressed as a percentage of
+revenue.
+Three Months Ended

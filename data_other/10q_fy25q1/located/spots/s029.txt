@@ -1,0 +1,20 @@
+Place s029
+Page 17 of the document; page image: pages/p017.png
+Probes: no
+
+The region (text as stored in the PDF; see the image for the layout):
+
+1,250 
+2.85% Notes Due 2030
+5.9
+2.93%
+1,500 
+1,500 
+2.00% Notes Due 2031
+7.1
+2.09%
+1,250 
+1,250 
+3.50% Notes Due 2040
+15.9
+3.54%

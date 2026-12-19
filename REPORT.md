@@ -1,11 +1,28 @@
 # Question answering over a PDF: short report
 
 **Task.** Answer questions about NVIDIA's 10-Q for the quarter ended July 28, 2024 (80 pages) by semantic search,
-and measure how well it works. Course assignment 4.1. Most of the evaluation is on this one filing; a smaller test
-searches three filings together.
+and measure how well it works. Course assignment 4.1. Most of the evaluation is on this one filing. The finished system
+was then tested on another filing it had never seen, and a smaller test searches three filings together.
 
-**Result.** On 80 test questions whose answer is in one place, the number answered fully correctly went
-from 33 (baseline) to 78 (improved system). Nearly all of the gain comes from retrieval, not from the answer model.
+**Result.** On a filing the system was never adjusted on, it answered all 81 one-place questions correctly, and the
+baseline 41. On 80 test questions about the assignment's filing it answered 78, and the baseline 33. Nearly all of the
+gain comes from retrieval, not from the answer model.
+
+| 81 questions on the unseen filing | Baseline | Improved |
+|---|---|---|
+| Everything the answer needs was retrieved | 43 | 80 |
+| Answer fully correct | 41 | 81 |
+| Answer fully correct, by reviewers who did not know which system answered | 40 | 80 |
+| Answer contradicts the document | 36 | 0 |
+| Cost per 1,000 questions | $0.98 | $2.47 |
+
+This is the result to rely on. The filing is NVIDIA's 10-Q for the quarter before, 126 pages. The questions were drawn
+after the system was finished, from places that mostly do not repeat the filings used to build it, and each system was
+run once. On the 51 questions that resemble no earlier one, the reviewers accept 51 of the improved system's answers
+and 31 of the baseline's. Of 9 more questions that need several places, it got 8 right (7 by the reviewers) and the
+baseline none.
+
+On the assignment's filing:
 
 | 80 test questions | Baseline | Improved |
 |---|---|---|
@@ -16,8 +33,8 @@ from 33 (baseline) to 78 (improved system). Nearly all of the gain comes from re
 | Median time per question | 2.4 s | 6.8 s |
 
 The improved column was measured with the picking model used at the time, and cost and time on 12 questions. The
-default is now a cheaper picking model. With it, 78 of 80 are retrieved and 78 of 80 are answered fully correctly. Its
-cost is estimated at about $2.50 per 1,000 questions, not measured.
+default is now a cheaper picking model, which the unseen filing was tested with. On these 80 questions it also answers
+78 fully correctly, with 78 retrieved.
 
 ## How it works
 
@@ -129,13 +146,15 @@ Still weak:
 - **Where the correct answers come from.** Each question starts from a place in the PDF, and a program confirms that the
   facts it needs are printed on that page. Retrieval is scored by program. Answers are graded by a model; for the 61
   answers that are figures, a separate program check agreed every time.
-- **Models wrote the test questions, and no person graded the answers.** 30 more questions were typed by hand.
-- **At least 44 of the 80 test questions closely repeat an earlier question the system was tuned on.** Both sets were
-  drawn from the same 80 pages. On the 36 that an automatic check does not flag, 34 are right against the baseline's
-  19. A few of those are still repeats in other words. Only 15 are clearly new: 14 right against 10
-  (`python scripts/question_overlap.py`).
-- **The test questions have been used more than once**, and with 80 of them the interval is about 6 to 10 points
-  either way.
+- **Models wrote the test questions, and no person graded the answers.** On the unseen filing every answer was graded
+  twice, the second time by model reviewers who read the filing and saw neither the reference answer nor which system
+  had answered. They agree on 177 of 180. 30 more questions were typed by hand.
+- **The 80 questions on the assignment's filing are not a fair test, which is why the unseen filing was added.** At
+  least 44 of them closely repeat a question the system was tuned on (`python scripts/question_overlap.py`), and they
+  have been used more than once. The result on the unseen filing has neither problem.
+- **The unseen filing is still from the same company and of the same form.** It shows that the system was not fitted to
+  one document, not that it works on any kind of document. With 81 questions, all right means that the true share is
+  probably above 95%, not that it is 100%.
 - **The two systems use different answer models.** With the models swapped, changing retrieval adds 42 correct answers
   and changing the model adds 3.
 - **Giving the model the whole document was more accurate than earlier versions of this system.** It has not been
@@ -148,7 +167,8 @@ Still weak:
   test question which step lost the answer. With `--documents benchmarks/targeted/three_filings.json` it searches the
   three filings together.
 - Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py`, and precision:
-  `python scripts/precision.py` (no API calls; they need the indexes, which are not in the repository).
+  `python scripts/precision.py` (no API calls; they need the indexes, which are not in the repository). The table for
+  the unseen filing: `python scripts/unseen_report.py`.
 - [docs/full_report.md](docs/full_report.md): the full method, the questions by weakness, three filings searched as one,
   and all limits.
 - [RESULTS.md](RESULTS.md): the experiments behind it, in order of time.

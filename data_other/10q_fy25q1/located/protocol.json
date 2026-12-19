@@ -1,0 +1,31 @@
+{
+ "written": "2026-12-19 13:04:33",
+ "document": "NVIDIA's Form 10-Q for the fiscal quarter ended April 28, 2024",
+ "seed": 2026,
+ "places": {
+  "body": 60,
+  "exhibits": 25
+ },
+ "wide_spans": {
+  "body": 8,
+  "exhibits": 6
+ },
+ "exhibits_from_page": 41,
+ "known_filings": [
+  "data/source.pdf",
+  "data/corpus/nvda-10k-fy24.pdf",
+  "data/corpus/nvda-10q-fy25-q3.pdf"
+ ],
+ "shared_below": 0.5,
+ "places_refused_as_repeats": 208,
+ "system_commit": "569e857fde58e85ede7fa085d89608c547b0e779",
+ "system_files": {
+  "rag_eval/ingest.py": "f0bf07c77ea9",
+  "rag_eval/retrieve.py": "a00690315368",
+  "rag_eval/sections.py": "78afc5bf6e30",
+  "rag_eval/answer.py": "bf2b6b6116ba",
+  "rag_eval/config.py": "d52c9b7e808b",
+  "rag_eval/capability.py": "c8f47b01b07d"
+ },
+ "rule": "Drawn before any of these questions existed, with the system fixed at system_files. Both systems are scored once. A score after any later change to the system is not a test score."
+}

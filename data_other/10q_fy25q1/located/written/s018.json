@@ -1,0 +1,23 @@
+{
+ "question": "How much did NVIDIA hold in debt issued by U.S. government agencies as of April 28, 2024, at fair value, and how was it divided between cash equivalents and marketable securities?",
+ "answer": "$2,819 million at fair value: $189 million in cash equivalents and $2,630 million in marketable securities.",
+ "points": [
+  {
+   "text": "The fair value of the U.S. government agency debt was $2,819 million (about $2.8 billion).",
+   "required": true
+  },
+  {
+   "text": "$189 million of it was reported as cash equivalents.",
+   "required": true
+  },
+  {
+   "text": "$2,630 million of it was reported as marketable securities.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "2,819",
+  "189",
+  "2,630"
+ ]
+}

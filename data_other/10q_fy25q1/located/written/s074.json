@@ -1,0 +1,23 @@
+{
+ "question": "For stock plan participants working outside the EU, EEA, Switzerland and the UK, which outside firm does NVIDIA send their personal data to, and what is its legal basis for transferring the data to the United States?",
+ "answer": "Charles Schwab & Co., Inc. (including certain affiliated companies), which helps run the plan; the legal basis, where one is required, is the participant's consent.",
+ "points": [
+  {
+   "text": "NVIDIA transfers the data to Charles Schwab & Co., Inc., including certain of its affiliates.",
+   "required": true
+  },
+  {
+   "text": "The legal basis for transferring the data, where required, is the participant's consent.",
+   "required": true
+  },
+  {
+   "text": "NVIDIA may choose different or additional service providers in the future and share the data with them.",
+   "required": false
+  }
+ ],
+ "anchors": [
+  "Charles Schwab & Co., Inc.",
+  "for the transfer of Data",
+  "is your consent."
+ ]
+}

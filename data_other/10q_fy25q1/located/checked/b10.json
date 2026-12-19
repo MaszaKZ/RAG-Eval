@@ -1,0 +1,54 @@
+{
+ "reviews": [
+  {
+   "n": 90,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 91,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 92,
+   "clear": true,
+   "answer_ok": true,
+   "single": false,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": false,
+   "note": "The question asks for Spain's reporting duties too, but the answer gives none; page 76 (repeated on page 118) sets them out: Form D-6 for 10% holdings, a Bank of Spain declaration above EUR 1,000,000, and Form 720 above EUR 50,000 by March 31."
+  },
+  {
+   "n": 93,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  },
+  {
+   "n": 94,
+   "clear": true,
+   "answer_ok": true,
+   "single": true,
+   "absent_ok": true,
+   "premise_ok": true,
+   "valid": true,
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "question": "How much profit did NVIDIA make after all costs and taxes in the quarter ended April 28, 2024, and how much in the same quarter a year earlier?",
+ "answer": "Net income was $14,881 million, against $2,043 million in the quarter ended April 30, 2023.",
+ "points": [
+  {
+   "text": "Net income was $14,881 million (about $14.9 billion) in the quarter ended April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "Net income was $2,043 million (about $2.0 billion) in the quarter ended April 30, 2023.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "Net income",
+  "14,881",
+  "2,043"
+ ]
+}

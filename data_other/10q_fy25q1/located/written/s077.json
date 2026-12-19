@@ -1,0 +1,23 @@
+{
+ "question": "In what situations does someone in the Czech Republic who gets NVIDIA shares through the stock plan have to notify the Czech National Bank?",
+ "answer": "If their foreign direct investments total CZK 2,500,000 or more, if they have a certain threshold of foreign financial assets, or if the Czech National Bank specifically asks them to.",
+ "points": [
+  {
+   "text": "Notification is required if the total value of the person's foreign direct investments is CZK 2,500,000 or more.",
+   "required": true
+  },
+  {
+   "text": "Notification is required if the person has a certain threshold of foreign financial assets.",
+   "required": true
+  },
+  {
+   "text": "Notification is required if the Czech National Bank specifically requests it.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "CZK 2,500,000",
+  "certain threshold of foreign financial assets",
+  "specifically requested to do so by"
+ ]
+}

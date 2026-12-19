@@ -1,0 +1,18 @@
+{
+ "question": "As of April 28, 2024, how many years on average did NVIDIA's operating leases have left to run, and what average discount rate applied to them?",
+ "answer": "6.3 years on a weighted average basis, with a weighted average discount rate of 3.89%.",
+ "points": [
+  {
+   "text": "The weighted average remaining lease term was 6.3 years as of April 28, 2024.",
+   "required": true
+  },
+  {
+   "text": "The weighted average discount rate was 3.89% as of April 28, 2024.",
+   "required": true
+  }
+ ],
+ "anchors": [
+  "6.3 years",
+  "3.89%"
+ ]
+}
