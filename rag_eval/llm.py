@@ -70,8 +70,9 @@ def usage(run=None):
         for line in open(USAGE_PATH, encoding="utf-8"):
             r = json.loads(line)
             if run is None or r["run"] == run:
-                t = out.setdefault(r["model"], {"calls": 0, "in": 0, "out": 0, "cost": 0.0, "seconds": 0.0})
+                t = out.setdefault(r["model"], {"calls": 0, "in": 0, "out": 0, "cost": 0.0, "seconds": 0.0, "no_cost": 0})
                 t["calls"] += 1
+                t["no_cost"] += r["cost"] is None   # calls whose charge the provider did not report
                 for k in ("in", "out", "cost", "seconds"):
                     t[k] += r[k] or 0
     return out
@@ -143,14 +144,17 @@ def chat_json(system, user, model=None, temperature=0.0):
     for attempt, wait in enumerate(waits):
         if wait:
             time.sleep(wait)
-        began = time.time()
-        resp = _limited(lambda: client().chat.completions.create(
-            model=_remote(model),
-            temperature=temperature,
-            response_format={"type": "json_object"},
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-        ))
-        _record("chat", model, resp, time.time() - began)
+
+        def timed():  # each attempt on its own, so a wait for the rate limit is not counted as the call
+            began = time.time()
+            return client().chat.completions.create(
+                model=_remote(model),
+                temperature=temperature,
+                response_format={"type": "json_object"},
+                messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+            ), time.time() - began
+        resp, took = _limited(timed)
+        _record("chat", model, resp, took)
         choice = resp.choices[0] if resp.choices else None
         text = (choice.message.content or "") if choice else ""
         try:

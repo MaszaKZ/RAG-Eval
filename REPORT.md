@@ -15,8 +15,9 @@ from 33 (baseline) to 78 (improved system). Nearly all of the gain comes from re
 | Cost per 1,000 questions | $0.89 | $9.31 |
 | Median time per question | 2.4 s | 6.8 s |
 
-Cost and time were measured on 12 questions with the picking model used at the time. The default is now a cheaper
-one that answers equally well (78 of 80). Its cost per question is estimated at about $2.50 per 1,000, not measured.
+The improved column was measured with the picking model used at the time, and cost and time on 12 questions. The
+default is now a cheaper picking model. With it, 78 of 80 are retrieved and 78 of 80 are answered fully correctly. Its
+cost is estimated at about $2.50 per 1,000 questions, not measured.
 
 ## How it works
 
@@ -41,12 +42,14 @@ complete answer is found nearer the top. All rows are similarity only, before th
 |---|---|---|---|---|
 | Baseline | 60.7% | 71.4% | 85.6% | 0.35 |
 | + tables kept whole | 55.0% | 67.6% | 84.6% | 0.35 |
-| + a line saying where the passage is from | 84.3% | 94.3% | 99.6% | 0.58 |
+| + a line saying where the passage is from, and a second index | 84.3% | 94.3% | 99.6% | 0.58 |
 | + a vector for each paragraph | 84.3% | 94.3% | 99.6% | 0.59 |
 
-With picking on top, the passages really read hold 99.6% of the facts, in about 6 passages a question instead of 20.
+With picking on top, the passages really read hold 99.6% of the facts, in about 6 passages a question instead of 20
+(about 9 with the default picking model).
 
-- **The location line is the largest gain.** Many passages never name the plan or note they belong to.
+- **The location line is the largest gain.** Many passages never name the plan or note they belong to. Each passage is
+  indexed with and without the line, and the two changes were not measured apart here.
 - **Whole tables and paragraph vectors do not help on these 80 questions.** They were kept for other reasons. Whole
   tables: 225 of the PDF's 235 table rows survive parsing, against 57. Paragraph vectors: they fixed short, hand-typed
   questions, which this test set does not contain.
@@ -69,9 +72,10 @@ Before picking, 17 of the 80 questions do not have everything they need in the t
 | The facts are spread over more than one passage | 4 |
 | One passage has everything but ranks below 5th | 13 |
 
-The main cause is ranking. A filing repeats the same figure in a statement, a note and the discussion, and
-similarity cannot tell which of them answers the question. The picking step recovers 16 of the 17. The one
-still missed has a needed fact at rank 29, outside the 20 passages the picker sees.
+The main cause is ranking. For 12 of the 13, exactly one passage in the document holds everything the answer needs, and
+other passages on the same subject rank above it: similarity measures the subject, not whether the answer is stated.
+The picking step recovers 16 of the 17. The one still missed (`q369`) has a needed fact at rank 29, outside the 20
+passages the picker sees. The default picking model recovers 15: it also leaves out the passage for `q307`.
 
 Still weak:
 
@@ -85,21 +89,24 @@ Still weak:
   facts it needs are printed on that page. Retrieval is scored by program. Answers are graded by a model; for the 61
   answers that are figures, a separate program check agreed every time.
 - **Models wrote the test questions, and no person graded the answers.** 30 more questions were typed by hand.
-- **43 of the 80 test questions closely repeat an earlier question the system was tuned on.** Both sets were drawn from
-  the same 80 pages. On the 37 that do not, the result holds: 35 right against the baseline's 19, and 36 retrieved
-  against 18 (`python scripts/question_overlap.py`).
+- **At least 44 of the 80 test questions closely repeat an earlier question the system was tuned on.** Both sets were
+  drawn from the same 80 pages. On the 36 that an automatic check does not flag, 34 are right against the baseline's
+  19. A few of those are still repeats in other words. Only 15 are clearly new: 14 right against 10
+  (`python scripts/question_overlap.py`).
 - **The test questions have been used more than once**, and with 80 of them the interval is about 6 to 10 points
   either way.
 - **The two systems use different answer models.** With the models swapped, changing retrieval adds 42 correct answers
   and changing the model adds 3.
-- **Giving the model the whole document is still more accurate.** On this filing, retrieval saves cost (7.5 times less
-  per question), not time.
+- **Giving the model the whole document was more accurate than earlier versions of this system.** It has not been
+  compared with the current one on the same questions. On this filing, retrieval saves cost (6.9 times less per
+  question), not time.
 
 ## More
 
 - See it work: `rag-eval app` opens a page that shows, for any question, what was found, picked, read and cited, and for a
   test question which step lost the answer.
-- Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py` (no API calls).
+- Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py` (no API calls;
+  it needs the indexes, which are not in the repository).
 - [docs/full_report.md](docs/full_report.md): the full method, the questions by weakness, three filings searched as one,
   and all limits.
 - [RESULTS.md](RESULTS.md): every experiment in order of time.

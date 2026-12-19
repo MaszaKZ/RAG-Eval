@@ -8,6 +8,7 @@ text its answer needs was lost: in the index, in the ranking, in the picking, or
 It runs the system's own retriever and answer step. Standard library only, this computer only."""
 import json
 import os
+import re
 import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -56,27 +57,38 @@ def retrieve(retriever, question, k, total):
     return {"ranking": ranking, "shown": shown, "picked": picked, "read": read, "note": note}
 
 
+def holds(anchor, text):
+    """Is the text an answer needs in a passage? A figure counts only as a whole: 40 is not in
+    1,400. (The saved scores match any part of the text, so they can be a little kinder.)"""
+    a = located._norm(anchor)
+    start, end = (r"(?<![\d.,])" if a[:1].isdigit() else ""), (r"(?![.,]?\d)" if a[-1:].isdigit() else "")
+    return bool(a) and re.search(start + re.escape(a) + end, text) is not None
+
+
 def facts(item, steps, texts):
     """For each piece of text the answer needs: how far it got."""
     place = {c: n for n, (c, _) in enumerate(steps["ranking"], 1)}
     out = []
     for anchor in item["anchors"]:
-        holds = [c for c, t in texts.items() if located._norm(anchor) in t]
-        got = {name: any(c in holds for c, _ in steps[name] or []) for name in ("shown", "read")}
-        where = ("read" if got["read"] else "not in the index" if not holds else
-                 "not picked" if got["shown"] else "ranked too low")
-        out.append({"text": anchor, "where": where, "rank": min((place[c] for c in holds if c in place), default=None)})
+        having = {c for c, t in texts.items() if holds(anchor, t)}
+        got = {name: any(c in having for c, _ in steps[name] or []) for name in ("shown", "read")}
+        where = ("read" if got["read"] else "not in the index" if not having else "ranked too low" if not got["shown"]
+                 else "below the cutoff" if steps["picked"] is None else "not picked")
+        out.append({"text": anchor, "where": where, "rank": min((place[c] for c in having if c in place), default=None)})
     return out
 
 
 def verdict(needed, shown):
     """Where the question went wrong, in one sentence: the earliest step that lost something."""
-    lost = {w: [f for f in needed if f["where"] == w] for w in ("not in the index", "ranked too low", "not picked")}
+    lost = {w: [f for f in needed if f["where"] == w]
+            for w in ("not in the index", "ranked too low", "below the cutoff", "not picked")}
     if lost["not in the index"]:
         return "Lost before searching: some of the text the answer needs is in no passage. Look at parsing and splitting."
     if lost["ranked too low"]:
         worst = max(f["rank"] or 0 for f in lost["ranked too low"])
         return f"Lost in the ranking: some of the text the answer needs ranks {worst}, and only the first {shown} are looked at."
+    if lost["below the cutoff"]:
+        return "Lost at the similarity cutoff: the text the answer needs was near enough to be shown and scored too low to be read."
     if lost["not picked"]:
         return "Lost in the picking: the small model was shown the text the answer needs and did not pick it."
     return "Everything the answer needs was read. If the answer is wrong, the answer step is at fault."
@@ -123,7 +135,7 @@ class Inspector:
             rows.append({"id": c, "rank": place.get(c), "score": round(score.get(c, 0.0), 3),
                          "pages": [x.page_start, x.page_end], "context": context, "text": strip_context(x.text).strip(),
                          "shown": c in shown, "picked": c in picked, "read": c in read, "cited": c in cited,
-                         "holds": [n for n, f in enumerate(needed) if located._norm(f["text"]) in self.texts[c]]})
+                         "holds": [n for n, f in enumerate(needed) if holds(f["text"], self.texts[c])]})
         return {"question": question, "found": out.get("found"),
                 "answer": page_refs((out.get("answer") or "").strip(), self.by_id) if with_answer else None,
                 "counts": {"all": len(self.by_id), "shown": len(shown),
@@ -179,7 +191,10 @@ def handler(inspector, port):
                 self.reply({"error": "No such page."}, status=404)
 
         def do_POST(self):
-            body = self.rfile.read(min(int(self.headers.get("Content-Length") or 0), 100_000))
+            length = self.headers.get("Content-Length") or "0"
+            if not length.isdigit():
+                return self.reply({"error": "The request could not be read."}, status=400)
+            body = self.rfile.read(min(int(length), 100_000))
             if not self.allowed():
                 return
             if self.path != "/api/ask" or self.headers.get("Content-Type", "").split(";")[0] != "application/json":
@@ -203,10 +218,16 @@ def handler(inspector, port):
     return Handler
 
 
+class Server(ThreadingHTTPServer):
+    # On Windows reusing an address lets a second copy share the port: both start, one gets
+    # every request, and the other's system is never the one on the page.
+    allow_reuse_address = os.name != "nt"
+
+
 def serve(asker, preset, compare, port, browser=True):
     from .cli import Stop
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), handler(Inspector(asker, preset, compare), port))
+        server = Server(("127.0.0.1", port), handler(Inspector(asker, preset, compare), port))
     except OSError as e:
         raise Stop(f"Port {port} cannot be used ({e.strerror}). Choose another with --port.")
     url = f"http://127.0.0.1:{port}"

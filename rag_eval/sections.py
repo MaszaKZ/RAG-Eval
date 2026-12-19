@@ -13,6 +13,7 @@ many passages long. This module adds:
   or two sections; passage questions go to the base retriever unchanged
   (dense with the similarity threshold), so only routed questions change.
 """
+import itertools
 import json
 import re
 import threading
@@ -215,7 +216,8 @@ class Routed:
 
 def cutoff_path():
     # The cutoff belongs to an index: with search units the scores are different.
-    tag = (f"{config.UNITS}_" if config.UNITS else "") + ("questions_" if config.QUESTIONS else "")
+    tag = ((f"{config.UNITS}_" if config.UNITS else "") + ("questions_" if config.QUESTIONS else "")
+           + (f"{config.QUERY_FORM}_" if config.QUERY_FORM else ""))
     return config.DATA / _path().name.replace("sections_", f"cutoff_{tag}")
 
 
@@ -353,16 +355,29 @@ class Picked(Expanded):
         """The pools to pick from: one, of the `depth` passages most similar to the question."""
         return [self.base.search(query, self.depth)]
 
+    def nearest(self, cands, k):
+        """The k most similar of the candidates, down to the relative cutoff."""
+        return [(c, s) for c, s in cands[:k] if s >= self.ratio * cands[0][1]]
+
+    def hits(self, query, k):
+        """What is picked, before sections are read around it. A pool whose picking call fails
+        gives its most similar passages instead, and the other pools keep their picks. When
+        nothing is picked anywhere, the most similar of all the pools are used: no passage
+        comes from a document that was not looked in."""
+        pools, picks = self.candidates(query), []
+        for cands in pools:
+            try:
+                picks += self.pick(query, cands)
+            except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
+                import warnings
+                warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
+                picks += self.nearest(cands, k)
+        if picks:
+            return picks[: self.max_picks]
+        return self.nearest(sorted((h for cands in pools for h in cands), key=lambda h: -h[1]), k)
+
     def search(self, query, k):
-        try:
-            picks = [p for cands in self.candidates(query) for p in self.pick(query, cands)]
-        except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
-            import warnings
-            warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
-            return super().search(query, k)
-        if not picks:
-            return super().search(query, k)
-        return self.around(picks[: self.max_picks])
+        return self.around(self.hits(query, k))
 
 
 class PickedEach(Picked):
@@ -413,8 +428,10 @@ class PickedChosen(PickedEach):
             out = llm.chat_json(CHOOSE_SYSTEM, f"Question: {query}\n\nDocuments:\n{listing}", model=config.PICK_MODEL)
         except Exception:  # noqa: BLE001  looking everywhere is always a correct answer
             out = {}
+        named = out.get("documents") if isinstance(out, dict) else None
         labels = list(self.base.parts)
-        at = sorted(labels.index(d) for d in set(out.get("documents") or []) if d in self.base.parts)
+        at = sorted({labels.index(d) for d in (named if isinstance(named, list) else [])
+                     if isinstance(d, str) and d in labels})
         # The documents are in order (of time, for reports of successive periods). A question
         # that reaches from one to another also concerns those in between, which it need not
         # name and the model does not choose; they are looked in too.
@@ -487,12 +504,13 @@ class SplitPicked(Picked):
             return super().search(query, k)
         with self._lock:
             self.parts[query] = parts  # the answer step lists them, so none is skipped
-        score = {}
-        for part in parts:
-            for c, s in super().search(part, k):
-                if c in score or len(score) < self.max_chunks:
-                    score[c] = max(s, score.get(c, 0.0))
-        return [(c, score[c]) for c in sorted(score, key=self.order.get)]
+        # Every part's picks first, in turn, and only then the sections around them: the first
+        # part's sections must not use up the room before the second part's picks are in.
+        best = {}
+        for turn in itertools.zip_longest(*(self.hits(part, k) for part in parts)):
+            for c, s in filter(None, turn):
+                best[c] = max(s, best.get(c, 0.0))
+        return self.around(list(best.items()))
 
 
 class Decomposed(Routed):

@@ -13,7 +13,7 @@ import warnings
 import numpy as np
 
 from . import config, llm
-from .ingest import get_collection, load_chunks
+from .ingest import get_collection, load_chunks, missing_index
 
 
 def _tokens(text):
@@ -24,6 +24,11 @@ class Dense:
     name = "dense"
 
     def __init__(self, min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+        if config.QUESTIONS and not config.CONTEXT:
+            raise ValueError("RAG_QUESTIONS=1 is used only together with RAG_CONTEXT=1")
+        gone = missing_index(min_tokens, max_tokens)
+        if gone:
+            raise RuntimeError(f"the index in {config.DATA} has no {gone}; build it first")
         self.col = get_collection(min_tokens, max_tokens)
         if config.EMBED_MODEL != config.THRESHOLD_EMBED_MODEL and "RAG_THRESHOLD" not in os.environ:
             warnings.warn(f"The similarity cutoff {config.DEFAULT_THRESHOLD} was set for "

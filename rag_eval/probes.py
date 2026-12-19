@@ -434,7 +434,8 @@ def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl", system="ge
         res = ans.answer(it["question"], ret, by_id, config.DEFAULT_K, system=system)
         text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
         return {"id": it["id"], "kind": it["capability"], "part": it["stratum"], "answer": res.get("answer", ""),
-                "found": bool(res.get("found")), "right": stated(res.get("answer", ""), it["answer"]),
+                "found": bool(res.get("found")),
+                "right": bool(res.get("found")) and stated(res.get("answer", ""), it["answer"]),
                 "retrieved": located.anchors_found(it, text)}
 
     rows = _parallel(one, sample)

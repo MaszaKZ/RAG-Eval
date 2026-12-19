@@ -24,6 +24,8 @@ OUT = config.ROOT / "results/targeted"
 
 
 def run(retriever, name):
+    if os.environ.get("RAG_NO_CACHE") != "1":
+        sys.exit("Set RAG_NO_CACHE=1: an answer from the cache costs nothing and takes no time, and would be measured as such.")
     from rag_eval.answer import answer
     from rag_eval.ingest import load_chunks
     from rag_eval.retrieve import build
@@ -38,6 +40,11 @@ def run(retriever, name):
         answer(it["question"], ret, by_id, config.DEFAULT_K, system=None if name == "baseline" else "general")
         times.append(time.perf_counter() - began)
     use = llm.usage(tag)
+    if any(u["no_cost"] for u in use.values()):
+        sys.exit("The provider did not report what some calls cost, so there is no cost to write down.")
+    for m, u in use.items():
+        if u["calls"] % N:  # a reply that could not be used was asked for again
+            print(f"note: {u['calls']} calls to {m} for {N} questions; the averages include the repeated ones", file=sys.stderr)
     q = st.quantiles(times, n=10)
     row = {"system": name, "retriever": retriever, "n": N, "median_s": round(st.median(times), 1),
            "p10_s": round(q[0], 1), "p90_s": round(q[-1], 1),

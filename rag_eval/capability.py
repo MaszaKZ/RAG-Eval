@@ -293,8 +293,10 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
     if config.CONTEXT:
         parts.append("heading chains, each chunk indexed with and without them")
     # Added only when in use, so fingerprints recorded before these existed stay the same.
-    if retriever == "picked":
+    if retriever in ("picked", "split"):
         parts += [sec.PICK_SYSTEM, config.PICK_MODEL] + ([f"pick from {config.PICK_DEPTH}"] if config.PICK_DEPTH != 20 else [])
+    if retriever == "split":
+        parts.append(sec.DECOMPOSE_SYSTEM)
     if config.UNITS:
         parts.append("units " + config.UNITS)
     if config.QUERY_FORM:

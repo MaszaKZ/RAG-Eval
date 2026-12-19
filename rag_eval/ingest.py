@@ -832,6 +832,20 @@ def get_collection(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_M
                                        metadata={"hnsw:space": "cosine"})
 
 
+def missing_index(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
+    """What the settings now in force need and the index does not hold, or None. The passages'
+    text is kept in the repository and the vectors are not, so a fresh copy has one without
+    the other."""
+    need = [("passages", {})]
+    if config.CONTEXT:
+        need.append(("passages without their context line", {"plain": True}))
+        if config.UNITS:
+            need.append(("search units", {"units": True}))
+        if config.QUESTIONS:
+            need.append(("questions for the passages (RAG_QUESTIONS=1)", {"questions": True}))
+    return next((what for what, kw in need if not get_collection(min_tokens, max_tokens, **kw).count()), None)
+
+
 def units_path(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS):
     return config.DATA / f"units{_sfx()}_{config.UNITS}_{min_tokens}_{max_tokens}.jsonl"
 
@@ -1043,6 +1057,9 @@ def run(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_MAX_TOKENS, 
         plain.upsert(ids=[c.id for c in chunks], documents=[strip_context(c.text) for c in chunks],
                      embeddings=llm.embed([strip_context(c.text) for c in chunks]))
         print(f"stored {plain.count()} vectors in collection {plain.name}")
+    stale = name + "_questions"
+    if not config.QUESTIONS and stale in [c.name if hasattr(c, "name") else c for c in db.list_collections()]:
+        db.delete_collection(stale)  # they point to passages by id, and the passages are new
     if config.UNITS and config.PARSER == "layout":
         index_units(min_tokens, max_tokens)
     if config.QUESTIONS and embed:

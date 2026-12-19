@@ -617,3 +617,102 @@ def test_documents_are_chosen_from_a_catalog_before_picking(monkeypatch):
     calls.clear()
     monkeypatch.setattr(llm, "chat_json", reply([]))  # nothing usable chosen: look in all of them
     assert [c for c, _ in make().search("what was it?", 5)] == ["a:c1", "b:c1", "c:c1"] and len(calls) == 4
+
+
+# -- found in review --------------------------------------------------------------------------
+def picker(cls, pools, entries=(), max_chunks=40):
+    """A picking retriever over made-up passages: pools {label or None: ids}, no index and no model."""
+    import threading
+    from rag_eval import sections
+
+    class Part:
+        def __init__(self, ids):
+            self.ids = ids
+
+        def search(self, query, k):
+            return [(c, 0.9 - n / 100) for n, c in enumerate(self.ids[query] if isinstance(self.ids, dict) else self.ids)][:k]
+
+    r = object.__new__(cls)
+    r.base = Part(pools) if not isinstance(next(iter(pools.values())), Part) else None
+    r.depth, r.max_picks, r.max_chunks, r.ratio = 20, None, max_chunks, 0.8
+    r.parts, r._lock, r.catalog, r.chosen = {}, threading.Lock(), {}, {}
+    r.make = Part
+    names = [f"c{n:03d}" for n in range(100)] + [f"{x}:c{n}" for x in "abc" for n in range(3)]
+    r.order, r.text, r.home = {c: n for n, c in enumerate(names)}, {c: c for c in names}, {}
+    for e in entries:
+        for c in e:
+            r.home.setdefault(c, []).append(e)
+    return r
+
+
+def test_the_second_request_keeps_its_passages_when_the_first_fills_the_room(monkeypatch):
+    from rag_eval import llm, sections
+    section = [f"c{n:03d}" for n in range(40)]
+    r = picker(sections.SplitPicked, {"one": ["c005"], "two": ["c090"]}, [section])
+    monkeypatch.setattr(llm, "chat_json", lambda system, user, model=None:
+                        {"parts": ["one", "two"]} if "Split a question" in system else {"passages": [1]})
+    got = [c for c, _ in r.search("one and two", 5)]
+    assert {"c005", "c090"} <= set(got) and len(got) <= 40
+
+
+def filings(cls, monkeypatch, reply):
+    from rag_eval import llm
+    r = picker(cls, {"x": []})
+    r.base = type("Base", (), {"parts": {x: r.make([f"c{n}" for n in range(3)]) for x in "abc"}})()
+    r.catalog = {x: x for x in "abc"}
+    monkeypatch.setattr(llm, "chat_json", reply)
+    return r
+
+
+def test_one_failed_pick_leaves_the_other_filings_picks_alone(monkeypatch):
+    from rag_eval import sections
+    calls = []
+
+    def reply(system, user, model=None):
+        calls.append(user)
+        if len(calls) == 3:
+            raise RuntimeError("down")
+        return {"passages": [2]}
+    r = filings(sections.PickedEach, monkeypatch, reply)
+    with pytest.warns(UserWarning, match="picking passages failed"):
+        got = [c for c, _ in r.search("q", 1)]
+    assert got == ["a:c1", "b:c1", "c:c0"]     # two picks, and the third filing's nearest
+
+
+def test_filings_that_were_not_chosen_are_not_read_when_nothing_is_picked(monkeypatch):
+    from rag_eval import sections
+    r = filings(sections.PickedChosen, monkeypatch, lambda system, user, model=None: {"documents": ["b"], "passages": []})
+    assert {c[0] for c, _ in r.search("q", 2)} == {"b"}
+    for odd in ([{"label": "b"}], "b", None, [["b"]]):     # nothing usable: every document is looked in
+        r = filings(sections.PickedChosen, monkeypatch, lambda system, user, model=None: {"documents": odd})
+        assert r.choose("q") == ["a", "b", "c"]
+
+
+def test_an_answer_that_declines_is_not_right_for_mentioning_the_figure():
+    from rag_eval import targeted
+    item = {"id": "s1", "bottleneck": "short", "capability": "short", "answer": "85"}
+    declined = {"found": False, "answer": "The context does not say. A related figure is 85%.", "retrieved": []}
+    assert not targeted.score(item, declined, "")["right"]
+    assert targeted.score(item, {"found": True, "answer": "It is 85%.", "retrieved": []}, "")["right"]
+
+
+def test_an_index_without_vectors_is_named_and_not_searched(tmp_path, monkeypatch):
+    from rag_eval import config, ingest, retrieve
+    monkeypatch.setattr(config, "CHROMA_DIR", tmp_path / "chroma")
+    assert ingest.missing_index() == "passages"
+    with pytest.raises(RuntimeError, match="has no passages; build it first"):
+        retrieve.Dense()
+    monkeypatch.setattr(config, "QUESTIONS", True)
+    monkeypatch.setattr(config, "CONTEXT", False)
+    with pytest.raises(ValueError, match="only together with RAG_CONTEXT"):
+        retrieve.Dense()
+
+
+def test_prompt_fingerprint_covers_splitting(monkeypatch):
+    from rag_eval import capability as cap, config, sections
+    seen = {cap.prompt_fingerprint("general", "split", 5)}
+    monkeypatch.setattr(config, "PICK_MODEL", "another/model")
+    seen.add(cap.prompt_fingerprint("general", "split", 5))
+    monkeypatch.setattr(sections, "DECOMPOSE_SYSTEM", sections.DECOMPOSE_SYSTEM + " One more rule.")
+    seen.add(cap.prompt_fingerprint("general", "split", 5))
+    assert len(seen) == 3

@@ -23,8 +23,9 @@ This records, in order of time, what was done at each step and what numbers came
 | 35 | Recall@k and MRR for each version, and where the misses are |
 | 36 | Test questions that repeat an earlier question |
 | 37 | Searching with a made-up answer (HyDE) or a reworded question: tested, not adopted |
+| 38 | Corrections after a review |
 
-Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in the reports rest on sections 22 to 37.
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in the reports rest on sections 22 to 38.
 
 The repository was reorganized on 2026-12-12, and the paths in this log were updated to match: `benchmark_located/` is now `benchmarks/located/`, `results_v3/` is `results/earlier/v3/`, `runs/` is `results/earlier/runs/`, and the scripts of sections 1 to 21 are in `scripts/earlier/`. Log files written before that date still print the old paths. On 2026-12-19 ten modules used only by sections 1 to 21 moved to `rag_eval/earlier/`.
 
@@ -2520,16 +2521,17 @@ Section 16 estimated cost for the old configuration and section 17 timed it. Nei
 |---|---|---|---|---|---|
 | Baseline (gpt-4.1-mini, 5 passages) | 1,891 | 92 | $0.89 | 1.0 | 2.4 (1.9–4.1) |
 | Improved (pick from 20, claude-haiku-5.5 answers) | 13,315 | 1,028 | $9.31 | 10.5 | 6.8 (5.0–11.4) |
-| Whole document to claude-haiku-5.5 | 135,523 | 716 | $69.55 | 78.1 | 3.9 (2.7–8.9) |
+| Whole document to claude-haiku-5.5 | 125,098 | 661 | $64.20 | 72.1 | 3.9 (2.7–8.9) |
 
 - **The picking step is more than nine tenths of the improved system's cost**: $8.61 of the $9.31, against $0.69 for the answer. It reads 20 passages for every question, most of the 13,000 input tokens. A cheaper picking model, or a pool smaller than 20, is where cost would come down; neither was tried.
-- **The improved system is the slowest of the three.** Two model calls in a row take 6.8 seconds against 3.9 for one call that reads the whole document. Retrieval here buys cost, not speed: reading everything costs 7.5 times as much per question as the improved system and 78 times the baseline.
-- The whole document with its context lines is 135,000 tokens, so it fits in this model's context. A second filing would not fit beside it.
+- **The improved system is the slowest of the three.** Two model calls in a row take 6.8 seconds against 3.9 for one call that reads the whole document. Retrieval here buys cost, not speed: reading everything costs 6.9 times as much per question as the improved system and 72 times the baseline.
+- The whole document with its context lines is 125,000 tokens, so it fits in this model's context.
+- Corrected on 2026-12-19: 13 calls were made for the 12 whole-document questions, and the first version of this table divided the total by 12 (135,523 tokens, $69.55). The row is now the average of the 13 calls.
 - Twelve questions, one run, one afternoon's network and provider load: the order of the three is safe, the exact seconds are not.
 
 The comparison with an agent answering the same questions, which the instructor raised, is not in this table: it was measured outside the repository and is not reproduced here.
 
-Cost: baseline $0.01, improved $0.11, whole document $0.83. The last was estimated at $0.25; the document with context lines is 135,000 tokens, not the 69,000 of section 16.
+Cost: baseline $0.01, improved $0.11, whole document $0.83. The last was estimated at $0.25; the document with context lines is 125,000 tokens, not the 69,000 of section 16.
 
 **Spend for sections 28 to 30: $1.97**, against a cap of $1.60 set beforehand. The overrun is the two under-estimates above.
 
@@ -2593,7 +2595,7 @@ The picking step is nine tenths of the system's cost (section 30). Two ways to c
 | Several places, all anchors read (13) | 9 | 11 |
 | Passages read, median: body / exhibits | 5 / 5 | 7 / 9 |
 | Charge per picking call | $0.0081 | $0.0014 |
-| Seconds per picking call | about 6 | 2.1 |
+| Seconds per picking call, median | about 4 | 2.1 |
 
 One question lost, two gained; the difference in retrieval is within noise. The cheaper picker picks more passages, so the answer model reads about half as much again. Per question that would be roughly $0.0025 against $0.0093, and the two calls together would take about as long as reading the whole document does. The default was then changed to claude-haiku-5.5 (`config.PICK_MODEL`). Every answer result in sections 22 to 32 used gemini-3.8-flash as the picker and is reproduced with `RAG_PICK_MODEL=google/gemini-3.8-flash`.
 
@@ -2627,7 +2629,7 @@ The two-filing questions of section 31 name both periods. A reader asking about 
 - **The point that goes missing is the one in the middle.** In three of the balance-sheet series the answer gives January 2023, January 2024 and October 2024 and leaves out July 2024, which only the middle filing prints. The passages picked were from the first and the last filing: the question names those two dates and nothing points to the filing in between.
 - **The answers are correct as far as they go.** No figure is wrong. One says "The context gives no figures for dates between these three points"; the other two present three points as the whole trend, and a reader would not know one was missing.
 - **Splitting the question does not help.** It splits into "at the start" and "at the end", which are the two points already found. Reading more rows (29) did not lead to more figures stated (27).
-- The four series reported by quarter were all answered in full: each quarter's table carries the year-earlier quarter beside it, so two filings give all four points.
+- The three series reported by quarter were all answered in full: each quarter's table carries the year-earlier quarter beside it, so two filings give all four points. Two of the five balances at a date were answered in full as well.
 
 What would find the middle point is knowing which filings exist between two dates and looking in each; nothing in the system knows that. Not built.
 
@@ -2656,14 +2658,14 @@ Cost of this section's reruns: $0.15.
 
 | | One pool | Pick in each filing |
 |---|---|---|
-| Short questions, figure right (24) | 22 | 24 |
+| Short questions, figure right (24) | 22 | 23 |
 | Table cells of another filing, figure right (20) | 20 | 19 |
 | Two-filing questions, both figures (6) | 6 | 6 |
 | Two-filing questions, both rows read (6) | 5 | 6 |
 | Passages read, median | 7 | 11 |
 | Charge per question | $0.0021 | $0.0049 |
 
-Two gained, one lost, out of 50: no difference that these numbers can show. The two gained are the short questions that one pool missed in section 31 (the 10-K's debt due and its research spending), each now answered from the 10-K with the filing named. The one lost is a table cell where the picking call for the right filing picked nothing, and the answer said the table was not in the context. Picking in each filing costs a little over twice as much and reads half as much again.
+Two gained, two lost, out of 50: no difference that these numbers can show. The two gained are the short questions that one pool missed in section 31 (the 10-K's debt due and its research spending), each now answered from the 10-K with the filing named. One lost is a table cell where the picking call for the right filing picked nothing, and the answer said the table was not in the context. The other is a short question (s108) that names no filing: the answer says the context does not answer it. It was first counted as right, because it goes on to mention the figure (corrected on 2026-12-19, here and in 34.3). Picking in each filing costs a little over twice as much and reads half as much again.
 
 So for several filings: picking in each filing with the filings in order of time is the better setting for trends and no worse elsewhere on these questions, at twice the cost. The script takes either (`answers each`, `trend-answers each`).
 
@@ -2677,14 +2679,14 @@ The first version failed the trend questions the same way one pool had: for four
 |---|---|---|---|
 | Trend: figures in the answer (31) | 28 | 30 | 30 |
 | Trend: answers with every point (8) | 5 | 7 | 7 |
-| Short questions, figure right (24) | 22 | 24 | 24 |
+| Short questions, figure right (24) | 22 | 23 | 23 |
 | Table cells of another filing, figure right (20) | 20 | 19 | 20 |
 | Two-filing questions, both figures (6) | 6 | 6 | 6 |
 | Filings looked in per question: short questions and cells | all in one pool | 3 | 1.6 (one filing for 31 of 44, all three for 13) |
 | Filings looked in: two-filing questions | | 3 | 2 |
 | Filings looked in: trend questions | | 3 | 2.6 |
 
-All filings in order of time, claude-haiku-5.5 picking and answering. With the choosing step every one of the 50 other questions is right, and the trend result is the same as looking everywhere. A question about one period costs one choosing call (a few lines of catalog) and one picking call however many filings there are. The 13 short questions for which all three were looked in name no period, so the model could not tell and named them all, which is what the prompt asks.
+All filings in order of time, claude-haiku-5.5 picking and answering. With the choosing step 49 of the 50 other questions are right, and the trend result is the same as looking everywhere. A question about one period costs one choosing call (a few lines of catalog) and one picking call however many filings there are. The 13 short questions for which all three were looked in name no period, so the model could not tell and named them all, which is what the prompt asks.
 
 What this still does not show: three filings, where looking everywhere was affordable anyway; the saving matters with many more, and that was not run. The catalog here is one line a filing because each was built with a description; a pile of documents with no descriptions would need them written first. The in-between rule assumes the documents are a series in time; for documents that are not, it adds nothing and a stretch between two chosen documents means nothing. One answer in the trend set is still a point short.
 
@@ -2712,15 +2714,16 @@ On the same day the report was cut to a short version, and the full one moved to
 
 ## 36. Test questions that repeat an earlier question (2026-12-19)
 
-The instructor asked whether test questions overlap with the ones used for tuning. They do. The newest round was drawn from random places in the same 80 pages as the earlier rounds, and no step checked a new question against the old ones. `scripts/question_overlap.py` counts a test question as a repeat when at least half its anchors are anchors of one earlier question, or when its embedding has a cosine of at least 0.85 with one. The two thresholds were set by judgment before any result was seen, and were not changed afterwards. With a stricter idea of new (no shared anchor and a cosine under 0.8) only 15 questions are left, of which the improved system retrieves 14 and the baseline 8. No API calls.
+The instructor asked whether test questions overlap with the ones used for tuning. They do. The newest round was drawn from random places in the same 80 pages as the earlier rounds, and no step checked a new question against the old ones. `scripts/question_overlap.py` compares them with all 316 earlier questions and counts a test question as a repeat when at least half its anchors are anchors of one earlier question, or when its embedding has a cosine of at least 0.85 with one. The two thresholds were set by judgment before any result was seen, and were not changed afterwards. A question asked again in other words can fall just below them: q333 and the earlier q149 both ask whether there is a reserve for the same lawsuits, at 0.84. The row "clearly new" is a stricter idea of new, no shared anchor and a cosine under 0.8. No API calls.
 
 | Test questions, one place | n | Retrieved: baseline | improved | Right: baseline | improved |
 |---|---|---|---|---|---|
-| Repeats an earlier question | 43 | 22 | 43 | 14 | 43 |
-| Does not | 37 | 18 | 36 | 19 | 35 |
+| Repeats an earlier question | 44 | 22 | 44 | 14 | 44 |
+| Not found to repeat one | 36 | 18 | 35 | 19 | 34 |
+| Of these, clearly new | 15 | 8 | 14 | 10 | 14 |
 | All | 80 | 40 | 79 | 33 | 78 |
 
-Both questions the improved system gets wrong are among the 37 that repeat nothing. The gain over the baseline holds there, 35 against 19, but 37 questions give a wider interval than 80. A later round of questions should be checked against the earlier ones before it is used.
+Both questions the improved system gets wrong are among the 36 not found to repeat one. The gain over the baseline holds there, 34 against 19. On the 15 clearly new questions it is 14 against 10, the same direction on too few questions to say how large. A later round of questions should be checked against the earlier ones before it is used.
 
 The prompts were read for the same reason. The answer, picking and translation prompts the improved system uses name no question type and nothing about this filing beyond its description. The prompts that do (`SYSTEM_SLOTCHECK`, `SYSTEM_SECTION` and the routing prompts of the `tuned` set) belong to the earlier configuration and are not used by it.
 
@@ -2748,3 +2751,22 @@ The 109 table-cell and blanked-figure probes were left out: the question as aske
 - **Rewording is not adopted.** It loses short questions (38 to 33 in the top 5), where the reader's few words were already the best query.
 
 The prompts were written once and not tuned. Cost: $0.125, of which the first run, stopped at its $0.05 cap, was $0.05. Most of it is the model's own reasoning, about 700 tokens a call.
+
+## 38. Corrections after a review (2026-12-19)
+
+Two independent reviews read the code and documents since section 27 and recomputed most of their numbers from the saved rows. The headline results held. These did not, and are corrected where they stand:
+
+- **The cause of the misses** (REPORT). It said that the filing prints the same figure in several places. For 12 of the 13 questions whose passage ranks below fifth, exactly one passage holds every anchor. What ranks above it is other text on the same subject.
+- **Section 30.** The whole-document totals held 13 calls and were divided by 12 questions.
+- **Section 34.** One answer that says the context does not answer the question was counted as right for mentioning the figure. The scoring now requires an answer that was given, here and in the targeted questions and probes, where no saved row changes.
+- **Section 36.** 40 earlier questions had been left out of the comparison: the ones that ask for something the document does not state or assume something wrong.
+- **Whole document against retrieval** (both reports). The comparison was with earlier versions of the system, and the reports read as if it were with this one.
+
+In the code, none of it in the default system's path:
+
+- Splitting a message (section 32) read the first request's sections before it had taken in the second request's picks, and could leave those out when the room ran out. Every pick now goes in first. The seven questions of section 32 read the same passages as before.
+- With several filings (section 34), one failed picking call discarded the picks of the others, and when nothing was picked all the filings were searched, also those the choosing step had left out. Of the saved questions one reads differently now, x006: 8 passages, all from the filing it chose, where it read 15 from all three. The row it asks for is among them. It was not answered again.
+- A copy of the repository without the index now says so and names the command, where it stopped on an error from a library.
+- The page of `rag-eval app` blamed the picking step for what the baseline's cutoff removed, counted 40 as found in 1,400, and on Windows let two copies share one port.
+
+On all 93 test questions the default system retrieves exactly what it did before these changes. No paid calls.

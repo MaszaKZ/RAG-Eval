@@ -135,8 +135,8 @@ def again(a, command):
 def built(a):
     """The chunks of the index, or a plain message saying how to build it."""
     from . import config
-    from .ingest import chunks_path, load_chunks
-    if not chunks_path(config.CHUNK_MIN_TOKENS, config.CHUNK_MAX_TOKENS).exists():
+    from .ingest import chunks_path, load_chunks, missing_index
+    if not chunks_path(config.CHUNK_MIN_TOKENS, config.CHUNK_MAX_TOKENS).exists() or missing_index():
         if not config.PDF_PATH.exists():
             raise Stop(f"No document at {config.PDF_PATH}. Name one with --pdf FILE.")
         raise Stop(f"{config.PDF_PATH.name} has no index for the {a.preset} system in {config.DATA}.\n"
@@ -327,6 +327,9 @@ def info(a):
     if not path.exists():
         print(f"built        no  ->  {again(a, 'build')}")
         return
+    if ingest.missing_index():
+        print(f"built        no, the passages are there and their vectors are not  ->  {again(a, 'build')}")
+        return
     chunks = ingest.load_chunks()
     line = f"built        yes: {len(chunks)} passages of {lo}-{hi} tokens, pages 1-{chunks[-1].page_end}"
     if config.UNITS and ingest.units_path(lo, hi).exists():
@@ -385,7 +388,8 @@ def targeted(a):
         raise Stop(f"No targeted questions in {tg.DIR}. Build them first: python -m rag_eval.targeted build "
                    "(then the writing and checking steps its brief files describe, and assemble).")
     preset = PRESETS[a.preset]
-    tg.run(preset["retriever"], f"_{a.preset}", preset["system"])
+    # A name of its own: rows_improved and rows_baseline are the results the report quotes.
+    tg.run(preset["retriever"], f"_{a.preset}_rerun", preset["system"])
 
 
 def main(argv=None):

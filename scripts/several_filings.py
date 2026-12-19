@@ -96,7 +96,8 @@ def answers(n_each=8, n_other=20, seed=6, only=None, mode="picked", tag=""):
         read = res.get("retrieved", [])
         text = "\n".join(located._body(multi.chunks[c].text) for c in read if c.startswith(label + ":"))
         rows.append({"kind": kind, "filing": label, "id": it["id"], "question": it["question"], "answer": res.get("answer", ""),
-                     "right": stated(res.get("answer", ""), it["answer"]), "declined": not res.get("found"),
+                     "right": bool(res.get("found")) and stated(res.get("answer", ""), it["answer"]),
+                     "declined": not res.get("found"),
                      "passages": len(read), "from_right_filing": sum(c.startswith(label + ":") for c in read),
                      "retrieved": located.anchors_found(it, text) if it.get("anchors") else None})
     if only is None:

@@ -28,12 +28,12 @@ $ from rag_eval import facts; facts.build_index(); facts._CANON = None; facts.me
 $ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for 
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
-    from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for i in items if i['expected'] != 'drop'], r'C:\Users\IHAVE\Python Projects\RAG-Eval\runs\corpus_v1\items_labelled.jsonl'); ci.save([i for i in items if i['expected'] == 'drop'], r'C:\Users\IHAVE\Python Projects\RAG-Eval\runs\corpus_v1\items_dropped_by_label.jsonl')
+    from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for i in items if i['expected'] != 'drop'], r'runs\corpus_v1\items_labelled.jsonl'); ci.save([i for i in items if i['expected'] == 'drop'], r'runs\corpus_v1\items_dropped_by_label.jsonl')
                                                                                                                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\corpus_items.py", line 185, in label
+  File "rag_eval\corpus_items.py", line 185, in label
     return bench._parallel(one, items)
            ~~~~~~~~~~~~~~~^^^^^^^^^^^^
-  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\bench.py", line 63, in _parallel
+  File "rag_eval\bench.py", line 63, in _parallel
     return list(pool.map(fn, items))
   File "C:\Python313\Lib\concurrent\futures\_base.py", line 625, in result_iterator
     yield _result_or_cancel(fs.pop())
@@ -48,14 +48,14 @@ Traceback (most recent call last):
     raise self._exception
   File "C:\Python313\Lib\concurrent\futures\thread.py", line 59, in run
     result = self.fn(*self.args, **self.kwargs)
-  File "C:\Users\IHAVE\Python Projects\RAG-Eval\rag_eval\corpus_items.py", line 180, in one
+  File "rag_eval\corpus_items.py", line 180, in one
     got = [g for c in chk["fitting"] for g in figures(c.get("answer", ""))]
                                                       ^^^^^
 AttributeError: 'int' object has no attribute 'get'
 
 $ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=8, seed=0), by_id); ci.save([i for 
 
-$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'~\Python Proje
 
 $ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k004', 'k005', 'k022', 'k023', 'k027', 'k028', 'k032', 'k037', 'k044', 'k047', 'k048'])
 
@@ -89,7 +89,7 @@ $ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, sys
 
 $ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=25, seed=0), by_id); ci.save([i for
 
-$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'~\Python Proje
 
 $ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k001', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027', 'k028', 'k035', 'k036',
 
@@ -129,7 +129,7 @@ $ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=8, sys
 
 $ from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; by_id = {c.id: c for c in load_chunks()}; items = ci.label(ci.generate(per_pattern=25, seed=0), by_id); ci.save([i for
 
-$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'C:\Users\IHAVE\Python Proje
+$ import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; from rag_eval.retrieve import build; items = [json.loads(l) for l in open(r'~\Python Proje
 
 $ from rag_eval import capability as cap; cap.run(retrievers=['dense'], k=5, tag='_baseline', ids=['k001', 'k004', 'k006', 'k010', 'k012', 'k013', 'k015', 'k016', 'k018', 'k021', 'k022', 'k025', 'k027',
 

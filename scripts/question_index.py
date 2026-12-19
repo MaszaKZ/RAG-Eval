@@ -2,15 +2,20 @@
 
 Similarity only, before any picking: for each question, are all its anchors in the 5 and in the
 20 most similar passages, without and with the indexed questions. Costs embeddings only.
-Run under the improved system's settings:
 
-    RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_TRANSLATE=1 python scripts/question_index.py
+    python scripts/question_index.py
 """
 import json
+import os
 
-from rag_eval import config, located, probes, targeted
-from rag_eval.ingest import load_chunks
-from rag_eval.retrieve import Dense
+# The improved system's settings, unless others are given.
+for _name, _value in (("RAG_PARSER", "layout"), ("RAG_CONTEXT", "1"), ("RAG_UNITS", "paragraph"),
+                      ("RAG_TRANSLATE", "1"), ("RAG_PROMPT_SET", "general")):
+    os.environ.setdefault(_name, _value)
+
+from rag_eval import config, located, probes, targeted  # noqa: E402
+from rag_eval.ingest import load_chunks  # noqa: E402
+from rag_eval.retrieve import Dense  # noqa: E402
 
 
 def sets():

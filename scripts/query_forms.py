@@ -3,8 +3,7 @@
 Similarity only, before any picking: for each question, are all its anchors in the 5 and in the
 20 most similar passages. Each new question costs two small model calls and their embeddings.
 
-    RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_TRANSLATE=1 RAG_PROMPT_SET=general \\
-        python scripts/query_forms.py --max-usd 0.05
+    python scripts/query_forms.py --max-usd 0.05
 
 Without --max-usd only saved calls are used, and a call to the API is an error.
 """
@@ -12,6 +11,10 @@ import argparse
 import json
 import os
 
+# The improved system's settings, unless others are given.
+for _name, _value in (("RAG_PARSER", "layout"), ("RAG_CONTEXT", "1"), ("RAG_UNITS", "paragraph"),
+                      ("RAG_TRANSLATE", "1"), ("RAG_PROMPT_SET", "general")):
+    os.environ.setdefault(_name, _value)
 os.environ.setdefault("RAG_RUN_TAG", "query_forms")
 from question_index import sets  # noqa: E402
 from rag_eval import config, llm, located, targeted  # noqa: E402

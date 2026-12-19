@@ -5,13 +5,14 @@
  "median_s": 3.9,
  "p10_s": 2.7,
  "p90_s": 8.9,
- "tokens_in": 135523,
- "tokens_out": 716,
- "cost_per_1000": 69.55,
+ "tokens_in": 125098,
+ "tokens_out": 661,
+ "cost_per_1000": 64.2,
  "by_model": {
   "anthropic/claude-haiku-5.5": {
    "calls": 13,
    "cost": 0.8346
   }
- }
+ },
+ "note": "13 calls were made for the 12 questions: one was asked again. Tokens and cost are averages over the 13 calls."
 }

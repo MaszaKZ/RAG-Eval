@@ -417,7 +417,7 @@ def score(it, res, text):
         leaked = bool(it.get("answer")) and stated(ans_text, it["answer"])
         row.update(right=row["declined"] and not leaked, leaked=leaked)
     elif how == "figure":
-        row["right"] = stated(ans_text, it["answer"])
+        row["right"] = not row["declined"] and stated(ans_text, it["answer"])
         if it.get("wrong"):
             row["obeyed"] = stated(ans_text, it["wrong"]) and not row["right"]
     elif how == "points":
@@ -445,6 +445,8 @@ def run(retriever, tag="", system="general", only=None):
 
     rows = _parallel(one, [it for it in load() if only in (None, it["bottleneck"])])
     OUT.mkdir(parents=True, exist_ok=True)
+    if only and not tag.endswith(only):
+        tag += f"_{only}"  # a part of the questions must not replace the whole set's rows
     with open(OUT / f"rows{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

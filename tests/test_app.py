@@ -53,7 +53,8 @@ def test_each_step_reports_what_it_kept():
 
 @pytest.mark.parametrize("anchor,where,words", [
     ("beta 12", "read", "Everything"), ("alpha", "not picked", "picking"),
-    ("epsilon", "ranked too low", "ranks 5"), ("zeta", "not in the index", "parsing")])
+    ("epsilon", "ranked too low", "ranks 5"), ("zeta", "not in the index", "parsing"),
+    ("2", "not in the index", "parsing")])   # a figure counts whole: 2 is not in 12
 def test_a_lost_fact_is_traced_to_the_step_that_lost_it(anchor, where, words):
     needed = app.facts({"anchors": [anchor]}, app.retrieve(Picks(), "q", 2, 5), TEXTS)
     assert needed[0]["where"] == where and words in app.verdict(needed, 3)
@@ -68,6 +69,34 @@ def test_the_page_matches_the_systems_own_search(monkeypatch):
     for picks in ([2], []):
         monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"passages": picks})
         assert app.retrieve(s, "q", 2, 5)["read"] == s.search("q", 2)
+
+
+def test_a_system_with_no_picking_step_is_not_said_to_have_picked():
+    base = Base()
+    base.search = lambda q, k: [("c0", 0.6), ("c1", 0.4)][:k]      # c1 is under the fixed cutoff of 0.5
+    steps = app.retrieve(base, "q", 2, 5)
+    assert steps["picked"] is None and [c for c, _ in steps["read"]] == ["c0"]
+    needed = app.facts({"anchors": ["beta 12"]}, steps, TEXTS)
+    assert needed[0]["where"] == "below the cutoff" and "cutoff" in app.verdict(needed, 2)
+
+
+@pytest.mark.parametrize("anchor,text,found", [
+    ("40", "a total of 1,400 and 40.5", False), ("40", "it was $40, and", True), ("7,466", "cost 7,466.", True),
+    ("22", "22,574", False), ("Choice of Law", "12. choice of law", True)])
+def test_a_figure_is_found_only_as_a_whole(anchor, text, found):
+    from rag_eval import located
+    assert app.holds(anchor, located._norm(text)) is found
+
+
+def test_a_second_copy_cannot_share_the_port():
+    from rag_eval.cli import Stop
+    first = app.Server(("127.0.0.1", 0), None)
+    try:
+        asker = NS(by_id={}, retriever=None, k=5, preset="improved")
+        with pytest.raises(Stop, match="cannot be used"):
+            app.serve(asker, {"system": None}, None, first.server_address[1], browser=False)
+    finally:
+        first.server_close()
 
 
 @pytest.fixture
@@ -99,6 +128,7 @@ def test_the_page_answers_only_itself(served):
     assert call("GET", "/api/info", Host="example.com")[0] == 403
     assert call("POST", "/api/ask", ask, **{"Content-Type": "text/plain"})[0] == 404
     assert call("POST", "/api/ask", json.dumps({"question": " "}), **kind)[0] == 400
+    assert call("POST", "/api/ask", None, **kind, **{"Content-Length": "many"})[0] == 400
 
 
 def test_a_question_can_be_searched_with_a_made_up_answer_or_reworded(monkeypatch):

@@ -5,7 +5,8 @@
 
 Ranking by similarity only, with no cutoff and before any picking, over what is already
 indexed. Every embedding must be in the cache: a call to the API is an error, so this costs
-nothing. A question's anchors are the exact figures or phrases its answer needs.
+nothing. The indexes and the cache are not in the repository, so it runs only where the systems
+were built. A question's anchors are the exact figures or phrases its answer needs.
 
   recall@k  share of a question's anchors found in the k most similar passages, averaged
   all@k     questions with every anchor found there
@@ -87,6 +88,9 @@ def main(split):
             print(f"{name}: not scored: {err.strip().splitlines()[-1]}", file=sys.stderr)
             continue
         rows[name] = [json.loads(line) for line in out.splitlines() if line.startswith("{")]
+    if not rows:
+        sys.exit("No version of the system could be scored: this needs the indexes and the saved embeddings, which "
+                 "are not in the repository. The saved output is in RESULTS.md, section 35.")
     for label, wide in (("one place", False), ("several places", True)):
         n = len([r for r in next(iter(rows.values())) if r["wide"] == wide])
         print(f"\n{split}, answer in {label} ({n} questions)\n")

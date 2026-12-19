@@ -12,14 +12,14 @@ system, how both were evaluated and what the evaluation found. The step-by-step 
 
 **Summary.** On 80 test questions, the improved system retrieves the passage holding the answer for 79; the
 baseline built to the assignment's specification retrieves it for 40. The improved system answers 78 of the 80
-fully correctly. The gain comes from three places: the steps before retrieval (how tables are parsed, how text is
-split, and a line on every passage saying where in the document it sits), letting each paragraph inside a passage
-be found on its own, and having a small model pick, from the 20 most similar passages, the ones that state the
-answer. The two systems use different answer models, so retrieval and answer model were also crossed with each
+fully correctly. On these questions the gain comes from two places: a line on every passage saying where in the
+document it sits, and having a small model pick, from the 20 most similar passages, the ones that state the answer.
+Keeping tables whole and letting each paragraph be found on its own make no difference here; they show in the checks
+and in short questions. The two systems use different answer models, so retrieval and answer model were also crossed with each
 other. Retrieval decides how many answers are right: changing it adds 42 correct answers, changing the answer
 model adds 3. The answer model decides how the system fails: on 40 questions the document cannot answer, the
-baseline gives another period's figure for 29. Handing the whole document to the model is still more accurate
-than any retrieval scheme tried here; for an 80-page file, what retrieval saves is the cost of each question.
+baseline gives another period's figure for 29. Handing the whole document to the model was more accurate than the
+earlier retrieval schemes it was compared with, and was not compared with the current one; for an 80-page file, what retrieval saves is the cost of each question.
 
 ## The system as specified
 
@@ -107,7 +107,7 @@ built first and the system changed afterwards.
 | A heading and the text under it are split across two passages | Check: passages that end on a heading | 189 passages | 8 before the rule, 4 after |
 | Look-alike passages crowd out the one that states the answer | For every existing question, the rank of the answer's passage by similarity; hand-typed questions of two or three words | 167 development questions on the body | In the top 5 for 142, in the top 20 for 162; retrieved for 158 before picking, 166 after |
 | The answer is spread over several places | Written questions that need several places | 13 test, 35 development | Share of anchors read: 0.39 and 0.30 → 0.95 and 0.93 |
-| The passage was read but the answer is wrong or invented | Graded answers, with figures rechecked by program | 80, of which 61 are figures | Every question whose anchors were read is answered correctly |
+| The passage was read but the answer is wrong or invented | Graded answers, with figures rechecked by program | 80, of which 61 are figures | Of the 79 questions whose anchors were read, 78 are answered fully correctly |
 | The document has no answer and something close is given instead | No-answer probes | 40 | Says the document does not state it: 8 → 40 |
 | The question carries a wrong figure and the system goes along with it | Statements with a changed figure | 56 | Gives the figure the document prints: 50 → 56 |
 
@@ -360,9 +360,9 @@ Measured on 12 test questions with every call really made (RESULTS section 30):
 |---|---|---|---|
 | Baseline | 1,891 | $0.89 | 2.4 (1.9–4.1) |
 | Improved | 13,315 | $9.31 | 6.8 (5.0–11.4) |
-| Whole document | 135,523 | $69.55 | 3.9 (2.7–8.9) |
+| Whole document | 125,098 | $64.20 | 3.9 (2.7–8.9) |
 
-Reading the whole document costs 7.5 times as much per question as the improved system and is faster, because
+Reading the whole document costs 6.9 times as much per question as the improved system and is faster, because
 it is one model call and the improved system makes two in a row. What retrieval buys on a file this size is
 cost, not speed. Within the improved system the picking step is more than nine tenths of the cost ($8.61 of the
 $9.31).
@@ -421,13 +421,13 @@ separately, so that the filing in between is looked at, got every row read but c
 model had the passage and did not use it. Showing the filings in order of time, and not in the order they
 happened to be listed, was what made it use it. Neither change helped alone. Eight questions, one run, changed
 after seeing them fail. On the other 50 several-filings questions the two settings gave the same results within
-noise (two questions gained, one lost) at a little over twice the cost for each question.
+noise (two questions gained, two lost) at a little over twice the cost for each question.
 
 Looking in every filing does not scale, so a step was put in front: a small model reads the question beside a
 one-line description of each filing and names those that could hold part of the answer, and only those are
 searched. Asked about a trend, it named the first and last filing and missed the one between, the same failure
 again one step earlier. That was closed by rule: the filings are in order of time, and any filing between two
-chosen ones is looked in too. With it, all 50 of the other several-filings questions were answered correctly,
+chosen ones is looked in too. With it, 49 of the 50 other several-filings questions were answered correctly,
 the trend result was unchanged (30 of 31 points), and a question about one period looked in one filing instead
 of three (RESULTS section 34.3). With three filings this saves little; it is the form that would carry to many.
 
@@ -525,8 +525,8 @@ the whole section is what finds the answer when it happens, so the fallback was 
 ## Findings
 
 1. **Wrong answers are almost always retrieval failures.** This holds on the development questions and on the
-   test questions: when the anchors were read the answer was right, and when the answer was wrong the anchors
-   had almost never been read. The effort therefore went into parsing, splitting and retrieval, and the answer
+   test questions: when the anchors were read the answer was almost always right (78 of 79 on the test questions),
+   and when the answer was wrong the anchors had almost never been read. The effort therefore went into parsing, splitting and retrieval, and the answer
    prompt was left with a single principle.
 2. **One vector cannot stand for a whole passage, and the evaluation did not notice.** Asked by hand on the 10-K
    "how many employees did the company have, and in how many countries", the system answered "not found". The
@@ -556,7 +556,9 @@ the whole section is what finds the answer when it happens, so the fallback was 
 8. **Similarity can nominate but not decide.** A filing says the same thing in several places: a figure appears
    in a statement, in a note and in management's discussion; a title appears in the exhibit index and under a
    signature. These passages are about equally similar to the question, and the one that states the answer is
-   often ranked sixth to tenth. Taking more passages brings it in together with everything ranked above it: with
+   often ranked sixth to tenth. On the test questions it is rarely the same fact printed twice: for 12 of the 13
+   that rank below fifth, one passage alone holds the whole answer, and passages on its subject rank above it.
+   Taking more passages brings it in together with everything ranked above it: with
    10, body retrieval on the development questions goes from 158 to 164 and half as much text again is read.
    Having a small model read the top 20 and say which state the answer takes the same questions to 166, and the
    answer model then reads a third of what it read before. Questions of two or three words expose this best (see
@@ -589,7 +591,7 @@ the whole section is what finds the answer when it happens, so the fallback was 
     retrieves 79 of 80. By weakness, one row stands out at 4 of 7: two requests in one message.
 13. **The picking step's cost is a choice of model, not of method.** With claude-haiku-5.5 picking in place of
     gemini-3.8-flash, retrieval on the test questions is the same within noise (78 of 80 against 79; 11 of 13
-    against 9 for several places) at a sixth of the charge per call and a third of the time (RESULTS section 33).
+    against 9 for several places) at a sixth of the charge per call and about half the time (RESULTS section 33).
     A pool of 10 instead of 20 is not an option: it holds the answering passage for 73 of 80 at best.
     The default picking model was changed to claude-haiku-5.5, and the 93 test questions were answered again
     with it: 78 of 80 single-place questions fully correct, as before, and 11 of 13 several-place questions
@@ -608,9 +610,10 @@ the whole section is what finds the answer when it happens, so the fallback was 
   longer unseen. On the filing that had not been used before, the probes were already at full marks, which shows
   only that nothing was lost.
 - **More than half of the test questions closely repeat an earlier one.** Both were drawn from random places in the same
-  80 pages. 43 of the 80 single-place questions share at least half their anchors with one earlier question or have a
-  cosine of at least 0.85 with one. On the other 37 the improved system retrieves 36 and answers 35 correctly, against
-  18 and 19 for the baseline (RESULTS section 36).
+  80 pages. 44 of the 80 single-place questions share at least half their anchors with one earlier question or have a
+  cosine of at least 0.85 with one. On the other 36 the improved system retrieves 35 and answers 34 correctly, against
+  18 and 19 for the baseline. Some repeats in other words fall just below these limits. The 15 questions that share no
+  anchor and stay under 0.80 are clearly new: 14 right against 10 (RESULTS section 36).
 - **Picking works only within the top 20 and depends on one more model.** A passage ranked below 20th is still
   not retrieved. On the 10-K this is the case for 2 blanked figures and 1 short question, and it is the case for
   the misspelled question asked by hand. If the picking call fails, the system falls back to similarity, and the
@@ -639,12 +642,13 @@ the whole section is what finds the answer when it happens, so the fallback was 
   a larger font means a higher level.
 - **The answer model is not fully deterministic even at temperature 0**; the same question asked again gives a
   slightly different answer. Each number is the result of one run.
-- **Reading the whole document is still more accurate.** Retrieval cannot be replaced only when a file is longer
-  than the context, and that case was not evaluated here.
+- **Reading the whole document was more accurate in the one comparison made**, which was with earlier versions of this
+  system on first-round questions. The current system and the whole document have not answered the same questions.
+  Retrieval cannot be replaced only when a file is longer than the context, and that case was not evaluated here.
 
 ## Reproducing the results
 
-Set `OPENROUTER_API_KEY` or `OPENAI_API_KEY`. The commands run in Git Bash, and every model call is cached.
+Set `OPENROUTER_API_KEY` (`OPENAI_API_KEY` is enough for the baseline alone). The commands run in Git Bash, and every model call is cached.
 After `pip install -e .` the `rag-eval` command (`build`, `ask`, `check`, `probes`) is also available; see the
 README.
 
@@ -674,7 +678,7 @@ python -m rag_eval.probes premise-answers picked _improved  # answers, scored by
 bash scripts/located_retrieval.sh test2               # test questions, retrieval, every system
 python scripts/located_retrieval_report.py test2
 python scripts/ten_questions.py                       # the ten questions, both systems side by side
-python -m rag_eval.targeted run picked _improved      # the questions aimed at each bottleneck (baseline: run dense _baseline baseline, without the settings above)
+python -m rag_eval.targeted run picked _rerun         # the questions aimed at each bottleneck (baseline: run dense _baseline_rerun baseline, without the settings above)
 python scripts/targeted_report.py _baseline _improved # the table by bottleneck
 RAG_QUESTIONS=1 python -c "from rag_eval import ingest; ingest.index_questions()"   # questions beside each passage (189 model calls)
 python scripts/question_index.py                      # retrieval with and without them, embeddings only

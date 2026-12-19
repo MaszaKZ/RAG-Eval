@@ -22,18 +22,23 @@ Where to read:
 
 - [REPORT.md](REPORT.md): what was built, how well it works, what each change added, what still fails. Start here.
 - [docs/full_report.md](docs/full_report.md): the full method, every result and the limits.
-- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 37 sections. The report rests on
-  sections 22 to 37; sections 1 to 21 are an earlier evaluation, kept for the record.
+- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 38 sections. The report rests on
+  sections 22 to 38; sections 1 to 21 are an earlier evaluation, kept for the record.
 - [Layout](#layout), at the end of this file: what each directory and module holds.
 
 ## Install
 
 ```powershell
+python -m venv .venv
 .venv/Scripts/Activate.ps1
-pip install -e .                      # installs the rag-eval command; dependencies are in pyproject.toml
-$env:OPENROUTER_API_KEY = "<key>"     # or OPENAI_API_KEY
+pip install -e ".[dev]"               # installs the rag-eval command and pytest; dependencies are in pyproject.toml
 python -m pytest tests                # offline tests, no key needed
+$env:OPENROUTER_API_KEY = "<key>"     # the improved system's models are reached through OpenRouter
+rag-eval build                        # embeds the passages: the index is not in the repository. A cent or less
 ```
+
+`OPENAI_API_KEY` alone is enough for the baseline (`--preset baseline`) and not for the improved system, which answers
+with a Claude model. Each system has an index of its own, so the baseline needs `rag-eval --preset baseline build`.
 
 The improved system uses unstructured's high-resolution parse, which needs Poppler and Tesseract installed
 separately, with `RAG_POPPLER_BIN` and `RAG_TESSERACT_DIR` pointing to them. The parse of the assignment's PDF
@@ -68,7 +73,7 @@ rag-eval app                                    # http://127.0.0.1:8017, this co
 
 It shows the 20 nearest passages, which of them were picked, read and cited, and the answer. For one of the 93 test
 questions it also says where each piece of text the answer needs was found or lost: not in the index, ranked too low,
-not picked, or read. A question asked before costs nothing.
+below the baseline's cutoff, not picked, or read. A question asked before costs nothing.
 
 The line after each answer gives the pages it cites and how many passages were read.
 
@@ -104,6 +109,16 @@ costs nothing. `python -m rag_eval` still has the commands used in the earlier e
 
 ## Evaluation
 
+These are Git Bash commands. They need the indexes, and most make paid calls unless the answer is already in the cache
+on this computer. Commands that name `picked` run the improved system and need its settings:
+
+```bash
+export RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5
+```
+
+Many write their results into `results/`, over the ones the report quotes; `git diff` shows what changed. The saved
+answers of the models can be put in the cache with `python scripts/cache_export.py import`.
+
 ```bash
 python scripts/checks.py unstructured layout       # checks that need no questions, the parses side by side
 python -m rag_eval.probes auto                     # build probes from the PDF (table cells, blanked figures)
@@ -121,9 +136,9 @@ python -m rag_eval.probes premise-answers picked _improved  # answers: does it g
 bash scripts/located_retrieval.sh test2            # written test questions: retrieval for every system, scored by program
 python scripts/located_retrieval_report.py test2
 python scripts/retrieval_metrics.py test2           # recall@k and MRR for each version, and where the misses are; no API calls
-python scripts/question_overlap.py                 # results on test questions that do not repeat an earlier one; no API calls
+python scripts/question_overlap.py                 # results on test questions not found to repeat an earlier one; no API calls
 python scripts/ten_questions.py                    # the assignment's ten questions, both systems' answers side by side
-python -m rag_eval.targeted run picked _improved   # 85 questions, each aimed at one bottleneck
+python -m rag_eval.targeted run picked _rerun      # 85 questions, each aimed at one bottleneck
 python scripts/targeted_report.py _baseline _improved   # the table by bottleneck
 python scripts/question_index.py                   # retrieval with and without questions indexed beside each passage
 python scripts/query_forms.py                      # retrieval with a made-up answer (HyDE) or a reworded question; --max-usd allows new calls
