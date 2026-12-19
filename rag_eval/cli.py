@@ -79,6 +79,7 @@ def parser():
     sp = sub.add_parser("app", parents=[common], help="see in the browser what each step did with a question")
     sp.add_argument("--port", type=int, default=8017)
     sp.add_argument("--no-browser", action="store_true", help="do not open the page")
+    sp.add_argument("--documents", metavar="FILE", help="a JSON file naming several built documents to search together")
 
     sub.add_parser("info", parents=[common], help="which document and system; what has been built")
 
@@ -225,17 +226,18 @@ class Asker:
                                "text": strip_context(self.by_id[c].text).strip()} for c in cited]}
 
 
-def page_refs(text, by_id):
+def page_refs(text, by_id, names=None):
     """Passage ids the answer model wrote into its text (c0053, c0053-c0054) as page numbers:
-    the ids are the system's own and mean nothing to the reader."""
-    def pages(first, last):
-        a, b = by_id[first].page_start, by_id[last].page_end
-        return f"p. {a}" if a == b else f"pp. {a}-{b}"
-
+    the ids are the system's own and mean nothing to the reader. With several documents an id
+    carries a label (10k:c0053), and names says what to call each."""
     def swap(m):
-        first, last = m.group(1), m.group(2) or m.group(1)
-        return pages(first, last) if first in by_id and last in by_id else m.group(0)
-    return re.sub(r"\b(c\d{4})\b(?:\s*[-–]\s*(c\d{4})\b)?", swap, text)
+        label, first, last = m.group(1) or "", m.group(2), m.group(3) or m.group(2)
+        if label + first not in by_id or label + last not in by_id:
+            return m.group(0)
+        a, b = by_id[label + first].page_start, by_id[label + last].page_end
+        name = (names or {}).get(label[:-1], "")
+        return (f"{name}, " if name else "") + (f"p. {a}" if a == b else f"pp. {a}-{b}")
+    return re.sub(r"\b(\w+:)?(c\d{4})\b(?:\s*[-–]\s*(?:\1)?(c\d{4})\b)?", swap, text)
 
 
 def other_system(a, base_env, questions):
@@ -311,6 +313,11 @@ def app(a, base_env):
     # The app's calls are recorded under a name of their own, the baseline's process included,
     # so the cost it shows is not mixed with that of another run.
     os.environ["RAG_RUN_TAG"] = base_env["RAG_RUN_TAG"] = f"app-{os.getpid()}"
+    if a.documents:
+        if a.preset == "baseline":
+            raise Stop("--documents searches with the improved system; leave out --preset baseline.")
+        asker, documents, questions = page.several(a.documents)
+        return page.serve(asker, PRESETS[a.preset], None, a.port, not a.no_browser, documents, questions)
     compare = None if a.preset == "baseline" else lambda question: other_system(a, base_env, [question])[0]
     page.serve(Asker(a), PRESETS[a.preset], compare, a.port, not a.no_browser)
 

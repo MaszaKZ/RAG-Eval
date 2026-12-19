@@ -24,8 +24,9 @@ This records, in order of time, what was done at each step and what numbers came
 | 36 | Test questions that repeat an earlier question |
 | 37 | Searching with a made-up answer (HyDE) or a reworded question: tested, not adopted |
 | 38 | Corrections after a review |
+| 39 | Precision of what is read; the page over several filings |
 
-Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in the reports rest on sections 22 to 38.
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in the reports rest on sections 22 to 39.
 
 The repository was reorganized on 2026-12-12, and the paths in this log were updated to match: `benchmark_located/` is now `benchmarks/located/`, `results_v3/` is `results/earlier/v3/`, `runs/` is `results/earlier/runs/`, and the scripts of sections 1 to 21 are in `scripts/earlier/`. Log files written before that date still print the old paths. On 2026-12-19 ten modules used only by sections 1 to 21 moved to `rag_eval/earlier/`.
 
@@ -2770,3 +2771,17 @@ In the code, none of it in the default system's path:
 - The page of `rag-eval app` blamed the picking step for what the baseline's cutoff removed, counted 40 as found in 1,400, and on Windows let two copies share one port.
 
 On all 93 test questions the default system retrieves exactly what it did before these changes. No paid calls.
+
+## 39. Precision of what is read, and the page over several filings (2026-12-19)
+
+**39.1 Precision.** The share of the passages read that hold something the answer needs, averaged over the 80 one-place test questions. A figure counts only as a whole, so 40 is not found in 1,400. From saved calls, no cost.
+
+| | Passages read, mean | Hold some of it | Hold all of it |
+|---|---|---|---|
+| Baseline | 5.0 | 21% | 8% |
+| Improved, gemini-3.8-flash picking (the reported results) | 5.8 | 40% | 25% |
+| Improved, claude-haiku-5.5 picking (the default) | 9.4 | 31% | 17% |
+
+It is low by design: what is picked is read with the rest of its section. Recall decides whether a question can be answered at all, so it stays the first measure.
+
+**39.2 The page.** `rag-eval app --documents benchmarks/targeted/three_filings.json` searches the three filings of section 31 as in 34.3 and offers its two-filing and trend questions. On all 14 the page reads as many passages as the saved answers had, finds the same figures read, and makes no new call. The exception is y008: the saved score counts its January 2024 balance as not read, because the list it was scored by names one filing for that figure. Two of the filings read print it in the same row, and the page counts it as read.

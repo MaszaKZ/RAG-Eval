@@ -48,6 +48,11 @@ complete answer is found nearer the top. All rows are similarity only, before th
 With picking on top, the passages really read hold 99.6% of the facts, in about 6 passages a question instead of 20
 (about 9 with the default picking model).
 
+Recall comes first here because a missing passage cannot be made up for, while a passage too many mostly costs tokens.
+Precision is the share of the passages read that hold something the answer needs: 21% for the baseline, 40% for the
+improved system (31% with the default picking model). Most of the rest are read because they are in the same section as
+a picked passage.
+
 - **The location line is the largest gain.** Many passages never name the plan or note they belong to. Each passage is
   indexed with and without the line, and the two changes were not measured apart here.
 - **Whole tables and paragraph vectors do not help on these 80 questions.** They were kept for other reasons. Whole
@@ -61,6 +66,31 @@ With picking on top, the passages really read hold 99.6% of the facts, in about 
   question. Questions with everything in the top 5 went from 63 to 72 of 80, but in the top 20 they stayed at 79, so the
   picking step gains nothing.
 - **Rewording the question first did not help:** 64 of 80 in the top 5, and 77 in the top 20 against 79.
+
+## Harder kinds of question
+
+A second set has about eight questions for each known weakness of this kind of system. Answered right:
+
+| Kind of question | Baseline | Improved |
+|---|---|---|
+| A short question against a long passage | 7 of 8 | 8 of 8 |
+| Asked in other words than the document's | 4 of 8 | 8 of 8 |
+| Typing mistakes | 4 of 8 | 8 of 8 |
+| The passage does not say what it belongs to | 4 of 8 | 8 of 8 |
+| A look-alike table for another period | 0 of 8 | 8 of 8 |
+| The answer spread over several places | 0 of 8 | 6 of 8 |
+| Two unrelated requests in one message | 1 of 7 | 5 of 7 |
+| Something the document cannot know | 3 of 8 | 7 of 8 |
+| An instruction planted in the question | 6 of 8 | 8 of 8 |
+| The question states a wrong figure | 7 of 8 | 8 of 8 |
+| **All** | **36 of 79** | **74 of 79** |
+
+For questions of two to four keywords only retrieval is scored: 3 of 6 for the baseline, 6 of 6 for the improved system.
+With eight questions a row, only differences of about half a row mean anything.
+
+**Several filings at once.** Three filings were searched together, with a first step that chooses which to look in. 49 of
+50 questions were answered right, 6 of them needing a figure from each of two filings. On 8 questions about a trend,
+30 of the 31 figures were given. The trend questions were used to fix this mode, so they are not an independent test.
 
 ## Why retrieval still misses
 
@@ -79,7 +109,7 @@ passages the picker sees. The default picking model recovers 15: it also leaves 
 
 Still weak:
 
-- **Answers spread over several places:** 10 of 13 fully correct.
+- **Answers spread over several places:** 10 of 13 fully correct on the test questions.
 - **Two unrelated requests in one message:** 5 of 7 right. Splitting the message first gave 7 of 7, but it was built
   after seeing these seven fail and is not in the default system.
 
@@ -104,7 +134,8 @@ Still weak:
 ## More
 
 - See it work: `rag-eval app` opens a page that shows, for any question, what was found, picked, read and cited, and for a
-  test question which step lost the answer.
+  test question which step lost the answer. With `--documents benchmarks/targeted/three_filings.json` it searches the
+  three filings together.
 - Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py` (no API calls;
   it needs the indexes, which are not in the repository).
 - [docs/full_report.md](docs/full_report.md): the full method, the questions by weakness, three filings searched as one,

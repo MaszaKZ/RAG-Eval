@@ -305,9 +305,39 @@ def trend_answers(retriever="picked", tag=""):
     return rows
 
 
+NAMES = {"10k_fy24": ("10-K, year to January 2024", "data/corpus/nvda-10k-fy24.pdf"),
+         "10q_fy25q2": ("10-Q, quarter to July 2024", "data/source.pdf"),
+         "10q_fy25q3": ("10-Q, quarter to October 2024", "data/corpus/nvda-10q-fy25-q3.pdf")}
+
+
+def page_file():
+    """Write benchmarks/targeted/three_filings.json, for `rag-eval app --documents`: the filings in
+    order of time, and the two-filing and trend questions with the figures each answer needs."""
+    out = config.ROOT / "benchmarks/targeted"
+
+    def load(name):
+        given = {e["id"]: e for e in json.loads((out / f"{name}_towrite.json").read_text(encoding="utf-8"))}
+        return [(w, given[w["id"]]) for w in json.loads((out / "written" / f"{name}.json").read_text(encoding="utf-8"))["items"]]
+
+    def need(row, figure, period):
+        return {"show": f"{figure} ({period})", "texts": [row, figure.strip("()")]}
+    questions = [{"id": w["id"], "question": w["question"], "group": "A figure from each of two filings",
+                  "needs": [need(e["row"], e[k]["figure"], e[k]["period"]) for k in ("first", "second")]}
+                 for w, e in load("cross")]
+    questions += [{"id": w["id"], "question": w["question"], "group": "A trend across the filings",
+                   "needs": [need(e["row"], x["figure"], x["period"]) for x in e["points"]]} for w, e in load("trend")]
+    spec = {"description": DOC, "questions": questions,
+            "documents": [{"label": label, "name": NAMES[label][0], "pdf": NAMES[label][1],
+                           "dir": d.relative_to(config.ROOT).as_posix()} for label, d in FILINGS.items()]}
+    (out / "three_filings.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(questions)} questions over {len(FILINGS)} filings -> {out / 'three_filings.json'}")
+
+
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:2] == ["trend"]:
+    if sys.argv[1:2] == ["page-file"]:
+        page_file()
+    elif sys.argv[1:2] == ["trend"]:
         trend_build()
     elif sys.argv[1:2] == ["trend-answers"]:
         trend_answers(*sys.argv[2:4])

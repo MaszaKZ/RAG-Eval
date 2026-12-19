@@ -359,17 +359,23 @@ class Picked(Expanded):
         """The k most similar of the candidates, down to the relative cutoff."""
         return [(c, s) for c, s in cands[:k] if s >= self.ratio * cands[0][1]]
 
-    def hits(self, query, k):
+    def hits(self, query, k, seen=None):
         """What is picked, before sections are read around it. A pool whose picking call fails
         gives its most similar passages instead, and the other pools keep their picks. When
         nothing is picked anywhere, the most similar of all the pools are used: no passage
-        comes from a document that was not looked in."""
-        pools, picks = self.candidates(query), []
+        comes from a document that was not looked in. A dict given as `seen` is told the pools,
+        what the model picked and which calls failed (app.py shows them)."""
+        pools, picks, picked, failed = self.candidates(query), [], [], []
+        if seen is not None:
+            seen.update(pools=pools, picked=picked, failed=failed)
         for cands in pools:
             try:
-                picks += self.pick(query, cands)
+                got = self.pick(query, cands)
+                picks += got
+                picked += got
             except Exception as e:  # noqa: BLE001  the search still answers, on similarity alone
                 import warnings
+                failed.append(type(e).__name__)
                 warnings.warn(f"picking passages failed ({type(e).__name__}); using the similarity hits")
                 picks += self.nearest(cands, k)
         if picks:

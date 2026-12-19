@@ -1,6 +1,7 @@
 """A page in the browser that shows what each step of the system did with a question.
 
-  rag-eval app            then open http://127.0.0.1:8017
+  rag-eval app                        then open http://127.0.0.1:8017
+  rag-eval app --documents FILE       over several documents searched together
 
 For a question: the passages most similar to it, which of them the small model picked, which
 were read, which the answer cites, and the answer. For a written test question also where the
@@ -13,6 +14,8 @@ import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import parse_qs, urlsplit
 
 from . import config, llm, located
 from .answer import answer
@@ -34,27 +37,30 @@ class Found:
 
 
 def retrieve(retriever, question, k, total):
-    """{ranking, shown, picked, read, note}: every passage by similarity, then what each step kept."""
+    """{ranked, shown, picked, read, looked_in, note}: every passage's place and score by
+    similarity, then what each step kept. With several documents a passage's place is the one in
+    its own document, and looked_in names the documents that were searched."""
     base = getattr(retriever, "base", retriever)
-    ranking = base.search(question, total)
+    parts = getattr(base, "parts", None)
+    ranked = {}
+    for label, part in parts.items() if parts else [(None, base)]:
+        for n, (c, s) in enumerate(part.search(question, total), 1):
+            ranked[f"{label}:{c}" if label else c] = (n, s)
     if not hasattr(retriever, "pick"):
         read = retriever.search(question, k)
         if retriever.name == "dense":
             read = filter_by_threshold(read, config.DEFAULT_THRESHOLD)
-        return {"ranking": ranking, "shown": ranking[:k], "picked": None, "read": read, "note": ""}
-    shown = retriever.candidates(question)[0]
+        return {"ranked": ranked, "shown": base.search(question, k), "picked": None, "read": read, "looked_in": None, "note": ""}
+    seen = {}
+    read = retriever.around(retriever.hits(question, k, seen))
+    shown = [h for pool in seen["pools"] for h in pool]
     note = ""
-    try:
-        picked = retriever.pick(question, shown)
-        if not picked:
-            note = "Nothing was picked, so the passages nearest to the question were read."
-    except Exception as e:  # noqa: BLE001  as in Picked.search: similarity alone still answers
-        picked, note = [], f"Picking failed ({type(e).__name__}), so the passages nearest to the question were read."
-    if picked:
-        read = retriever.around(picked[: retriever.max_picks])
-    else:
-        read = retriever.around([(c, s) for c, s in shown[:k] if s >= retriever.ratio * shown[0][1]])
-    return {"ranking": ranking, "shown": shown, "picked": picked, "read": read, "note": note}
+    if seen["failed"]:
+        note = f"Picking failed ({', '.join(seen['failed'])}), so the passages nearest to the question were read in its place."
+    elif not seen["picked"]:
+        note = "Nothing was picked, so the passages nearest to the question were read."
+    looked_in = list(dict.fromkeys(c.split(":")[0] for c, _ in shown)) if parts else None
+    return {"ranked": ranked, "shown": shown, "picked": seen["picked"], "read": read, "looked_in": looked_in, "note": note}
 
 
 def holds(anchor, text):
@@ -65,50 +71,100 @@ def holds(anchor, text):
     return bool(a) and re.search(start + re.escape(a) + end, text) is not None
 
 
+def needs(item):
+    """What an answer needs: [{show, texts}]. The texts must stand together in one passage."""
+    return item.get("needs") or [{"show": a, "texts": [a]} for a in item["anchors"]]
+
+
+def has(need, text):
+    return all(holds(t, text) for t in need["texts"])
+
+
+def cited(ids, by_id, read):
+    """(the passages an answer cites, how many of its citations could not be placed). With several
+    documents the model sometimes leaves out which one an id is of; it is then the one passage read
+    that has this number, if there is just one."""
+    out, lost = [], 0
+    for c in dict.fromkeys(str(i) for i in ids or []):
+        same = [c] if c in by_id else [r for r in read if r.endswith(f":{c}")]
+        if len(same) == 1:
+            out.append(same[0])
+        else:
+            lost += 1
+    return list(dict.fromkeys(out)), lost
+
+
 def facts(item, steps, texts):
-    """For each piece of text the answer needs: how far it got."""
-    place = {c: n for n, (c, _) in enumerate(steps["ranking"], 1)}
+    """For each thing the answer needs: how far it got."""
     out = []
-    for anchor in item["anchors"]:
-        having = {c for c, t in texts.items() if holds(anchor, t)}
+    for need in needs(item):
+        having = {c for c, t in texts.items() if has(need, t)}
         got = {name: any(c in having for c, _ in steps[name] or []) for name in ("shown", "read")}
-        where = ("read" if got["read"] else "not in the index" if not having else "ranked too low" if not got["shown"]
-                 else "below the cutoff" if steps["picked"] is None else "not picked")
-        out.append({"text": anchor, "where": where, "rank": min((place[c] for c in having if c in place), default=None)})
+        looked = steps["looked_in"] is None or {c.split(":")[0] for c in having} & set(steps["looked_in"])
+        where = ("read" if got["read"] else "not in the index" if not having else "document not looked in" if not looked
+                 else "ranked too low" if not got["shown"] else "below the cutoff" if steps["picked"] is None else "not picked")
+        out.append({"text": need["show"], "where": where, "marks": need["texts"],
+                    "rank": min((steps["ranked"][c][0] for c in having if c in steps["ranked"]), default=None)})
     return out
 
 
 def verdict(needed, shown):
     """Where the question went wrong, in one sentence: the earliest step that lost something."""
-    lost = {w: [f for f in needed if f["where"] == w]
-            for w in ("not in the index", "ranked too low", "below the cutoff", "not picked")}
-    if lost["not in the index"]:
+    lost = {f["where"] for f in needed}
+    if "not in the index" in lost:
         return "Lost before searching: some of the text the answer needs is in no passage. Look at parsing and splitting."
-    if lost["ranked too low"]:
-        worst = max(f["rank"] or 0 for f in lost["ranked too low"])
+    if "document not looked in" in lost:
+        return "Lost in choosing the documents: one that holds text the answer needs was not looked in."
+    if "ranked too low" in lost:
+        worst = max(f["rank"] or 0 for f in needed if f["where"] == "ranked too low")
         return f"Lost in the ranking: some of the text the answer needs ranks {worst}, and only the first {shown} are looked at."
-    if lost["below the cutoff"]:
+    if "below the cutoff" in lost:
         return "Lost at the similarity cutoff: the text the answer needs was near enough to be shown and scored too low to be read."
-    if lost["not picked"]:
+    if "not picked" in lost:
         return "Lost in the picking: the small model was shown the text the answer needs and did not pick it."
     return "Everything the answer needs was read. If the answer is wrong, the answer step is at fault."
 
 
+def several(path):
+    """What --documents FILE describes: (asker, documents, questions). The documents are searched
+    together as in RESULTS section 34.3: choose the documents, pick in each, read in their order.
+    The file names each one's index directory, in order of time, and may hold questions."""
+    from .cli import Stop
+    from .retrieve import Multi
+    from .sections import picked_over
+    try:
+        spec = json.loads(Path(path).read_text(encoding="utf-8"))
+        documents, described = spec["documents"], spec["description"]
+        dirs = {d["label"]: config.ROOT / d["dir"] for d in documents}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Stop(f"{path} does not describe documents to search ({type(e).__name__}: {e}).")
+    multi = Multi(dirs)
+    config.DOC_DESCRIPTION = described
+    asker = SimpleNamespace(by_id=multi.chunks, retriever=picked_over(multi, dirs, chosen=True),
+                            k=config.DEFAULT_K, preset="improved")
+    return asker, documents, spec.get("questions") or []
+
+
 class Inspector:
-    def __init__(self, asker, preset, compare=None):
+    def __init__(self, asker, preset, compare=None, documents=None, questions=None):
         self.by_id, self.retriever, self.k = asker.by_id, asker.retriever, asker.k
         self.name, self.system, self.compare = asker.preset, preset["system"], compare
         self.texts = {c: located._norm(located._body(x.text)) for c, x in self.by_id.items()}
-        own = config.DATA == config.ROOT / "data" and (located.DIR / "items.jsonl").exists()
-        self.items = {it["id"]: it for it in located.load("test2", probes=False)} if own else {}
+        self.names = {d["label"]: d["name"] for d in documents or []}
+        self.pdfs = {d["label"]: config.ROOT / d["pdf"] for d in documents if d.get("pdf")} if documents else {"": config.PDF_PATH}
+        if questions is None:
+            own = config.DATA == config.ROOT / "data" and (located.DIR / "items.jsonl").exists()
+            questions = [{**it, "group": "Answer in several places" if it["wide"] else "Answer in one place"}
+                         for it in (located.load("test2", probes=False) if own else [])]
+        self.items = {it["id"]: it for it in questions}
         self.lock = threading.Lock()  # one question at a time, so what it spent can be told
 
     def info(self):
         return {"document": config.DOC_DESCRIPTION, "system": self.name, "passages": len(self.by_id),
                 "models": {"embedding": config.EMBED_MODEL, "answer": config.CHAT_MODEL,
                            "picking": config.PICK_MODEL if hasattr(self.retriever, "pick") else None},
-                "compare": self.compare is not None, "pdf": config.PDF_PATH.exists(),
-                "questions": [{"id": i, "question": it["question"], "wide": it["wide"]} for i, it in self.items.items()]}
+                "compare": self.compare is not None, "pdfs": [label for label, p in self.pdfs.items() if p.exists()],
+                "questions": [{"id": i, "question": it["question"], "group": it["group"]} for i, it in self.items.items()]}
 
     def ask(self, question, item=None, with_answer=True, with_baseline=False):
         from .cli import page_refs
@@ -120,29 +176,36 @@ class Inspector:
                 out = answer(question, Found(steps["read"]), self.by_id, self.k, system=self.system)
             other = self.compare(question) if with_baseline and self.compare else None
             after = spent()
-        cited = [c for c in out.get("citations") or [] if c in self.by_id]
+        cites, lost = cited(out.get("citations"), self.by_id, [c for c, _ in steps["read"]])
+        note = steps["note"]
+        if lost and self.names:
+            note = f"{note} {lost} of the answer's citations do not say which document they are in.".strip()
         item = self.items.get(item) if item else None
         if item and " ".join(item["question"].split()) != question:
             item = None  # the question was edited, so the reference no longer belongs to it
         needed = facts(item, steps, self.texts) if item else []
-        place, score = {c: n for n, (c, _) in enumerate(steps["ranking"], 1)}, dict(steps["ranking"])
         picked, read = ({c for c, _ in steps[name] or []} for name in ("picked", "read"))
-        shown = [c for c, _ in steps["shown"]]
+        shown, labels = [c for c, _ in steps["shown"]], list(self.names)
         rows = []
         for c in shown + [c for c, _ in steps["read"] if c not in shown]:
-            x = self.by_id[c]
+            x, label = self.by_id[c], c.split(":")[0] if ":" in c else ""
+            rank, score = steps["ranked"].get(c, (None, 0.0))
             context = x.text.split("\n", 1)[0][len("Context: "):] if x.text.startswith("Context: ") else ""
-            rows.append({"id": c, "rank": place.get(c), "score": round(score.get(c, 0.0), 3),
+            rows.append({"id": c, "rank": rank, "score": round(score, 3), "label": label, "document": self.names.get(label, ""),
+                         "order": labels.index(label) if label in labels else 0,
                          "pages": [x.page_start, x.page_end], "context": context, "text": strip_context(x.text).strip(),
-                         "shown": c in shown, "picked": c in picked, "read": c in read, "cited": c in cited,
-                         "holds": [n for n, f in enumerate(needed) if holds(f["text"], self.texts[c])]})
+                         "shown": c in shown, "picked": c in picked, "read": c in read, "cited": c in cites,
+                         "holds": [n for n, need in enumerate(needs(item) if item else []) if has(need, self.texts[c])]})
+        looked = steps["looked_in"]
+        at_most = f"{len(shown) // len(looked)} in each document" if looked else len(shown)
         return {"question": question, "found": out.get("found"),
-                "answer": page_refs((out.get("answer") or "").strip(), self.by_id) if with_answer else None,
+                "answer": page_refs((out.get("answer") or "").strip(), self.by_id, self.names) if with_answer else None,
                 "counts": {"all": len(self.by_id), "shown": len(shown),
                            "picked": None if steps["picked"] is None else len(picked), "read": len(read),
-                           "cited": len(set(cited)) if with_answer else None},
-                "note": steps["note"], "passages": rows, "needed": needed,
-                "verdict": verdict(needed, len(shown)) if item else "", "reference": item["answer"] if item else "",
+                           "cited": len(cites) if with_answer else None},
+                "looked_in": None if looked is None else [self.names.get(x, x) for x in looked],
+                "note": note, "passages": rows, "needed": needed,
+                "verdict": verdict(needed, at_most) if item else "", "reference": item.get("answer", "") if item else "",
                 "baseline": other, "calls": after[0] - before[0], "cost": round(after[1] - before[1], 5)}
 
 
@@ -180,13 +243,16 @@ def handler(inspector, port):
         def do_GET(self):
             if not self.allowed():
                 return
-            path = self.path.split("?")[0]
+            path, query = urlsplit(self.path).path, parse_qs(urlsplit(self.path).query)
             if path == "/":
                 self.reply(PAGE.read_bytes(), "text/html; charset=utf-8")
             elif path == "/api/info":
                 self.reply(inspector.info())
-            elif path == "/source.pdf" and config.PDF_PATH.exists():
-                self.reply(config.PDF_PATH.read_bytes(), "application/pdf")
+            elif path == "/source.pdf":
+                pdf = inspector.pdfs.get(query.get("document", [""])[0])   # only the ones the app was started with
+                if pdf is None or not pdf.exists():
+                    return self.reply({"error": "No such document."}, status=404)
+                self.reply(pdf.read_bytes(), "application/pdf")
             else:
                 self.reply({"error": "No such page."}, status=404)
 
@@ -224,10 +290,10 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"
 
 
-def serve(asker, preset, compare, port, browser=True):
+def serve(asker, preset, compare, port, browser=True, documents=None, questions=None):
     from .cli import Stop
     try:
-        server = Server(("127.0.0.1", port), handler(Inspector(asker, preset, compare), port))
+        server = Server(("127.0.0.1", port), handler(Inspector(asker, preset, compare, documents, questions), port))
     except OSError as e:
         raise Stop(f"Port {port} cannot be used ({e.strerror}). Choose another with --port.")
     url = f"http://127.0.0.1:{port}"

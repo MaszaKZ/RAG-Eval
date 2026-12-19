@@ -11,7 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from rag_eval import app, config, llm, retrieve  # noqa: E402
+from rag_eval import app, config, llm, retrieve, sections  # noqa: E402
 
 
 class Base:
@@ -24,6 +24,7 @@ class Base:
 class Picks:
     """Shows three passages, picks the second, reads the one after it as well."""
     name, base, ratio, max_picks, picks = "picked", Base(), 0.8, None, [("c1", 0.8)]
+    hits, nearest = sections.Picked.hits, sections.Picked.nearest
 
     def candidates(self, q):
         return [self.base.search(q, 3)]
@@ -42,7 +43,7 @@ TEXTS = {"c0": "alpha", "c1": "beta 12", "c2": "gamma", "c3": "delta", "c4": "ep
 
 def test_each_step_reports_what_it_kept():
     r = app.retrieve(Picks(), "q", 2, 5)
-    assert [c for c, _ in r["shown"]] == ["c0", "c1", "c2"] and len(r["ranking"]) == 5
+    assert [c for c, _ in r["shown"]] == ["c0", "c1", "c2"] and len(r["ranked"]) == 5 and r["looked_in"] is None
     assert [c for c, _ in r["picked"]] == ["c1"] and [c for c, _ in r["read"]] == ["c1", "c2"] and not r["note"]
     for nothing in ([], RuntimeError("down")):   # the same fallback as the system's own
         p = Picks()
@@ -62,7 +63,6 @@ def test_a_lost_fact_is_traced_to_the_step_that_lost_it(anchor, where, words):
 
 def test_the_page_matches_the_systems_own_search(monkeypatch):
     """What the page shows as read is what Picked.search reads."""
-    from rag_eval import sections
     s = object.__new__(sections.Picked)
     s.base, s.depth, s.max_picks, s.max_chunks, s.ratio = Base(), 3, None, 40, 0.8
     s.order, s.home, s.text = {f"c{n}": n for n in range(5)}, {"c1": [["c1", "c2"]]}, TEXTS
@@ -101,7 +101,8 @@ def test_a_second_copy_cannot_share_the_port():
 
 @pytest.fixture
 def served():
-    inspector = NS(info=lambda: {"ok": 1}, ask=lambda q, item, a, b: {"question": q, "item": item})
+    inspector = NS(info=lambda: {"ok": 1}, ask=lambda q, item, a, b: {"question": q, "item": item},
+                   pdfs={"": Path(__file__), "k": Path(__file__).with_name("test_core.py"), "gone": Path("nothing.pdf")})
     server = ThreadingHTTPServer(("127.0.0.1", 0), None)
     port = server.server_address[1]
     server.RequestHandlerClass = app.handler(inspector, port)
@@ -129,6 +130,10 @@ def test_the_page_answers_only_itself(served):
     assert call("POST", "/api/ask", ask, **{"Content-Type": "text/plain"})[0] == 404
     assert call("POST", "/api/ask", json.dumps({"question": " "}), **kind)[0] == 400
     assert call("POST", "/api/ask", None, **kind, **{"Content-Length": "many"})[0] == 400
+    assert call("GET", "/source.pdf")[1] == Path(__file__).read_bytes()
+    assert call("GET", "/source.pdf?document=k")[1] == Path(__file__).with_name("test_core.py").read_bytes()
+    for other in ("gone", "unknown", "..%2Fconfig.py"):      # nothing but the documents it was started with
+        assert call("GET", f"/source.pdf?document={other}")[0] == 404
 
 
 def test_a_question_can_be_searched_with_a_made_up_answer_or_reworded(monkeypatch):
@@ -145,3 +150,54 @@ def test_a_question_can_be_searched_with_a_made_up_answer_or_reworded(monkeypatc
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {})              # no usable reply: as asked
     retrieve.query_vector("q")
     assert seen == [["q"], ["q", "made up"], ["reworded"], ["q"]]
+
+
+# -- several documents searched together --------------------------------------------------------------------
+class Part:
+    def search(self, query, k):
+        return [(f"c{n}", 0.9 - n / 10) for n in range(4)][:k]
+
+
+def together(monkeypatch, chosen, picks=(2,)):
+    r = object.__new__(sections.PickedChosen)
+    r.base = NS(parts={"a": Part(), "b": Part(), "c": Part()})
+    r.depth, r.max_picks, r.max_chunks, r.ratio, r.home = 2, None, 40, 0.8, {}
+    r.catalog, r.chosen, r._lock = {x: x for x in "abc"}, {}, threading.Lock()
+    ids = [f"{x}:c{n}" for x in "abc" for n in range(4)]
+    r.order, r.text = {c: n for n, c in enumerate(ids)}, {c: c for c in ids}
+    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"documents": chosen, "passages": list(picks)})
+    return r
+
+
+def test_the_page_follows_a_question_through_several_documents(monkeypatch):
+    r = app.retrieve(together(monkeypatch, ["a", "b"]), "q", 5, 4)
+    assert r["looked_in"] == ["a", "b"] and [c for c, _ in r["shown"]] == ["a:c0", "a:c1", "b:c0", "b:c1"]
+    assert [c for c, _ in r["picked"]] == ["a:c1", "b:c1"] == [c for c, _ in r["read"]]
+    assert r["ranked"]["c:c3"] == (4, pytest.approx(0.6))           # a place in its own document
+    texts = {c: "revenue 5" if c == "a:c1" else "revenue 6" if c in ("b:c3", "c:c0") else "other" for c in r["ranked"]}
+    texts["c:c1"] = "revenue 7"
+    got = app.facts({"needs": [{"show": f, "texts": ["revenue", f]} for f in "5867"]}, r, texts)
+    assert [f["where"] for f in got] == ["read", "not in the index", "ranked too low", "document not looked in"]
+    assert "ranks 1" in app.verdict(got[2:3], 2) and "choosing the documents" in app.verdict(got[3:], 2)
+
+
+def test_a_citation_without_its_document_is_placed_only_when_one_passage_fits():
+    by_id = dict.fromkeys(["a:c1", "a:c2", "b:c1", "b:c3"])
+    assert app.cited(["a:c1", "c2", "c1", "c9", "a:c2"], by_id, ["a:c1", "a:c2", "b:c1"]) == (["a:c1", "a:c2"], 2)
+    assert app.cited(None, by_id, []) == ([], 0)
+
+
+def test_the_answers_passage_ids_become_pages_of_a_named_document():
+    from rag_eval.cli import page_refs
+    by_id = {"k:c0001": NS(page_start=3, page_end=3), "k:c0002": NS(page_start=4, page_end=5), "c0001": NS(page_start=9, page_end=9)}
+    names = {"k": "10-K"}
+    assert page_refs("Up (k:c0001; k:c0001-k:c0002; k:c0001-c0002).", by_id, names) == "Up (10-K, p. 3; 10-K, pp. 3-5; 10-K, pp. 3-5)."
+    assert page_refs("See c0001 and z:c0001.", by_id, names) == "See p. 9 and z:c0001."
+
+
+def test_a_file_that_names_no_documents_is_said_so(tmp_path):
+    from rag_eval.cli import Stop
+    (tmp_path / "f.json").write_text("{}", encoding="utf-8")
+    for name in ("f.json", "none.json"):
+        with pytest.raises(Stop, match="does not describe documents"):
+            app.several(tmp_path / name)

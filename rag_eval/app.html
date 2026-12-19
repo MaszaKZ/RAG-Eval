@@ -30,7 +30,7 @@ section + section { margin-top:24px; }
 .message { grid-column:1/-1; margin:0; color:var(--soft); max-width:70ch; }
 .message.error,.verdict.lost { color:var(--lost); }
 .answer { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; font-size:16px; max-width:68ch; }
-.quiet { color:var(--soft); font-size:13px; margin:8px 0 0; }
+.quiet { color:var(--soft); font-size:13px; margin:8px 0; }
 .verdict { font-weight:600; margin:0 0 10px; }
 .facts { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
 .facts li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
@@ -91,17 +91,17 @@ function passage(p) {
   const state = [p.picked && "picked", p.cited ? "cited" : p.read && "read"].filter(Boolean).join(", ");
   const place = p.context.split(" | ").slice(1).reverse().join(" ‹ ") || p.text.slice(0, 120);  // the nearest heading first
   const head = el("summary", {}, el("span", { className: "rank", textContent: p.rank ?? "–" }),
-    el("span", { className: "where", textContent: `${pages(p.pages)}  ${place}`, title: p.context }),
+    el("span", { className: "where", textContent: `${p.document && p.document + ", "}${pages(p.pages)}  ${place}`, title: p.context }),
     el("span", { className: "state" }, p.holds.length ? el("span", { textContent: `has ${p.holds.length} of ${last.needed.length}` }) : null,
       el("span", { textContent: p.score.toFixed(3) }), el("strong", { textContent: state })));
-  const body = el("div", { className: "text" }, marked(p.text, p.holds.map(n => last.needed[n].text)));
-  if (info.pdf) body.append(el("a", { href: `/source.pdf#page=${p.pages[0]}`, target: "_blank", rel: "noopener", textContent: `Open the PDF at page ${p.pages[0]}` }));
+  const body = el("div", { className: "text" }, marked(p.text, p.holds.flatMap(n => last.needed[n].marks)));
+  if (info.pdfs.includes(p.label)) body.append(el("a", { href: `/source.pdf?document=${encodeURIComponent(p.label)}#page=${p.pages[0]}`, target: "_blank", rel: "noopener", textContent: `Open the PDF at page ${p.pages[0]}` }));
   if (!p.shown) body.prepend(el("p", { className: "quiet", textContent: "Read because it is in the same section as a passage that was kept." }));
   return el("details", { className: p.read ? "" : "unread" }, head, body);
 }
 function list() {
   const rows = last.passages.filter(p => p[step]);
-  if (step !== "shown") rows.sort((a, b) => a.rank - b.rank);
+  if (step !== "shown") rows.sort((a, b) => a.order - b.order || a.rank - b.rank);
   $("list").replaceChildren(...(rows.length ? rows.map(passage) : [el("p", { className: "quiet", textContent: "No passage at this step." })]));
   document.querySelectorAll(".funnel button").forEach(b => b.setAttribute("aria-pressed", b.dataset.step === step));
 }
@@ -122,6 +122,7 @@ function show(r) {
   const steps = [["shown", c.shown, `nearest of ${c.all}`], ["picked", c.picked, "picked"], ["read", c.read, "read"], ["cited", c.cited, "cited"]].filter(s => s[1] !== null);
   right.append(el("h2", { textContent: "Passages at each step" }), el("div", { className: "funnel" }, ...steps.map(([key, n, name]) => {
     const b = el("button", { type: "button", onclick: () => { step = key; list(); } }, el("b", { textContent: n }), name); b.dataset.step = key; return b; })));
+  if (r.looked_in) right.append(el("p", { className: "quiet", textContent: `Looked in: ${r.looked_in.join("; ")}` }));
   if (r.note) right.append(el("p", { className: "quiet", textContent: r.note }));
   right.append(el("div", { id: "list" }));
   out.replaceChildren(left, right); list();
@@ -144,11 +145,11 @@ $("question").oninput = () => { $("items").value = ""; };
 (async () => {
   info = await (await fetch("/api/info")).json();
   const m = info.models;
-  $("about").textContent = `${info.document}. The ${info.system} system, ${info.passages} passages; ${m.picking ? `${m.picking} picks, ` : ""}${m.answer} answers.`;
+  $("about").textContent = `${info.document[0].toUpperCase()}${info.document.slice(1)}. The ${info.system} system, ${info.passages} passages; ${m.picking ? `${m.picking} picks, ` : ""}${m.answer} answers.`;
   $("both").hidden = !info.compare;
   $("items").hidden = !info.questions.length;
-  const group = (label, wide) => el("optgroup", { label }, ...info.questions.filter(q => q.wide === wide).map(q => el("option", { value: q.id, textContent: `${q.id}  ${q.question}` })));
-  $("items").append(el("option", { value: "", textContent: `Choose one of ${info.questions.length} test questions` }), group("Answer in one place", false), group("Answer in several places", true));
+  const group = label => el("optgroup", { label }, ...info.questions.filter(q => q.group === label).map(q => el("option", { value: q.id, textContent: `${q.id}  ${q.question}` })));
+  $("items").append(el("option", { value: "", textContent: `Choose one of ${info.questions.length} test questions` }), ...[...new Set(info.questions.map(q => q.group))].map(group));
 })();
 </script>
 </body>

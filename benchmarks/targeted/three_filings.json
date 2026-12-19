@@ -1,0 +1,424 @@
+{
+ "description": "three filings of NVIDIA: the Form 10-K for fiscal year 2024 and the Forms 10-Q for the fiscal quarters ended July 28, 2024 and October 27, 2024",
+ "questions": [
+  {
+   "id": "z001",
+   "question": "How much in cost of revenue and operating expenses did NVIDIA leave unallocated to its segments in the three months ended July 30, 2023, and how much in the three months ended October 27, 2024?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "(163) (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "163"
+     ]
+    },
+    {
+     "show": "(307) (Three Months Ended Oct 27, 2024)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "307"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z002",
+   "question": "What was NVIDIA's revenue from customers billed in Singapore in the three months ended July 28, 2024, and how does it compare with the three months ended October 29, 2023?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "5,622 (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Singapore",
+      "5,622"
+     ]
+    },
+    {
+     "show": "2,702 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Singapore",
+      "2,702"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z003",
+   "question": "How did NVIDIA's basic weighted average share count for the three months ended July 28, 2024 compare with the count for the three months ended October 29, 2023?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "24,578 (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Basic weighted average shares",
+      "24,578"
+     ]
+    },
+    {
+     "show": "24,680 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Basic weighted average shares",
+      "24,680"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z004",
+   "question": "How did NVIDIA's Gaming revenue change from the three months ended July 28, 2024 to the three months ended October 27, 2024?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "2,880 (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Gaming",
+      "2,880"
+     ]
+    },
+    {
+     "show": "3,279 (Three Months Ended Oct 27, 2024)",
+     "texts": [
+      "Gaming",
+      "3,279"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z005",
+   "question": "How much did NVIDIA's Data Center compute revenue grow from the three months ended July 30, 2023 to the three months ended October 29, 2023?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "8,612 (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Compute",
+      "8,612"
+     ]
+    },
+    {
+     "show": "11,908 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Compute",
+      "11,908"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "z006",
+   "question": "What was NVIDIA's diluted net income per share for the three months ended July 30, 2023, and what was it for the three months ended October 29, 2023?",
+   "group": "A figure from each of two filings",
+   "needs": [
+    {
+     "show": "0.25 (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Net income per diluted share",
+      "0.25"
+     ]
+    },
+    {
+     "show": "0.37 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Net income per diluted share",
+      "0.37"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y001",
+   "question": "How did the amount NVIDIA added each quarter to its reserve for estimated product returns and warranty claims move from the quarter ended July 30, 2023 through the quarter ended October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "42 (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Additions",
+      "42"
+     ]
+    },
+    {
+     "show": "50 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Additions",
+      "50"
+     ]
+    },
+    {
+     "show": "237 (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Additions",
+      "237"
+     ]
+    },
+    {
+     "show": "304 (Three Months Ended Oct 27, 2024)",
+     "texts": [
+      "Additions",
+      "304"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y002",
+   "question": "How did NVIDIA's quarterly revenue from its Compute market change from the three months ended July 30, 2023 through the three months ended October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "8,612 (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Compute",
+      "8,612"
+     ]
+    },
+    {
+     "show": "11,908 (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Compute",
+      "11,908"
+     ]
+    },
+    {
+     "show": "22,604 (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Compute",
+      "22,604"
+     ]
+    },
+    {
+     "show": "27,644 (Three Months Ended Oct 27, 2024)",
+     "texts": [
+      "Compute",
+      "27,644"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y003",
+   "question": "How did the notional value of NVIDIA's foreign currency contracts designated as cash flow hedges move from January 29, 2023 to October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "1,128 (Jan 29, 2023)",
+     "texts": [
+      "Designated as cash flow hedges",
+      "1,128"
+     ]
+    },
+    {
+     "show": "1,168 (Jan 28, 2024)",
+     "texts": [
+      "Designated as cash flow hedges",
+      "1,168"
+     ]
+    },
+    {
+     "show": "1,278 (Jul 28, 2024)",
+     "texts": [
+      "Designated as cash flow hedges",
+      "1,278"
+     ]
+    },
+    {
+     "show": "1,360 (Oct 27, 2024)",
+     "texts": [
+      "Designated as cash flow hedges",
+      "1,360"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y004",
+   "question": "How did NVIDIA's finished goods inventory change between January 29, 2023 and October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "2,263 (Jan 29, 2023)",
+     "texts": [
+      "Finished goods",
+      "2,263"
+     ]
+    },
+    {
+     "show": "2,058 (Jan 28, 2024)",
+     "texts": [
+      "Finished goods",
+      "2,058"
+     ]
+    },
+    {
+     "show": "2,669 (Jul 28, 2024)",
+     "texts": [
+      "Finished goods",
+      "2,669"
+     ]
+    },
+    {
+     "show": "2,927 (Oct 27, 2024)",
+     "texts": [
+      "Finished goods",
+      "2,927"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y005",
+   "question": "How did NVIDIA's holdings of marketable securities grow from January 29, 2023 to October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "9,907 (Jan 29, 2023)",
+     "texts": [
+      "Marketable securities",
+      "9,907"
+     ]
+    },
+    {
+     "show": "18,704 (Jan 28, 2024)",
+     "texts": [
+      "Marketable securities",
+      "18,704"
+     ]
+    },
+    {
+     "show": "26,237 (Jul 28, 2024)",
+     "texts": [
+      "Marketable securities",
+      "26,237"
+     ]
+    },
+    {
+     "show": "29,380 (Oct 27, 2024)",
+     "texts": [
+      "Marketable securities",
+      "29,380"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y006",
+   "question": "How did the notional value of NVIDIA's foreign currency contracts that are not designated as hedges for accounting purposes move from January 29, 2023 to October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "366 (Jan 29, 2023)",
+     "texts": [
+      "Non-designated hedges",
+      "366"
+     ]
+    },
+    {
+     "show": "597 (Jan 28, 2024)",
+     "texts": [
+      "Non-designated hedges",
+      "597"
+     ]
+    },
+    {
+     "show": "894 (Jul 28, 2024)",
+     "texts": [
+      "Non-designated hedges",
+      "894"
+     ]
+    },
+    {
+     "show": "728 (Oct 27, 2024)",
+     "texts": [
+      "Non-designated hedges",
+      "728"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y007",
+   "question": "How did the quarterly cost of revenue and operating expenses that NVIDIA leaves unallocated to its segments, in the \"All Other\" category, move from the three months ended July 30, 2023 through the three months ended October 27, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "(163) (Three Months Ended Jul 30, 2023)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "163"
+     ]
+    },
+    {
+     "show": "(198) (Three Months Ended Oct 29, 2023)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "198"
+     ]
+    },
+    {
+     "show": "(280) (Three Months Ended Jul 28, 2024)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "280"
+     ]
+    },
+    {
+     "show": "(307) (Three Months Ended Oct 27, 2024)",
+     "texts": [
+      "Unallocated cost of revenue and operating expenses",
+      "307"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "y008",
+   "question": "How did NVIDIA's net property and equipment balance change from January 29, 2023 to July 28, 2024?",
+   "group": "A trend across the filings",
+   "needs": [
+    {
+     "show": "3,807 (Jan 29, 2023)",
+     "texts": [
+      "Property and equipment, net",
+      "3,807"
+     ]
+    },
+    {
+     "show": "3,914 (Jan 28, 2024)",
+     "texts": [
+      "Property and equipment, net",
+      "3,914"
+     ]
+    },
+    {
+     "show": "4,885 (Jul 28, 2024)",
+     "texts": [
+      "Property and equipment, net",
+      "4,885"
+     ]
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "label": "10k_fy24",
+   "name": "10-K, year to January 2024",
+   "pdf": "data/corpus/nvda-10k-fy24.pdf",
+   "dir": "data_other/10k"
+  },
+  {
+   "label": "10q_fy25q2",
+   "name": "10-Q, quarter to July 2024",
+   "pdf": "data/source.pdf",
+   "dir": "data"
+  },
+  {
+   "label": "10q_fy25q3",
+   "name": "10-Q, quarter to October 2024",
+   "pdf": "data/corpus/nvda-10q-fy25-q3.pdf",
+   "dir": "data_other/10q_fy25q3"
+  }
+ ]
+}

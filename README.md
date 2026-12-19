@@ -22,8 +22,8 @@ Where to read:
 
 - [REPORT.md](REPORT.md): what was built, how well it works, what each change added, what still fails. Start here.
 - [docs/full_report.md](docs/full_report.md): the full method, every result and the limits.
-- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 38 sections. The report rests on
-  sections 22 to 38; sections 1 to 21 are an earlier evaluation, kept for the record.
+- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 39 sections. The report rests on
+  sections 22 to 39; sections 1 to 21 are an earlier evaluation, kept for the record.
 - [Layout](#layout), at the end of this file: what each directory and module holds.
 
 ## Install
@@ -74,6 +74,16 @@ rag-eval app                                    # http://127.0.0.1:8017, this co
 It shows the 20 nearest passages, which of them were picked, read and cited, and the answer. For one of the 93 test
 questions it also says where each piece of text the answer needs was found or lost: not in the index, ranked too low,
 below the baseline's cutoff, not picked, or read. A question asked before costs nothing.
+
+The same page over several documents searched together:
+
+```powershell
+rag-eval app --documents benchmarks/targeted/three_filings.json
+```
+
+The file names each document's index directory, in order of time, its PDF, and questions to choose from. Every
+document must have been built (`rag-eval --pdf FILE --data-dir DIR --doc "..." build`). The page also shows which
+documents were looked in.
 
 The line after each answer gives the pages it cites and how many passages were read.
 
@@ -143,7 +153,7 @@ python scripts/targeted_report.py _baseline _improved   # the table by bottlenec
 python scripts/question_index.py                   # retrieval with and without questions indexed beside each passage
 python scripts/query_forms.py                      # retrieval with a made-up answer (HyDE) or a reworded question; --max-usd allows new calls
 python scripts/cost_speed.py report baseline improved whole_document   # measured cost and speed per question
-python scripts/several_filings.py                  # three filings searched as one (add `answers` for picking and answers)
+python scripts/several_filings.py                  # three filings searched as one (add `answers` for picking and answers, `page-file` to write the file `rag-eval app --documents` opens)
 ```
 
 How the written questions are sampled, written and reviewed is described at the top of `rag_eval/located.py`.
