@@ -131,7 +131,7 @@ def test_prompt_set_switch(monkeypatch):
 # ---------------------------------------------------------------- pipeline
 
 def test_split_is_stable_and_stratified():
-    from rag_eval.pipeline import assign_split
+    from rag_eval.earlier.pipeline import assign_split
     items = [{"id": f"k{i:03d}", "capability": "a" if i < 10 else "b"} for i in range(17)]
     first = {it["id"]: it["split"] for it in assign_split([dict(i) for i in items])}
     assert first == {it["id"]: it["split"] for it in assign_split([dict(i) for i in reversed(items)])}
@@ -144,7 +144,7 @@ def test_split_is_stable_and_stratified():
 
 def test_external_items_go_to_test_and_are_validated(tmp_path):
     import pytest
-    from rag_eval.pipeline import external_items
+    from rag_eval.earlier.pipeline import external_items
     p = tmp_path / "ext.jsonl"
     p.write_text(json.dumps({"_comment": "x", "question": "", "expected": "answer", "nuggets": []}) + "\n"
                  + json.dumps({"question": "q?", "expected": "refuse", "nuggets": []}) + "\n", encoding="utf-8")
@@ -157,7 +157,7 @@ def test_external_items_go_to_test_and_are_validated(tmp_path):
 
 def test_reviewer_must_come_from_its_own_family():
     from rag_eval import config
-    from rag_eval.pipeline import reviewer_conflicts
+    from rag_eval.earlier.pipeline import reviewer_conflicts
     cfg = json.loads((config.ROOT / "pipelines" / "corpus.json").read_text(encoding="utf-8"))
     assert reviewer_conflicts(cfg) == []
     cfg["review"]["model"] = "anthropic/claude-sonnet-5.5"
@@ -167,7 +167,7 @@ def test_reviewer_must_come_from_its_own_family():
 
 
 def test_small_groups_are_reviewed_in_full_and_large_ones_can_pass(monkeypatch):
-    from rag_eval import sampled_review as sr
+    from rag_eval.earlier import sampled_review as sr
     assert sr.min_clean_sample(0.15) == 22
     assert sr.wilson_upper(0, 22) <= 0.15 < sr.wilson_upper(0, 21)
     monkeypatch.setattr(sr, "review_one", lambda it, *a: {"valid": True, "problem": "", "confidence": "high"})
@@ -203,7 +203,7 @@ def test_prompt_fingerprint_tracks_prompts_and_settings(monkeypatch):
 
 
 def test_pipeline_report_separates_dev_and_test(tmp_path, monkeypatch):
-    from rag_eval import pipeline_report
+    from rag_eval.earlier import pipeline_report
     items = [{"id": f"k{i}", "capability": "corpus_annual", "expected": "answer", "nuggets": ["a", "b"],
               "required": [True, False], "verified": True, "split": "dev" if i < 4 else "test"} for i in range(8)]
     (tmp_path / "items.jsonl").write_text("\n".join(json.dumps(i) for i in items), encoding="utf-8")
@@ -259,7 +259,7 @@ def test_counterfactual_figure_swap_and_verdict(monkeypatch):
 
 
 def test_a_statement_of_absence_is_not_a_found_answer():
-    from rag_eval.corpus_items import real_candidates
+    from rag_eval.earlier.corpus_items import real_candidates
     chk = {"candidates": [
         {"answer": "No value for gross profit for the fourth quarter of fiscal 2025 is provided", "passages": []},
         {"answer": "Net income for the fiscal year ended January 26, 2025 is not provided", "passages": ["fy25q3:c0004"]},

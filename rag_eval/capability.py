@@ -297,6 +297,8 @@ def prompt_fingerprint(system=None, retriever="dense", k=config.DEFAULT_K):
         parts += [sec.PICK_SYSTEM, config.PICK_MODEL] + ([f"pick from {config.PICK_DEPTH}"] if config.PICK_DEPTH != 20 else [])
     if config.UNITS:
         parts.append("units " + config.UNITS)
+    if config.QUERY_FORM:
+        parts += [ret.HYDE_SYSTEM if config.QUERY_FORM == "hyde" else ret.REWRITE_SYSTEM, config.PICK_MODEL]
     if config.QUESTIONS:
         from .ingest import QUESTION_SYSTEM
         parts += [QUESTION_SYSTEM, str(config.QUESTIONS_PER_PASSAGE), config.CHECK_MODEL]

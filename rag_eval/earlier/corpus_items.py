@@ -21,10 +21,10 @@ import json
 import random
 import re
 
-from . import bench, facts, qcheck
-from .bench_v2 import PERSONAS
-from .bench_v3 import _num, _phrase, _value_text, salient_metrics
-from .slots import figures, same_figure
+from .. import bench, facts, qcheck
+from ..bench_v2 import PERSONAS
+from ..bench_v3 import _num, _phrase, _value_text, salient_metrics
+from ..slots import figures, same_figure
 
 PHRASE = {
     "Q1FY24": "Q1 fiscal 2024 (quarter ended Apr 30, 2023)", "Q2FY24": "Q2 fiscal 2024 (quarter ended Jul 30, 2023)",
@@ -200,7 +200,7 @@ def real_candidates(chk, periods=()):
     mistake the benchmark tests for, offering the neighbouring period's figure;
     a candidate counts only if the period it states names the month and year
     one of the asked periods ends in."""
-    from .progscore import answer_figures
+    from ..progscore import answer_figures
     ends = [m.groups() for m in (_ENDED.search(PHRASE.get(p, "")) for p in periods) if m]
     out = []
     for i in chk["fitting"]:
@@ -262,7 +262,7 @@ def label(items, by_id=None, confirm=True):
                 # "Not in the index" can be a fact the extractor missed. The index
                 # and the first search use the same model, so a second search with
                 # a wider pool and a model of another family must also find nothing.
-                from . import config
+                from .. import config
                 hits = (real_candidates(qcheck.candidates(it["question"], by_id), periods)
                         or real_candidates(qcheck.candidates(it["question"], by_id, k=20,
                                                              model=config.JUDGE_MODEL), periods))

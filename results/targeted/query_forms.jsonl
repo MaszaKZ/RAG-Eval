@@ -1,0 +1,666 @@
+{"form": "as asked", "set": "targeted: short", "id": "s057", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s069", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s077", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s078", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s079", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s083", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s087", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: short", "id": "s100", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k001", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k002", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k004", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k005", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k006", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: keywords", "id": "k007", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r001", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r002", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r003", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r004", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r005", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r006", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r007", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: reworded", "id": "r008", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t054", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t064", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t066", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t073", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t075", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t081", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t093", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: typos", "id": "t109", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: multi", "id": "m001", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: multi", "id": "m002", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: multi", "id": "m003", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: multi", "id": "m004", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: multi", "id": "m006", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: multi", "id": "m007", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: multi", "id": "m008", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "a004", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "a037", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "a048", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "a049", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "q074", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "q078", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "q207", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: context", "id": "q359", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: many", "id": "v037", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: many", "id": "v038", "top5": true, "top20": true}
+{"form": "as asked", "set": "targeted: many", "id": "v040", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: many", "id": "v042", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: many", "id": "v043", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: many", "id": "v044", "top5": false, "top20": true}
+{"form": "as asked", "set": "targeted: many", "id": "v045", "top5": false, "top20": false}
+{"form": "as asked", "set": "targeted: many", "id": "v049", "top5": false, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s054", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s055", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s056", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s057", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s058", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s059", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s060", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s061", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s064", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s066", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s067", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s069", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s070", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s071", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s073", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s075", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s076", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s077", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s078", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s079", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s080", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s081", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s082", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s083", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s084", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s086", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s087", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s088", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s091", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s092", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s093", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s094", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s098", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s100", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s101", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s103", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s108", "top5": true, "top20": true}
+{"form": "as asked", "set": "short questions (all)", "id": "s109", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t054", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t055", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t056", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t057", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t058", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t059", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t060", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t061", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t064", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t066", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t067", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t069", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t070", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t071", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t073", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t075", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t076", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t077", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t078", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t079", "top5": false, "top20": false}
+{"form": "as asked", "set": "misspelled (all)", "id": "t080", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t081", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t082", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t083", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t084", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t086", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t087", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t088", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t091", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t092", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t093", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t094", "top5": false, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t098", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t100", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t101", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t103", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t108", "top5": true, "top20": true}
+{"form": "as asked", "set": "misspelled (all)", "id": "t109", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q283", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q284", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q285", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q286", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q287", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q288", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q289", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q290", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q291", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q292", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q293", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q294", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q295", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q296", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q297", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q298", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q299", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q301", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q302", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q303", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q304", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q305", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q306", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q307", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q308", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q309", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q310", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q311", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q312", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q313", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q314", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q315", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q316", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q317", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q318", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q319", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q320", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q321", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q322", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q323", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q324", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q325", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q326", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q327", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q328", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q329", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q330", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q331", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q332", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q333", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q334", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q335", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q336", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q337", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q338", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q339", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q340", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q341", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q342", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q357", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q358", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q359", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q360", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q361", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q362", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q363", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q364", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q365", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q366", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q367", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q368", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q369", "top5": false, "top20": false}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q371", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q372", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q373", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q374", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q375", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q376", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q377", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, one place (newest round)", "id": "q378", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v036", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v037", "top5": false, "top20": false}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v038", "top5": true, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v039", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v040", "top5": false, "top20": false}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v041", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v042", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v043", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v044", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v045", "top5": false, "top20": false}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v046", "top5": false, "top20": true}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v048", "top5": false, "top20": false}
+{"form": "as asked", "set": "written, several places (newest round)", "id": "v049", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s057", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s069", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s077", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s078", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s079", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s083", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s087", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: short", "id": "s100", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k001", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k002", "top5": false, "top20": false}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k004", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k005", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k006", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: keywords", "id": "k007", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r001", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r002", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r003", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r004", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r005", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r006", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r007", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: reworded", "id": "r008", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t054", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t064", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t066", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t073", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t075", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t081", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t093", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: typos", "id": "t109", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: multi", "id": "m001", "top5": false, "top20": false}
+{"form": "HyDE", "set": "targeted: multi", "id": "m002", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: multi", "id": "m003", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: multi", "id": "m004", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: multi", "id": "m006", "top5": false, "top20": false}
+{"form": "HyDE", "set": "targeted: multi", "id": "m007", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: multi", "id": "m008", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "a004", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "a037", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "a048", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "a049", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "q074", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "q078", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "q207", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: context", "id": "q359", "top5": true, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v037", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v038", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v040", "top5": false, "top20": false}
+{"form": "HyDE", "set": "targeted: many", "id": "v042", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v043", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v044", "top5": false, "top20": true}
+{"form": "HyDE", "set": "targeted: many", "id": "v045", "top5": false, "top20": false}
+{"form": "HyDE", "set": "targeted: many", "id": "v049", "top5": false, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s054", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s055", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s056", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s057", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s058", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s059", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s060", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s061", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s064", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s066", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s067", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s069", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s070", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s071", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s073", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s075", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s076", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s077", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s078", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s079", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s080", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s081", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s082", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s083", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s084", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s086", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s087", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s088", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s091", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s092", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s093", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s094", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s098", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s100", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s101", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s103", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s108", "top5": true, "top20": true}
+{"form": "HyDE", "set": "short questions (all)", "id": "s109", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t054", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t055", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t056", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t057", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t058", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t059", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t060", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t061", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t064", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t066", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t067", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t069", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t070", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t071", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t073", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t075", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t076", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t077", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t078", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t079", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t080", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t081", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t082", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t083", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t084", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t086", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t087", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t088", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t091", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t092", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t093", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t094", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t098", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t100", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t101", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t103", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t108", "top5": true, "top20": true}
+{"form": "HyDE", "set": "misspelled (all)", "id": "t109", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q283", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q284", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q285", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q286", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q287", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q288", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q289", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q290", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q291", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q292", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q293", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q294", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q295", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q296", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q297", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q298", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q299", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q301", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q302", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q303", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q304", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q305", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q306", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q307", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q308", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q309", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q310", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q311", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q312", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q313", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q314", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q315", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q316", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q317", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q318", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q319", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q320", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q321", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q322", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q323", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q324", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q325", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q326", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q327", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q328", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q329", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q330", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q331", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q332", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q333", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q334", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q335", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q336", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q337", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q338", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q339", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q340", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q341", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q342", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q357", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q358", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q359", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q360", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q361", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q362", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q363", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q364", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q365", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q366", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q367", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q368", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q369", "top5": false, "top20": false}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q371", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q372", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q373", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q374", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q375", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q376", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q377", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, one place (newest round)", "id": "q378", "top5": true, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v036", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v037", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v038", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v039", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v040", "top5": false, "top20": false}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v041", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v042", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v043", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v044", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v045", "top5": false, "top20": false}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v046", "top5": false, "top20": true}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v048", "top5": false, "top20": false}
+{"form": "HyDE", "set": "written, several places (newest round)", "id": "v049", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s057", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s069", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s077", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s078", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s079", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s083", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s087", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: short", "id": "s100", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: keywords", "id": "k001", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: keywords", "id": "k002", "top5": false, "top20": false}
+{"form": "reworded", "set": "targeted: keywords", "id": "k004", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: keywords", "id": "k005", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: keywords", "id": "k006", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: keywords", "id": "k007", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r001", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r002", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r003", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r004", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r005", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r006", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r007", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: reworded", "id": "r008", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t054", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t064", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t066", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t073", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t075", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t081", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t093", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: typos", "id": "t109", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: multi", "id": "m001", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: multi", "id": "m002", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: multi", "id": "m003", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: multi", "id": "m004", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: multi", "id": "m006", "top5": false, "top20": false}
+{"form": "reworded", "set": "targeted: multi", "id": "m007", "top5": false, "top20": false}
+{"form": "reworded", "set": "targeted: multi", "id": "m008", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "a004", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "a037", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "a048", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "a049", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "q074", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "q078", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "q207", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: context", "id": "q359", "top5": true, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v037", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v038", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v040", "top5": false, "top20": false}
+{"form": "reworded", "set": "targeted: many", "id": "v042", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v043", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v044", "top5": false, "top20": true}
+{"form": "reworded", "set": "targeted: many", "id": "v045", "top5": false, "top20": false}
+{"form": "reworded", "set": "targeted: many", "id": "v049", "top5": false, "top20": false}
+{"form": "reworded", "set": "short questions (all)", "id": "s054", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s055", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s056", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s057", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s058", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s059", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s060", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s061", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s064", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s066", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s067", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s069", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s070", "top5": false, "top20": false}
+{"form": "reworded", "set": "short questions (all)", "id": "s071", "top5": false, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s073", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s075", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s076", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s077", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s078", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s079", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s080", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s081", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s082", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s083", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s084", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s086", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s087", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s088", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s091", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s092", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s093", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s094", "top5": false, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s098", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s100", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s101", "top5": false, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s103", "top5": true, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s108", "top5": false, "top20": true}
+{"form": "reworded", "set": "short questions (all)", "id": "s109", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t054", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t055", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t056", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t057", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t058", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t059", "top5": false, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t060", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t061", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t064", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t066", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t067", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t069", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t070", "top5": false, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t071", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t073", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t075", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t076", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t077", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t078", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t079", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t080", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t081", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t082", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t083", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t084", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t086", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t087", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t088", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t091", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t092", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t093", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t094", "top5": false, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t098", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t100", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t101", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t103", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t108", "top5": true, "top20": true}
+{"form": "reworded", "set": "misspelled (all)", "id": "t109", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q283", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q284", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q285", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q286", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q287", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q288", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q289", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q290", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q291", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q292", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q293", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q294", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q295", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q296", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q297", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q298", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q299", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q301", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q302", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q303", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q304", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q305", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q306", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q307", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q308", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q309", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q310", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q311", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q312", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q313", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q314", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q315", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q316", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q317", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q318", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q319", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q320", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q321", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q322", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q323", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q324", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q325", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q326", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q327", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q328", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q329", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q330", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q331", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q332", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q333", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q334", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q335", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q336", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q337", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q338", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q339", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q340", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q341", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q342", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q357", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q358", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q359", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q360", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q361", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q362", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q363", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q364", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q365", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q366", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q367", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q368", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q369", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q371", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q372", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q373", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q374", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q375", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q376", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q377", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, one place (newest round)", "id": "q378", "top5": true, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v036", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v037", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v038", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v039", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v040", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v041", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v042", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v043", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v044", "top5": false, "top20": true}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v045", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v046", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v048", "top5": false, "top20": false}
+{"form": "reworded", "set": "written, several places (newest round)", "id": "v049", "top5": false, "top20": false}

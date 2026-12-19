@@ -5,10 +5,10 @@ import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import bench, config, llm, metrics
-from .answer import answer
-from .ingest import load_chunks, relevant_chunk_ids
-from .retrieve import build
+from .. import bench, config, llm, metrics
+from ..answer import answer
+from ..ingest import load_chunks, relevant_chunk_ids
+from ..retrieve import build
 
 
 def _gold_sets(row, chunks):

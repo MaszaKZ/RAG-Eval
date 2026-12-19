@@ -35,7 +35,7 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from . import config
+from .. import config
 
 DEFAULT_STAGES = ["corpus", "facts", "items", "review", "split", "systems", "report"]
 ITEM_WRITER = "gpt-4.1"  # config.JUDGE_MODEL default: phrases the questions
@@ -70,7 +70,7 @@ def _save(rows, path):
 
 def roles(cfg):
     """Which model family plays which part, from the config and its env."""
-    from .capability import family
+    from ..capability import family
     env = cfg.get("env", {})
     out = {"item writer": family(env.get("RAG_JUDGE_MODEL", os.environ.get("RAG_JUDGE_MODEL", ITEM_WRITER))),
            "fact index and grader": family(env.get("RAG_CHECK_MODEL", config.CHECK_MODEL)),
@@ -176,7 +176,7 @@ def run(config_path, force=(), stages=None):
     if "items" in want:
         if not done("items", items_raw):
             ic = cfg["items"]
-            _py("from rag_eval import corpus_items as ci; from rag_eval.ingest import load_chunks; "
+            _py("from rag_eval.earlier import corpus_items as ci; from rag_eval.ingest import load_chunks; "
                 f"by_id = {{c.id: c for c in load_chunks()}}; "
                 f"items = ci.label(ci.generate(per_pattern={ic.get('per_pattern', 8)}, seed={ic.get('seed', 0)}), by_id); "
                 f"ci.save([i for i in items if i['expected'] != 'drop'], r'{items_raw}'); "
@@ -188,7 +188,7 @@ def run(config_path, force=(), stages=None):
     if "review" in want:
         rv = cfg["review"]
         if not done("review", items_reviewed):
-            _py("import json; from rag_eval import sampled_review as sr; from rag_eval.ingest import load_chunks; "
+            _py("import json; from rag_eval.earlier import sampled_review as sr; from rag_eval.ingest import load_chunks; "
                 "from rag_eval.retrieve import build; "
                 f"items = [json.loads(l) for l in open(r'{items_raw}', encoding='utf-8')]; "
                 "by_id = {c.id: c for c in load_chunks()}; s = build('hybrid'); "

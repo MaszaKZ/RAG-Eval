@@ -86,11 +86,11 @@ def main():
         from . import bench
         bench.import_review()
     elif a.cmd == "eval-retrieval":
-        from .evaluate import eval_retrieval
+        from .earlier.evaluate import eval_retrieval
         eval_retrieval(tuple(a.retrievers.split(",")), min_tokens=a.min_tokens,
                        max_tokens=a.max_tokens, verified_only=a.verified_only)
     elif a.cmd == "eval-generation":
-        from .evaluate import eval_generation
+        from .earlier.evaluate import eval_generation
         eval_generation(a.retriever, a.k, a.threshold, a.min_tokens, a.max_tokens,
                         a.verified_only)
     elif a.cmd == "variants":
@@ -104,11 +104,11 @@ def main():
         from .slots import pilot
         pilot(a.n, second_model=a.second_model)
     elif a.cmd == "pipeline":
-        from .pipeline import run
+        from .earlier.pipeline import run
         run(a.config, force=tuple(x for x in a.force.split(",") if x),
             stages=[x for x in a.stages.split(",") if x] or None)
     elif a.cmd == "calibrate":
-        from .evaluate import calibrate
+        from .earlier.evaluate import calibrate
         calibrate(a.tag)
 
 

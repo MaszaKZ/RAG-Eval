@@ -7,7 +7,7 @@ move a conclusion unnoticed."""
 import json
 from collections import Counter, defaultdict
 
-from . import capability as cap, config, metrics
+from .. import capability as cap, config, metrics
 
 CAL_SETS = [("score_review", "results/earlier/v3"), ("combo_review", "results/earlier/v3"), ("fulldoc_review", "results/earlier/v3")]
 

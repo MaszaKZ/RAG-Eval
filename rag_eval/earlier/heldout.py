@@ -20,7 +20,7 @@ This module writes new questions without those constructions being asked for:
 Before step 1 the hashes of every system prompt are written to protocol.json;
 the systems are then scored on the set once.
 
-  python -m rag_eval.heldout build     # writes benchmarks/earlier/heldout/
+  python -m rag_eval.earlier.heldout build     # writes benchmarks/earlier/heldout/
 """
 import hashlib
 import json
@@ -29,8 +29,8 @@ import re
 import sys
 import time
 
-from . import config, llm
-from .capability import family
+from .. import config, llm
+from ..capability import family
 
 DIR = config.ROOT / "benchmarks/earlier/heldout"
 REVIEWER = "x-ai/grok-4.7"
@@ -109,7 +109,7 @@ def _norm(s):
 
 
 def prompt_hashes():
-    from . import answer as ans, retrieve as ret, sections as sec
+    from .. import answer as ans, retrieve as ret, sections as sec
     prompts = {"SYSTEM_SLOTCHECK": ans.SYSTEM_SLOTCHECK, "SYSTEM_SECTION": ans.SYSTEM_SECTION,
                "ROUTE_SYSTEM": sec.ROUTE_SYSTEM, "SELECT_SYSTEM": sec.SELECT_SYSTEM,
                "TRANSLATE_SYSTEM": ret.TRANSLATE_SYSTEM, "SYSTEM_GENERAL": ans.SYSTEM_GENERAL,
@@ -121,8 +121,8 @@ def prompt_hashes():
 
 
 def write(n_sections=12, seed=0, min_chunks=2, max_chunks=30):
-    from .ingest import load_chunks
-    from .sections import load_sections
+    from ..ingest import load_chunks
+    from ..sections import load_sections
     by_id = {c.id: c for c in load_chunks()}
     pool = [s for s in load_sections() if min_chunks <= len(s["chunks"]) <= max_chunks]
     chosen = random.Random(seed).sample(pool, min(n_sections, len(pool)))
@@ -192,7 +192,7 @@ def build(n_sections=12, seed=0):
             "rule": "The system prompts are frozen at these hashes. Each system is scored on this "
                     "set once; a later run after any prompt change is not a held-out score."}, indent=1),
             encoding="utf-8")
-    from .ingest import load_chunks
+    from ..ingest import load_chunks
     by_id = {c.id: c for c in load_chunks()}
     doc_text = "\n\n".join(c.text for c in load_chunks())
     doc_norm = _norm(doc_text)

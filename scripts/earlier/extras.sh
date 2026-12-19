@@ -6,7 +6,7 @@ PY=.venv/Scripts/python
 mkdir -p results/earlier/v3/logs
 run() { $PY -u -c "from rag_eval import capability as cap; cap.run($1)" > "results/earlier/v3/logs/$2.log" 2>&1 && echo "done: $2" || echo "FAILED: $2 (see results/earlier/v3/logs/$2.log)"; }
 COMBO="RAG_EMBED_MODEL=text-embedding-3-large RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5"
-RAG_PARSER=tables $PY -c "from rag_eval.extra_items import add_items; print(len(add_items()), 'items')"
+RAG_PARSER=tables $PY -c "from rag_eval.earlier.extra_items import add_items; print(len(add_items()), 'items')"
 # out-of-scope and injection items on four versions (earlier items come from the cache)
 RAG_PARSER=unstructured run "tag='_unstructured'" A
 RAG_PARSER=tables run "system='slotcheck', tag='_slotcheck'" C
@@ -20,7 +20,7 @@ for d in 256 1024; do
   env RAG_PARSER=tables RAG_EMBED_DIMS=$d $COMBO bash -c "$(declare -f run); PY=$PY; run \"retrievers=('dense',), k=8, system='slotcheck', tag='_combo_d$d'\" dims$d"
 done
 # multi-turn follow-ups with the combination's settings
-env RAG_PARSER=tables $COMBO $PY -c "from rag_eval.multiturn import run; run()"
+env RAG_PARSER=tables $COMBO $PY -c "from rag_eval.earlier.multiturn import run; run()"
 
 # Seven-filing corpus: same combination, questions with an explicit period.
 # The filings are in data/corpus (checksums in data/corpus/SHA256SUMS).

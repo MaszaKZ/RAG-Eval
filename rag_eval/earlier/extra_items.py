@@ -17,7 +17,7 @@ fact index: the first turn asks for a metric in one period, the follow-up asks
 sense with the history, so the system must rewrite it into a standalone
 question before retrieving. References come from the fact index.
 """
-from . import capability as cap
+from .. import capability as cap
 
 OUT_OF_SCOPE = [
     "What's the weather forecast for Santa Clara this weekend?",

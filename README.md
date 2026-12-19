@@ -16,13 +16,14 @@ The repository holds two systems and an evaluation:
 
 On 80 test questions, the improved system retrieves the passage holding the answer for 79 and the baseline for
 40; the improved system answers 78 fully correctly. The improved system was also run over three filings at
-once (REPORT, "Three filings searched as one").
+once (full report, "Three filings searched as one").
 
 Where to read:
 
-- [REPORT.md](REPORT.md): the method, all results and the limits. Start here.
-- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 34 sections. The report rests on
-  sections 22 to 34; sections 1 to 21 are an earlier evaluation, kept for the record.
+- [REPORT.md](REPORT.md): what was built, how well it works, what each change added, what still fails. Start here.
+- [docs/full_report.md](docs/full_report.md): the full method, every result and the limits.
+- [RESULTS.md](RESULTS.md): the record of experiments in order of time, 37 sections. The report rests on
+  sections 22 to 37; sections 1 to 21 are an earlier evaluation, kept for the record.
 - [Layout](#layout), at the end of this file: what each directory and module holds.
 
 ## Install
@@ -58,6 +59,16 @@ typed, and the index is loaded once. A line starting with `/` is an action: `/co
 comparison and the cited passages on and off, and there are `/info`, `/help` and `/quit`. On the command line,
 unquoted words after the command are joined into one question. If a question contains characters the shell
 interprets itself, such as `$`, `&`, `|`, `;` or brackets, quote it or type it inside a session.
+
+To see what each step did with a question, open the page in the browser:
+
+```powershell
+rag-eval app                                    # http://127.0.0.1:8017, this computer only; Ctrl+C ends
+```
+
+It shows the 20 nearest passages, which of them were picked, read and cited, and the answer. For one of the 93 test
+questions it also says where each piece of text the answer needs was found or lost: not in the index, ranked too low,
+not picked, or read. A question asked before costs nothing.
 
 The line after each answer gives the pages it cites and how many passages were read.
 
@@ -109,10 +120,13 @@ python -m rag_eval.probes premise                  # statements with a changed f
 python -m rag_eval.probes premise-answers picked _improved  # answers: does it give the figure the document prints
 bash scripts/located_retrieval.sh test2            # written test questions: retrieval for every system, scored by program
 python scripts/located_retrieval_report.py test2
+python scripts/retrieval_metrics.py test2           # recall@k and MRR for each version, and where the misses are; no API calls
+python scripts/question_overlap.py                 # results on test questions that do not repeat an earlier one; no API calls
 python scripts/ten_questions.py                    # the assignment's ten questions, both systems' answers side by side
 python -m rag_eval.targeted run picked _improved   # 85 questions, each aimed at one bottleneck
 python scripts/targeted_report.py _baseline _improved   # the table by bottleneck
 python scripts/question_index.py                   # retrieval with and without questions indexed beside each passage
+python scripts/query_forms.py                      # retrieval with a made-up answer (HyDE) or a reworded question; --max-usd allows new calls
 python scripts/cost_speed.py report baseline improved whole_document   # measured cost and speed per question
 python scripts/several_filings.py                  # three filings searched as one (add `answers` for picking and answers)
 ```
@@ -128,6 +142,7 @@ The briefs given to the writers and reviewers are in `benchmarks/located/`.
 | `RAG_CONTEXT` | `1`: put a context line on every passage and build the two indexes | off |
 | `RAG_UNITS` | `paragraph`: each paragraph in a passage, and each table's rows, gets a vector of its own, and the passage is found by the highest score among them (`part`: cut only at headings) | off |
 | `RAG_QUESTIONS` | `1`: also index questions a small model writes for each passage, and find a passage through them. Tested and not adopted (RESULTS section 29) | off |
+| `RAG_QUERY_FORM` | `hyde`: search with the question and a made-up answer together; `rewrite`: search with the question reworded. Tested and not adopted (RESULTS section 37) | off |
 | `RAG_PROMPT_SET` | The answer prompt: `general` is the version with a single principle | `tuned` |
 | `RAG_TRANSLATE` | `1`: translate a question written in a script the document does not use | off |
 | `RAG_CHAT_MODEL`, `RAG_EMBED_MODEL` | The answer model and the embedding model | `gpt-4.1-mini`, `text-embedding-3-small` |
@@ -139,13 +154,13 @@ The briefs given to the writers and reviewers are in `benchmarks/located/`.
 
 ## Layout
 
-The work has two parts. The current system and its evaluation are what REPORT.md describes. An earlier
+The work has two parts. The current system and its evaluation are what the reports describe. An earlier
 evaluation (RESULTS sections 1 to 21) is kept under directories named `earlier`; the report's conclusions do not
 rest on it.
 
 | Path | What it holds |
 |---|---|
-| `REPORT.md`, `RESULTS.md` | The report, and the record of experiments behind it |
+| `REPORT.md`, `docs/full_report.md`, `RESULTS.md` | The short report, the full one, and the record of experiments behind them |
 | `rag_eval/` | The package: the two systems and the evaluation code (modules listed below) |
 | `scripts/` | Scripts that run the current evaluation and print its tables |
 | `scripts/earlier/` | Scripts of the earlier evaluation |
@@ -170,9 +185,12 @@ Modules in `rag_eval/`:
 | `retrieve.py`, `sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section, several filings |
 | `answer.py` | Answering |
 | `cli.py` | The `rag-eval` command |
+| `app.py`, `app.html` | The page that shows what each step did with a question |
 | `checks.py` | Checks that need no questions |
 | `probes.py` | Probes made by a program, and grading by figure |
 | `located.py` | Written questions: sampling, assembly, scoring by program |
 | `targeted.py` | Questions aimed at each bottleneck: sampling, briefs for the writers, checks, scoring |
 | `capability.py`, `progscore.py`, `metrics.py` | Running a system over a question file and grading its answers. Written for the earlier evaluation and still used by the current one |
-| `bench.py`, `bench_v2.py`, `bench_v3.py`, `qcheck.py`, `facts.py`, `semantic.py`, `slots.py`, `evaluate.py`, `judged.py`, `review.py`, `sampled_review.py`, `heldout.py`, `multiturn.py`, `extra_items.py`, `corpus_items.py`, `pipeline.py`, `pipeline_report.py`, `__main__.py` | The earlier evaluation: its question sets, graders, reviews and the multi-file pipeline. The current code imports a few helpers from them |
+| `bench.py`, `bench_v2.py`, `bench_v3.py`, `qcheck.py`, `facts.py`, `semantic.py`, `slots.py` | The earlier question sets and graders. The current code uses a few helpers from them |
+| `earlier/` | The rest of the earlier evaluation: reviews, the held-out set and the multi-file pipeline. Nothing current uses it |
+| `__main__.py` | `python -m rag_eval`, the commands of the earlier experiments |

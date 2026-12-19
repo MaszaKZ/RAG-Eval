@@ -38,6 +38,12 @@ UNITS = os.environ.get("RAG_UNITS", "")
 # Index, beside each passage, questions a reader might ask that the passage answers
 # (see ingest.index_questions). A passage is then also found through its questions.
 QUESTIONS = os.environ.get("RAG_QUESTIONS", "") == "1"
+# What is searched with: "" the question as asked, "hyde" the question together with a made-up
+# passage that would answer it, "rewrite" the question reworded in the document's terms
+# (retrieve.query_vector). Each of the last two adds a small model call to every question.
+QUERY_FORM = os.environ.get("RAG_QUERY_FORM", "")
+if QUERY_FORM not in ("", "hyde", "rewrite"):
+    raise ValueError(f"RAG_QUERY_FORM is {QUERY_FORM!r}; use hyde, rewrite or nothing")
 QUESTIONS_PER_PASSAGE = int(os.environ.get("RAG_QUESTIONS_N", "5"))
 TOKENIZER = "cl100k_base"
 # "unstructured" (the assignment's parser), "tables" (PyMuPDF with table rows kept whole),

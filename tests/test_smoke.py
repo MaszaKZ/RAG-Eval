@@ -78,7 +78,7 @@ def test_full_pipeline(tmp_path, monkeypatch):
     (tmp_path / "data").mkdir()
 
     from rag_eval import bench, ingest
-    from rag_eval.evaluate import calibrate, eval_generation, eval_retrieval
+    from rag_eval.earlier.evaluate import calibrate, eval_generation, eval_retrieval
 
     chunks = ingest.run()
     assert len(chunks) > 20
@@ -117,7 +117,7 @@ def test_full_pipeline(tmp_path, monkeypatch):
     assert bv["chinese"]["hit@5"][0] < bv["original"]["hit@5"][0]
     assert (config.RESULTS_DIR / "brittle_bm25_300_500.md").exists()
 
-    from rag_eval.judged import evaluate
+    from rag_eval.earlier.judged import evaluate
     jr, labels, _, _ = evaluate("unstructured", primary=None, second=None)
     assert jr["judged_pairs"] == len(labels) > 0
     for name in ("bm25", "dense", "hybrid"):

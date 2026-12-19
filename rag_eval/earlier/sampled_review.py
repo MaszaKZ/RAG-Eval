@@ -15,7 +15,7 @@ import math
 import random
 from collections import defaultdict
 
-from . import bench, config, llm
+from .. import bench, config, llm
 
 REVIEW_SYSTEM = (
     "You review one benchmark item for a question-answering system over {doc}. You see the "

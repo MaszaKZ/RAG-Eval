@@ -6,6 +6,7 @@
   rag-eval ask -f questions.txt                one question per line (lines starting with # are skipped)
   rag-eval ask --compare ...                   the baseline's answer beside the improved system's
   rag-eval ask --sources ...                   also print the passages the answer cites
+  rag-eval app                                 a page in the browser that shows what each step did
 
 In a session a line is a question unless it starts with "/":
   /compare  /sources   switch the comparison or the cited passages on and off
@@ -63,7 +64,7 @@ def parser():
 
     p = argparse.ArgumentParser(prog="rag-eval", description=__doc__, parents=[common],
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    sub = p.add_subparsers(dest="cmd", metavar="{ask,info,build,check,probes,targeted}")
+    sub = p.add_subparsers(dest="cmd", metavar="{ask,app,info,build,check,probes,targeted}")
 
     sp = sub.add_parser("ask", parents=[common], help="answer questions",
                         description="Answer questions from the document. With no question and no file, "
@@ -74,6 +75,10 @@ def parser():
     sp.add_argument("-s", "--sources", action="store_true", help="print the cited passages")
     sp.add_argument("-k", type=int, default=None, help="passages to retrieve before sections are read (default 5)")
     sp.add_argument("--json", action="store_true", help="print the results as JSON")
+
+    sp = sub.add_parser("app", parents=[common], help="see in the browser what each step did with a question")
+    sp.add_argument("--port", type=int, default=8017)
+    sp.add_argument("--no-browser", action="store_true", help="do not open the page")
 
     sub.add_parser("info", parents=[common], help="which document and system; what has been built")
 
@@ -300,6 +305,16 @@ def ask(a, base_env):
         raise Stop("No question given.")
 
 
+def app(a, base_env):
+    from . import app as page
+    a.k = None
+    # The app's calls are recorded under a name of their own, the baseline's process included,
+    # so the cost it shows is not mixed with that of another run.
+    os.environ["RAG_RUN_TAG"] = base_env["RAG_RUN_TAG"] = f"app-{os.getpid()}"
+    compare = None if a.preset == "baseline" else lambda question: other_system(a, base_env, [question])[0]
+    page.serve(Asker(a), PRESETS[a.preset], compare, a.port, not a.no_browser)
+
+
 def info(a):
     from . import config, ingest, sections
     lo, hi = config.CHUNK_MIN_TOKENS, config.CHUNK_MAX_TOKENS
@@ -384,7 +399,7 @@ def main(argv=None):
     base_env = dict(os.environ)
     try:
         settings(a)
-        {"ask": lambda: ask(a, base_env), "info": lambda: info(a), "build": lambda: build(a),
+        {"ask": lambda: ask(a, base_env), "app": lambda: app(a, base_env), "info": lambda: info(a), "build": lambda: build(a),
          "check": lambda: check(a), "probes": lambda: probes(a), "targeted": lambda: targeted(a)}[a.cmd]()
     except Stop as e:
         sys.exit(f"rag-eval: {e}")

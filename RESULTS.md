@@ -1,6 +1,6 @@
 # Experiment log
 
-This records, in order of time, what was done at each step and what numbers came out. The conclusions and the full account of the method are in [REPORT.md](REPORT.md). This is the process behind it.
+This records, in order of time, what was done at each step and what numbers came out. The conclusions and the full account of the method are in [docs/full_report.md](docs/full_report.md), and [REPORT.md](REPORT.md) is the short version. This is the process behind it.
 
 | Section | Contents |
 |---|---|
@@ -20,10 +20,13 @@ This records, in order of time, what was done at each step and what numbers came
 | 32 | A message that asks for two things: splitting it first |
 | 33 | A cheaper picking step: pool size and another model |
 | 34 | A trend across the three filings |
+| 35 | Recall@k and MRR for each version, and where the misses are |
+| 36 | Test questions that repeat an earlier question |
+| 37 | Searching with a made-up answer (HyDE) or a reworded question: tested, not adopted |
 
-Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in REPORT.md rest on sections 22 to 34.
+Sections 1 to 21 used one set of questions written by question type, and the system was tuned against it. From section 22 on, the evaluation method and the system changed, and the conclusions in the reports rest on sections 22 to 37.
 
-The repository was reorganized on 2026-12-12, and the paths in this log were updated to match: `benchmark_located/` is now `benchmarks/located/`, `results_v3/` is `results/earlier/v3/`, `runs/` is `results/earlier/runs/`, and the scripts of sections 1 to 21 are in `scripts/earlier/`. Log files written before that date still print the old paths.
+The repository was reorganized on 2026-12-12, and the paths in this log were updated to match: `benchmark_located/` is now `benchmarks/located/`, `results_v3/` is `results/earlier/v3/`, `runs/` is `results/earlier/runs/`, and the scripts of sections 1 to 21 are in `scripts/earlier/`. Log files written before that date still print the old paths. On 2026-12-19 ten modules used only by sections 1 to 21 moved to `rag_eval/earlier/`.
 
 # Results of the first real run (2026-11-30)
 
@@ -201,7 +204,7 @@ Questions chosen: 5 that dense originally missed, plus 5 that dense found. Run: 
 Two subagents (Claude) each reviewed half, 173 pairs in all. They could see the question, the elements, the reference answer and the full passage,
 but not the grading model's verdict, and they did not read the result files. The classification criteria were the same as the grading model's, except that they were told to read tables row by row
 and to judge "cannot tell" in preference to guessing. The reviewers themselves marked 16 pairs as low confidence.
-The results are in `results/earlier/v1/blind_review/`, and the comparison is run with `python -c "from rag_eval.review import compare; compare()"`.
+The results are in `results/earlier/v1/blind_review/`, and the comparison is run with `python -c "from rag_eval.earlier.review import compare; compare()"`.
 
 The reviewers are models too, not people. They belong to a different family from the two grading models (gpt-4.1, gemini), so they are an independent reference, but not ground truth.
 
@@ -984,7 +987,7 @@ Current models make almost no mistakes on these two kinds of question. They do n
 
 ### Multi-turn follow-ups
 
-12 two-turn conversations: the first turn asks for a metric in some period, and the follow-up says only "What about the same period last year?", "What about the first half?", "What about the end of January?". The reference answers come from the fact table. Code: `rag_eval/multiturn.py`.
+12 two-turn conversations: the first turn asks for a metric in some period, and the follow-up says only "What about the same period last year?", "What about the first half?", "What about the end of January?". The reference answers come from the fact table. Code: `rag_eval/earlier/multiturn.py`.
 
 | Method | Correct |
 |---|---|
@@ -1183,7 +1186,7 @@ The experiment made about 480 answer calls, 28 of them full text. The cost is es
 ### What was changed
 
 - A general prompt (`RAG_PROMPT_SET=general`): it only describes behaviour and carries none of the examples, topic lists or slots from the questions. The comparison has not been run yet.
-- A pipeline (`rag_eval/pipeline.py`): questions are split into a development set and a test set, stratified by capability. The system runs only the development set by default.
+- A pipeline (`rag_eval/earlier/pipeline.py`): questions are split into a development set and a test set, stratified by capability. The system runs only the development set by default.
   The test set is run explicitly with `--stages test`, and a fingerprint of the prompt and configuration is recorded. The report keeps the two apart and gives both definitions.
 - An entry point for test questions from an independent source: `pipelines/external_items.example.jsonl` describes the format. Such questions go only into the test set and are scored separately.
   There are none at present, and the report says so.
@@ -1619,7 +1622,7 @@ Shortcomings of the new approach: it recognises 20 fewer table rows than the own
 
 ### New questions: not seen by the prompts, and written in a different way
 
-`python -m rag_eval.heldout build` (`rag_eval/heldout.py`), with the results in `benchmarks/earlier/heldout/`. The method:
+`python -m rag_eval.earlier.heldout build` (`rag_eval/earlier/heldout.py`), with the results in `benchmarks/earlier/heldout/`. The method:
 
 1. Before any questions were written, the hash of every prompt in both sets was written to `benchmarks/earlier/heldout/protocol.json`. The prompts were not changed after that, and each system was run only once on the new questions.
 2. 12 sections were drawn at random from the sections of the file (fixed seed).
@@ -2686,3 +2689,62 @@ All filings in order of time, claude-haiku-5.5 picking and answering. With the c
 What this still does not show: three filings, where looking everywhere was affordable anyway; the saving matters with many more, and that was not run. The catalog here is one line a filing because each was built with a description; a pile of documents with no descriptions would need them written first. The in-between rule assumes the documents are a series in time; for documents that are not, it adds nothing and a stretch between two chosen documents means nothing. One answer in the trend set is still a point short.
 
 Cost: $0.02; most calls were already in the cache from 34.1 and 34.2.
+
+## 35. Recall@k and MRR for each version, and where the misses are (2026-12-19)
+
+The instructor asked for standard retrieval metrics, the gain from each change, and the cause of the misses. `scripts/retrieval_metrics.py` ranks by similarity only, with no cutoff and before picking, over the saved indexes. It makes no API calls. Recall@k is the mean share of a question's anchors found in the top k; MRR uses the rank at which the last anchor is found.
+
+Test questions, answer in one place (80):
+
+| System | Recall@1 | Recall@5 | Recall@10 | Recall@20 | All@5 | All@20 | MRR |
+|---|---|---|---|---|---|---|---|
+| Baseline | 32.9% | 60.7% | 71.4% | 85.6% | 40/80 | 60/80 | 0.35 |
+| + tables kept whole | 28.4% | 55.0% | 67.6% | 84.6% | 36/80 | 63/80 | 0.35 |
+| + context line, two indexes | 49.3% | 84.3% | 94.3% | 99.6% | 63/80 | 79/80 | 0.58 |
+| + a vector for each paragraph | 49.9% | 84.3% | 94.3% | 99.6% | 63/80 | 79/80 | 0.59 |
+| + indexed questions (not adopted) | 59.8% | 89.2% | 96.2% | 99.3% | 69/80 | 78/80 | 0.64 |
+
+On the 13 that need several places, Recall@20 is 67.3%, 70.2%, 92.3%, 92.3% and 87.5% in the same order. The 120 development questions with one place show the same pattern: Recall@5 54.4%, 54.6%, 86.0%, 86.0%, 86.6%.
+
+Where the misses are. The improved index holds every anchor of every one-place question. Of the 17 test questions not complete in its top 5, 13 have all their anchors in one passage that ranks lower, and 4 have them spread over passages. So what is left is ranking, not parsing. In the baseline it is 29 and 11 of 40, also with nothing missing from the index. An anchor found in the index does not show that its table row survived; `scripts/checks.py` measures that.
+
+On the same day the report was cut to a short version, and the full one moved to `docs/full_report.md`. Earlier sections that name REPORT.md mean the full one.
+
+## 36. Test questions that repeat an earlier question (2026-12-19)
+
+The instructor asked whether test questions overlap with the ones used for tuning. They do. The newest round was drawn from random places in the same 80 pages as the earlier rounds, and no step checked a new question against the old ones. `scripts/question_overlap.py` counts a test question as a repeat when at least half its anchors are anchors of one earlier question, or when its embedding has a cosine of at least 0.85 with one. The two thresholds were set by judgment before any result was seen, and were not changed afterwards. With a stricter idea of new (no shared anchor and a cosine under 0.8) only 15 questions are left, of which the improved system retrieves 14 and the baseline 8. No API calls.
+
+| Test questions, one place | n | Retrieved: baseline | improved | Right: baseline | improved |
+|---|---|---|---|---|---|
+| Repeats an earlier question | 43 | 22 | 43 | 14 | 43 |
+| Does not | 37 | 18 | 36 | 19 | 35 |
+| All | 80 | 40 | 79 | 33 | 78 |
+
+Both questions the improved system gets wrong are among the 37 that repeat nothing. The gain over the baseline holds there, 35 against 19, but 37 questions give a wider interval than 80. A later round of questions should be checked against the earlier ones before it is used.
+
+The prompts were read for the same reason. The answer, picking and translation prompts the improved system uses name no question type and nothing about this filing beyond its description. The prompts that do (`SYSTEM_SLOTCHECK`, `SYSTEM_SECTION` and the routing prompts of the `tuned` set) belong to the earlier configuration and are not used by it.
+
+## 37. Searching with a made-up answer (HyDE) or a reworded question (2026-12-19)
+
+Section 29 closed the gap between question and passage from the passage's side and named the alternative: writing something at query time. Two forms were tried, with `RAG_QUERY_FORM`. `hyde`: claude-haiku-5.5 writes two to four sentences that would answer the question, and the search uses the mean of the question's vector and that passage's. `rewrite`: it rewords the question in the document's terms, and the reworded question is searched. Same index, similarity only, before picking (`scripts/query_forms.py`). As in section 29 the top 20 decides, because that is what the picking step reads.
+
+| Questions | n | Top 5: as asked | HyDE | reworded | Top 20: as asked | HyDE | reworded |
+|---|---|---|---|---|---|---|---|
+| Targeted: short | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Targeted: keywords | 6 | 4 | 5 | 5 | 6 | 5 | 5 |
+| Targeted: reworded | 8 | 7 | 8 | 6 | 8 | 8 | 8 |
+| Targeted: typing mistakes | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Targeted: two requests | 7 | 0 | 0 | 0 | 4 | 5 | 5 |
+| Targeted: lacks context | 8 | 8 | 8 | 8 | 8 | 8 | 8 |
+| Targeted: several places | 8 | 1 | 0 | 0 | 5 | 6 | 5 |
+| Short questions, all | 38 | 38 | 38 | 33 | 38 | 38 | 37 |
+| Misspelled, all | 38 | 36 | 38 | 35 | 37 | 38 | 38 |
+| Written, one place, newest round | 80 | 63 | 72 | 64 | 79 | 79 | 77 |
+| Written, several places, newest round | 13 | 1 | 0 | 0 | 9 | 10 | 7 |
+
+The 109 table-cell and blanked-figure probes were left out: the question as asked already finds all of them in the top 5.
+
+- **HyDE is not adopted.** It moves answers up inside the top 20 and brings almost none into it: no row of the top 20 changes by more than one question. In the top 5 of the 80 written questions it gained 11 and lost 2 (sign test p = 0.02), so that effect is probably real. It adds a call of about $0.0004 and its wait to every question. For a system that reads the top 5 with no picking step it is the better of the two forms, and better than the indexed questions of section 29 (72 against 69).
+- **Rewording is not adopted.** It loses short questions (38 to 33 in the top 5), where the reader's few words were already the best query.
+
+The prompts were written once and not tuned. Cost: $0.125, of which the first run, stopped at its $0.05 cap, was $0.05. Most of it is the model's own reasoning, about 700 tokens a call.

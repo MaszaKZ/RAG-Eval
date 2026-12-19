@@ -70,7 +70,7 @@ class Dense:
             self.mat = m / np.linalg.norm(m, axis=1, keepdims=True)
 
     def search(self, query, k):
-        vec = llm.embed([translate(query)])[0]
+        vec = query_vector(query)
         if self.two:
             q = np.array(vec)
             q = q / np.linalg.norm(q)
@@ -132,6 +132,38 @@ def translate(query):
         return query
     system = TRANSLATE_SYSTEM_GENERAL if config.PROMPT_SET == "general" else TRANSLATE_SYSTEM
     return llm.chat_json(system, query, model=config.CHAT_MODEL).get("query") or query
+
+
+HYDE_SYSTEM = (
+    "Write the passage of {doc} that would answer the question: two to four sentences, in the "
+    "wording and form such a document uses. It is used only to search for the real passage, so "
+    "leave out any figure or name you would have to make up. Reply as JSON: {{\"passage\": \"...\"}}"
+)
+
+REWRITE_SYSTEM = (
+    "Reword the question as a search query for {doc}, in the terms the document itself would use "
+    "for what is asked. Keep every number, date and name as written. "
+    "Reply as JSON: {{\"query\": \"...\"}}"
+)
+
+
+def query_vector(query):
+    """The vector a question is searched with (RAG_QUERY_FORM). With "hyde" it is the mean of the
+    question's and a made-up answering passage's, so a poor passage cannot replace the question."""
+    query = translate(query)
+    texts = [query]
+    if config.QUERY_FORM:
+        hyde = config.QUERY_FORM == "hyde"
+        out = llm.chat_json((HYDE_SYSTEM if hyde else REWRITE_SYSTEM).format(doc=config.DOC_DESCRIPTION),
+                            query, model=config.PICK_MODEL).get("passage" if hyde else "query")
+        if isinstance(out, str) and out.strip():  # otherwise the question is searched as asked
+            texts = [query, out] if hyde else [out]
+    vecs = llm.embed(texts)
+    if len(vecs) == 1:
+        return vecs[0]
+    m = np.array(vecs, dtype=float)
+    m = (m / np.linalg.norm(m, axis=1, keepdims=True)).mean(axis=0)
+    return (m / np.linalg.norm(m)).tolist()
 
 
 RERANK_SYSTEM = (

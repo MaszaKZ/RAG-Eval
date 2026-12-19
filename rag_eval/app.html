@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG-Eval</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --bg:#f3f5f4; --panel:#fff; --ink:#17211f; --soft:#5a6764; --line:#d5dcda; --mark:#0b6b5b; --tint:#dff0ec;
+        --lost:#a8371f; --found:#ffe58a; color-scheme:light dark; }
+@media (prefers-color-scheme:dark) { :root { --bg:#121716; --panel:#1a2120; --ink:#e6ecea; --soft:#9aa8a4; --line:#303a38;
+        --mark:#63cbb6; --tint:#17352f; --lost:#f19a82; --found:#6b5710; } }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "Segoe UI",system-ui,sans-serif; }
+button,input,select { font:inherit; color:inherit; }
+:focus-visible { outline:2px solid var(--mark); outline-offset:2px; }
+header { background:var(--panel); border-bottom:1px solid var(--line); padding:16px 24px; }
+header p { margin:0 0 12px; color:var(--soft); font-size:13px; }
+form { display:grid; grid-template-columns:1fr auto; gap:8px; max-width:1400px; }
+input[type=text],select { width:100%; min-width:0; height:42px; padding:0 12px; border:1px solid var(--line); border-radius:6px; background:var(--bg); }
+form button { height:42px; padding:0 20px; border:0; border-radius:6px; background:var(--mark); color:var(--panel); font-weight:600; cursor:pointer; }
+form button:disabled { opacity:.55; cursor:default; }
+.options { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; font-size:14px; }
+.options select { flex:1 1 320px; height:36px; }
+.options label { display:flex; gap:6px; align-items:center; white-space:nowrap; }
+main { max-width:1448px; padding:20px 24px 60px; display:grid; grid-template-columns:minmax(300px,5fr) minmax(0,8fr); gap:24px; align-items:start; }
+h2 { font-size:14px; margin:0 0 8px; }
+section + section { margin-top:24px; }
+.message { grid-column:1/-1; margin:0; color:var(--soft); max-width:70ch; }
+.message.error,.verdict.lost { color:var(--lost); }
+.answer { white-space:pre-wrap; overflow-wrap:anywhere; margin:0; font-size:16px; max-width:68ch; }
+.quiet { color:var(--soft); font-size:13px; margin:8px 0 0; }
+.verdict { font-weight:600; margin:0 0 10px; }
+.facts { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.facts li { display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.facts span:first-child { overflow-wrap:anywhere; }
+.facts span:last-child { color:var(--soft); white-space:nowrap; }
+.facts .lost span:last-child { color:var(--lost); font-weight:600; }
+.funnel { display:flex; margin:0 0 14px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); }
+.funnel button { flex:1; min-width:0; padding:10px 12px; text-align:left; border:0; border-left:1px solid var(--line); background:none; cursor:pointer; font-size:13px; color:var(--soft); }
+.funnel button:first-child { border-left:0; }
+.funnel button:focus-visible { outline-offset:-3px; }
+.funnel b { display:block; font-size:22px; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums; }
+.funnel button[aria-pressed=true] { background:var(--tint); color:var(--ink); }
+details { background:var(--panel); border:1px solid var(--line); border-radius:6px; margin-bottom:6px; }
+summary { display:grid; grid-template-columns:34px 1fr auto; gap:10px; padding:9px 12px; cursor:pointer; list-style:none; align-items:baseline; }
+summary::-webkit-details-marker { display:none; }
+.rank { font-weight:600; font-variant-numeric:tabular-nums; text-align:right; }
+.where { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.state { display:flex; gap:10px; font-size:13px; color:var(--soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.state strong { color:var(--mark); }
+details.unread .where { color:var(--soft); }
+.text { padding:4px 14px 14px 56px; font-size:14px; }
+.text pre { margin:8px 0; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; max-width:80ch; }
+mark { background:var(--found); color:inherit; border-radius:2px; }
+a { color:var(--mark); }
+@media (max-width:860px) { main { grid-template-columns:minmax(0,1fr); padding:16px; } header { padding:14px 16px; }
+  .funnel button { padding:10px 8px; } .text { padding-left:14px; } summary { grid-template-columns:26px 1fr; } .state { grid-column:2; } }
+</style>
+</head>
+<body>
+<header>
+  <p id="about">Loading</p>
+  <form id="form">
+    <input type="text" id="question" aria-label="Question" placeholder="Ask the document a question" autocomplete="off">
+    <button id="go">Ask</button>
+    <div class="options">
+      <select id="items" aria-label="Test questions"></select>
+      <label><input type="checkbox" id="answer" checked> Write an answer</label>
+      <label id="both"><input type="checkbox" id="baseline"> Baseline's answer too</label>
+    </div>
+  </form>
+</header>
+<main id="out" aria-live="polite"><p class="message">Ask a question, or choose a test question to see where the text its answer needs was found or lost.</p></main>
+<script>
+const $ = id => document.getElementById(id), out = $("out");
+let info, last, step = "shown";
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
+const pages = ([a, b]) => a === b ? `page ${a}` : `pages ${a}–${b}`;
+const say = (text, error) => out.replaceChildren(el("p", { className: "message" + (error ? " error" : ""), textContent: text }));
+
+function marked(text, needles) {
+  const pre = el("pre"), parts = [...new Set(needles)].filter(Boolean).sort((a, b) => b.length - a.length)
+    .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+  if (!parts.length) { pre.textContent = text; return pre; }
+  text.split(new RegExp(`(${parts.join("|")})`, "gi")).forEach((t, n) => pre.append(n % 2 ? el("mark", { textContent: t }) : t));
+  return pre;
+}
+function passage(p) {
+  const state = [p.picked && "picked", p.cited ? "cited" : p.read && "read"].filter(Boolean).join(", ");
+  const place = p.context.split(" | ").slice(1).reverse().join(" ‹ ") || p.text.slice(0, 120);  // the nearest heading first
+  const head = el("summary", {}, el("span", { className: "rank", textContent: p.rank ?? "–" }),
+    el("span", { className: "where", textContent: `${pages(p.pages)}  ${place}`, title: p.context }),
+    el("span", { className: "state" }, p.holds.length ? el("span", { textContent: `has ${p.holds.length} of ${last.needed.length}` }) : null,
+      el("span", { textContent: p.score.toFixed(3) }), el("strong", { textContent: state })));
+  const body = el("div", { className: "text" }, marked(p.text, p.holds.map(n => last.needed[n].text)));
+  if (info.pdf) body.append(el("a", { href: `/source.pdf#page=${p.pages[0]}`, target: "_blank", rel: "noopener", textContent: `Open the PDF at page ${p.pages[0]}` }));
+  if (!p.shown) body.prepend(el("p", { className: "quiet", textContent: "Read because it is in the same section as a passage that was kept." }));
+  return el("details", { className: p.read ? "" : "unread" }, head, body);
+}
+function list() {
+  const rows = last.passages.filter(p => p[step]);
+  if (step !== "shown") rows.sort((a, b) => a.rank - b.rank);
+  $("list").replaceChildren(...(rows.length ? rows.map(passage) : [el("p", { className: "quiet", textContent: "No passage at this step." })]));
+  document.querySelectorAll(".funnel button").forEach(b => b.setAttribute("aria-pressed", b.dataset.step === step));
+}
+function written(title, found, text) {
+  return el("section", {}, el("h2", { textContent: title }), el("p", { className: "answer", textContent: (found ? "" : "Not found in the passages read. ") + text }));
+}
+function show(r) {
+  last = r; step = "shown";
+  const left = el("div"), right = el("div"), c = r.counts, lost = r.needed.some(f => f.where !== "read");
+  if (r.answer !== null) left.append(written("Answer", r.found, r.answer));
+  if (r.reference) left.append(written("Reference answer", true, r.reference));
+  if (r.baseline) left.append(written("Baseline's answer", r.baseline.found, r.baseline.answer));
+  if (r.needed.length) left.append(el("section", {}, el("h2", { textContent: "Text the answer needs" }),
+    el("p", { className: "verdict" + (lost ? " lost" : ""), textContent: r.verdict }),
+    el("ul", { className: "facts" }, ...r.needed.map(f => el("li", { className: f.where === "read" ? "" : "lost" },
+      el("span", { textContent: f.text }), el("span", { textContent: f.where + (f.rank ? `, best rank ${f.rank}` : "") }))))));
+  left.append(el("p", { className: "quiet", textContent: r.calls ? `${r.calls} model call${r.calls > 1 ? "s" : ""}, $${r.cost.toFixed(4)}` : "Answered from saved calls, no cost" }));
+  const steps = [["shown", c.shown, `nearest of ${c.all}`], ["picked", c.picked, "picked"], ["read", c.read, "read"], ["cited", c.cited, "cited"]].filter(s => s[1] !== null);
+  right.append(el("h2", { textContent: "Passages at each step" }), el("div", { className: "funnel" }, ...steps.map(([key, n, name]) => {
+    const b = el("button", { type: "button", onclick: () => { step = key; list(); } }, el("b", { textContent: n }), name); b.dataset.step = key; return b; })));
+  if (r.note) right.append(el("p", { className: "quiet", textContent: r.note }));
+  right.append(el("div", { id: "list" }));
+  out.replaceChildren(left, right); list();
+}
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const question = $("question").value.trim();
+  if (!question) return $("question").focus();
+  $("go").disabled = true; say("Searching the document");
+  try {
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, item: $("items").value || null, answer: $("answer").checked, baseline: $("baseline").checked }) });
+    const r = await res.json();
+    res.ok ? show(r) : say(r.error, true);
+  } catch { say("The app is not answering. Check that rag-eval app is still running.", true); }
+  $("go").disabled = false;
+};
+$("items").onchange = e => { const q = info.questions.find(q => q.id === e.target.value); if (q) { $("question").value = q.question; $("form").requestSubmit(); } };
+$("question").oninput = () => { $("items").value = ""; };
+(async () => {
+  info = await (await fetch("/api/info")).json();
+  const m = info.models;
+  $("about").textContent = `${info.document}. The ${info.system} system, ${info.passages} passages; ${m.picking ? `${m.picking} picks, ` : ""}${m.answer} answers.`;
+  $("both").hidden = !info.compare;
+  $("items").hidden = !info.questions.length;
+  const group = (label, wide) => el("optgroup", { label }, ...info.questions.filter(q => q.wide === wide).map(q => el("option", { value: q.id, textContent: `${q.id}  ${q.question}` })));
+  $("items").append(el("option", { value: "", textContent: `Choose one of ${info.questions.length} test questions` }), group("Answer in one place", false), group("Answer in several places", true));
+})();
+</script>
+</body>
+</html>

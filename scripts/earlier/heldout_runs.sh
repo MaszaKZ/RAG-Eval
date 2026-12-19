@@ -1,4 +1,4 @@
-# Held-out questions (benchmarks/earlier/heldout/, built by `python -m rag_eval.heldout build`)
+# Held-out questions (benchmarks/earlier/heldout/, built by `python -m rag_eval.earlier.heldout build`)
 # and the unstructured text-layer table parser. Each system is scored on the
 # held-out set once. Run from the project root in Git Bash.
 set -e

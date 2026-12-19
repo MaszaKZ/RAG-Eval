@@ -32,4 +32,7 @@ dev = ["pytest"]
 rag-eval = "rag_eval.cli:main"
 
 [tool.setuptools]
-packages = ["rag_eval"]
+packages = ["rag_eval", "rag_eval.earlier"]
+
+[tool.setuptools.package-data]
+rag_eval = ["app.html"]

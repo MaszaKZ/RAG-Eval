@@ -13,12 +13,12 @@ References come from the fact index, so they are correct by construction.
 import json
 import random
 
-from . import bench, config, facts, llm
-from .answer import SYSTEM_SLOTCHECK
-from .bench_v3 import PERIOD_PHRASE, _distinct_value, _value_text, salient_metrics
-from .capability import ANSWER_SCORE_SYSTEM
-from .ingest import load_chunks
-from .retrieve import build, filter_by_threshold
+from .. import bench, config, facts, llm
+from ..answer import SYSTEM_SLOTCHECK
+from ..bench_v3 import PERIOD_PHRASE, _distinct_value, _value_text, salient_metrics
+from ..capability import ANSWER_SCORE_SYSTEM
+from ..ingest import load_chunks
+from ..retrieve import build, filter_by_threshold
 
 FOLLOW = {  # first period -> (follow-up period, follow-up wording)
     "Q2FY25": [("Q2FY24", "And the same quarter a year earlier?"),

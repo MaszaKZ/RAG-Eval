@@ -9,10 +9,10 @@ import json
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-from . import bench, config
-from .ingest import load_chunks
-from .retrieve import build
-from .slots import figure_check, frame, judge_passage
+from .. import bench, config
+from ..ingest import load_chunks
+from ..retrieve import build
+from ..slots import figure_check, frame, judge_passage
 
 POSITIVE = ("answers", "partial")
 DIR = config.RESULTS_DIR / "blind_review"
