@@ -81,9 +81,18 @@ The same page over several documents searched together:
 rag-eval app --documents benchmarks/targeted/three_filings.json
 ```
 
-The file names each document's index directory, in order of time, its PDF, and questions to choose from. Every
-document must have been built (`rag-eval --pdf FILE --data-dir DIR --doc "..." build`). The page also shows which
-documents were looked in.
+The page also shows which documents were looked in. Every document must have been built first. For this file, besides
+the `rag-eval build` above:
+
+```powershell
+rag-eval --pdf data/corpus/nvda-10k-fy24.pdf --data-dir data_other/10k --doc "NVIDIA's Form 10-K for fiscal year 2024" build
+rag-eval --pdf data/corpus/nvda-10q-fy25-q3.pdf --data-dir data_other/10q_fy25q3 --doc "NVIDIA's Form 10-Q for the fiscal quarter ended October 27, 2024" build
+```
+
+A file of your own needs a `description` and a list of `documents`, in order of time, each with a `label` (letters,
+digits and `_`), a `name`, the `dir` of its index and, for links to the pages, its `pdf`. Paths start from the
+repository's folder, wherever the file is. `questions` to choose from are optional: an `id` and a `question` each, and
+`anchors`, the texts the answer needs, if the page is to say where they were lost.
 
 The line after each answer gives the pages it cites and how many passages were read.
 
@@ -146,6 +155,7 @@ python -m rag_eval.probes premise-answers picked _improved  # answers: does it g
 bash scripts/located_retrieval.sh test2            # written test questions: retrieval for every system, scored by program
 python scripts/located_retrieval_report.py test2
 python scripts/retrieval_metrics.py test2           # recall@k and MRR for each version, and where the misses are; no API calls
+python scripts/precision.py                          # how many of the passages read hold something the answer needs; no API calls
 python scripts/question_overlap.py                 # results on test questions not found to repeat an earlier one; no API calls
 python scripts/ten_questions.py                    # the assignment's ten questions, both systems' answers side by side
 python -m rag_eval.targeted run picked _rerun      # 85 questions, each aimed at one bottleneck

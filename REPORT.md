@@ -49,9 +49,10 @@ With picking on top, the passages really read hold 99.6% of the facts, in about 
 (about 9 with the default picking model).
 
 Recall comes first here because a missing passage cannot be made up for, while a passage too many mostly costs tokens.
-Precision is the share of the passages read that hold something the answer needs: 21% for the baseline, 40% for the
-improved system (31% with the default picking model). Most of the rest are read because they are in the same section as
-a picked passage.
+Precision is the share of the passages read that hold something the answer needs, averaged over the questions: 21% for
+the baseline, 40% for the improved system (31% with the default picking model). Over all the passages together it is
+21%, 30% and 23%, as questions with long sections count more there. Most of the rest are read because they are in the
+same section as a picked passage.
 
 - **The location line is the largest gain.** Many passages never name the plan or note they belong to. Each passage is
   indexed with and without the line, and the two changes were not measured apart here.
@@ -88,9 +89,19 @@ A second set has about eight questions for each known weakness of this kind of s
 For questions of two to four keywords only retrieval is scored: 3 of 6 for the baseline, 6 of 6 for the improved system.
 With eight questions a row, only differences of about half a row mean anything.
 
+- **In two rows, right means declining to answer:** "a look-alike table for another period" and "something the document
+  cannot know".
+- **The look-alike gain comes from the answer model, not from retrieval.** Given the baseline's passages, the improved
+  system's model also declines all 8; given the improved passages, the baseline's model declines none.
+- **This is not a held-out test.** The questions come from sets both systems had already been scored on. It shows where
+  each is weak. Picking was done by gemini-3.8-flash here, as in the main result, and by the default, claude-haiku-5.5,
+  in the next part.
+
 **Several filings at once.** Three filings were searched together, with a first step that chooses which to look in. 49 of
 50 questions were answered right, 6 of them needing a figure from each of two filings. On 8 questions about a trend,
-30 of the 31 figures were given. The trend questions were used to fix this mode, so they are not an independent test.
+30 of the 31 figures were given. This is not an independent test either: the trend questions were used to fix this mode,
+and the other 50 were run under all three modes compared, with 48, 48 and 49 right. 20 of the 50 are table look-ups
+written by a program.
 
 ## Why retrieval still misses
 
@@ -136,8 +147,8 @@ Still weak:
 - See it work: `rag-eval app` opens a page that shows, for any question, what was found, picked, read and cited, and for a
   test question which step lost the answer. With `--documents benchmarks/targeted/three_filings.json` it searches the
   three filings together.
-- Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py` (no API calls;
-  it needs the indexes, which are not in the repository).
+- Run it: [README.md](README.md). The metric tables: `python scripts/retrieval_metrics.py`, and precision:
+  `python scripts/precision.py` (no API calls; they need the indexes, which are not in the repository).
 - [docs/full_report.md](docs/full_report.md): the full method, the questions by weakness, three filings searched as one,
   and all limits.
 - [RESULTS.md](RESULTS.md): every experiment in order of time.

@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from . import config, llm, located
 from .answer import answer
+from .errors import Stop
 from .ingest import strip_context
 from .retrieve import filter_by_threshold
 
@@ -59,6 +60,8 @@ def retrieve(retriever, question, k, total):
         note = f"Picking failed ({', '.join(seen['failed'])}), so the passages nearest to the question were read in its place."
     elif not seen["picked"]:
         note = "Nothing was picked, so the passages nearest to the question were read."
+    if question in getattr(retriever, "unchosen", ()):
+        note = f"No document could be chosen, so all of them were looked in. {note}".strip()
     looked_in = list(dict.fromkeys(c.split(":")[0] for c, _ in shown)) if parts else None
     return {"ranked": ranked, "shown": shown, "picked": seen["picked"], "read": read, "looked_in": looked_in, "note": note}
 
@@ -72,21 +75,22 @@ def holds(anchor, text):
 
 
 def needs(item):
-    """What an answer needs: [{show, texts}]. The texts must stand together in one passage."""
-    return item.get("needs") or [{"show": a, "texts": [a]} for a in item["anchors"]]
+    """What an answer needs: [{show, texts}]. The texts must stand together in one passage. Empty
+    for a question that came without it: then nothing is said about where it went wrong."""
+    return item.get("needs") or [{"show": a, "texts": [a]} for a in item.get("anchors") or []]
 
 
 def has(need, text):
     return all(holds(t, text) for t in need["texts"])
 
 
-def cited(ids, by_id, read):
-    """(the passages an answer cites, how many of its citations could not be placed). With several
-    documents the model sometimes leaves out which one an id is of; it is then the one passage read
-    that has this number, if there is just one."""
+def cited(ids, read):
+    """(the passages read that an answer cites, how many of its citations are none of them). With
+    several documents the model sometimes leaves out which one an id is of; it is then the one
+    passage read that has this number, if there is just one."""
     out, lost = [], 0
     for c in dict.fromkeys(str(i) for i in ids or []):
-        same = [c] if c in by_id else [r for r in read if r.endswith(f":{c}")]
+        same = [c] if c in read else [r for r in read if r.endswith(f":{c}")]
         if len(same) == 1:
             out.append(same[0])
         else:
@@ -95,16 +99,16 @@ def cited(ids, by_id, read):
 
 
 def facts(item, steps, texts):
-    """For each thing the answer needs: how far it got."""
+    """For each thing the answer needs: how far it got, and its best rank in what was searched."""
     out = []
     for need in needs(item):
         having = {c for c, t in texts.items() if has(need, t)}
         got = {name: any(c in having for c, _ in steps[name] or []) for name in ("shown", "read")}
-        looked = steps["looked_in"] is None or {c.split(":")[0] for c in having} & set(steps["looked_in"])
+        looked = {c for c in having if steps["looked_in"] is None or c.split(":")[0] in steps["looked_in"]}
         where = ("read" if got["read"] else "not in the index" if not having else "document not looked in" if not looked
                  else "ranked too low" if not got["shown"] else "below the cutoff" if steps["picked"] is None else "not picked")
         out.append({"text": need["show"], "where": where, "marks": need["texts"],
-                    "rank": min((steps["ranked"][c][0] for c in having if c in steps["ranked"]), default=None)})
+                    "rank": min((steps["ranked"][c][0] for c in looked if c in steps["ranked"]), default=None)})
     return out
 
 
@@ -125,24 +129,72 @@ def verdict(needed, shown):
     return "Everything the answer needs was read. If the answer is wrong, the answer step is at fault."
 
 
+def checked(spec):
+    """(description, documents, questions) of a documents file. Raises ValueError saying what is
+    missing, here and not after a question has been paid for."""
+    def words(x, *names):
+        return isinstance(x, dict) and all(isinstance(x.get(n), str) and x[n].strip() for n in names)
+
+    def all_text(x):
+        return isinstance(x, list) and all(isinstance(t, str) and t.strip() for t in x)
+    if not words(spec, "description"):
+        raise ValueError('it needs a "description" of the documents together')
+    documents, questions = spec.get("documents"), spec.get("questions") or []
+    if not isinstance(documents, list) or not documents:
+        raise ValueError('it needs a list of "documents"')
+    for n, d in enumerate(documents, 1):
+        if not words(d, "label", "name", "dir"):
+            raise ValueError(f'document {n} needs a "label", a "name" and a "dir"')
+        if not re.fullmatch(r"\w+", d["label"]):   # it becomes part of each passage's id
+            raise ValueError(f'the label {d["label"]!r} may hold only letters, digits and _')
+    if not isinstance(questions, list):
+        raise ValueError('"questions" must be a list')
+    for n, q in enumerate(questions, 1):
+        if not words(q, "id", "question"):
+            raise ValueError(f'question {n} needs an "id" and a "question"')
+        if not all_text(q.get("anchors") or []):
+            raise ValueError(f'the "anchors" of question {q["id"]} must be a list of texts')
+        if not all(words(x, "show") and x.get("texts") and all_text(x["texts"]) for x in q.get("needs") or []):
+            raise ValueError(f'each of the "needs" of question {q["id"]} needs a "show" and a list of "texts"')
+    for what, names in (("label", [d["label"] for d in documents]), ("id", [q["id"] for q in questions])):
+        twice = [x for x in names if names.count(x) > 1]
+        if twice:
+            raise ValueError(f"the {what} {twice[0]!r} is there twice")
+    return spec["description"], documents, [{"group": "Questions", **q} for q in questions]
+
+
+def unbuilt(directory):
+    """Whether a document has no index there. Looks without opening it: that would make one."""
+    from .ingest import chunks_path
+    chunks = chunks_path(config.CHUNK_MIN_TOKENS, config.CHUNK_MAX_TOKENS).name
+    return not ((directory / chunks).exists() and (directory / "chroma").is_dir())
+
+
 def several(path):
     """What --documents FILE describes: (asker, documents, questions). The documents are searched
     together as in RESULTS section 34.3: choose the documents, pick in each, read in their order.
     The file names each one's index directory, in order of time, and may hold questions."""
-    from .cli import Stop
     from .retrieve import Multi
     from .sections import picked_over
     try:
-        spec = json.loads(Path(path).read_text(encoding="utf-8"))
-        documents, described = spec["documents"], spec["description"]
-        dirs = {d["label"]: config.ROOT / d["dir"] for d in documents}
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        raise Stop(f"{path} does not describe documents to search ({type(e).__name__}: {e}).")
-    multi = Multi(dirs)
+        described, documents, questions = checked(json.loads(Path(path).read_text(encoding="utf-8")))
+    except (OSError, ValueError) as e:
+        raise Stop(f"{path} does not describe documents to search: {e}.")
+    dirs = {d["label"]: config.ROOT / d["dir"] for d in documents}
+
+    def build(d):
+        return (f"{d['name']} has no index for the improved system in {dirs[d['label']]}.\nBuild it first:  rag-eval "
+                f"--pdf \"{d.get('pdf', 'FILE')}\" --data-dir \"{d['dir']}\" --doc \"what the document is\" build")
+    for d in documents:
+        if unbuilt(dirs[d["label"]]):
+            raise Stop(build(d))
+    try:
+        multi = Multi(dirs)
+        retriever = picked_over(multi, dirs, chosen=True)
+    except (OSError, RuntimeError) as e:   # built in part, or with other settings
+        raise Stop(f"The documents of {path} cannot be searched: {e}")
     config.DOC_DESCRIPTION = described
-    asker = SimpleNamespace(by_id=multi.chunks, retriever=picked_over(multi, dirs, chosen=True),
-                            k=config.DEFAULT_K, preset="improved")
-    return asker, documents, spec.get("questions") or []
+    return SimpleNamespace(by_id=multi.chunks, retriever=retriever, k=config.DEFAULT_K, preset="improved"), documents, questions
 
 
 class Inspector:
@@ -176,10 +228,11 @@ class Inspector:
                 out = answer(question, Found(steps["read"]), self.by_id, self.k, system=self.system)
             other = self.compare(question) if with_baseline and self.compare else None
             after = spent()
-        cites, lost = cited(out.get("citations"), self.by_id, [c for c, _ in steps["read"]])
+        was_read = [c for c, _ in steps["read"]]
+        cites, lost = cited(out.get("citations"), was_read)
         note = steps["note"]
-        if lost and self.names:
-            note = f"{note} {lost} of the answer's citations do not say which document they are in.".strip()
+        if lost:
+            note = f"{note} {lost} of the answer's citations could not be matched to a passage that was read.".strip()
         item = self.items.get(item) if item else None
         if item and " ".join(item["question"].split()) != question:
             item = None  # the question was edited, so the reference no longer belongs to it
@@ -197,15 +250,16 @@ class Inspector:
                          "shown": c in shown, "picked": c in picked, "read": c in read, "cited": c in cites,
                          "holds": [n for n, need in enumerate(needs(item) if item else []) if has(need, self.texts[c])]})
         looked = steps["looked_in"]
-        at_most = f"{len(shown) // len(looked)} in each document" if looked else len(shown)
+        most = max((sum(c.startswith(f"{x}:") for c in shown) for x in looked or []), default=0)
+        at_most = f"{most} in each document" if looked else len(shown)
         return {"question": question, "found": out.get("found"),
-                "answer": page_refs((out.get("answer") or "").strip(), self.by_id, self.names) if with_answer else None,
+                "answer": page_refs((out.get("answer") or "").strip(), self.by_id, self.names, was_read) if with_answer else None,
                 "counts": {"all": len(self.by_id), "shown": len(shown),
                            "picked": None if steps["picked"] is None else len(picked), "read": len(read),
                            "cited": len(cites) if with_answer else None},
                 "looked_in": None if looked is None else [self.names.get(x, x) for x in looked],
                 "note": note, "passages": rows, "needed": needed,
-                "verdict": verdict(needed, at_most) if item else "", "reference": item.get("answer", "") if item else "",
+                "verdict": verdict(needed, at_most) if needed else "", "reference": item.get("answer", "") if item else "",
                 "baseline": other, "calls": after[0] - before[0], "cost": round(after[1] - before[1], 5)}
 
 
@@ -291,7 +345,6 @@ class Server(ThreadingHTTPServer):
 
 
 def serve(asker, preset, compare, port, browser=True, documents=None, questions=None):
-    from .cli import Stop
     try:
         server = Server(("127.0.0.1", port), handler(Inspector(asker, preset, compare, documents, questions), port))
     except OSError as e:

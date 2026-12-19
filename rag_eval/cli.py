@@ -37,6 +37,8 @@ import subprocess
 import sys
 import textwrap
 
+from .errors import Stop
+
 PRESETS = {
     "baseline": {"env": {"RAG_PARSER": "unstructured"}, "retriever": "dense", "system": None},
     "improved": {"env": {"RAG_PARSER": "layout", "RAG_CONTEXT": "1", "RAG_PROMPT_SET": "general",
@@ -45,10 +47,6 @@ PRESETS = {
                  "retriever": "picked", "system": "general"},
 }
 COMMON = {"preset": "improved", "pdf": None, "data_dir": None, "doc": None, "debug": False}
-
-
-class Stop(Exception):
-    """Something the user can put right; printed as one line, without a traceback."""
 
 
 def parser():
@@ -226,17 +224,24 @@ class Asker:
                                "text": strip_context(self.by_id[c].text).strip()} for c in cited]}
 
 
-def page_refs(text, by_id, names=None):
+def page_refs(text, by_id, names=None, read=()):
     """Passage ids the answer model wrote into its text (c0053, c0053-c0054) as page numbers:
     the ids are the system's own and mean nothing to the reader. With several documents an id
-    carries a label (10k:c0053), and names says what to call each."""
+    carries a label (10k:c0053), and names says what to call each. An id without its label is
+    placed when just one of the passages read has that number."""
+    names = names or {}
+
     def swap(m):
         label, first, last = m.group(1) or "", m.group(2), m.group(3) or m.group(2)
+        before = ""
+        if label + first not in by_id and label[:-1] not in names:   # "Source:c0053": a word, not a document
+            same = [c for c in read if c.endswith(f":{first}")]
+            before, label = label, same[0][:-len(first)] if len(same) == 1 else ""
         if label + first not in by_id or label + last not in by_id:
             return m.group(0)
         a, b = by_id[label + first].page_start, by_id[label + last].page_end
-        name = (names or {}).get(label[:-1], "")
-        return (f"{name}, " if name else "") + (f"p. {a}" if a == b else f"pp. {a}-{b}")
+        name = names.get(label[:-1], "")
+        return before + (f"{name}, " if name else "") + (f"p. {a}" if a == b else f"pp. {a}-{b}")
     return re.sub(r"\b(\w+:)?(c\d{4})\b(?:\s*[-–]\s*(?:\1)?(c\d{4})\b)?", swap, text)
 
 

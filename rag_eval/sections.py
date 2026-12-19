@@ -426,6 +426,7 @@ class PickedChosen(PickedEach):
     the order the documents were given, since the question does not name those and the model
     does not choose them. If nothing usable comes back, every document is looked in."""
     name = "picked_chosen"
+    unchosen = frozenset()   # questions for which no document could be chosen (app.py says so)
 
     def choose(self, query):
         from . import llm
@@ -444,6 +445,7 @@ class PickedChosen(PickedEach):
         chosen = labels[at[0]:at[-1] + 1] if at else labels
         with self._lock:
             self.chosen[query] = chosen
+            self.unchosen = self.unchosen - {query} if at else self.unchosen | {query}
         return chosen
 
     def candidates(self, query):

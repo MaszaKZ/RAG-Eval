@@ -2774,14 +2774,23 @@ On all 93 test questions the default system retrieves exactly what it did before
 
 ## 39. Precision of what is read, and the page over several filings (2026-12-19)
 
-**39.1 Precision.** The share of the passages read that hold something the answer needs, averaged over the 80 one-place test questions. A figure counts only as a whole, so 40 is not found in 1,400. From saved calls, no cost.
+**39.1 Precision.** The share of the passages read that hold something the answer needs, averaged over the 80 one-place test questions. A figure counts only as a whole, so 40 is not found in 1,400. From saved calls, no cost: `python scripts/precision.py`.
 
-| | Passages read, mean | Hold some of it | Hold all of it |
-|---|---|---|---|
-| Baseline | 5.0 | 21% | 8% |
-| Improved, gemini-3.8-flash picking (the reported results) | 5.8 | 40% | 25% |
-| Improved, claude-haiku-5.5 picking (the default) | 9.4 | 31% | 17% |
+| | Passages read, mean | Hold some of it | Hold all of it | Hold some, over all passages together |
+|---|---|---|---|---|
+| Baseline | 5.0 | 21% | 8% | 21% |
+| Improved, gemini-3.8-flash picking (the reported results) | 5.8 | 40% | 25% | 30% |
+| Improved, claude-haiku-5.5 picking (the default) | 9.4 | 31% | 17% | 23% |
 
 It is low by design: what is picked is read with the rest of its section. Recall decides whether a question can be answered at all, so it stays the first measure.
 
 **39.2 The page.** `rag-eval app --documents benchmarks/targeted/three_filings.json` searches the three filings of section 31 as in 34.3 and offers its two-filing and trend questions. On all 14 the page reads as many passages as the saved answers had, finds the same figures read, and makes no new call. The exception is y008: the saved score counts its January 2024 balance as not read, because the list it was scored by names one filing for that figure. Two of the filings read print it in the same row, and the page counts it as read.
+
+**39.3 Corrections after a second review (same day).**
+
+- The short report showed "a look-alike table for another period, 0 of 8 to 8 of 8" without saying where the gain comes from. It is the answer model: of those 8, the baseline's passages with the improved system's model give 8 declined, and the improved passages with the baseline's model give 0 (`results/located/absent_answers_*.jsonl`). The report now says so, and that the harder questions and the three-filings questions are not held-out tests.
+- The page took the best rank of a needed text from every document, also from one that was not looked in, and could say "ranks 12, and only the first 20 are looked at". It now counts only the documents searched.
+- The page counted a citation to a passage that was never read. It now counts those read, and says how many citations it could not match.
+- The page says when no document could be chosen and all were looked in.
+- A documents file with something missing is refused with the reason before anything is asked. Naming a document that is not built no longer creates a directory for it.
+- The page's own function had no test: it could be broken with all tests passing.
