@@ -151,4 +151,4 @@ Still weak:
   `python scripts/precision.py` (no API calls; they need the indexes, which are not in the repository).
 - [docs/full_report.md](docs/full_report.md): the full method, the questions by weakness, three filings searched as one,
   and all limits.
-- [RESULTS.md](RESULTS.md): every experiment in order of time.
+- [RESULTS.md](RESULTS.md): the experiments behind it, in order of time.

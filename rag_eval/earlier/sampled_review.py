@@ -15,7 +15,8 @@ import math
 import random
 from collections import defaultdict
 
-from .. import bench, config, llm
+from .. import config, llm
+from ..helpers import parallel
 
 REVIEW_SYSTEM = (
     "You review one benchmark item for a question-answering system over {doc}. You see the "
@@ -76,7 +77,7 @@ def run(items, by_id, search, model, rate=0.25, min_per=4, max_error=0.15, seed=
             # that can pass; a group smaller than that is reviewed in full.
             n = min(len(group), need)
         sample = rng.sample(group, n)
-        got = bench._parallel(lambda it: review_one(it, by_id, search, model), sample)
+        got = parallel(lambda it: review_one(it, by_id, search, model), sample)
         for it, v in zip(sample, got):
             verdicts[it["id"]] = v
         errors = sum(not v["valid"] for v in got)
@@ -85,7 +86,7 @@ def run(items, by_id, search, model, rate=0.25, min_per=4, max_error=0.15, seed=
         escalated = []
         if not accepted:  # review the rest of this capability as well
             rest = [it for it in group if it["id"] not in verdicts]
-            more = bench._parallel(lambda it: review_one(it, by_id, search, model), rest)
+            more = parallel(lambda it: review_one(it, by_id, search, model), rest)
             for it, v in zip(rest, more):
                 verdicts[it["id"]] = v
             escalated = rest

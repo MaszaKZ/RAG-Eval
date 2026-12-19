@@ -648,71 +648,12 @@ the whole section is what finds the answer when it happens, so the fallback was 
 
 ## Reproducing the results
 
-Set `OPENROUTER_API_KEY` (`OPENAI_API_KEY` is enough for the baseline alone). The commands run in Git Bash, and every model call is cached.
-After `pip install -e .` the `rag-eval` command (`build`, `ask`, `check`, `probes`) is also available; see the
-README.
-
-```bash
-# Baseline
-python -m rag_eval ingest
-python -m rag_eval ask "What was Data Center revenue in Q2 fiscal 2025?" --retriever dense
-
-# Improved system
-export RAG_PARSER=layout RAG_CONTEXT=1 RAG_UNITS=paragraph RAG_PROMPT_SET=general RAG_TRANSLATE=1 RAG_CHAT_MODEL=anthropic/claude-haiku-5.5
-export RAG_PICK_MODEL=google/gemini-3.8-flash   # the picking model the reported results used; without it the default is claude-haiku-5.5
-python -m rag_eval ingest
-python -m rag_eval ask "What was Data Center revenue?" --retriever picked --system general
-
-# Evaluation
-python scripts/checks.py unstructured layout          # checks that need no questions
-python -m rag_eval.probes auto                        # build the probes
-python -m rag_eval.probes auto-retrieve picked        # probes, retrieval
-python -m rag_eval.probes short                       # short questions from the blanked figures (two model calls a sentence)
-python -m rag_eval.probes short-retrieve picked       # short questions, retrieval
-python -m rag_eval.probes typos                       # misspelled short questions, no model calls
-python -m rag_eval.probes typo-retrieve picked        # retrieval
-python -m rag_eval.probes absent                      # no-answer probes, from the other filings' probes under data_other
-python -m rag_eval.probes absent-answers picked _improved   # answers, scored by program
-python -m rag_eval.probes premise                     # statements with a changed figure, no model calls
-python -m rag_eval.probes premise-answers picked _improved  # answers, scored by program
-bash scripts/located_retrieval.sh test2               # test questions, retrieval, every system
-python scripts/located_retrieval_report.py test2
-python scripts/ten_questions.py                       # the ten questions, both systems side by side
-python -m rag_eval.targeted run picked _rerun         # the questions aimed at each bottleneck (baseline: run dense _baseline_rerun baseline, without the settings above)
-python scripts/targeted_report.py _baseline _improved # the table by bottleneck
-RAG_QUESTIONS=1 python -c "from rag_eval import ingest; ingest.index_questions()"   # questions beside each passage (189 model calls)
-python scripts/question_index.py                      # retrieval with and without them, embeddings only
-RAG_NO_CACHE=1 python scripts/cost_speed.py picked improved   # cost and speed, every call really made; see the script for the other two systems
-python scripts/several_filings.py                     # three filings as one: retrieval by similarity, embeddings only
-python scripts/several_filings.py answers             # the same with picking and answers (cross, cross-answers: questions needing two filings; trend, trend-answers: a trend across them)
-python -m rag_eval.targeted run split _split_multi general multi   # split a message into its requests, on the two-request questions
-RAG_PICK_MODEL=anthropic/claude-haiku-5.5 python -m rag_eval.located retrieve test2 picked 5 _picked_haiku   # a cheaper picking model (its answers: capability_rows_test2_picked_haiku.jsonl)
-python -m pytest tests                                # offline tests
-```
-
-The questions in `benchmarks/targeted/` are rebuilt with `python -m rag_eval.targeted build`, the writing and
-checking steps described in the brief files it writes, then `tocheck` and `assemble`.
-
-The result of the `layout` parse is cached in `data/unstructured_tables_elements.json`; parsing again needs
-Poppler and Tesseract.
-
-| File | What it holds |
-|---|---|
-| `rag_eval/ingest.py` | Parsing, column headers, context lines, splitting, search units, building the index |
-| `rag_eval/retrieve.py`, `rag_eval/sections.py` | Retrieval, the two indexes, the relative cutoff, picking, reading by section |
-| `rag_eval/answer.py` | Answering |
-| `rag_eval/located.py`, `benchmarks/located/` | Written questions: sampling, the briefs for writers and reviewers, the questions, scoring by program |
-| `rag_eval/probes.py` | Probes made by a program, and grading by figure |
-| `rag_eval/checks.py` | Checks that need no questions |
-| `rag_eval/targeted.py`, `benchmarks/targeted/` | The questions aimed at each bottleneck: sampling, briefs, checks, scoring |
-| `rag_eval/cli.py`, `pyproject.toml` | The `rag-eval` command and the install configuration |
-| `results/located/`, `results/targeted/` | Results for each question; cost and speed |
-| `tests/` | Offline tests |
+The commands behind every table are in [reproducing.md](reproducing.md).
 
 ## Other work in the repository
 
-The repository also keeps an earlier evaluation and a set of further experiments, recorded in sections 1 to 21
-of RESULTS.md: 172 questions grouped by capability (reading the right period, calculating, declining, correcting
+The repository also keeps an earlier evaluation and a set of further experiments, recorded in
+[results_earlier.md](results_earlier.md): 172 questions grouped by capability (reading the right period, calculating, declining, correcting
 a false assumption and others), a configuration tuned step by step on those questions, and experiments on
 citation accuracy, follow-up questions, latency and a corpus of seven filings. Those questions hardly touch the
 exhibits in the second half of the file, and the system was tuned on them, so the conclusions of this report do

@@ -903,7 +903,7 @@ def index_questions(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_
     holds the answer; a question is close to another question. Each written question
     points to its chunk, and the chunk is found through it (see Dense)."""
     from . import llm
-    from .bench import _parallel
+    from .helpers import parallel
     chunks = load_chunks(min_tokens, max_tokens)
     system = QUESTION_SYSTEM.format(doc=config.DOC_DESCRIPTION, n=config.QUESTIONS_PER_PASSAGE)
 
@@ -912,7 +912,7 @@ def index_questions(min_tokens=config.CHUNK_MIN_TOKENS, max_tokens=config.CHUNK_
         return [q.strip() for q in got if isinstance(q, str) and q.strip()][:config.QUESTIONS_PER_PASSAGE]
 
     rows = [{"id": f"{c.id}:q{n}", "chunk": c.id, "text": q}
-            for c, qs in zip(chunks, _parallel(one, chunks)) for n, q in enumerate(qs)]
+            for c, qs in zip(chunks, parallel(one, chunks)) for n, q in enumerate(qs)]
     with open(questions_path(min_tokens, max_tokens), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

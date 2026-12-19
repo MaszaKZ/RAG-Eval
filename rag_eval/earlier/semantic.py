@@ -15,44 +15,17 @@ module measures and removes that advantage three ways:
    where the original is found and a rewording is not.
 """
 import json
-import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import bench, config, llm, metrics
-from .ingest import load_chunks, relevant_chunk_ids
-from .retrieve import build
+from .. import config, llm, metrics
+from ..helpers import content_words, lexical_overlap
+from . import bench
+from ..ingest import load_chunks, relevant_chunk_ids
+from ..retrieve import build
 
-STOPWORDS = set("""
-a an the of in on at to for from by with and or as is are was were be been being
-what which who whom how why when where does do did has have had this that these those
-its it their there than then into over under about during per vs any all each
-much many more most less our your his her they them we you i
-""".split())
 
 VARIANT_TYPES = ("paraphrase", "casual", "chinese", "keywords")
-
-
-def _stem(word):
-    for suffix in ("ing", "ed", "es", "s"):
-        if word.endswith(suffix) and len(word) - len(suffix) >= 3:
-            return word[: -len(suffix)]
-    return word
-
-
-def content_words(text):
-    words = re.findall(r"[a-z]+|\d[\d,.]*", text.lower())
-    return {_stem(w.replace(",", "")) for w in words if w not in STOPWORDS and len(w) > 1}
-
-
-def lexical_overlap(question, evidence):
-    """Share of the question's content words that appear in the evidence.
-    1.0 means every content word is copied; near 0 means only meaning connects
-    them. Chinese questions score near 0 by construction."""
-    q = content_words(question)
-    if not q:
-        return 0.0
-    return len(q & content_words(evidence)) / len(q)
 
 
 def overlap_bucket(x):

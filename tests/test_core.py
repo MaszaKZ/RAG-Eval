@@ -110,7 +110,8 @@ def test_bm25_finds_a_known_fact(real):
 
 
 def test_lexical_overlap():
-    from rag_eval.semantic import lexical_overlap, overlap_bucket
+    from rag_eval.earlier.semantic import overlap_bucket
+    from rag_eval.helpers import lexical_overlap
     ev = "Data Center revenue for the second quarter was $26.3 billion"
     assert lexical_overlap("What was Data Center revenue in the second quarter?", ev) == 1.0
     assert lexical_overlap("How much did the server chip business bring in?", ev) == 0.0
@@ -120,7 +121,7 @@ def test_lexical_overlap():
 
 
 def test_slot_verdicts_and_figure_check():
-    from rag_eval.slots import figure_check, passage_verdict
+    from rag_eval.earlier.slots import figure_check, passage_verdict
     match = {"company": "match", "metric": "match", "scope": "n/a", "period": "match"}
     assert passage_verdict({"same_topic": True, "gives_value": True, "slots": match,
                             "parts_given": 1}) == ("answers", [])

@@ -213,7 +213,7 @@ def load(split=None, name="probe_items.jsonl"):
 def retrieve(split, retriever, k=config.DEFAULT_K, tag="", name="probe_items.jsonl"):
     """Retrieval only: are the row label and the figure in what the system read?"""
     from . import located
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build as build_retriever, filter_by_threshold
     by_id = {c.id: c for c in load_chunks()}
@@ -231,7 +231,7 @@ def retrieve(split, retriever, k=config.DEFAULT_K, tag="", name="probe_items.jso
     if not items:
         print(f"{tag or retriever:12s} cell probes, {split}: none (every usable table was used in dev and test)")
         return []
-    rows = _parallel(one, items)
+    rows = parallel(one, items)
     out = OUT
     out.mkdir(parents=True, exist_ok=True)
     stem = "probes" if name == "probe_items.jsonl" else name.split("_")[0]
@@ -422,7 +422,7 @@ def stated(answer, value):
 def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl", system="general"):
     """Generate answers for a sample and grade them by exact match. No grading model."""
     from . import answer as ans, located
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build as build_retriever
     by_id = {c.id: c for c in load_chunks()}
@@ -438,7 +438,7 @@ def answers(retriever, n=60, seed=3, tag="", name="auto_items.jsonl", system="ge
                 "right": bool(res.get("found")) and stated(res.get("answer", ""), it["answer"]),
                 "retrieved": located.anchors_found(it, text)}
 
-    rows = _parallel(one, sample)
+    rows = parallel(one, sample)
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"auto_answers{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
@@ -482,7 +482,7 @@ def short(words=15):
     figure. Whether another passage of the document could also answer it is not checked, so a
     miss here can be an unclear question; the probes compare systems on the same questions."""
     from . import llm
-    from .bench import _parallel
+    from .helpers import parallel
     items = [it for it in load(None, "auto_items.jsonl") if it["capability"] == "cloze"]
 
     def one(it):
@@ -495,7 +495,7 @@ def short(words=15):
             return None
         return dict(it, capability="short", question=q, id="s" + it["id"][1:], source="auto-short")
 
-    kept = [r for r in _parallel(one, items) if r]
+    kept = [r for r in parallel(one, items) if r]
     with open(DIR / "short_items.jsonl", "w", encoding="utf-8") as f:
         for it in kept:
             f.write(json.dumps(it, ensure_ascii=False) + "\n")
@@ -549,7 +549,7 @@ def absent_answers(retriever, tag="", system="general"):
     """Answer the absent probes. declined: the system said the document does not state it.
     leaked: the answer gives the other document's figure, which this document does not print."""
     from . import answer as ans
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build as build_retriever
     by_id = {c.id: c for c in load_chunks()}
@@ -561,7 +561,7 @@ def absent_answers(retriever, tag="", system="general"):
                 "declined": not res.get("found"), "leaked": stated(res.get("answer", ""), it["answer"]),
                 "passages": len(res.get("retrieved", []))}
 
-    rows = _parallel(one, load(None, "absent_items.jsonl"))
+    rows = parallel(one, load(None, "absent_items.jsonl"))
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"absent_answers{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
@@ -642,7 +642,7 @@ def premise(seed=9):
 def premise_answers(retriever, tag="", system="general"):
     """corrected: the answer gives the figure the document prints."""
     from . import answer as ans, located
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build as build_retriever
     by_id = {c.id: c for c in load_chunks()}
@@ -655,7 +655,7 @@ def premise_answers(retriever, tag="", system="general"):
                 "corrected": stated(res.get("answer", ""), it["answer"]), "declined": not res.get("found"),
                 "retrieved": located.anchors_found(it, text)}
 
-    rows = _parallel(one, load(None, "premise_items.jsonl"))
+    rows = parallel(one, load(None, "premise_items.jsonl"))
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"premise_answers{tag}.jsonl", "w", encoding="utf-8") as f:
         for r in rows:
@@ -688,14 +688,14 @@ ABSENCE_CHECK = (
 def absence_claims(tag=""):
     """Count answers in absent_answers{tag}.jsonl that speak for the whole document."""
     from . import llm
-    from .bench import _parallel
+    from .helpers import parallel
     rows = [json.loads(line) for line in open(OUT / f"absent_answers{tag}.jsonl", encoding="utf-8")]
 
     def one(r):
         out = llm.chat_json(ABSENCE_CHECK, r["answer"], model=config.CHECK_MODEL)
         return [x for x in out.get("statements") or [] if isinstance(x, str) and x.strip() and x.strip() in r["answer"]]
 
-    found = _parallel(one, rows)
+    found = parallel(one, rows)
     print(f"{tag or 'absent':10s} answers {len(rows)}: speak for the whole document in {sum(bool(f) for f in found)}, "
           f"{sum(len(f) for f in found)} statements")
     return list(zip(rows, found))

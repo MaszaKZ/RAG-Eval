@@ -166,7 +166,7 @@ def run(config_path, force=(), stages=None):
     if "facts" in want:
         mark = out / ".facts"
         if not done("facts", mark):
-            _py("from rag_eval import facts; facts.build_index(); facts._CANON = None; facts.merge_metrics()",
+            _py("from rag_eval.earlier import facts; facts.build_index(); facts._CANON = None; facts.merge_metrics()",
                 _env(base), log)
             mark.write_text("ok")
         print("facts: ready")

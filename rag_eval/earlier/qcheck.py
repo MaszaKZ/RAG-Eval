@@ -16,7 +16,7 @@ A retrieval score is only as good as its questions. Each question gets:
 """
 import threading
 
-from . import config, llm
+from .. import config, llm
 
 
 _ret = None
@@ -71,7 +71,7 @@ def _retriever():
     global _ret
     with _ret_lock:
         if _ret is None:
-            from .retrieve import build
+            from ..retrieve import build
             _ret = build("hybrid")
     return _ret
 

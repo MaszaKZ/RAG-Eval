@@ -21,10 +21,10 @@ import json
 import random
 import re
 
-from .. import bench, facts, qcheck
-from ..bench_v2 import PERSONAS
-from ..bench_v3 import _num, _phrase, _value_text, salient_metrics
-from ..slots import figures, same_figure
+from . import facts, qcheck
+from ..helpers import figures, parallel, same_figure
+from .bench_v2 import PERSONAS
+from .bench_v3 import _num, _phrase, _value_text, salient_metrics
 
 PHRASE = {
     "Q1FY24": "Q1 fiscal 2024 (quarter ended Apr 30, 2023)", "Q2FY24": "Q2 fiscal 2024 (quarter ended Jul 30, 2023)",
@@ -179,7 +179,7 @@ def generate(per_pattern=8, seed=0):
             add("latest", fs, ["LATEST"])
             add("missing", fs, [rng.choice(["Q4FY25", "FY25", "Q1FY26"])])
             add("partial", fs, [latest, "Q4FY25"])
-    phrased = bench._parallel(lambda pl: _phrase(pl["template"], rng.choice(PERSONAS)), plans)
+    phrased = parallel(lambda pl: _phrase(pl["template"], rng.choice(PERSONAS)), plans)
     items = []
     for i, (pl, q) in enumerate(zip(plans, phrased)):
         items.append({"id": f"k{i:03d}", "question": q, "wording": "original", "source": "corpus",
@@ -278,7 +278,7 @@ def label(items, by_id=None, confirm=True):
                     rec["expected"], rec["label_basis"] = "drop", "candidate search did not find the value"
         return rec
 
-    return bench._parallel(one, items)
+    return parallel(one, items)
 
 
 def save(items, path):

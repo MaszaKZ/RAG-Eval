@@ -447,7 +447,7 @@ def _body(text):
 def retrieve_only(split, retriever, k=config.DEFAULT_K, tag=""):
     """Run only the retrieval step on every located question of a split and score it.
     No answer is generated, so this costs embeddings (and a routing call, for 'routed')."""
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build, filter_by_threshold
     by_id = {c.id: c for c in load_chunks()}
@@ -462,7 +462,7 @@ def retrieve_only(split, retriever, k=config.DEFAULT_K, tag=""):
         return {"id": it["id"], "group": it["capability"], "passages": len(ids),
                 "share": anchor_share(it, text), "found": anchors_found(it, text)}
 
-    rows = _parallel(one, load(split, probes=False))
+    rows = parallel(one, load(split, probes=False))
     out = config.ROOT / "results/located"
     out.mkdir(exist_ok=True)
     with open(out / f"retrieval_{split}{tag}.jsonl", "w", encoding="utf-8") as f:
@@ -504,7 +504,7 @@ CLOSED_SYSTEM = (
 def closedbook(split="dev"):
     """The answer model with no document: an item it gets right does not test reading."""
     from . import capability as cap, llm
-    from .bench import _parallel
+    from .helpers import parallel
 
     def one(it):
         out = llm.chat_json(CLOSED_SYSTEM.format(doc=config.DOC_DESCRIPTION), it["question"],
@@ -516,7 +516,7 @@ def closedbook(split="dev"):
                "answer_recall": None}
         return {**row, "full": bool(cap.strict_full(row, it))}
 
-    rows = _parallel(one, load(split, probes=False))
+    rows = parallel(one, load(split, probes=False))
     path = cap.out_dir() / f"closedbook_{split}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

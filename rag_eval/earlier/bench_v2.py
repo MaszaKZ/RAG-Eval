@@ -29,8 +29,10 @@ import json
 import random
 from collections import Counter
 
-from . import bench, config, llm, qcheck, semantic
-from .ingest import find_span, load_chunks, load_document
+from .. import config, llm
+from ..helpers import lexical_overlap, parallel
+from . import bench, qcheck
+from ..ingest import find_span, load_chunks, load_document
 
 SECTIONS = [  # (first page, last page, name)
     (3, 8, "statements"), (9, 23, "notes"), (24, 32, "mdna"), (33, 33, "controls"),
@@ -141,7 +143,7 @@ def build(n=90, n_unanswerable=20, seed=0, min_score=4):
     rng = random.Random(seed)
     picks = sample_by_section(chunks, n, seed)
     jobs = [(sec, c, random.Random(rng.random())) for sec, c in picks]
-    cands = bench._parallel(lambda j: generate(*j), jobs)
+    cands = parallel(lambda j: generate(*j), jobs)
 
     stats = Counter(generated=len(cands))
     located = []
@@ -156,7 +158,7 @@ def build(n=90, n_unanswerable=20, seed=0, min_score=4):
         c["evidence_span"] = list(span)
         located.append(c)
 
-    scores = bench._parallel(critique, located)
+    scores = parallel(critique, located)
     passed = []
     for c, s in zip(located, scores):
         c["critic"] = s
@@ -165,7 +167,7 @@ def build(n=90, n_unanswerable=20, seed=0, min_score=4):
             continue
         passed.append(c)
 
-    checks = bench._parallel(lambda c: qcheck.check_question(c, by_id), passed)
+    checks = parallel(lambda c: qcheck.check_question(c, by_id), passed)
     kept, dropped = [], []
     for c, chk in zip(passed, checks):
         c["checks"] = chk
@@ -189,7 +191,7 @@ def build(n=90, n_unanswerable=20, seed=0, min_score=4):
             "evidence": [{"quote": c["evidence"], "span": c["evidence_span"]}],
             "type": c.get("type", "fact"), "answerable": True, "section": c["section"],
             "persona": c["persona"], "intent": c["intent"],
-            "overlap": semantic.lexical_overlap(c["question"], c["evidence"]),
+            "overlap": lexical_overlap(c["question"], c["evidence"]),
             "source_chunk": c["source_chunk"], "critic": c["critic"], "checks": c["checks"],
             "known_without_context": c["checks"]["closed_book_correct"], "verified": None})
 
@@ -220,11 +222,11 @@ def build_unanswerable(rows, by_id, n, seed=0):
     rng.shuffle(parents)
     system = PERTURB_SYSTEM.format(doc=config.DOC_DESCRIPTION)
     jobs = [(r, "period" if i % 2 == 0 else "breakdown") for i, r in enumerate(parents[: n * 2])]
-    drafts = bench._parallel(lambda j: dict(llm.chat_json(system, f"Kind of change: {j[1]}\nQuestion: {j[0]['question']}",
+    drafts = parallel(lambda j: dict(llm.chat_json(system, f"Kind of change: {j[1]}\nQuestion: {j[0]['question']}",
                                                          model=config.JUDGE_MODEL, temperature=0.7),
                                             parent=j[0]["id"]), jobs)
     drafts = [d for d in drafts if not d.get("skip") and d.get("question")]
-    verdicts = bench._parallel(lambda d: qcheck.candidates(d["question"], by_id), drafts)
+    verdicts = parallel(lambda d: qcheck.candidates(d["question"], by_id), drafts)
     kept = [d for d, v in zip(drafts, verdicts) if not v.get("fitting")]
     out = [{"id": f"n{j:03d}", "question": d["question"], "reference_answer": "", "evidence": [],
             "type": "unanswerable", "answerable": False, "parent": d["parent"],

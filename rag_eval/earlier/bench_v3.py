@@ -23,10 +23,11 @@ import random
 import re
 from collections import Counter
 
-from . import bench, config, facts, llm, qcheck, semantic
+from .. import config, llm
+from ..helpers import figures, lexical_overlap, parallel, same_figure
+from . import bench, facts, qcheck
 from .bench_v2 import PERSONAS
-from .ingest import find_span, load_chunks, load_document
-from .slots import figures, same_figure
+from ..ingest import load_chunks, load_document
 
 PERIOD_PHRASE = {
     "Q2FY25": "in Q2 fiscal 2025 (the quarter ended July 28, 2024)",
@@ -208,7 +209,7 @@ def need_first(rets, by_id, n_personas=5, per_persona=10, seed=0):
         return dict(rec, answerable=False, reference_answer="", evidence_chunks=[],
                     tier="unanswerable_natural")
 
-    return bench._parallel(resolve, drafts), len(drafts)
+    return parallel(resolve, drafts), len(drafts)
 
 
 def reproducible(question, reference, chunks, by_id):
@@ -331,7 +332,7 @@ def fact_questions(rets, by_id, n_confusable=20, n_comparison=12, seed=0):
             ref = f"{sign} from {_value_text(base)} to {_value_text(fact)} ({job['change']:+.1f} points)"
         return dict(rec, reference_answer=ref, evidence_chunks=sorted({fact["chunk"], base["chunk"]}))
 
-    return bench._parallel(build, jobs), Counter(j["tier"] for j in jobs)
+    return parallel(build, jobs), Counter(j["tier"] for j in jobs)
 
 
 def multi_passage(rets, by_id, n=12, seed=0):
@@ -375,13 +376,13 @@ def multi_passage(rets, by_id, n=12, seed=0):
             return dict(rec, drop="passages do not answer it together")
         return dict(rec, reference_answer=ans.get("answer", ""))
 
-    return bench._parallel(build, jobs)
+    return parallel(build, jobs)
 
 
 # ---------------------------------------------------------------- build
 
 def build(seed=0):
-    from .retrieve import build as build_ret
+    from ..retrieve import build as build_ret
     config.BENCH_DIR.mkdir(parents=True, exist_ok=True)
     by_id = {c.id: c for c in load_chunks()}
     rets = {name: build_ret(name) for name in ("bm25", "dense", "hybrid")}
@@ -412,9 +413,9 @@ def build(seed=0):
                               model=config.CHECK_MODEL)
             q["known_without_context"] = bool(g.get("match"))
             ev = " ".join(by_id[c].text for c in q["evidence_chunks"])
-            q["overlap"] = semantic.lexical_overlap(q["question"], ev)
+            q["overlap"] = lexical_overlap(q["question"], ev)
         return q
-    kept = bench._parallel(finish, kept)
+    kept = parallel(finish, kept)
     kept = bench.dedupe(kept, threshold=0.93)
 
     rows = []

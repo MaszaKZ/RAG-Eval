@@ -77,7 +77,8 @@ def test_full_pipeline(tmp_path, monkeypatch):
     monkeypatch.setattr(llm, "chat_json", fake_chat)
     (tmp_path / "data").mkdir()
 
-    from rag_eval import bench, ingest
+    from rag_eval import ingest
+    from rag_eval.earlier import bench
     from rag_eval.earlier.evaluate import calibrate, eval_generation, eval_retrieval
 
     chunks = ingest.run()
@@ -105,7 +106,7 @@ def test_full_pipeline(tmp_path, monkeypatch):
     review.write_text("\n".join(lines), encoding="utf-8-sig")
     calibrate("hybrid_k5_300_500")
 
-    from rag_eval.semantic import build_variants, eval_semantic
+    from rag_eval.earlier.semantic import build_variants, eval_semantic
     variants = build_variants()
     assert {v["variant"] for v in variants} == {"paraphrase", "casual", "chinese", "keywords"}
     assert not any(v["equivalent"] for v in variants if v["variant"] == "casual")

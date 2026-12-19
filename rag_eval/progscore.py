@@ -17,7 +17,7 @@ grade() returns the same fields as the model grader (points, behaviour_ok) plus
 """
 import re
 
-from .slots import figures, same_figure
+from .helpers import figures, same_figure
 
 MONTH = (r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|"
          r"sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)")

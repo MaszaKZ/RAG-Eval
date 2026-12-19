@@ -80,10 +80,10 @@ def main():
         print(json.dumps(answer(a.question, ret, by_id, a.k, a.threshold, system=a.system), indent=2,
                          ensure_ascii=False))
     elif a.cmd == "bench":
-        from . import bench
+        from .earlier import bench
         bench.run(a.n, a.n_neg, a.seed)
     elif a.cmd == "import-review":
-        from . import bench
+        from .earlier import bench
         bench.import_review()
     elif a.cmd == "eval-retrieval":
         from .earlier.evaluate import eval_retrieval
@@ -94,14 +94,14 @@ def main():
         eval_generation(a.retriever, a.k, a.threshold, a.min_tokens, a.max_tokens,
                         a.verified_only)
     elif a.cmd == "variants":
-        from .semantic import build_variants
+        from .earlier.semantic import build_variants
         build_variants(a.verified_only)
     elif a.cmd == "eval-semantic":
-        from .semantic import eval_semantic
+        from .earlier.semantic import eval_semantic
         eval_semantic(tuple(a.retrievers.split(",")), a.k, a.min_tokens, a.max_tokens,
                       a.verified_only)
     elif a.cmd == "pilot-slots":
-        from .slots import pilot
+        from .earlier.slots import pilot
         pilot(a.n, second_model=a.second_model)
     elif a.cmd == "pipeline":
         from .earlier.pipeline import run

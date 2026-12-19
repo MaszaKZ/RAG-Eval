@@ -21,9 +21,11 @@ import re
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import bench, config, llm
-from .ingest import load_chunks, relevant_chunk_ids
-from .retrieve import build
+from .. import config, llm
+from ..helpers import figures, same_figure
+from . import bench
+from ..ingest import load_chunks, relevant_chunk_ids
+from ..retrieve import build
 
 SLOTS = ("company", "metric", "scope", "period", "unit")
 
@@ -188,34 +190,6 @@ def figure_check(v, reference, passage):
     elif v["verdict"] not in ("answers", "partial") and len(present) == len(ref):
         v["review"] = True
     return v
-
-
-_FIG = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(billion|million|thousand|%)?", re.I)
-_SCALE = {"billion": 1000.0, "million": 1.0, "thousand": 0.001}
-
-
-def figures(text):
-    """Figures as (value, half_precision, is_percent), in millions where a scale
-    word is given and as written otherwise (filing tables are in millions).
-    Years and one-digit numbers are skipped: they match too much by chance."""
-    out = []
-    for num, unit in _FIG.findall(text):
-        digits = num.replace(",", "").rstrip(".")
-        if re.fullmatch(r"20[12]\d", digits) or (len(digits) < 2 and "." not in digits):
-            continue
-        decimals = len(digits.split(".")[1]) if "." in digits else 0
-        scale = _SCALE.get(unit.lower(), 1.0)
-        out.append((float(digits) * scale, 0.5 * 10 ** -decimals * scale, unit == "%"))
-    return out
-
-
-def same_figure(a, b):
-    """Equal within the coarser of the two roundings: $15.1 billion matches
-    15,063 (million) and 162.1 million matches 162. A percentage matches a
-    percentage or a bare number (table cells lose the % sign)."""
-    if a[2] and b[2] is False and b[1] < 0.5:
-        return False
-    return abs(a[0] - b[0]) <= max(a[1], b[1]) + 1e-9
 
 
 def _numbers(text):

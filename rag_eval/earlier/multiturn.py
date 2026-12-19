@@ -13,9 +13,11 @@ References come from the fact index, so they are correct by construction.
 import json
 import random
 
-from .. import bench, config, facts, llm
+from .. import config, llm
+from ..helpers import parallel
+from . import facts
 from ..answer import SYSTEM_SLOTCHECK
-from ..bench_v3 import PERIOD_PHRASE, _distinct_value, _value_text, salient_metrics
+from .bench_v3 import PERIOD_PHRASE, _distinct_value, _value_text, salient_metrics
 from ..capability import ANSWER_SCORE_SYSTEM
 from ..ingest import load_chunks
 from ..retrieve import build, filter_by_threshold
@@ -99,7 +101,7 @@ def run(retriever="dense", k=8, threshold=config.DEFAULT_THRESHOLD):
                          "contradicted": bool(pts) and pts[0] == "contradicted"}
         return dict(it, **res)
 
-    rows = bench._parallel(one, items)
+    rows = parallel(one, items)
     out = config.ROOT / "results/earlier/v3" / "multiturn_rows.jsonl"
     with open(out, "w", encoding="utf-8") as f:
         for r in rows:

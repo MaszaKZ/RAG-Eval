@@ -15,13 +15,12 @@ Evidence is stored as a character span, so the labels survive re-chunking.
 import csv
 import json
 import random
-from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
-from . import config, llm
-from .ingest import find_span, load_chunks, load_document
-from . import semantic  # semantic imports bench too; resolve the name at call time
+from .. import config, llm
+from ..helpers import lexical_overlap, parallel
+from ..ingest import find_span, load_chunks, load_document
 
 GEN_SYSTEM = (
     "You write evaluation questions for a retrieval system over NVIDIA's Form 10-Q "
@@ -56,11 +55,6 @@ ANSWERABLE_SYSTEM = (
     "Decide whether the passages contain enough information to answer the question. "
     'Reply as JSON: {"answerable": true|false, "reason": "..."}'
 )
-
-
-def _parallel(fn, items):
-    with ThreadPoolExecutor(config.MAX_WORKERS) as pool:
-        return list(pool.map(fn, items))
 
 
 def sample_chunks(chunks, n, seed=0, min_tokens=100):
@@ -104,7 +98,7 @@ def build_answerable(n, seed=0, min_score=4):
     doc = load_document()
     chunks = load_chunks()
     sources = sample_chunks(chunks, n, seed)
-    cands = _parallel(generate_candidate, sources)
+    cands = parallel(generate_candidate, sources)
     stats = {"generated": len(cands), "quote_not_found": 0, "critic_rejected": 0}
 
     located = []
@@ -116,7 +110,7 @@ def build_answerable(n, seed=0, min_score=4):
         c["evidence_span"] = list(span)
         located.append(c)
 
-    scores = _parallel(critique, located)
+    scores = parallel(critique, located)
     kept = []
     for c, s in zip(located, scores):
         c["critic"] = s
@@ -142,12 +136,12 @@ def build_unanswerable(n, retriever, chunk_by_id, k=5):
                                 model=config.JUDGE_MODEL)
         return q, verdict
 
-    kept = [q for q, v in _parallel(check, raw) if v.get("answerable") is False]
+    kept = [q for q, v in parallel(check, raw) if v.get("answerable") is False]
     return [{"question": q} for q in kept[:n]], {"generated": len(raw), "kept": min(len(kept), n)}
 
 
 def run(n_answerable=60, n_unanswerable=15, seed=0):
-    from .retrieve import build
+    from ..retrieve import build
     config.BENCH_DIR.mkdir(exist_ok=True)
     chunk_by_id = {c.id: c for c in load_chunks()}
     pos, pos_stats = build_answerable(n_answerable, seed)
@@ -158,7 +152,7 @@ def run(n_answerable=60, n_unanswerable=15, seed=0):
         rows.append({"id": f"q{i:03d}", "question": c["question"], "reference_answer": c["answer"],
                      "evidence": [{"quote": c["evidence"], "span": c["evidence_span"]}],
                      "type": c.get("type", "fact"), "answerable": True,
-                     "overlap": semantic.lexical_overlap(c["question"], c["evidence"]),
+                     "overlap": lexical_overlap(c["question"], c["evidence"]),
                      "source_chunk": c["source_chunk"], "critic": c["critic"], "verified": None})
     for j, c in enumerate(neg):
         rows.append({"id": f"n{j:03d}", "question": c["question"], "reference_answer": "",

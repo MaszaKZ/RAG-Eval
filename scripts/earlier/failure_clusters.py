@@ -97,8 +97,9 @@ def classify():
     """Assign each failure one cause from a fixed list (more useful than
     unsupervised clusters, whose groups follow wording rather than cause)."""
     fails = [json.loads(l) for l in open(config.ROOT / "results/earlier/v3" / "failure_clusters.jsonl", encoding="utf-8")]
-    from rag_eval import bench
-    causes = bench._parallel(lambda f: llm.chat_json(CLASSIFY_SYSTEM, f["text"], model=config.CHECK_MODEL)
+    from rag_eval.earlier import bench
+    from rag_eval.helpers import parallel
+    causes = parallel(lambda f: llm.chat_json(CLASSIFY_SYSTEM, f["text"], model=config.CHECK_MODEL)
                              .get("cause", "other"), fails)
     print("| cause | " + " | ".join(v[2] for v in VERSIONS) + " |")
     print("|---" * (len(VERSIONS) + 1) + "|")

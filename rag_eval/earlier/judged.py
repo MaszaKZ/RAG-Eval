@@ -22,10 +22,11 @@ import math
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from .. import bench, config, metrics
+from .. import config, metrics
+from . import bench
 from ..ingest import load_chunks
 from ..retrieve import build
-from ..slots import figure_check, frame, judge_passage
+from .slots import figure_check, frame, judge_passage
 
 POSITIVE = ("answers", "partial")
 GRADE = {"answers": 2, "partial": 1}
@@ -91,7 +92,7 @@ def evaluate(parser, primary, second, k=5, pool_k=10, retrievers=("bm25", "dense
     rows = {r["id"]: r for r in bench.load() if r["answerable"]}
     queries = [(qid, qid, r["question"], "original") for qid, r in rows.items()]
     if with_variants:
-        from ..semantic import load_variants
+        from .semantic import load_variants
         queries += [(v["id"], v["parent"], v["question"], v["variant"])
                     for v in load_variants() if v["parent"] in rows]
 

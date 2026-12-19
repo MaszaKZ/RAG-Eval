@@ -20,9 +20,9 @@ import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from . import config, llm
-from .ingest import load_chunks
-from .slots import figures, same_figure
+from .. import config, llm
+from ..ingest import load_chunks
+from ..helpers import figures, same_figure
 
 EXTRACT_SYSTEM = (
     "Extract the facts stated in a passage from {doc}.\n"

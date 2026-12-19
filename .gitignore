@@ -8,6 +8,7 @@ data/llm_cache.sqlite-journal
 results/earlier/v1/_*.txt
 tools/
 results/earlier/v3/logs/
+results/located/logs/
 benchmarks/located/pages/
 data_other/*/chroma/
 *.egg-info/

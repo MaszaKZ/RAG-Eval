@@ -33,10 +33,11 @@ from dataclasses import replace
 sys.path.insert(0, ".")
 os.environ.setdefault("RAG_PARSER", "tables")
 
-from rag_eval import bench, capability as cap, config, facts, llm  # noqa: E402
+from rag_eval import capability as cap, config, llm  # noqa: E402
+from rag_eval.earlier import facts  # noqa: E402
 from rag_eval.answer import SYSTEM_GENERAL, SYSTEM_SLOTCHECK, build_prompt  # noqa: E402
 from rag_eval.ingest import load_chunks  # noqa: E402
-from rag_eval.slots import figures, same_figure  # noqa: E402
+from rag_eval.helpers import figures, parallel, same_figure  # noqa: E402
 
 HAIKU, MINI = "anthropic/claude-haiku-5.5", "gpt-4.1-mini"
 # (label, saved run, retriever in that run, answer model, prompt, items)
@@ -122,7 +123,7 @@ def main():
             text = res.get("answer", "") if res.get("found") else "NOT FOUND. " + str(res.get("answer", ""))
             return dict(rec, verdict=verdict(text, old, new), answer=text)
 
-        out += bench._parallel(one, todo)
+        out += parallel(one, todo)
 
     with open(config.ROOT / "results/earlier/v3" / "counterfactual_rows.jsonl", "w", encoding="utf-8") as f:
         for r in out:

@@ -286,7 +286,7 @@ def check_rewrite(kind, question, parents):
     """The program's checks on one written question. Returns "" or what is wrong.
     parents: the entries it was made from, each with question, answer and evidence."""
     from .probes import stated
-    from .semantic import lexical_overlap
+    from .helpers import lexical_overlap
     question = (question or "").strip()
     if not question:
         return "empty"
@@ -432,7 +432,7 @@ def score(it, res, text):
 def run(retriever, tag="", system="general", only=None):
     """Answer every question with one system and score it. only: one bottleneck's questions."""
     from . import answer as ans, located
-    from .bench import _parallel
+    from .helpers import parallel
     from .ingest import load_chunks
     from .retrieve import build as build_retriever
     by_id = {c.id: c for c in load_chunks()}
@@ -443,7 +443,7 @@ def run(retriever, tag="", system="general", only=None):
         text = "\n".join(located._body(by_id[c].text) for c in res.get("retrieved", []))
         return score(it, res, text)
 
-    rows = _parallel(one, [it for it in load() if only in (None, it["bottleneck"])])
+    rows = parallel(one, [it for it in load() if only in (None, it["bottleneck"])])
     OUT.mkdir(parents=True, exist_ok=True)
     if only and not tag.endswith(only):
         tag += f"_{only}"  # a part of the questions must not replace the whole set's rows

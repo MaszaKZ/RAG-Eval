@@ -18,7 +18,7 @@ for _name, _value in (("RAG_PARSER", "layout"), ("RAG_CONTEXT", "1"), ("RAG_UNIT
 os.environ.setdefault("RAG_RUN_TAG", "query_forms")
 from question_index import sets  # noqa: E402
 from rag_eval import config, llm, located, targeted  # noqa: E402
-from rag_eval.bench import _parallel  # noqa: E402
+from rag_eval.helpers import parallel  # noqa: E402
 from rag_eval.ingest import load_chunks  # noqa: E402
 from rag_eval.retrieve import Dense  # noqa: E402
 
@@ -52,7 +52,7 @@ def main():
                 hits = dense.search(it["question"], 20)
                 return [located.anchors_found(it, "\n".join(located._body(by_id[c].text) for c, _ in hits[:k]))
                         for k in (5, 20)]
-            found[name, label] = _parallel(one, items)
+            found[name, label] = parallel(one, items)
     print("| Questions | n | " + " | ".join(f"top {k}, {n}" for k in (5, 20) for n in FORMS) + " |\n|---|---|" + "---|" * 6)
     for label, items in groups.items():
         print(f"| {label} | {len(items)} | "
